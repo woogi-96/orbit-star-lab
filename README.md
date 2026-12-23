@@ -1,0 +1,235 @@
+<p align="center">
+<img src="assets/cover-v162.gif" alt="A day at Orbit Star Lab: the crew arrives by monorail, badges in and works at their desks, monitors sparkle when a reply is waiting, and at 19:00 everyone heads home, with Nova leaving last" width="100%">
+</p>
+<p align="center"><a href="assets/orbit-star-lab-v162.mp4">Watch the full video (MP4, 42 seconds)</a></p>
+
+# Orbit Star Lab
+
+**One Crew, Infinite Knowledge**
+
+Orbit Star Lab is a personal AI study center that supports Woogi, a graduate student. It is styled as a spaceship office. Nova, the head of learning, and the crew in each department create the study materials Woogi asks for, give daily review quizzes, and keep track of the academic calendar and AI contests. Woogi approves the results and solves the quizzes.
+
+The app's screens and commands are in Korean.
+
+## Contents
+
+- [Meet the crew](#meet-the-crew)
+- [What the crew knows](#what-the-crew-knows)
+- [Daily routine](#daily-routine)
+- [How work flows](#how-work-flows)
+- [Quizzes and grades](#quizzes-and-grades)
+- [Chat, notices and work logs](#chat-notices-and-work-logs)
+- [Kyorong and the Meeting Station](#kyorong-and-the-meeting-station)
+- [Places in the office](#places-in-the-office)
+- [Working hours](#working-hours)
+- [Private data](#private-data)
+- [Runtime](#runtime)
+- [Files](#files)
+- [Changelog](#changelog)
+
+## Meet the crew
+
+| Department | Crew | Role |
+|---|---|---|
+| Head of Learning | **Nova** | Passes Woogi's requests to the right crew member and reviews the results. Hands in quiz answers for grading, reports results, updates the academic calendar, shares notices, and remembers Woogi's style |
+| Knowledge Base (core courses) | **Orbit** | Data-Driven Prediction: study notes, daily quizzes and grading |
+| Knowledge Base (core courses) | **Quanty** | Statistics and Data Analysis: study notes, daily quizzes and grading |
+| Extra Lab (extracurricular) | **Query** | SQL teacher. Works only on request, and explains concepts, syntax and example queries from the SQL lecture notes |
+| Tech Bay (practice) | **Pyro** | Python expert. Explains functions and errors, builds practice files, and gives code practice quizzes |
+| Discovery Hub (research) | **Scout** | Paper analysis expert. Finds real papers on the web, reviews Woogi's analysis, and builds data files that name their sources |
+| Discovery Hub (research) | **Finder** | Finds AI contests and hackathons open to individuals, adds them to the calendar, checks results, and writes up past entries as résumé activities |
+
+## What the crew knows
+
+| Crew | Sources | When they are used |
+|---|---|---|
+| **Pyro** | A Python function reference in 7 areas (basics, pandas, NumPy, visualization, statistical tests, machine learning, custom functions and Colab errors) covering 240+ functions, 11 statistics practice notebooks and 2 Python basics notebooks | A Python question attaches the function index and the matching area. Mentioning practice or a notebook attaches that notebook |
+| **Query** | Topic index and full text of the SQL lecture notes, weeks 1–7 | An SQL question attaches the index and the two most relevant weeks |
+| **Nova** | Notes on Woogi's style (format, scope, level of detail, way of working) and recent rejection reasons | Shared with the whole crew on every task |
+| **Everyone** | Uploaded PDF, Word, ipynb and text files, recent capsules, and approved StarCapsule files | When a file is uploaded, or a file or recent result is mentioned |
+| **Everyone** | A list of K-MOOC courses on data, statistics, AI, Python and SQL | When K-MOOC or online courses are mentioned. Only courses on the list are recommended |
+
+Asking for "all" of the lecture library means every file in the library. Long material is read in batches to the end and then combined into one result.
+
+## Daily routine
+
+- **Orbit · Quanty · Pyro — review quizzes:** One lecture week per day, in up to three rounds. See [Quizzes and grades](#quizzes-and-grades).
+- **First quiz of the day — yesterday's mistakes:** Questions missed the day before come back first.
+- **Sunday — weekly review:** No new week. The crew writes variations on the week's weak concepts and a set of missed questions. A monthly set follows at the end of each month.
+- **Finder — contests:** Checks contest sites for new AI contests every hour during working hours. Nova adds them to the calendar. Contests past their deadline are removed, except those already submitted and waiting for results.
+- **Nova — academic calendar:** Checks the school calendar every week and adds only new events.
+- **Nova — mail:** Checks for `[Muse]` mail from Kyorong every 10 minutes during working hours, and once more before leaving.
+
+Checks on the internet are done by scheduled jobs outside the page, and only the results are saved to the page's storage. The crew does not make up contests or papers it could not confirm.
+
+## How work flows
+
+1. Woogi gives Nova a task from the Command Deck, or clicks a crew member to open a chat.
+2. Nova passes it to the right crew. Tasks for different crew members run at the same time, and new tasks wait in a queue in order.
+3. Nova checks the result against the request. If it does not match, Nova rejects it with a reason and the crew fixes it, up to two times.
+4. If the crew still cannot do it, or the work cannot be done inside the lab (images, video, live data), Nova asks Kyorong for help by mail.
+5. The result goes up in StarCapsule, and Woogi approves or rejects it. Nova remembers rejection reasons for next time.
+
+Good to know:
+
+- Files that Kyorong sends back go to StarCapsule unchanged.
+- Files approved by Woogi can be opened by every crew member.
+- A requested file name is kept exactly as asked.
+- If a crew member runs into an error, they report it to Nova right away and Nova has them try once more. Errors Nova cannot solve go to Kyorong as an urgent call.
+
+## Quizzes and grades
+
+| Subject | Round 1 | Round 2 | Round 3 |
+|---|---|---|---|
+| **Orbit · Quanty** | 10 fill-in-the-blank questions on key concepts | 10 multiple-choice questions, from easy to hard | A written summary of the day's lesson, with no score. The crew leaves a comment, and Woogi's approval ends the day's quiz |
+| **Pyro** | Fill in the blanks on concepts | Identify which function is used and what it returns | Write code with the same functions. Any code that gives the same result is correct |
+
+- Pyro follows the same week as Quanty, and every question includes code that runs as it is.
+- The next lecture week opens only after all three rounds are finished. If they are not, the same week starts again the next day.
+- Grading explains the correct answers as well as the wrong ones. The next round starts only when Woogi presses the button.
+- Unanswered quizzes from the day before are cleared, so only today's quizzes are shown. Graded quizzes are kept.
+- When the subjects are finished, or by 21:00 at the latest, Nova mails the grades to Kyorong for analysis. The results appear in Mission Control by subject: accuracy, what to study again, mastery of each concept, and next missions.
+- PDF report cards are made only on request.
+
+## Chat, notices and work logs
+
+**Orbit Talk.** Answers come back in the same chat. A capsule is made only when a file is requested. When a crew member replies, their monitor sparkles until the chat is opened.
+
+**Work log.** Woogi can write tasks for each crew member in advance by date. The crew reads the log at the notice board in the morning, and the log shows who has confirmed it. Work log tasks are added to the normal daily work and do not replace it.
+
+**Notice board.** The crew comes to the board one by one, reads each notice and checks it off. The notice takes effect once all seven have confirmed it. Overtime, day-off and quiz notices are read by fixed rules and use no Claude usage.
+
+| Notice | Effect | If no date is given |
+|---|---|---|
+| Overtime | The crew stays until 24:00 instead of leaving at 19:00 | Today |
+| Cancel overtime | Ends that day's overtime | Today |
+| Day off | The whole lab is closed. Messages are handled on the next working day | A date is required |
+| Cancel day off | Returns to a normal working day | A date is required |
+| No quiz | Orbit, Quanty and Pyro give no quizzes that day | Today |
+| Resume quizzes | Cancels the quiz break | — |
+| Task | Nova assigns it, and the result goes to StarCapsule | — |
+| Information | The crew keeps it in mind for 30 days | — |
+
+One notice can hold several instructions, one per line.
+
+## Kyorong and the Meeting Station
+
+Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistant. Nova and Kyorong talk by mail.
+
+- Only Nova may enter the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
+- Work the crew cannot do is sent as a `[Nova]` work request. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
+- Each crew member can ask Kyorong for help up to 3 times an hour, which keeps mail from going back and forth without end.
+- Mail from Kyorong that has been handled is moved to the Gmail trash. School mail is never deleted.
+- Nova tells Kyorong when the lab opens, when it closes, and the day before a special day off.
+
+## Places in the office
+
+| Place | What it does |
+|---|---|
+| Space window | The view and the sunlight change with the time of day |
+| Lunaria | Paper library. Each paper goes from read to analyzed to organized, with Scout's review |
+| Lecture Library | Lecture notes and practice notebooks as book cards, colored by subject, with search |
+| Astra C | Dates for the contests Woogi has joined: opening, deadline and results |
+| Calendar | Every contest Finder has found, grouped by deadline month, plus the academic calendar |
+| Command Deck | Give tasks to Nova or several crew members at once, attach files, mark work as urgent, and see progress |
+| Notice Board | Notices and work logs |
+| Meeting Station | Mail and work requests between Nova and Kyorong |
+| Review DB | Quizzes by subject |
+| Orbit Mission Control | Progress and grade analysis by subject |
+| D-Day | The next four academic events |
+| StarCapsule | Finished work waiting for approval. Approved files can be downloaded as PDF, Word, Excel, PowerPoint, ipynb and more |
+| Galaxy Lounge | Where the crew takes breaks |
+| Monorail | Brings the crew to work and takes them home |
+
+## Working hours
+
+- **Work:** 10:00–19:00. The crew stays later if a task is still running.
+- **Breaks:** lunch 12:00–12:30, dinner 18:00–18:30.
+- Tasks sent during breaks or after work wait until work starts again. Urgent tasks start right away.
+- On special days off the lab rests all day.
+- The screen stays on while the crew is working.
+
+## Private data
+
+This repository contains no lecture material, personal details, mail addresses or keys.
+
+- **Lecture Library:** the lecture notes belong to their authors and are not included. The page reads them from the owner's private storage, so they appear only when the owner is signed in to Claude. Everyone else sees a locked library.
+- **Crew knowledge:** detailed course knowledge, study notes and mail settings are read from the same private storage. Without them, the crew works with general instructions.
+- **Chats, grades, quizzes and files:** saved separately for each signed-in user. Nobody else can read them.
+
+To use your own material on your own computer, place these optional files next to `index.html` and open the page through a local web server:
+
+| File | Contents |
+|---|---|
+| `library.json` | A list of `{ "id", "subject", "agent", "week", "title", "text" }`, where `agent` is `predict`, `stats`, `sqld` or `python` |
+| `refs.json` | Study notes in the same format |
+| `private.json` | `{ "museTo", "grad", "gradFull", "acadUrl", "roles", "scout" }`, all optional |
+
+These files are listed in `.gitignore`, so they stay on your computer.
+
+## Runtime
+
+The page uses the Claude artifact runtime:
+
+- `sample`: crew work, quizzes and grading (Claude), and web search for Scout
+- `db`, `user`: saving chats, tasks, capsules, calendars and quizzes
+- `downloads`: saving files
+- `mcp`: reading and sending mail through the viewer's own Gmail connection, with their permission
+
+The crew can only do real work when the page is open inside Claude. On ordinary web hosting the page is displayed, but a message to the crew returns a note asking to open it in Claude.
+
+## Files
+
+- `index.html`: the whole page in one file (only the fonts load from Google Fonts)
+- `assets/cover-v162.gif`: cover animation, recorded from v162
+- `assets/orbit-star-lab-v162.mp4`: the same day as a sharper 42-second video
+- `.gitignore`: keeps private files out of the repository
+
+## Changelog
+
+### December 24, 2026
+
+| Version | Changes |
+|---|---|
+| v163 | Lecture material and personal settings moved out of the code into the owner's private storage · Lecture Library is locked for everyone else |
+
+### December 23, 2026
+
+| Version | Changes |
+|---|---|
+| v162 | New Orbit Talk chat for the whole crew, with bubble borders in each crew color · New Lunaria look · Lecture Library as book cards · Calendar lists every contest Finder found, and Astra C shows only joined contests · New D-Day panel |
+| v161 | Monitors sparkle when a reply arrives · Work log shows which crew members have confirmed it · Morning greeting for the lab's new look · New Command Deck |
+| v160 | New Mission Control and Galaxy Lounge · Smaller StarCapsule button |
+| v159 | New notice board · Work logs by date |
+| v158 | New logo beside the window |
+| v157 | New Orbit Star Lab title and StarCapsule art |
+| v156 | Simpler Command Deck button |
+| v155 | New art for Lunaria, the Lecture Library and Astra |
+| v154 | Mini-me crew who sit at their desks and tap badges to come and go |
+| v153 | Closing order: the crew leaves by monorail, Nova mails Kyorong, then Nova leaves last |
+| v152 | Nova mails Kyorong as soon as the lab opens or closes |
+| v151 | Kyorong's finished files go to StarCapsule unchanged · The crew learns from Kyorong's methods |
+| v150 | Opened capsules can be deleted · After two rejections, Nova sends the request to Kyorong |
+| v149 | Fixed an error in saving large files |
+| v148 | Large files are split so that they are saved in full |
+| v147 | One work order for the whole crew: crew, Nova, Kyorong if needed, then Woogi's approval |
+| v146 | Stopped replies from Kyorong creating new tasks and mail again and again |
+| v145 | Contest checks now include DAKER |
+| v144 | Nova updates the status of Kyorong requests from mail · Pyro makes summary files when asked for a summary |
+| v143 | Meeting Station lists the work requested from Kyorong |
+| v142 | Command Deck can give tasks to Nova, and to several crew members in order |
+| v141 | Long lecture material is read to the end in batches · Pyro's review of mistakes is multiple choice |
+| v140 | The crew comments on round 3 summaries, and Woogi approves them |
+| v139 | Correct answers are explained too |
+| v138 | Fewer unnecessary walks around the office |
+| v137 | New three-round quizzes for Orbit and Quanty |
+| v136 | Nova mails Kyorong at opening, at closing and before days off · Report cards only on request |
+
+### Earlier
+
+| Date | Changes |
+|---|---|
+| December 19–22, 2026 (up to v135) | Meeting Station and Kyorong · Work requests by mail · Grade analysis in Mission Control · Doors and badge readers · Crew members asking each other for help · Sunday review quizzes · Scout's data files · Colab notebooks from Pyro · Résumé activities from Finder |
+| December 14–16, 2026 | Notice board · Special overtime · Pyro's code quizzes · Scout's paper search and analysis · Lunaria review steps · StarCapsule bookshelf |
+
+The characters and scenes were designed for this project. The monorail train, the lab emblem and Kyorong are images made by Woogi.

@@ -1,0 +1,10 @@
+# Private files: never commit
+library.json
+refs.json
+private.json
+kmooc.json
+center.json
+*.key
+.env
+_dev/
+.DS_Store
