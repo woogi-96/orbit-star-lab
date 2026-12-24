@@ -65,7 +65,7 @@ Checks on the internet are done by scheduled jobs outside the page, and only the
 ## How work flows
 
 1. Woogi gives Nova a task from the Command Deck, or clicks a crew member to open a chat.
-2. Nova passes it to the right crew. Tasks for different crew members run at the same time, and new tasks wait in a queue in order.
+2. Nova passes it to the right crew. When there are several tasks, Nova decides the order and the crew works one at a time while the others wait. New requests wait in a queue.
 3. Nova checks the result against the request. If it does not match, Nova rejects it with a reason and the crew fixes it, up to two times.
 4. If the crew still cannot do it, or the work cannot be done inside the lab (images, video, live data), Nova asks Kyorong for help by mail.
 5. The result goes up in StarCapsule, and Woogi approves or rejects it. Nova remembers rejection reasons for next time.
@@ -191,6 +191,7 @@ The crew can only do real work when the page is open inside Claude. On ordinary 
 
 | Version | Changes |
 |---|---|
+| v165 | Nova sets the order when several jobs come in, and the crew works one at a time while the others wait · Later jobs can use earlier results · Separate requests wait in line, and Nova picks the most urgent · Automatic retry after a pause when Claude usage is busy · Work cut off by a closed page starts again |
 | v163 | Lecture material and personal settings moved out of the code into the owner's private storage · Lecture Library is locked for everyone else |
 
 ### December 23, 2026
