@@ -192,6 +192,7 @@ The crew can only do real work when the page is open inside Claude. On ordinary 
 
 | Version | Changes |
 |---|---|
+| v167 | When Nova is away, the crew leave approval papers on her desk, and she reviews them in order when she sits down · When a job fails or gets cut off, Nova tries to fix it, then asks Kyorong and follows the answer, and alerts the user in her chat if it still fails |
 | v166 | When Nova asks Kyorong for help, files the crew made are found and attached automatically · A crew member's request goes out only after its file is finished · Long chat-only answers are attached as a file |
 | v165 | Nova sets the order when several jobs come in, and the crew works one at a time while the others wait · Later jobs can use earlier results · Separate requests wait in line, and Nova picks the most urgent · Automatic retry after a pause when Claude usage is busy · Work cut off by a closed page starts again |
 | v163 | Lecture material and personal settings moved out of the code into the owner's private storage · Lecture Library is locked for everyone else |
