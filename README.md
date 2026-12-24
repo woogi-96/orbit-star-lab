@@ -116,6 +116,7 @@ One notice can hold several instructions, one per line.
 
 Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistant. Nova and Kyorong talk by mail.
 
+- When a request concerns something the crew made, Nova attaches the file to the mail.
 - Only Nova may enter the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
 - Work the crew cannot do is sent as a `[Nova]` work request. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
 - Each crew member can ask Kyorong for help up to 3 times an hour, which keeps mail from going back and forth without end.
@@ -191,6 +192,7 @@ The crew can only do real work when the page is open inside Claude. On ordinary 
 
 | Version | Changes |
 |---|---|
+| v166 | When Nova asks Kyorong for help, files the crew made are found and attached automatically · A crew member's request goes out only after its file is finished · Long chat-only answers are attached as a file |
 | v165 | Nova sets the order when several jobs come in, and the crew works one at a time while the others wait · Later jobs can use earlier results · Separate requests wait in line, and Nova picks the most urgent · Automatic retry after a pause when Claude usage is busy · Work cut off by a closed page starts again |
 | v163 | Lecture material and personal settings moved out of the code into the owner's private storage · Lecture Library is locked for everyone else |
 

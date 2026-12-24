@@ -6145,6 +6145,40 @@ JSON으로만 답한다: {"after": [], "self": "", "say": ""}`, { signal: run.ct
       x.state = "sending"; run.sends.push(novaSend(run, x, ts).catch(() => { x.state = "failed"; sync(run); }));
     });
   }
+  async function capFiles(caps, as = "") {
+    const files = [];
+    for (const c of caps) {
+      if (c.exam) { // 시험지는 문제지와 정답·해설 PDF 두 개로 보낸다
+        for (const k of ["exam-q", "exam-a"]) { const f = await buildFile(c, k).catch(() => null); if (f) files.push({ filename: f.filename, blob: f.data, text: "", title: c.title }); }
+        continue;
+      }
+      const fmt = c.raw || c.b64 ? "" : as && mdLikeExt(c.ext || "md") ? as : c.ext || "md";
+      const file = await Promise.race([buildFile(c, fmt), new Promise((_, no) => setTimeout(() => no(new Error("시간 초과")), 90000))]).catch(() => null);
+      const f = file || { filename: `${safeName(c.title)}.md`, data: String(c.content || "") };
+      files.push({ filename: f.filename, blob: f.data instanceof Blob ? f.data : new Blob([f.data]), text: c.b64 ? "" : String(c.content || ""), title: c.title });
+    }
+    return files;
+  }
+  // 우기 지시(2026-12-24): 크요롱에게 부탁할 때 Crew가 만든 파일이 있으면 Nova가 항상 함께 첨부한다.
+  // 이번 일에서 만든 것 → 요청에 이름이 나온 캡슐 → "만든 것을 고쳐/확인/변환해 달라"면 그 Crew의 최근 결과물 순서로 찾는다.
+  const MADE_RE = /만든|만들어\s*둔|완성(한|된|본)|작성(한|된)|정리(한|된|본)|정리\s*(노트|파일|자료)|결과물|수정본|초안|원본/, FIXASK_RE = /수정|고쳐|고칠|고친|확인|검토|점검|검수|변환|바꿔|바꾸|반영|보완|다듬|피드백/;
+  function kyoMade(q, m, task) {
+    const own = (a) => q.crew === "manager" || a === q.crew, has = (c) => c && (c.content || c.b64 || c.raw || c.exam), pick = (l) => l.filter(has).slice(0, 5);
+    const part = (p) => ({ title: p.title, ext: p.ext, content: p.content, agent: p.agent, createdAt: now() });
+    const ts = task ? [task] : (m?.tasks || []).filter((t) => own(t.agent));
+    let l = pick(ts.flatMap((t) => FILED.get(t)?.length ? FILED.get(t) : partsOf(t).map(part))); if (l.length) return l;
+    if (m?.id) { l = pick(scrollList().filter((c) => c.missionId === m.id && own(c.agent))); if (l.length) return l; }
+    const n = (x) => String(x || "").replace(/[\s_「」·]/g, "").toLowerCase(), ask = `${q.name} ${q.task}`, text = n(`${ask} ${m?.goal || ""}`);
+    l = pick(scrollList().filter((c) => [c.title, String(fileNameOf(c)).replace(/\.[^.]+$/, "")].some((x) => n(x).length > 5 && text.includes(n(x)))));
+    if (l.length) return l.slice(0, 3);
+    if (!MADE_RE.test(ask) || !FIXASK_RE.test(ask)) return [];
+    const who = q.crew !== "manager" ? q.crew : Object.keys(CREW_WORD).find((a) => a !== "manager" && CREW_WORD[a].test(ask)); if (!who) return [];
+    const fresh = (x) => Date.parse(x) > Date.now() - 864e5, cap = scrollList().find((c) => c.agent === who && has(c) && fresh(c.createdAt));
+    if (String(task?.reply || "").length > 800) return [part({ title: `${AG[who].name} 답변`, ext: "md", content: task.reply, agent: who })];
+    const say = [...S.talk.values()].filter((x) => x.agent === who && x.role === "agent" && String(x.text || "").length > 800 && fresh(x.at || x.createdAt)).sort((x, y) => String(y.at || y.createdAt).localeCompare(String(x.at || x.createdAt)))[0];
+    if (say && (!cap || String(say.at || say.createdAt) > String(cap.createdAt))) return [part({ title: `${AG[who].name} 채팅 답변`, ext: "md", content: say.text, agent: who })];
+    return cap ? [cap] : [];
+  }
   async function novaSend(run, x, ts) {
     const m = run.m, ok = ts.filter((t) => t.status === "done" && !t.held && t.novaReview?.ok), miss = ts.filter((t) => !ok.includes(t));
     const caps = [...x.files.map((id) => S.scrolls.get(id)).filter(Boolean), ...ok.flatMap((t) => FILED.get(t)?.length ? FILED.get(t) : partsOf(t).map((p) => ({ title: p.title, ext: p.ext, content: p.content, agent: t.agent })))];
@@ -6155,17 +6189,7 @@ JSON으로만 답한다: {"after": [], "self": "", "say": ""}`, { signal: run.ct
       return;
     }
     Office.say("manager", "결재 끝! 크요롱에게 바로 보낼게", "ok"); sync(run);
-    const files = [];
-    for (const c of caps) {
-      if (c.exam) { // 시험지는 문제지와 정답·해설 PDF 두 개로 보낸다
-        for (const k of ["exam-q", "exam-a"]) { const f = await buildFile(c, k).catch(() => null); if (f) files.push({ filename: f.filename, blob: f.data, text: "", title: c.title }); }
-        continue;
-      }
-      const fmt = c.raw || c.b64 ? "" : x.as && mdLikeExt(c.ext || "md") ? x.as : c.ext || "md";
-      const file = await Promise.race([buildFile(c, fmt), new Promise((_, no) => setTimeout(() => no(new Error("시간 초과")), 90000))]).catch(() => null);
-      const f = file || { filename: `${safeName(c.title)}.md`, data: String(c.content || "") };
-      files.push({ filename: f.filename, blob: f.data instanceof Blob ? f.data : new Blob([f.data]), text: c.b64 ? "" : String(c.content || ""), title: c.title });
-    }
+    const files = await capFiles(caps, x.as);
     if (!files.length) { x.state = "failed"; sync(run); postMsg({ agent: "manager", role: "agent", missionId: m.id, text: `[크요롱에게 보내기] "${x.name}"에 붙일 파일을 만들지 못해서 보내지 않았어요. 다시 말해 주시면 한 번 더 해 볼게요.` }); return; }
     const to = ok[0]?.agent || S.scrolls.get(x.files[0])?.agent || "manager";
     const chk = kyoCheckOf(x), exam = chk && /^방금 만든/.test(String(m.goal)) ? caps.filter((c) => c.id && c.exam && reviewOf(c) === "pending") : [];
@@ -6251,7 +6275,7 @@ ${history("manager", m.createdAt)}
 - 앞 일의 결과물을 읽어야 하는 일은 uses에 그 일의 번호(1부터)를 쓴다. 필요 없으면 빈 배열.
 - 각 task는 그 Crew가 바로 실행할 수 있는 구체적인 한두 문장 지시다. 우기가 무엇이 필요한지, 어떤 자료를 어떤 형태로 만들어야 하는지 분명히 적는다.
 - summary는 학생에게 보여줄 한 문장 진행 계획이다.
-- 크요롱(Muse, 우기의 외부 AI 비서)에게 부탁하기: 이미지 생성, 영상 자료(찾기·만들기), 데이터 정리, 논문·자료 조사처럼 센터 안에서 할 수 없는 작업이 필요하면 muse 배열에 {"name": "작업 이름(20자 이내)", "crew": "결과를 받을 Crew id", "task": "크요롱이 할 작업 내용(구체적으로 2~4문장)", "format": "원하는 결과물 형식"}을 넣는다(최대 3개). Nova가 크요롱에게 메일로 부탁하고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달한다. 센터 안에서 할 수 있는 일은 muse에 넣지 않는다. 필요 없으면 빈 배열. Crew가 이번에 만들 결과물을 크요롱에게 보내거나 검토받는 일은 아직 파일이 없으므로 muse가 아니라 after에 넣는다. muse만 있고 Crew가 지금 할 일이 없으면 mode는 reply로 하고 reply에 크요롱에게 부탁했다고 쓴다.
+- 크요롱(Muse, 우기의 외부 AI 비서)에게 부탁하기: 이미지 생성, 영상 자료(찾기·만들기), 데이터 정리, 논문·자료 조사처럼 센터 안에서 할 수 없는 작업이 필요하면 muse 배열에 {"name": "작업 이름(20자 이내)", "crew": "결과를 받을 Crew id", "task": "크요롱이 할 작업 내용(구체적으로 2~4문장)", "format": "원하는 결과물 형식"}을 넣는다(최대 3개). Nova가 크요롱에게 메일로 부탁하고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달한다. 센터 안에서 할 수 있는 일은 muse에 넣지 않는다. 필요 없으면 빈 배열. Crew가 이번에 만들 결과물을 크요롱에게 보내거나 검토받는 일은 아직 파일이 없으므로 muse가 아니라 after에 넣는다. 첨부 규칙(우기 지시): 만든 결과물을 고치거나 확인하거나 다른 형식으로 바꿔 달라고 할 때는 task에 그 파일 제목을 「」로 정확히 적는다. 그러면 페이지가 그 파일을 찾아 메일에 첨부한다. 파일 내용을 task에 옮겨 적지 않는다. muse만 있고 Crew가 지금 할 일이 없으면 mode는 reply로 하고 reply에 크요롱에게 부탁했다고 쓴다.
 - ${AFTER_RULE} 이미 있는 파일을 보내기만 하면 되고 Crew가 새로 할 일이 없으면 mode는 reply, tasks는 빈 배열로 하고 after의 files에 아래 목록의 id를 쓴다. 필요 없으면 after는 빈 배열.
 StarCapsule의 최근 파일:
 ${recentCaps()}
@@ -6293,8 +6317,8 @@ JSON만 답한다: {"mode": "reply|announce|work", "reply": "", "notice": "", "t
   const WORK_RULE = "\n\n[전 Crew 업무 규칙 · 우기 지시]\n1. Crew가 결과물을 만들어 Nova에게 확인을 요청한다.\n2. Nova가 확인한다. 우기의 부탁과 다르면 이유를 알려 돌려보내고, Crew는 고쳐서 다시 결재를 요청한다. 두 번째에도 맞지 않으면 Nova가 우기의 요청·첨부파일·결과물을 크요롱에게 보내 고쳐 받는다.\n3. 크요롱의 확인이 필요한 일만 Nova가 크요롱에게 파일을 보내 확인받는다. 필요 없으면 건너뛴다.\n4. 크요롱의 답이 오면 Nova가 담당 Crew에게 전달한다. 크요롱이 보낸 완성본은 Crew가 고치지 않고 그대로 올린다. 대신 크요롱이 어떻게 했는지 배워서 다음에 비슷한 요청이 오면 그 방식대로 만든다.\n5. Crew가 StarCapsule에 올려 우기에게 승인 검토를 요청한다. 승인은 우기만 한다.\n6. 우기가 반려하면 사유를 반영해 1번부터 다시 시작한다.\nCrew는 결과물 확인을 크요롱에게 직접 부탁하지 않고, 아직 승인되지 않은 것을 승인됐다고 말하지 않는다.";
   // 크요롱(Muse) 안내: Meeting Station은 Nova만 출입. Crew가 못 하는 일은 Nova에게 말하면 Nova가 크요롱에게 메일로 요청한다.
   const museHint = (agent) => agent === "manager"
-    ? "\n크요롱(Muse): 우기의 개인 비서로, 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 사용 등)을 할 수 있다. Meeting Station에는 Nova만 들어갈 수 있다. 필요하면 ask_nova_muse 도구(JSON 답이면 muse 칸)로 크요롱에게 메일 요청을 보낸다."
-    : "\n크요롱(Muse): 우기의 개인 비서로, Crew가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 사용 등)을 할 수 있다. Meeting Station은 Nova만 출입할 수 있어서 Crew는 들어갈 수 없고 크요롱에게 직접 연락하지도 못한다. 너희가 못 하는 일이 필요하면 '못 한다'로 끝내지 말고 Nova에게 크요롱 요청을 부탁한다(도구가 있으면 ask_nova_muse, JSON으로 답하면 muse 칸). 그러면 Nova가 크요롱에게 메일로 요청하고, 결과가 오면 Nova가 너에게 전달한다. 할 수 있는 부분은 직접 하고, 못 하는 부분만 부탁하며, 우기에게 크요롱에게 부탁했다고 알려 준다. 특히 인터넷 검색, 최신 통계·공공데이터 같은 실제 데이터 수집, 웹사이트 확인처럼 인터넷이 필요한 일은 '인터넷에 접속할 수 없다'고만 말하지 말고 반드시 크요롱 요청을 함께 넣는다. 결재·캡슐 상태는 확인한 것만 말하고, 확인하지 못한 것을 올렸다고 말하지 않는다.\n다른 Crew에게 부탁: 다른 Crew의 전문 분야가 꼭 필요하면(예: 통계 개념은 Quanty, 파이썬 코드는 Pyro, SQL은 Query, 논문은 Scout) ask_crew 도구(JSON 답이면 ask 칸)로 부탁한다. 직접 그 Crew 자리로 가서 말하고, 자리에 없으면 책상에 메모지를 남긴다. 부탁한 일은 그 Crew가 자기 채팅에서 해 준다.";
+    ? "\n크요롱(Muse): 우기의 개인 비서로, 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 사용 등)을 할 수 있다. Meeting Station에는 Nova만 들어갈 수 있다. 필요하면 ask_nova_muse 도구(JSON 답이면 muse 칸)로 크요롱에게 메일 요청을 보낸다. 첨부 규칙(우기 지시): 만든 결과물을 고치거나 확인하거나 다른 형식으로 바꿔 달라고 할 때는 task에 그 파일 제목을 「」로 정확히 적는다. 그러면 페이지가 그 파일을 찾아 메일에 첨부한다. 파일 내용을 task에 옮겨 적지 않는다."
+    : "\n크요롱(Muse): 우기의 개인 비서로, Crew가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 사용 등)을 할 수 있다. Meeting Station은 Nova만 출입할 수 있어서 Crew는 들어갈 수 없고 크요롱에게 직접 연락하지도 못한다. 너희가 못 하는 일이 필요하면 '못 한다'로 끝내지 말고 Nova에게 크요롱 요청을 부탁한다(도구가 있으면 ask_nova_muse, JSON으로 답하면 muse 칸). 그러면 Nova가 크요롱에게 메일로 요청하고, 결과가 오면 Nova가 너에게 전달한다. 할 수 있는 부분은 직접 하고, 못 하는 부분만 부탁하며, 우기에게 크요롱에게 부탁했다고 알려 준다. 특히 인터넷 검색, 최신 통계·공공데이터 같은 실제 데이터 수집, 웹사이트 확인처럼 인터넷이 필요한 일은 '인터넷에 접속할 수 없다'고만 말하지 말고 반드시 크요롱 요청을 함께 넣는다. 결재·캡슐 상태는 확인한 것만 말하고, 확인하지 못한 것을 올렸다고 말하지 않는다.\n다른 Crew에게 부탁: 다른 Crew의 전문 분야가 꼭 필요하면(예: 통계 개념은 Quanty, 파이썬 코드는 Pyro, SQL은 Query, 논문은 Scout) ask_crew 도구(JSON 답이면 ask 칸)로 부탁한다. 직접 그 Crew 자리로 가서 말하고, 자리에 없으면 책상에 메모지를 남긴다. 부탁한 일은 그 Crew가 자기 채팅에서 해 준다. 첨부 규칙(우기 지시): 만든 결과물을 고치거나 확인하거나 다른 형식으로 바꿔 달라고 할 때는 task에 그 파일 제목을 「」로 정확히 적는다. 그러면 페이지가 그 파일을 찾아 메일에 첨부한다. 파일 내용을 task에 옮겨 적지 않는다.";
   const afterHint = (run, task) => {
     const m = run.m; if (task.after) return `\n\n[Crew가 이번에 만든 결과물]\n${m.tasks.filter((x) => x !== task).flatMap((x) => partsOf(x).map((p) => `「${p.title}」(${AG[x.agent].name}${x.novaReview?.ok ? ", 결재 통과" : ""})\n${String(p.content).slice(0, 8000)}`)).join("\n---\n").slice(0, 40000) || "(결재가 난 결과물 없음)"}\n위 결과물을 바탕으로 요청한 일을 한다. 파일이 필요 없는 일이면 capsule은 null로 두고 reply에 답을 쓴다. 크요롱에게 보내는 일은 페이지가 따로 하므로 하지 않는다.`;
     return task.agent !== "manager" && (m.novaOrder || m.after?.length) ? "\n\n[역할 나누기] 완성한 결과물을 크요롱에게 보내거나 검토를 부탁하는 일은 결재가 난 뒤 Nova가 직접 한다. 너는 결과물만 만들고, 그 일을 muse나 ask_nova_muse로 부탁하지 않으며 부탁했다고 쓰지도 않는다." : "";
@@ -6674,7 +6698,8 @@ JSON으로만 답한다: {"case": "already|send|none", "muse": [{"name": "작업
       // 한 번에 하나씩: 앞 일이 Nova 결재까지 끝나야 다음 차례가 시작한다. 결재 뒤에 하는 Nova의 일(after)은 맨 마지막.
       let fatal = null;
       const runOne = async (t) => {
-        await runTask(run, t, direct);
+        KYOQ.set(t, []);
+        try { await runTask(run, t, direct); } finally { kyoFlush(run, t); }
         if (direct && partsOf(t).length) { if (t.agent === "paper") FILED.set(t, await scoutRoute(run, t, true)); else if (await reviewLoop(run, t, true)) FILED.set(t, [fileCapsule(run, t.agent, partsOf(t), t.novaReview ? { novaReview: t.novaReview } : {})]); }
         // 우기 지시(2026-12-23): 결재가 나면 다른 Crew를 기다리지 않고 바로 캡슐에 올린다.
         if (!direct && t.agent !== "manager" && await reviewLoop(run, t, false) && partsOf(t).length) { FILED.set(t, t.agent === "paper" ? await scoutRoute(run, t, false) : [crewCapsule(run, t, crewNote(run.m, [t]))]); sync(run); }
@@ -8914,11 +8939,12 @@ JSON만 답한다: {"first": 번호, "reason": "이 일을 먼저 하는 이유 
   }
   async function museAsk(reqs, m, opts = {}) {
     const base = opts, sent = [];
-    const files = base.files || [], MIME = { pdf: "application/pdf", md: "text/markdown", csv: "text/csv", ipynb: "application/x-ipynb+json", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
+    const MIME = { pdf: "application/pdf", md: "text/markdown", csv: "text/csv", ipynb: "application/x-ipynb+json", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
     const b64 = (b) => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(",")[1] || ""); fr.onerror = () => no(fr.error); fr.readAsDataURL(b); });
-    const small = files.length && files.reduce((n, x) => n + x.blob.size, 0) < 12e6;
-    const attachments = small ? await Promise.all(files.map(async (x) => ({ filename: x.filename, mimeType: MIME[x.filename.split(".").pop().toLowerCase()] || "text/plain", content: await b64(x.blob) }))) : null;
     for (const q of reqs) {
+      const files = base.files || await capFiles(q.made || kyoMade(q, m)).catch(() => []);
+      const small = files.length && files.reduce((n, x) => n + x.blob.size, 0) < 12e6;
+      const attachments = small ? await Promise.all(files.map(async (x) => ({ filename: x.filename, mimeType: MIME[x.filename.split(".").pop().toLowerCase()] || "text/plain", content: await b64(x.blob) }))) : null;
       opts = { ...base, urgent: !!(base.urgent || q.urgent || m?.urgent) };
       const id = "nr-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const crewName = AG[q.crew]?.name || "Nova", subj = AG[q.crew]?.subj || "";
@@ -9031,6 +9057,21 @@ ${m?.goal ? `\n(우기의 원래 부탁: ${String(m.goal).slice(0, files.length 
     if (all.length) task.museAsked = true;
     if (!reqs.length) return all.length; // 이번 임무에서 이미 보낸 요청
     reqs.forEach(() => KYO_SENT.push({ a: task.agent, t: Date.now() }));
+    const hold = KYOQ.get(task); // 아직 만드는 중이면, 다 만든 뒤 파일을 붙여 보낸다
+    if (hold) hold.push(...reqs); else crewMail(run, task, reqs);
+    return reqs.length;
+  }
+  const KYOQ = new WeakMap();
+  function kyoFlush(run, task) {
+    let reqs = KYOQ.get(task) || []; KYOQ.delete(task);
+    if (task.agent !== "manager" && partsOf(task).length && !run.ctl.signal.aborted && task.status === "done") {
+      const chk = reqs.filter((q) => /확인|검토|점검|검수|스타일|피드백|렌더링/.test(q.name));
+      if (chk.length && kyoLater(run, task, chk[0])) reqs = reqs.filter((q) => !chk.includes(q));
+    }
+    if (reqs.length) crewMail(run, task, reqs);
+  }
+  function crewMail(run, task, reqs) {
+    reqs.forEach((q) => { q.made = kyoMade(q, run.m, task); });
     const made = partsOf(task).map((p) => `「${p.title}」\n${String(p.content).slice(0, 6000)}`).join("\n---\n").slice(0, 8000);
     if (made) reqs.forEach((q) => { if (/확인|검토|점검|스타일|피드백/.test(`${q.name} ${q.task}`) && !/\[반려된 결과물/.test(q.task)) q.task += `\n\n[확인할 결과물 앞부분]\n${made}`; });
     const who = AG[task.agent]?.name || task.agent;
@@ -9038,7 +9079,6 @@ ${m?.goal ? `\n(우기의 원래 부탁: ${String(m.goal).slice(0, files.length 
       postMsg({ agent: "manager", role: "agent", text: `[${who} → Nova] 센터 안에서 못 하는 작업이라 크요롱에게 부탁해 달래요: ${reqs.map((q) => q.name).join(", ")}. 크요롱에게 메일로 요청할게요.` });
       Office.visitNova(task.agent, "Nova, 이건 크요롱에게 부탁해 줘!", `알겠어, ${who}! 크요롱에게 요청할게`, () => museAsk(reqs, run.m));
     } else museAsk(reqs, run.m);
-    return reqs.length;
   }
   // 우기 지시(2026-12-19): 전 Crew에게 Meeting Station·크요롱 규칙을 한 번 알린다.
   function crewMuseOrder() {
