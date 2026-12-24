@@ -9047,8 +9047,7 @@ ${opts.urgent && opts.error ? `📞 긴급 호출이야! Crew가 일하다 오�
 ${q.task}
 ■ 원하는 결과물 형식: ${q.format}${q.filename ? `\n■ 파일 이름: ${q.filename} — 이 이름의 파일로 만들어 메일에 첨부해 줘. Nova가 받아서 StarCapsule에 그대로 올릴게.` : ""}
 
-결과 메일 제목은 "[Muse] 작업 결과: ${q.name}"로 해서 이 주소로 보내 줘. 메일이 오면 Nova가 읽고 ${crewName}에게 전달할게.
-${m?.goal ? `\n(우기의 원래 부탁: ${String(m.goal).slice(0, files.length ? 800 : 300)})\n` : ""}(요청 번호: ${id})`;
+${m?.goal ? `(우기의 원래 부탁: ${String(m.goal).slice(0, files.length ? 800 : 300)})\n` : ""}(요청 번호: ${id})`;
       const names = files.map((x) => x.filename).join(", "), late = base.missed ? `\n(결재가 나지 않아 빠진 결과물: ${base.missed})` : "";
       const full = files.length ? `${body}${late}\n\n■ 파일 내용 (첨부할 수 없어서 본문에 넣었어)\n${files.map((x) => `「${x.filename}」\n${x.text.slice(0, 60000) || "(본문으로 옮길 수 없는 파일)"}`).join("\n\n---\n\n").slice(0, 120000)}` : body;
       const doc = { name: q.name, crew: q.crew, task: q.task, format: q.format, ...(names ? { files: names.slice(0, 400) } : {}), ...(q.filename ? { filename: q.filename } : {}), ...(base.caps ? { caps: base.caps } : {}), ...(base.sos ? { sos: base.sos } : {}), subject, to: MUSE_TO, status: "sending", at: now(), missionId: m?.id || "", ...(opts.urgent ? { urgent: true, error: String(opts.error || "").slice(0, 200) } : {}) };
