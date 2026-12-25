@@ -1,4 +1,5 @@
 import { CREW } from "../../../core/crew.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
 import { examAsk } from "../../exams/service/exams.js";
@@ -6,7 +7,6 @@ import { kyoRequest } from "../../kyorong/service/requests.js";
 import { fairJoin } from "../../missions/service/context.js";
 import { releaseHeld } from "../../missions/service/queue.js";
 import { sendTask } from "../../missions/service/send-task.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { postMessage } from "./talk.js";
 
 // 채팅 입력칸에 쓴 것을 업무로 보낸다.
@@ -24,7 +24,10 @@ export function sendFromTalk({ text: typed, material: pasted }) {
   const lectures = files.filter((f) => f.lib).map((f) => f.libId);
   const exam = lectures.length > 0 && examAsk(text);
   const material = fairJoin([
-    ...(exam ? files.filter((f) => !f.lib) : files).map((f) => ({ head: `[${f.name}]${f.cut ? " (앞부분만)" : ""}`, text: f.text })),
+    ...(exam ? files.filter((f) => !f.lib) : files).map((f) => ({
+      head: `[${f.name}]${f.cut ? " (앞부분만)" : ""}`,
+      text: f.text,
+    })),
     { head: "", text: pasted.trim() },
   ]);
   const names = files.map((f) => f.name);
@@ -55,7 +58,9 @@ export function startHeldFromTalk(message) {
     postMessage({ agent: message.agent, role: "system", text: `⚡ 지금 바로 처리: ${crew}이(가) 앞 업무와 함께 바로 시작해요.` });
   else
     refuse(
-      runtime.sample ? `${crew}이(가) 다른 임무를 하는 중입니다. 끝난 뒤 다시 눌러 주세요.` : "이 화면에서는 Crew를 움직일 수 없습니다.",
+      runtime.sample
+        ? `${crew}이(가) 다른 임무를 하는 중입니다. 끝난 뒤 다시 눌러 주세요.`
+        : "이 화면에서는 Crew를 움직일 수 없습니다.",
     );
 }
 

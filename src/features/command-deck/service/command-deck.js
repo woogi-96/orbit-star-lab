@@ -1,4 +1,5 @@
 import { CREW, SUBJECT_CREW } from "../../../core/crew.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
 import { examAsk } from "../../exams/service/exams.js";
@@ -8,7 +9,6 @@ import { MAT_LIMIT, fairJoin } from "../../missions/service/context.js";
 import { NOVA_LINE } from "../../missions/service/formats.js";
 import { releaseHeld } from "../../missions/service/queue.js";
 import { sendTask } from "../../missions/service/send-task.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { currentPause } from "../../shift/service/hours.js";
 import { keepOriginal } from "../../talk/service/talk.js";
 

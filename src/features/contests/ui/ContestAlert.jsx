@@ -4,6 +4,7 @@ import { Button, OutLink } from "../../../design-system/components/Button.jsx";
 import { selectAgent } from "../../talk/service/talk.js";
 import { dismissAlert } from "../service/deadlines.js";
 import { openMyCal } from "../service/joins.js";
+import "./contests.css";
 
 /** 마감이나 결과를 알리는 위쪽 알림 */
 export function ContestAlert() {
@@ -18,9 +19,7 @@ export function ContestAlert() {
       <span className="who">{who}</span>
       <p>{text}</p>
       <div className="acts">
-        {isSafeUrl(url) && (
-          <OutLink href={url}>공고 열기</OutLink>
-        )}
+        {isSafeUrl(url) && <OutLink href={url}>공고 열기</OutLink>}
         <Button kind="" onClick={leave(() => openMyCal(joinId))}>
           ✦ Astra C
         </Button>

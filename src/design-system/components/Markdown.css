@@ -1,0 +1,180 @@
+/* Markdown으로 쓴 글: 채팅 말풍선(.b)과 종이(.sheet) */
+
+.b {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: var(--fs-body);
+}
+
+.b p {
+  margin: 0 0 0.55em;
+}
+
+.b p:last-child {
+  margin-bottom: 0;
+}
+
+.b h3,
+.b h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-title);
+  margin: 0.5em 0 0.3em;
+}
+
+.b ul,
+.b ol {
+  margin: 0.2em 0 0.6em;
+  padding-left: 1.3em;
+}
+
+.b code {
+  font-family: var(--mono);
+  font-size: var(--fs-sub);
+  padding: 1px 4px;
+  border-radius: var(--r-xs);
+}
+
+.b pre {
+  overflow-x: auto;
+  color: var(--text);
+  padding: 10px;
+  border-radius: var(--r-sm);
+}
+
+.b table {
+  border-collapse: collapse;
+  font-size: var(--fs-sub);
+  display: block;
+  overflow-x: auto;
+}
+
+.b td,
+.b th {
+  border: 1px solid var(--ink-hairline);
+  padding: 4px 8px;
+}
+
+.sheet {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--r-md);
+  padding: 20px 24px;
+}
+
+.sheet p {
+  margin: 0 0 0.7em;
+}
+
+.sheet h3,
+.sheet h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: var(--fs-head);
+  margin: 1em 0 0.4em;
+}
+
+.sheet h4 {
+  font-size: var(--fs-title);
+}
+
+.sheet ul,
+.sheet ol {
+  padding-left: 1.4em;
+  margin: 0.2em 0 0.8em;
+}
+
+.sheet code {
+  font-family: var(--mono);
+  font-size: var(--fs-sub);
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+  padding: 1px 4px;
+  border-radius: var(--r-xs);
+}
+
+.sheet pre {
+  overflow-x: auto;
+  background: var(--panel);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+}
+
+.sheet pre code {
+  background: none;
+  padding: 0;
+}
+
+.sheet strong {
+  color: var(--ink-warn);
+}
+
+.sheet hr {
+  border: 0;
+  border-top: 1px dashed var(--ink-hairline);
+  margin: 1.2em 0;
+}
+
+.fig {
+  margin: 0.6em 0 1em;
+  text-align: center;
+}
+
+.fig img {
+  max-width: 100%;
+  height: auto;
+  background: var(--white);
+  border: 1px solid var(--ink-hairline);
+  border-radius: var(--r-sm);
+}
+
+.fig figcaption {
+  font-size: var(--fs-note);
+  color: var(--ink-dim);
+  margin-top: 4px;
+}
+
+.fig .figsave {
+  font-size: var(--fs-note);
+  margin-left: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--ink-hairline);
+  border-radius: var(--r-pill);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.fig.gwait {
+  border: 1px dashed var(--ink-warn-line);
+  border-radius: var(--r-sm);
+  padding: 14px;
+  background: var(--paper-warn);
+  color: var(--ink-warn);
+  text-align: left;
+}
+
+.fig.gwait small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-warn);
+  font-size: var(--fs-note);
+}
+
+.sheet table {
+  border-collapse: collapse;
+  font-size: var(--fs-body);
+  margin: 0.4em 0 1em;
+  display: block;
+  overflow-x: auto;
+}
+
+.sheet td,
+.sheet th {
+  border: 1px solid var(--ink-hairline);
+  padding: 4px 8px;
+  text-align: left;
+}

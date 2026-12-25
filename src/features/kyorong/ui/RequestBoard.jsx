@@ -83,7 +83,11 @@ function Request({ request: x }) {
   const hasLink = isSafeUrl(x.mail?.url);
   const remember = (e) => (e.currentTarget.open ? requestView.open.add(x.id) : requestView.open.delete(x.id));
   return (
-    <details className={`kr${x.st === "done" ? " done" : pill === "error" ? " bad" : ""}`} open={requestView.open.has(x.id)} onToggle={remember}>
+    <details
+      className={`kr${x.st === "done" ? " done" : pill === "error" ? " bad" : ""}`}
+      open={requestView.open.has(x.id)}
+      onToggle={remember}
+    >
       <summary>
         <div className="kr-top">
           <b>
@@ -122,7 +126,10 @@ function Request({ request: x }) {
 const Detail = ({ title, children }) =>
   children ? (
     <p>
-      <b>{title}{"  "}</b>
+      <b>
+        {title}
+        {"  "}
+      </b>
       {children}
     </p>
   ) : null;

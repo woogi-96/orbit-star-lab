@@ -2,8 +2,8 @@ import { SUBJECT_CREW } from "../../../core/crew.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
-import { saveProfile } from "../../../platform/database.js";
 import { reportState } from "../../grades/service/report-card.js";
+import { saveProfile } from "../../profile/repository.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { BREAKS, LEAVE_CANCEL, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "./hours.js";
 import { shiftNow } from "./shift-mail.js";
@@ -47,13 +47,14 @@ export function clockText(d = new Date()) {
   if (offDuty(d)) return [time, working ? "야근 중 · 업무를 마치면 퇴근" : "퇴근 · 업무 시작 10:00"];
   if (rest) return [time, `${rest.name} ~${rest.label.split("–")[1]}`];
   const next = BREAKS.find((x) => minuteOf(d) < x.s);
-  const plain = next ? `근무 중 · 다음 휴게 ${next.name.replace("시간", "")} ${next.label.split("–")[0]}` : "근무 중 · 퇴근 19:00";
+  const plain = next
+    ? `근무 중 · 다음 휴게 ${next.name.replace("시간", "")} ${next.label.split("–")[0]}`
+    : "근무 중 · 퇴근 19:00";
   return [time + plain, extraOn(d) ? " · 오늘 특별 야근(24:00까지)" : ""];
 }
 
 /** 출근·퇴근 버튼에 쓸 글자. 근무 시간에는 버튼이 없다. */
-export const shiftButtonLabel = (d = new Date()) =>
-  extraOn(d) && regularOff(d) ? "퇴근시키기" : offDuty(d) ? "지금 출근" : "";
+export const shiftButtonLabel = (d = new Date()) => (extraOn(d) && regularOff(d) ? "퇴근시키기" : offDuty(d) ? "지금 출근" : "");
 
 export function toggleShift() {
   if (extraOn() && regularOff()) {

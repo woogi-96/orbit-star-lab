@@ -3,15 +3,33 @@ import { SUBJECT_CREW } from "../../../core/crew.js";
 import { ui } from "../../../core/store.js";
 import { Button } from "../../../design-system/components/Button.jsx";
 import { Dialog } from "../../../design-system/components/Dialog.jsx";
-import { Attachment, FileInput, GrowingTextarea, MaterialBox, READABLE_FILES, submitOnModEnter } from "../../../design-system/components/fields.jsx";
+import {
+  Attachment,
+  FileInput,
+  GrowingTextarea,
+  MaterialBox,
+  READABLE_FILES,
+  submitOnModEnter,
+} from "../../../design-system/components/fields.jsx";
 import { tone } from "../../../design-system/components/tone.js";
 import { MINI } from "../../../design-system/images.js";
 import { useFileDrop } from "../../files/ui/useFileDrop.js";
 import { libName, openLectures } from "../../library/service/library.js";
 import { agentState, busy } from "../../missions/service/missions.js";
 import { currentPause, offDuty } from "../../shift/service/hours.js";
-import { OUTS, commandDeck, dropDeckLecture, pickAllCrew, pickedCrew, readDeckFiles, sendOrder, setDeckRow, toggleOutput } from "../service/command-deck.js";
+import {
+  OUTS,
+  commandDeck,
+  dropDeckLecture,
+  pickAllCrew,
+  pickedCrew,
+  readDeckFiles,
+  sendOrder,
+  setDeckRow,
+  toggleOutput,
+} from "../service/command-deck.js";
 import { Orders } from "./Orders.jsx";
+import "./command-deck.css";
 
 const NOVA_REQUESTS = [
   ["결재 나면 크요롱에게 보내기", "결재가 나면 결과물 파일을 바로 크요롱에게 보내 줘."],
@@ -174,8 +192,8 @@ function OrderForm() {
         </MaterialBox>
         <div className="cmd-actions">
           <label className="toggle" htmlFor="cmdUrgent">
-            <input type="checkbox" id="cmdUrgent" checked={form.urgent} onChange={(e) => change({ urgent: e.target.checked })} /> 급한 업무
-            (휴게·퇴근 시간에도 바로 처리)
+            <input type="checkbox" id="cmdUrgent" checked={form.urgent} onChange={(e) => change({ urgent: e.target.checked })} />{" "}
+            급한 업무 (휴게·퇴근 시간에도 바로 처리)
           </label>
           <Button kind="send" type="submit" id="cmdSend">
             일괄 지시
@@ -201,7 +219,12 @@ function CrewRow({ crew }) {
   return (
     <div className="crew-row" style={tone(crew.tone)}>
       <label className={`crew-pick${on ? " on" : ""}`}>
-        <input type="checkbox" checked={on} aria-label={`${crew.name} 선택`} onChange={(e) => setDeckRow(crew.id, { on: e.target.checked })} />
+        <input
+          type="checkbox"
+          checked={on}
+          aria-label={`${crew.name} 선택`}
+          onChange={(e) => setDeckRow(crew.id, { on: e.target.checked })}
+        />
         <span className="crew-face">
           <img src={MINI[crew.id].src} alt="" />
         </span>

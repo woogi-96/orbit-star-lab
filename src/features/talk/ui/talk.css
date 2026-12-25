@@ -1,0 +1,524 @@
+/* Orbit Talk: 왼쪽 아래에 뜨는 채팅 창. 별자리가 있는 밤하늘 바탕을 쓴다. */
+#talkPanel {
+  position: fixed;
+  z-index: 16;
+  left: max(16px, var(--safe-left));
+  bottom: calc(16px + var(--safe-bottom));
+  width: min(420px, calc(100vw - 32px));
+  height: min(620px, var(--window-room));
+  display: flex;
+  flex-direction: column;
+  border-color: var(--night-line);
+  border-radius: var(--r-xl);
+  background:
+    url("../../../design-system/images/night-sky.svg") center / cover no-repeat,
+    var(--night-glow-top),
+    var(--night-ground);
+  box-shadow: var(--window-shadow);
+  animation: pop 0.22s ease-out;
+}
+#talkPanel.dropping {
+  outline: 2px dashed var(--cyan);
+  outline-offset: -6px;
+}
+.talk {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+}
+@media (max-width: 700px) {
+  #talkPanel {
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+@media (max-width: 680px) {
+  #talkPanel {
+    top: 0;
+    bottom: 0;
+    border-radius: 0;
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
+  }
+}
+
+.thread-head .avatar {
+  font-size: var(--fs-title);
+}
+
+.th-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.th-sub {
+  font-size: var(--fs-sub);
+  color: var(--tone);
+}
+
+.msg .avatar {
+  font-size: var(--fs-note);
+}
+
+.msg.me {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msg.sys {
+  align-self: center;
+  max-width: 100%;
+}
+
+.msg.sys .b {
+  background: transparent;
+  border: 1px dashed var(--line);
+  font-size: var(--fs-sub);
+}
+
+.msg.me .b {
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+}
+
+.msg.me .meta {
+  text-align: right;
+}
+
+.caps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.cap-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--ink-hairline);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  font-size: var(--fs-sub);
+  color: var(--ink);
+  text-align: left;
+}
+
+.cap-chip:hover {
+  border-color: var(--tone);
+}
+
+.typing {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--fs-sub);
+}
+
+.typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 1.2s infinite ease-in-out;
+}
+
+.typing i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.starter {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.notice {
+  font-size: var(--fs-sub);
+  color: var(--amber);
+}
+
+.notice:empty {
+  display: none;
+}
+
+.thread-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.thread {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  flex: 1;
+  padding: 16px 14px;
+  gap: 16px;
+}
+
+.attach:hover {
+  color: var(--text);
+}
+
+.attach svg {
+  width: 20px;
+  height: 20px;
+}
+
+#attList {
+  max-height: 72px;
+  overflow-y: auto;
+}
+
+#attList .att-n {
+  flex: none;
+  align-self: center;
+  font-size: var(--fs-note);
+  color: var(--amber);
+}
+
+.composer {
+  display: grid;
+  gap: 8px;
+  flex: none;
+  border: 1px solid var(--night-line);
+  border-width: 1px 0 0;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: 14px 12px 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--night-raised) 90%, transparent),
+    color-mix(in srgb, var(--night-deep) 94%, transparent)
+  );
+}
+
+.msg-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+  justify-content: flex-end;
+}
+
+.msg-files span {
+  font-size: var(--fs-note);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--amber) 15%, transparent);
+  color: var(--amber-soft);
+  border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.kyo-btn {
+  padding: 0;
+}
+
+.kyo-btn img {
+  width: 30px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.kyo-btn.on {
+  background: color-mix(in srgb, var(--leaf) 22%, transparent);
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--leaf) 45%, transparent);
+}
+
+#composer.kyo-mode #msg {
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--leaf) 25%, transparent);
+}
+
+.rp-bar .meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: var(--fs-note);
+  white-space: nowrap;
+}
+
+#talkPanel .panel-head {
+  background: none;
+  border-bottom-color: var(--night-hairline);
+}
+
+#talkPanel .panel-head h2 {
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+
+#talkPanel .panel-head h2 i {
+  margin-left: 0.4em;
+  background: linear-gradient(90deg, var(--cyan), var(--iris));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ot-o {
+  width: 1.55em;
+  height: 1.35em;
+  margin-right: 0.04em;
+  flex: none;
+}
+
+#talkPanel #talkClose {
+  padding: 8px 16px;
+  background: linear-gradient(160deg, var(--night-raised), var(--night-deep));
+  border-color: var(--night-line);
+}
+
+.thread-head {
+  display: grid;
+  gap: 12px;
+  margin: 10px 10px 0;
+  padding: 12px 14px;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  border: 1px solid var(--night-line);
+  border-radius: var(--r-xl);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--night-raised) 82%, transparent),
+    color-mix(in srgb, var(--night-deep) 82%, transparent)
+  );
+}
+
+#talkPanel .thread-head .avatar {
+  width: 50px;
+  height: 50px;
+  --fs: 1.2;
+  background: var(--night-raised);
+  box-shadow:
+    0 0 0 2px var(--night-deep),
+    0 0 0 4px color-mix(in srgb, var(--tone) 75%, var(--sky)),
+    0 0 14px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+#talkPanel .thread-head .avatar::after {
+  content: "✦";
+  position: absolute;
+  right: -5px;
+  top: -8px;
+  font-size: var(--fs-sub);
+  line-height: 1;
+  color: var(--text);
+  text-shadow: 0 0 6px var(--iris);
+}
+
+.th-name {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: var(--fs-head);
+  color: var(--white);
+}
+
+#talkPanel .th-top .pill {
+  padding: 4px 12px;
+  box-shadow: 0 0 9px color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.th-task {
+  font-size: var(--fs-sub);
+  overflow-wrap: anywhere;
+  color: var(--night-dim);
+  margin-top: 4px;
+}
+
+.th-task::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  background: url("../../../design-system/images/calendar.svg") center / contain no-repeat;
+}
+
+.th-docs {
+  align-self: center;
+  white-space: nowrap;
+  grid-column: 2;
+  justify-self: start;
+  margin: 0;
+}
+
+.msg {
+  display: flex;
+  max-width: 92%;
+  min-width: 0;
+  gap: 10px;
+}
+
+#talkPanel .msg .avatar {
+  width: 36px;
+  height: 36px;
+  --fs: 0.88;
+  margin-top: 0;
+  box-shadow:
+    0 0 0 1.5px var(--night-deep),
+    0 0 0 3px color-mix(in srgb, var(--tone) 70%, var(--iris));
+}
+
+#talkPanel .b {
+  border-radius: var(--r-xl);
+  padding: 12px 16px;
+  line-height: var(--lh-body);
+}
+
+#talkPanel .msg.agent .b {
+  background: linear-gradient(165deg, var(--night-glow), var(--night-lit));
+  color: var(--white);
+  border: 2px solid var(--tone);
+  border-top-left-radius: var(--r-xs);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--tone) 38%, transparent);
+}
+
+.msg.agent .b a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.msg.agent .b code {
+  background: color-mix(in srgb, var(--night-deep) 42%, transparent);
+  color: var(--text-strong);
+}
+
+.msg.agent .b pre {
+  background: var(--night-deep);
+}
+
+.msg.agent .b pre code {
+  background: none;
+}
+
+.msg.agent .b td,
+.msg.agent .b th {
+  border-color: color-mix(in srgb, var(--violet) 42%, transparent);
+  background: transparent;
+  color: var(--white);
+}
+
+.msg.agent .typing {
+  color: var(--text);
+}
+
+.msg.agent .typing i {
+  background: var(--white);
+}
+
+#talkPanel .msg.me .b {
+  background: linear-gradient(165deg, var(--night-mine), var(--night-raised));
+  border-color: color-mix(in srgb, var(--sky) 50%, transparent);
+  border-top-right-radius: var(--r-xs);
+}
+
+#talkPanel .msg.sys .b {
+  padding: 6px 14px;
+  border-color: var(--night-line);
+  color: var(--text-soft);
+}
+
+.msg .meta {
+  font-family: var(--mono);
+  color: var(--night-dim);
+  font-size: var(--fs-tag);
+  margin-top: 6px;
+}
+
+.compose-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.attach {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--dim);
+  cursor: pointer;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--r-lg);
+}
+
+.attach:not(.on) {
+  background: linear-gradient(160deg, var(--night-raised), var(--night-deep));
+  border-color: var(--night-line);
+  color: var(--text-soft);
+}
+
+.compose-row textarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  max-height: 160px;
+  line-height: var(--lh-tight);
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 2px solid transparent;
+  border-radius: var(--r-lg);
+  background:
+    linear-gradient(var(--night-deep), var(--night-deep)) padding-box,
+    linear-gradient(100deg, var(--cyan), var(--iris) 55%, var(--iris)) border-box;
+}
+
+.compose-row textarea::placeholder {
+  font-size: var(--fs-sub);
+  color: var(--night-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#talkPanel .send {
+  border-radius: var(--r-lg);
+  min-height: 48px;
+}
+
+#talkPanel .send:not(.stop) {
+  background: linear-gradient(160deg, var(--amber-soft), var(--amber));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--amber) 35%, transparent);
+}
+
+#talkPanel details.material summary {
+  color: var(--night-dim);
+}
+
+@media (max-width: 680px) {
+  .msg {
+    max-width: 100%;
+  }
+}
+
+.msg-col {
+  min-width: 0;
+}
+.cap-chip .stamp {
+  transform: none;
+  padding: 0 6px;
+  font-size: var(--fs-tag);
+}

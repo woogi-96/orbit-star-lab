@@ -1,0 +1,497 @@
+/* Mission Control: 퀴즈 성적과 크요롱의 분석 보고서 */
+.rp-bar .meta {
+  font-family: var(--mono);
+  color: var(--faint);
+  margin-top: 4px;
+}
+
+.mc-rep-wait {
+  color: var(--dim);
+  font-size: var(--fs-sub);
+  margin: 0;
+}
+
+.rp {
+  display: grid;
+  gap: 12px;
+}
+
+.rp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+
+.rp-head b {
+  color: var(--text);
+  font-size: var(--fs-body);
+}
+
+.rp-top {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.rp-gauge {
+  position: relative;
+  width: 112px;
+  height: 112px;
+}
+
+.rp-gauge svg {
+  width: 112px;
+  height: 112px;
+  transform: rotate(-90deg);
+}
+
+.rp-gauge .bg {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 10;
+}
+
+.rp-gauge .fg {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.rp-gauge .in {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.rp-gauge .in b {
+  font-size: var(--fs-figure);
+  font-family: var(--mono);
+  color: var(--text);
+  line-height: 1;
+}
+
+.rp-gauge .in span {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  font-family: var(--mono);
+  margin-top: 4px;
+}
+
+.rp-con {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.rp-con.wait {
+  color: var(--dim);
+  font-weight: 400;
+  font-size: var(--fs-body);
+}
+
+.rp-sub {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  margin-top: 4px;
+}
+
+.rp-bars {
+  display: grid;
+  gap: 6px;
+}
+
+.rp-bar {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  background: var(--hull);
+  border: 1px solid transparent;
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rp-bar:hover,
+.rp-bar[aria-expanded="true"] {
+  border-color: var(--line);
+}
+
+.rp-bar .l1 {
+  display: grid;
+  grid-template-columns: minmax(90px, 1.1fr) 1.4fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.rp-bar .nm {
+  font-size: var(--fs-body);
+  color: var(--text-strong);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rp-bar .tr {
+  height: 10px;
+  background: var(--track);
+  border-radius: var(--r-xs);
+  overflow: hidden;
+}
+
+.rp-bar .tr i {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-xs);
+}
+
+.rp-bar.red .tr i {
+  background: var(--alert-soft);
+}
+
+.rp-bar.yel .tr i {
+  background: var(--amber-soft);
+}
+
+.rp-bar.grn .tr i {
+  background: var(--mint);
+}
+
+.rp-bar.non .tr i {
+  background: var(--dim);
+}
+
+.rp-bar .pc {
+  font-family: var(--mono);
+  color: var(--text);
+  min-width: 34px;
+  text-align: right;
+}
+
+.rp-bar .cnt {
+  color: var(--dim);
+}
+
+.rp-st {
+  font-size: var(--fs-note);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid;
+  font-weight: 600;
+}
+
+.rp-bar.red .rp-st {
+  border-color: var(--alert-soft);
+  color: var(--alert-soft);
+  background: color-mix(in srgb, var(--alert-soft) 14%, transparent);
+}
+
+.rp-bar.yel .rp-st {
+  border-color: var(--amber-soft);
+  color: var(--amber-soft);
+  background: color-mix(in srgb, var(--amber-soft) 12%, transparent);
+}
+
+.rp-bar.grn .rp-st {
+  border-color: var(--mint);
+  color: var(--mint-soft);
+  background: color-mix(in srgb, var(--mint) 12%, transparent);
+}
+
+.rp-bar .fix {
+  font-size: var(--fs-sub);
+  color: var(--text-soft);
+  line-height: var(--lh-tight);
+}
+
+.rp-bar .why {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  line-height: var(--lh-body);
+  white-space: pre-wrap;
+  border-top: 1px dashed var(--line);
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+.rp-missions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.rp-mission {
+  background: var(--hull);
+  border: 1px solid var(--tone);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-tight);
+  color: var(--text-strong);
+  display: grid;
+  gap: 4px;
+}
+
+.rp-mission b {
+  font-size: var(--fs-tag);
+  color: var(--tone);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.gd-rq {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.gd {
+  display: grid;
+  gap: 14px;
+}
+
+.gd-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.gd-nav .gd-per {
+  font-size: var(--fs-title);
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+}
+
+.gd-nav .gd-now {
+  font-size: var(--fs-tag);
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--mint);
+  color: var(--on-mint);
+  font-weight: 700;
+}
+
+.gd-nav .sp {
+  flex: 1;
+}
+
+.gd-req {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+}
+
+.gd-req b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.gd-sum {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.gd-sum-c {
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tone);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.gd-sum-c .nm {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+
+.gd-sum-c .acc {
+  font-size: var(--fs-figure);
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.gd-sum-c .acc small {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.gd-sum-c .top {
+  font-size: var(--fs-sub);
+  color: var(--amber-soft);
+  line-height: var(--lh-tight);
+}
+
+.gd-sum-c .top.wait {
+  color: var(--dim);
+}
+
+.gd-sum-c .top.ok {
+  color: var(--mint);
+}
+
+.gd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.gd-card {
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tone);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.gd-card h3 {
+  margin: 0;
+  font-size: var(--fs-title);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+}
+
+.gd-card h3 small {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.gd-badge {
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: var(--fs-note);
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.gd-badge.done {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.gd-badge.wait {
+  border-color: var(--amber-soft);
+  color: var(--amber-soft);
+}
+
+.gd-redo {
+  border: 2px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  display: grid;
+  gap: 6px;
+}
+
+.gd-redo h4 {
+  margin: 0;
+  font-size: var(--fs-lead);
+  color: var(--amber-soft);
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.gd-redo h4 small {
+  color: var(--dim);
+  font-size: var(--fs-note);
+  font-weight: 400;
+}
+
+.gd-redo label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-strong);
+  cursor: pointer;
+}
+
+.gd-redo input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--mint);
+  flex: none;
+}
+
+.gd-redo label.done span {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+
+.gd-redo .wait,
+.gd-wait {
+  color: var(--dim);
+  font-size: var(--fs-sub);
+  margin: 0;
+}
+
+.gd-sec {
+  display: grid;
+  gap: 6px;
+}
+
+.gd-sec h5 {
+  margin: 0;
+  font-size: var(--fs-note);
+  color: var(--dim);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.gd-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.gd-card details {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+
+.gd-card details summary {
+  cursor: pointer;
+}
+
+.rp-bar.still {
+  cursor: default;
+}

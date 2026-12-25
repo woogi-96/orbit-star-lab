@@ -1,11 +1,12 @@
 import { CREW, CREW_LIST, DIVISIONS, STATE_LABEL } from "../../../core/crew.js";
+import { closeDrawers } from "../../../core/navigation.js";
 import { ui } from "../../../core/store.js";
 import { Drawer } from "../../../design-system/components/Drawer.jsx";
 import { tone } from "../../../design-system/components/tone.js";
 import { MINI } from "../../../design-system/images.js";
 import { agentState } from "../../missions/service/missions.js";
-import { closeDrawers } from "../../navigation/service/navigation.js";
 import { selectAgent } from "../../talk/service/talk.js";
+import "./crew.css";
 
 const WIDTH = 1200;
 const ROW = 84;
@@ -34,8 +35,8 @@ export function OrgChart() {
               <OrgMap />
             </div>
             <p className="org-map-note">
-              One Crew, Infinite Knowledge · 직원을 누르면 그 직원과 대화할 수 있어요. 오른쪽 위 점은 지금 상태예요(초록 작업 중 · 주황
-              대기열 · 회색 대기).
+              One Crew, Infinite Knowledge · 직원을 누르면 그 직원과 대화할 수 있어요. 오른쪽 위 점은 지금 상태예요(초록 작업 중 ·
+              주황 대기열 · 회색 대기).
             </p>
           </>
         )}

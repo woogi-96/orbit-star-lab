@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CREW, REVIEW } from "../../../core/crew.js";
 import { DOCS, DOC_LABEL, isMarkdownExt } from "../../../core/files.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { formatDay } from "../../../core/time.js";
 import { Button, ConfirmButton, OutLink } from "../../../design-system/components/Button.jsx";
@@ -8,11 +9,22 @@ import { Drawer } from "../../../design-system/components/Drawer.jsx";
 import { Markdown } from "../../../design-system/components/Html.jsx";
 import { Stamp } from "../../../design-system/components/Labels.jsx";
 import { copyText } from "../../../platform/clipboard.js";
-import { partCount } from "../../../platform/database.js";
 import { runtime } from "../../../platform/runtime.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
-import { approveCapsule, capsuleFormats, deleteCapsule, downloadCapsule, downloadHint, formatLabel, redoCapsule, rejectCapsule, reviewLabel, saveFigure } from "../service/approval.js";
+import {
+  approveCapsule,
+  capsuleFormats,
+  deleteCapsule,
+  downloadCapsule,
+  downloadHint,
+  formatLabel,
+  isStoredFile,
+  redoCapsule,
+  rejectCapsule,
+  reviewLabel,
+  saveFigure,
+} from "../service/approval.js";
 import { codeBody, fileDataOf, fileNameOf, reviewOf } from "../service/capsules.js";
+import "./capsules.css";
 
 /** 캡슐 하나를 열어 읽고 결재하는 서랍 */
 export function CapsuleDrawer() {
@@ -60,7 +72,12 @@ function CapsuleSheet({ capsule: s }) {
         <Stamp review={review} id="sdStamp">
           {reviewLabel(s)}
         </Stamp>
-        <Button kind="approve" id="sdApprove" hidden={review === "approved" || review === "draft"} onClick={() => approveCapsule(s)}>
+        <Button
+          kind="approve"
+          id="sdApprove"
+          hidden={review === "approved" || review === "draft"}
+          onClick={() => approveCapsule(s)}
+        >
           승인
         </Button>
         <Button
@@ -201,10 +218,9 @@ const sizeText = (bytes) => (bytes < 1024 ? bytes + " B" : (bytes / 1024).toFixe
 
 function FileCard({ capsule: s }) {
   const ext = s.ext || "md";
-  const isStored = s.raw || s.b64 || partCount(s);
   const size = () => {
     if (s.mailUrl) return "메일에서 받기";
-    if (!isStored && DOCS.includes(ext)) return `${DOC_LABEL[ext]} · 다운로드할 때 만들어요`;
+    if (!isStoredFile(s) && DOCS.includes(ext)) return `${DOC_LABEL[ext]} · 다운로드할 때 만들어요`;
     const bytes = sizeText(new Blob([fileDataOf(s)]).size);
     return ext === "ipynb" ? `${bytes} · .zip으로 받아져요(압축을 풀면 .ipynb)` : bytes;
   };
@@ -219,7 +235,7 @@ function FileCard({ capsule: s }) {
 
 function Content({ capsule: s }) {
   const ext = s.ext || "md";
-  if (s.b64 || partCount(s) || s.mailUrl)
+  if ((isStoredFile(s) && !s.raw) || s.mailUrl)
     return (
       <>
         <p className="muted">{s.content || ""}</p>

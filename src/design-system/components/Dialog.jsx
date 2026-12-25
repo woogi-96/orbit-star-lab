@@ -1,5 +1,5 @@
+import { closeDialogs } from "../../core/navigation.js";
 import { ui } from "../../core/store.js";
-import { closeDialogs } from "../../features/navigation/service/navigation.js";
 import { Button } from "./Button.jsx";
 
 /** 사무실 위에 뜨는 큰 창. 내용은 닫혀 있어도 남아 있어서 쓰던 글이 지워지지 않는다. */

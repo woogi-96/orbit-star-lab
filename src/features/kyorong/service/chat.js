@@ -1,8 +1,8 @@
 import { CREW } from "../../../core/crew.js";
+import { openDialog } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { copyText } from "../../../platform/clipboard.js";
 import { gmail } from "../../../platform/gmail.js";
-import { openDialog } from "../../navigation/service/navigation.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { inbox, museCheck } from "./inbox.js";

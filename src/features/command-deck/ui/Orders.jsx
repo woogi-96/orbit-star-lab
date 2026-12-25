@@ -1,13 +1,14 @@
-import { CREW } from "../../../core/crew.js";
+import { CREW, STATE_LABEL } from "../../../core/crew.js";
 import { store } from "../../../core/store.js";
 import { goalExtra, goalHead } from "../../../core/text.js";
 import { formatDay } from "../../../core/time.js";
 import { ReservedIcon } from "../../../design-system/components/Avatar.jsx";
 import { Button, ConfirmButton } from "../../../design-system/components/Button.jsx";
-import { Empty, Pill, TaskChips } from "../../../design-system/components/Labels.jsx";
+import { Empty, Pill } from "../../../design-system/components/Labels.jsx";
+import { crewTone } from "../../../design-system/components/tone.js";
 import { capsuleList, openCapsule } from "../../capsules/service/capsules.js";
 import { afterLine } from "../../missions/service/after-approval.js";
-import { missionList } from "../../missions/service/missions.js";
+import { hasOrder, missionList } from "../../missions/service/missions.js";
 import { cancelHeld, heldMessages } from "../../missions/service/queue.js";
 import { selectAgent } from "../../talk/service/talk.js";
 import { startHeldFromDeck } from "../service/command-deck.js";
@@ -25,7 +26,9 @@ export function Orders() {
     <div className="orders">
       <div className="cmd-label">지시 현황</div>
       <div className="orders-list" id="orders">
-        {!held.length && !missions.length && <Empty>아직 지시한 업무가 없습니다. 왼쪽에 업무를 적고 Nova에게 지시해 보세요.</Empty>}
+        {!held.length && !missions.length && (
+          <Empty>아직 지시한 업무가 없습니다. 왼쪽에 업무를 적고 Nova에게 지시해 보세요.</Empty>
+        )}
         {held.map((m) => (
           <HeldOrder key={m.id} message={m} />
         ))}
@@ -114,3 +117,16 @@ function MissionOrder({ mission: m }) {
     </div>
   );
 }
+
+/** 업무를 맡은 Crew와 상태 */
+const TaskChips = ({ mission }) => (
+  <div className="tasks">
+    {mission.tasks.map((t, i) => (
+      <span key={i} className="task-chip" style={crewTone(t.agent)} title={t.task}>
+        {t.no && hasOrder(mission) ? t.no + ". " : ""}
+        {CREW[t.agent]?.name || t.agent}
+        <i>{STATE_LABEL[t.status] || t.status}</i>
+      </span>
+    ))}
+  </div>
+);

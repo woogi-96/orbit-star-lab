@@ -7,7 +7,14 @@ const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 export const MonthTabs = ({ id, months, selected, onSelect }) => (
   <div className="cal-months" id={id} role="tablist" aria-label="월 선택">
     {months.map((m) => (
-      <button key={m.key} type="button" className="cal-month" role="tab" aria-selected={m.key === selected} onClick={() => onSelect(m.key)}>
+      <button
+        key={m.key}
+        type="button"
+        className="cal-month"
+        role="tab"
+        aria-selected={m.key === selected}
+        onClick={() => onSelect(m.key)}
+      >
         {m.label}
         <b>{m.count}</b>
       </button>

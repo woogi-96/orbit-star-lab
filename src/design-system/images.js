@@ -1,20 +1,20 @@
-import nova from "../assets/images/crew-nova.webp";
-import novaBack from "../assets/images/crew-nova-back.webp";
-import orbit from "../assets/images/crew-orbit.webp";
-import quanty from "../assets/images/crew-quanty.webp";
-import query from "../assets/images/crew-query.webp";
-import pyro from "../assets/images/crew-pyro.webp";
-import scout from "../assets/images/crew-scout.webp";
-import finder from "../assets/images/crew-finder.webp";
-import kyorong from "../assets/images/kyorong.webp";
-import wallPaper from "../assets/images/wall-paper.webp";
-import wallLectures from "../assets/images/wall-lec.webp";
-import wallAstra from "../assets/images/wall-astra.webp";
-import capsuleArt from "../assets/images/capsule-art.webp";
-import capsuleName from "../assets/images/capsule-name.webp";
-import train from "../assets/images/train.webp";
-import titleLogo from "../assets/images/title-logo.webp";
-import crestLogo from "../assets/images/crest-logo.webp";
+import nova from "./images/crew-nova.webp";
+import novaBack from "./images/crew-nova-back.webp";
+import orbit from "./images/crew-orbit.webp";
+import quanty from "./images/crew-quanty.webp";
+import query from "./images/crew-query.webp";
+import pyro from "./images/crew-pyro.webp";
+import scout from "./images/crew-scout.webp";
+import finder from "./images/crew-finder.webp";
+import kyorong from "./images/kyorong.webp";
+import wallPaper from "./images/wall-paper.webp";
+import wallLectures from "./images/wall-lec.webp";
+import wallAstra from "./images/wall-astra.webp";
+import capsuleArt from "./images/capsule-art.webp";
+import capsuleName from "./images/capsule-name.webp";
+import train from "./images/train.webp";
+import titleLogo from "./images/title-logo.webp";
+import crestLogo from "./images/crest-logo.webp";
 
 // 크루 미니미 얼굴(우기가 준 그림). w·h 크기, cx 얼굴 중심, fit 옷 색, back Nova의 뒷머리
 export const MINI = {

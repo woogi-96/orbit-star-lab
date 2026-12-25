@@ -1,11 +1,11 @@
 import { toPlain } from "../../../core/files.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
-import { saveProfile } from "../../../platform/database.js";
 import { gmail, mailPayload } from "../../../platform/gmail.js";
 import { readAny } from "../../files/service/read.js";
 import { GA_RES_RE } from "../../grades/service/periods.js";
 import { CENTER } from "../../library/service/center.js";
+import { saveProfile } from "../../profile/repository.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readNews, saveNews } from "../repository.js";

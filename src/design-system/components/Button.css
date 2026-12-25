@@ -1,0 +1,140 @@
+/* 버튼 모양: ghost, tiny, chip, pick, count, send, approve, reject */
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 6px 14px;
+  font-size: var(--fs-sub);
+}
+
+.ghost:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.ghost span {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--amber);
+  margin-left: 4px;
+}
+
+.chip {
+  background: transparent;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+
+.chip:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.send {
+  background: var(--amber);
+  color: var(--on-amber);
+  border: none;
+  border-radius: var(--r-md);
+  padding: 12px 18px;
+  font-family: var(--display);
+  font-size: var(--fs-lead);
+  white-space: nowrap;
+}
+
+.send:hover:not(:disabled) {
+  background: var(--amber-soft);
+}
+
+.send.stop {
+  background: var(--alert);
+  color: var(--white);
+}
+
+.count {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.count b {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.count[aria-pressed="true"] {
+  background: var(--hull);
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
+.approve {
+  background: var(--mint);
+  color: var(--on-mint);
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 8px 16px;
+  font-family: var(--display);
+  font-size: var(--fs-body);
+}
+
+.reject {
+  background: transparent;
+  color: var(--alert);
+  border: 1px solid var(--alert);
+  border-radius: var(--r-pill);
+  padding: 6px 16px;
+  font-family: var(--display);
+  font-size: var(--fs-body);
+}
+
+.tiny {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-note);
+  padding: 2px 10px;
+  color: var(--dim);
+}
+
+.tiny:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.tiny.danger:hover {
+  color: var(--alert);
+  border-color: var(--alert);
+}
+
+.pick {
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.pick:hover {
+  color: var(--text);
+}
+
+.pick[aria-pressed="true"] {
+  background: var(--hull);
+  color: var(--text);
+  border-color: var(--tone, var(--cyan));
+}

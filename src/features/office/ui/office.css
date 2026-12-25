@@ -1,0 +1,52 @@
+/* 사무실 그림이 들어가는 자리. 넓은 화면에서는 남은 곳을 꽉 채우고, 좁으면 옆으로 밀어 본다. */
+.office-panel {
+  grid-area: scene;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--panel);
+  overflow: hidden;
+}
+.office-scroll {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  overflow: hidden;
+}
+#office {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+  background: var(--hull);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.scene-hint {
+  margin: 0 4px;
+  padding: 0 12px 8px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+.scene-hint b {
+  color: var(--cyan);
+  font-weight: 400;
+}
+@media (max-width: 1100px), (max-height: 430px) {
+  .office-scroll {
+    display: block;
+    overflow-x: auto;
+  }
+  #office {
+    height: auto;
+    min-width: 640px;
+    aspect-ratio: 960 / 560;
+  }
+}

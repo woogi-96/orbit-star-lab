@@ -727,7 +727,11 @@ export function room(t) {
   cx.fillText("GALAXY LOUNGE", L.x + 31, L.y + 11);
   cx.font = `9.5px ${FONT}`;
   cx.fillStyle = flow.breakId ? "#ffd27a" : "#a9b4ea";
-  cx.fillText(flow.breakId ? (flow.breakId === "lunch" ? "휴게실 · 점심 중" : "휴게실 · 저녁 중") : "휴게실", L.x + 31, L.y + 22.5);
+  cx.fillText(
+    flow.breakId ? (flow.breakId === "lunch" ? "휴게실 · 점심 중" : "휴게실 · 저녁 중") : "휴게실",
+    L.x + 31,
+    L.y + 22.5,
+  );
   const star = (x, y, q, c) => {
     cx.fillStyle = c;
     cx.beginPath();

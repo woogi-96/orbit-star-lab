@@ -1,4 +1,5 @@
 import { CREW_LIST } from "../../core/crew.js";
+import { openCommand, openDialog, openDrawer } from "../../core/navigation.js";
 import { ReservedIcon } from "../../design-system/components/Avatar.jsx";
 import { Button } from "../../design-system/components/Button.jsx";
 import { Count } from "../../design-system/components/Labels.jsx";
@@ -6,7 +7,6 @@ import { IMAGES } from "../../design-system/images.js";
 import { activeContests } from "../../features/contests/service/contests.js";
 import { agentState } from "../../features/missions/service/missions.js";
 import { heldMessages } from "../../features/missions/service/queue.js";
-import { openCommand, openDialog, openDrawer } from "../../features/navigation/service/navigation.js";
 import { boardList, openNotices } from "../../features/notices/service/board.js";
 import { Clock } from "../../features/shift/ui/Clock.jsx";
 import { toggleWake, wake } from "../../platform/wake-lock.js";
@@ -94,7 +94,13 @@ function WakeButton() {
         ? "Crew가 일하는 동안 화면을 켜 두어 맥북이 잠들지 않게 합니다. 누르면 끕니다."
         : "누르면 Crew가 일하는 동안 화면을 켜 둡니다.";
   return (
-    <Button className={`wake${wake.lock ? " holding" : ""}`} id="wakeBtn" aria-pressed={wake.on} title={title} onClick={toggleWake}>
+    <Button
+      className={`wake${wake.lock ? " holding" : ""}`}
+      id="wakeBtn"
+      aria-pressed={wake.on}
+      title={title}
+      onClick={toggleWake}
+    >
       {label}
     </Button>
   );

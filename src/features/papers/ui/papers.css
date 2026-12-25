@@ -1,0 +1,310 @@
+/* Lunaria: 논문 기록장. Orbit Talk과 같은 밤하늘을 쓴다. */
+#paperPanel {
+  border-color: var(--night-line);
+  background:
+    url("../../../design-system/images/night-sky.svg") right 170px top 70px / 420px 620px no-repeat,
+    var(--night-glow-top),
+    var(--night-ground);
+}
+
+.pl-add {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.pl-steps {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+
+.pl-step:nth-child(1)[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sky) 20%, transparent);
+  color: var(--sky);
+}
+
+.pl-step:nth-child(2)[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--amber) 20%, transparent);
+  color: var(--amber-soft);
+}
+
+.pl-step:nth-child(3)[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--mint) 20%, transparent);
+  color: var(--mint-soft);
+}
+
+.pl-an {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--pink) 33%, transparent);
+  border-radius: var(--r-md);
+  background: var(--hull);
+  display: grid;
+  gap: 8px;
+}
+
+.pl-an-title {
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  color: var(--pink-soft);
+}
+
+.pl-an-help,
+.pl-an-checked {
+  font-size: var(--fs-note);
+}
+
+.pl-an-form {
+  display: grid;
+  gap: 8px;
+}
+
+.pl-an-f {
+  display: grid;
+  gap: 4px;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pl-an-f textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 58px;
+  resize: vertical;
+  background: var(--void);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 400;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+}
+
+.pl-an-f textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+.pl-an-acts {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pl-an-overall {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+}
+
+.pl-an-q.add {
+  border-color: var(--amber);
+}
+
+.pl-an-q.add .qz-mark {
+  color: var(--amber-soft);
+}
+
+.pl-an-blabel {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.pl-an-better {
+  white-space: pre-wrap;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--mint) 8%, transparent);
+}
+
+.pl-an-ok {
+  font-size: var(--fs-sub);
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.pl-an-acts .primary {
+  background: var(--pink);
+  color: var(--on-amber);
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 6px 16px;
+  font-size: var(--fs-sub);
+  font-weight: 700;
+}
+
+.pl-an-acts .primary:hover:not(:disabled) {
+  background: var(--pink-soft);
+}
+
+.pl-an-hint {
+  font-size: var(--fs-note);
+  color: var(--amber-soft);
+  margin: 8px 0 0;
+}
+
+.pl-an-err {
+  font-size: var(--fs-note);
+  color: var(--alert-soft);
+  margin: 8px 0 0;
+}
+
+.pl-kw {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.pl-kw span {
+  font-size: var(--fs-tag);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--hull);
+  color: var(--dim);
+}
+
+.pl-memo summary {
+  cursor: pointer;
+}
+
+.pl-go {
+  color: var(--pink);
+  font-size: var(--fs-note);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.pl-more {
+  background: none;
+  border: none;
+  color: var(--dim);
+  font-size: var(--fs-note);
+  cursor: pointer;
+  padding: 2px 4px;
+  flex: none;
+}
+
+.pl-more:hover {
+  color: var(--text);
+}
+
+.pl-link {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pl-link input {
+  flex: 1;
+  min-width: 0;
+  background: var(--hull);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 6px 8px;
+  font-size: var(--fs-sub);
+}
+
+#paperPanel .panel-head,
+#paperPanel .pl-tools {
+  background: none;
+  border-bottom-color: var(--night-hairline);
+}
+
+#paperPanel #paperFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#paperPanel .ghost {
+  background: var(--night-raised);
+  border-color: var(--night-line);
+}
+
+#paperPanel .disclaimer {
+  color: var(--night-dim);
+  border-top-color: var(--night-hairline);
+}
+
+#paperPanel .pick {
+  padding: 6px 14px;
+  background: color-mix(in srgb, var(--night-raised) 70%, transparent);
+  border-color: var(--night-line);
+  color: var(--text-soft);
+}
+
+#paperPanel .pick[aria-pressed="true"] {
+  background: var(--night-chosen);
+  border-color: var(--iris);
+  color: var(--white);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--grape) 42%, transparent);
+}
+
+#paperPanel .pl-row input {
+  border-radius: var(--r-lg);
+  padding: 10px 14px;
+  background: var(--night-deep);
+  border-color: var(--night-line);
+}
+
+#paperPanel .pl-list {
+  gap: 12px;
+}
+
+#paperPanel .pl-item {
+  border-radius: var(--r-xl);
+  padding: 14px 16px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--night-raised) 92%, transparent),
+    color-mix(in srgb, var(--night-deep) 94%, transparent)
+  );
+  border-color: var(--night-line);
+  border-left-color: var(--pink);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.25);
+}
+
+#paperPanel .pl-item.done {
+  border-left-color: var(--mint);
+}
+
+#paperPanel .pl-meta {
+  color: var(--night-dim);
+  margin-top: 6px;
+}
+
+.pl-step {
+  font-size: var(--fs-note);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-color: var(--night-line);
+}
+
+.pl-step:not([aria-pressed="true"]) {
+  color: var(--text-soft);
+}
+
+.pl-step:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pl-memo {
+  border: 1px dashed var(--line);
+  padding: 8px 12px;
+  border-radius: var(--r-lg);
+  border-color: var(--night-line);
+  background: color-mix(in srgb, var(--night-deep) 70%, transparent);
+}

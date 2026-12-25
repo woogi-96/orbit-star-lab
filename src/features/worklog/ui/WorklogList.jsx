@@ -4,7 +4,17 @@ import { formatDay, formatTime, ymd } from "../../../core/time.js";
 import { Button, ConfirmButton } from "../../../design-system/components/Button.jsx";
 import { Empty } from "../../../design-system/components/Labels.jsx";
 import { tone } from "../../../design-system/components/tone.js";
-import { comingWorklogs, deleteWorklog, editWorklog, hasSeenWorklog, reuseWorklog, worklogDate, worklogMission, worklogTeam } from "../service/worklog.js";
+import {
+  comingWorklogs,
+  deleteWorklog,
+  editWorklog,
+  hasSeenWorklog,
+  reuseWorklog,
+  worklogDate,
+  worklogMission,
+  worklogTeam,
+} from "../service/worklog.js";
+import "./worklog.css";
 
 /** 적어 둔 업무일지: 다가오는 날부터, 지난 것은 최근 것부터 40개까지 */
 export function WorklogList() {

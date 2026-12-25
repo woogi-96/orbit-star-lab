@@ -9,6 +9,7 @@ import { monthLabel } from "../../../design-system/components/MonthCalendar.jsx"
 import { crewTone } from "../../../design-system/components/tone.js";
 import { clearCapsules, reviewLabel } from "../service/approval.js";
 import { capsuleList, clearableCapsules, openCapsule, reviewOf, setCapsulePanel } from "../service/capsules.js";
+import "./capsules.css";
 
 /** STARCAPSULE: 업무 결과 결재함. 오른쪽에서 밀려 나온다. */
 export function CapsulePanel() {
@@ -66,8 +67,8 @@ export function CapsulePanel() {
         )}
       </div>
       <Disclaimer>
-        Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의
-        Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.
+        Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연
+        사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.
       </Disclaimer>
     </section>
   );

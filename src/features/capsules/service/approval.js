@@ -1,16 +1,16 @@
 import { CREW, REVIEW } from "../../../core/crew.js";
 import { DOC_LABEL, isMarkdownExt } from "../../../core/files.js";
+import { closeDrawers } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
-import { partCount } from "../../../platform/database.js";
 import { runtime } from "../../../platform/runtime.js";
 import { buildFile, saveFile } from "../../files/service/build.js";
 import { kyoForget } from "../../kyorong/service/files.js";
 import { rememberDecision, rememberFeedback } from "../../learning/service/learning.js";
 import { launch } from "../../missions/service/launch.js";
 import { busy } from "../../missions/service/missions.js";
-import { closeDrawers } from "../../navigation/service/navigation.js";
 import { postMessage, selectAgent } from "../../talk/service/talk.js";
+import { partCount } from "../repository.js";
 import { dropCapsule, isSeen, reviewOf, setReview } from "./capsules.js";
 
 // 캡슐 결재: 승인, 반려, 다시 시키기, 내려받기
@@ -51,11 +51,14 @@ export function deleteCapsule(capsule) {
   closeDrawers();
 }
 
+/** 받은 그대로 보관한 파일(크요롱이 보낸 엑셀, 그림 등) */
+export const isStoredFile = (capsule) => !!(capsule.raw || capsule.b64 || partCount(capsule));
+
 /** 이 캡슐을 받을 수 있는 파일 형식. 첫 번째가 원래 형식이다. */
 export function capsuleFormats(capsule) {
   const own = capsule.ext || "md";
   if (capsule.exam) return ["exam-q", "exam-a", "docx", "md"];
-  if (capsule.raw || capsule.b64 || partCount(capsule)) return [own];
+  if (isStoredFile(capsule)) return [own];
   if (own === "ipynb") return ["ipynb", "md", "pdf", "docx"];
   if (!isMarkdownExt(own)) return [own];
   return [own, ...["pdf", "docx", "xlsx", "pptx", "md"].filter((ext) => ext !== own)];
@@ -73,7 +76,9 @@ export async function downloadCapsule(capsule, format, onStep) {
     return "";
   } catch (error) {
     if (error?.code === "declined") return "";
-    return error?.msg || (error?.code === "rate_limited" ? "잠시 뒤 다시 눌러 주세요." : "파일을 만들지 못했어요. 다시 눌러 주세요.");
+    return (
+      error?.msg || (error?.code === "rate_limited" ? "잠시 뒤 다시 눌러 주세요." : "파일을 만들지 못했어요. 다시 눌러 주세요.")
+    );
   }
 }
 

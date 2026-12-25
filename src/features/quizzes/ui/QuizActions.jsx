@@ -5,7 +5,19 @@ import { runtime } from "../../../platform/runtime.js";
 import { openMC } from "../../grades/service/mission-control.js";
 import { approveNote, finishNote, gradeQuiz } from "../service/grade.js";
 import { makeQuiz } from "../service/make.js";
-import { QZ_DAY_MAX, isExam, isGrading, isNote, isReview, lecOf, nextRoundOf, quizState, roundGo, roundWord, showQuiz } from "../service/quizzes.js";
+import {
+  QZ_DAY_MAX,
+  isExam,
+  isGrading,
+  isNote,
+  isReview,
+  lecOf,
+  nextRoundOf,
+  quizState,
+  roundGo,
+  roundWord,
+  showQuiz,
+} from "../service/quizzes.js";
 
 /** 퀴즈 아래 줄: 지금 할 일 안내와 버튼 */
 export function QuizActions({ quiz }) {

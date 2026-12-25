@@ -1,0 +1,119 @@
+/* 화면의 큰 틀: 별이 뜬 하늘, 위쪽 막대, 그 아래 사무실 */
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.wrap {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  margin: 0 auto;
+  padding-block: 10px 12px;
+  display: grid;
+  gap: 10px;
+  grid-template: "bar" auto "scene" minmax(0, 1fr) / minmax(0, 1fr);
+}
+@media (max-width: 1100px), (max-height: 430px) {
+  .wrap {
+    height: auto;
+  }
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0;
+  grid-area: bar;
+}
+
+.crest {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.bar-right {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--dim);
+  padding-right: 6px;
+}
+
+.status b {
+  color: var(--cyan);
+  font-weight: 500;
+}
+
+.wake[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--mint) 55%, transparent);
+  color: var(--mint);
+}
+
+.wake.holding {
+  background: color-mix(in srgb, var(--mint) 12%, transparent);
+}
+
+.wake[aria-pressed="false"] {
+  color: var(--faint);
+}
+
+.ghost .resv-badge:empty {
+  display: none;
+}
+
+.ghost .resv-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  font-size: var(--fs-tag);
+  color: var(--on-amber);
+  background: var(--amber);
+  border-radius: var(--r-pill);
+  padding: 0 8px;
+  font-family: var(--mono);
+}
+
+.title-logo {
+  height: 46px;
+  width: auto;
+  flex: none;
+}
+
+.crest h1 {
+  font-family: var(--logo);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+
+.crest h1 .st {
+  color: var(--sky);
+}
+
+.crest h1 .lb {
+  font-family: var(--label);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.crest .eyebrow {
+  font-family: var(--label);
+  color: var(--sky);
+  line-height: 15px;
+}

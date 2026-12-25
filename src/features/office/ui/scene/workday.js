@@ -279,7 +279,8 @@ function morning(tries = 0) {
 // Anyone free who has not read a notice yet walks to the board, reads it and ticks their box.
 export function boardRound() {
   flushNotices();
-  if (flow.offMode || flow.breakId || performance.now() < flow.boardHold || (!boardList().length && !todaysWorklogs().length)) return;
+  if (flow.offMode || flow.breakId || performance.now() < flow.boardHold || (!boardList().length && !todaysWorklogs().length))
+    return;
   if (!store.loaded || (store.db && !store.profileLoaded)) return;
   let sent = 0;
   people.forEach((sp) => {

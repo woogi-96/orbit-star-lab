@@ -1,8 +1,8 @@
 import { newId } from "../../../core/ids.js";
+import { openDialog } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
-import { openDialog } from "../../navigation/service/navigation.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { removePaper, writePaperDoc } from "../repository.js";
 import { analysisView } from "./analysis.js";

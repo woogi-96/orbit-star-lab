@@ -1,6 +1,6 @@
-import { figureId } from "../../../core/ids.js";
-import { store } from "../../../core/store.js";
-import { escapeHtml } from "../../../core/text.js";
+import { figureId } from "./ids.js";
+import { store } from "./store.js";
+import { escapeHtml } from "./text.js";
 
 export const FIG_RE = /```(svg|gemini)[^\n]*\n([\s\S]*?)```/gi;
 

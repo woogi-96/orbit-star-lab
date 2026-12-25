@@ -1,0 +1,95 @@
+/* 결과물 PDF. 종이에 인쇄하는 것이라 화면 기준표를 쓰지 않는다. */
+
+.pdfdoc {
+  width: 700px;
+  background: #fff;
+  color: #111;
+  font:
+    14px/1.6 -apple-system,
+    "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+}
+
+.pdfdoc h1 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+.pdfdoc h3 {
+  font-size: 17px;
+  margin: 18px 0 6px;
+}
+
+.pdfdoc h4 {
+  font-size: 15px;
+  margin: 14px 0 4px;
+}
+
+.pdfdoc p {
+  margin: 0 0 8px;
+}
+
+.pdfdoc ul,
+.pdfdoc ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+}
+
+.pdfdoc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 6px 0 12px;
+}
+
+.pdfdoc td,
+.pdfdoc th {
+  border: 1px solid #999;
+  padding: 4px 6px;
+  font-size: 12.5px;
+  vertical-align: top;
+}
+
+.pdfdoc th {
+  background: #e8eef7;
+}
+
+.pdfdoc pre {
+  background: #f3f3f3;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  font:
+    12px/1.45 Menlo,
+    Consolas,
+    monospace;
+}
+
+.pdfdoc code {
+  font-family: Menlo, Consolas, monospace;
+}
+
+.pdfdoc,
+.pdfdoc * {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.pdfdoc pre,
+.pdfdoc code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.pdfdoc td code,
+.pdfdoc th code {
+  font-size: 11.5px;
+}
+
+.pdfdoc img,
+.pdfdoc svg {
+  max-width: 100%;
+  height: auto;
+}

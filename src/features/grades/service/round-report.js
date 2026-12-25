@@ -5,7 +5,17 @@ import { notify } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { saveQuiz } from "../../quizzes/repository.js";
-import { QZ_AGENTS, QZ_DAY_MAX, isSide, lecOf, mineText, quizList, quizState, rightText, scoreText } from "../../quizzes/service/quizzes.js";
+import {
+  QZ_AGENTS,
+  QZ_DAY_MAX,
+  isSide,
+  lecOf,
+  mineText,
+  quizList,
+  quizState,
+  rightText,
+  scoreText,
+} from "../../quizzes/service/quizzes.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { roundReportPrompt } from "../prompts.js";
 

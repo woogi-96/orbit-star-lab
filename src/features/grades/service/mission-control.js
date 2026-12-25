@@ -1,6 +1,6 @@
 import { toPlain } from "../../../core/files.js";
+import { openDialog } from "../../../core/navigation.js";
 import { notify, store } from "../../../core/store.js";
-import { openDialog } from "../../navigation/service/navigation.js";
 import { QZ_AGENTS, gradedList, quizList } from "../../quizzes/service/quizzes.js";
 import { saveGrade } from "../repository.js";
 

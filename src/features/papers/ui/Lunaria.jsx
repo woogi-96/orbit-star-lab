@@ -10,6 +10,7 @@ import { selectAgent } from "../../talk/service/talk.js";
 import { analysisView } from "../service/analysis.js";
 import { PAPER_STEPS, addPaper, deletePaper, paperUrl, paperView, setPaperLink, setPaperStatus } from "../service/papers.js";
 import { PaperAnalysis } from "./PaperAnalysis.jsx";
+import "./papers.css";
 
 /** LUNARIA: Scout가 정리한 논문 서재 */
 export function Lunaria() {
@@ -49,8 +50,8 @@ export function Lunaria() {
         {isDialogOpen("paperPanel") && <PaperList />}
       </div>
       <Disclaimer>
-        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리
-        완료. 서지 정보는 원문에서 꼭 확인하세요.
+        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면
+        정리 완료. 서지 정보는 원문에서 꼭 확인하세요.
       </Disclaimer>
     </Dialog>
   );
@@ -62,7 +63,11 @@ const newestFirst = () => [...store.papers.values()].sort((a, b) => String(b.cre
 function PaperFilters() {
   const papers = newestFirst().filter((p) => !isMemo(p));
   const count = (step) => papers.filter((p) => (p.status || 0) === step).length;
-  const filters = [["all", "전체", papers.length], ["0", "안 읽음", count(0)], ...PAPER_STEPS.map((s, i) => [String(i + 1), s, count(i + 1)])];
+  const filters = [
+    ["all", "전체", papers.length],
+    ["0", "안 읽음", count(0)],
+    ...PAPER_STEPS.map((s, i) => [String(i + 1), s, count(i + 1)]),
+  ];
   return filters.map(([key, name, n]) => (
     <Button
       key={key}
@@ -89,7 +94,13 @@ function AddPaper() {
   };
   return (
     <form id="paperAdd" className="pl-add" onSubmit={submit}>
-      <input id="paperAddTitle" placeholder="논문 제목 직접 추가" aria-label="논문 제목" value={title} onChange={(e) => setTitle(e.target.value)} />
+      <input
+        id="paperAddTitle"
+        placeholder="논문 제목 직접 추가"
+        aria-label="논문 제목"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
       <Button type="submit">추가</Button>
     </form>
   );
@@ -100,7 +111,8 @@ function PaperList() {
   const papers = all.filter((p) => !isMemo(p));
   const query = paperView.q.trim().toLowerCase();
   const matches = (p) =>
-    !query || [p.title, p.authors, p.venue, p.year, (p.keywords || []).join(" "), p.content].join(" ").toLowerCase().includes(query);
+    !query ||
+    [p.title, p.authors, p.venue, p.year, (p.keywords || []).join(" "), p.content].join(" ").toLowerCase().includes(query);
   const shown = papers.filter((p) => (paperView.filter === "all" || String(p.status || 0) === paperView.filter) && matches(p));
   const memos = paperView.filter === "all" ? all.filter(isMemo) : [];
   return (
@@ -234,7 +246,12 @@ function LinkForm({ paper }) {
   };
   return (
     <form className="pl-link" onSubmit={submit}>
-      <input type="url" placeholder="PDF 또는 논문 사이트 주소 (https://…)" defaultValue={paper.link || ""} aria-label="논문 링크" />
+      <input
+        type="url"
+        placeholder="PDF 또는 논문 사이트 주소 (https://…)"
+        defaultValue={paper.link || ""}
+        aria-label="논문 링크"
+      />
       <Button className="tiny" type="submit">
         링크 저장
       </Button>

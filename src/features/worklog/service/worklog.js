@@ -1,21 +1,40 @@
 import { CREW_LIST, SUBJECT_CREW } from "../../../core/crew.js";
 import { toPlain } from "../../../core/files.js";
 import { newId } from "../../../core/ids.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { isDate, nowIso, ymd } from "../../../core/time.js";
-import { pendingWrites } from "../../../platform/database.js";
 import { runtime } from "../../../platform/runtime.js";
 import { NOVA_LINE } from "../../missions/service/formats.js";
 import { sendTask } from "../../missions/service/send-task.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { WORK_HOURS, currentPause, leaveDays, minuteOf, offDuty } from "../../shift/service/hours.js";
 import { shiftState } from "../../shift/service/shift-mail.js";
-import { dropSentMark, putSentMark, putWorklog, readSentMark, readWorklog, removeSentMark, removeWorklog, saveWorklog } from "../repository.js";
+import {
+  dropSentMark,
+  isWorklogSaving,
+  putSentMark,
+  putWorklog,
+  readSentMark,
+  readWorklog,
+  removeSentMark,
+  removeWorklog,
+  saveWorklog,
+} from "../repository.js";
 
 // 우기 지시(2026-12-23): 우기가 날짜별로 미리 적어 두면, 그날 출근한 Crew가 게시판에서 읽고 각자 맡은 업무를 시작한다.
 // 문서: arcana/worklog/{id} = { date, rows: { crewId: 업무 }, common, status: "ready"|"sent", reads, claim, createdAt, sentAt }
-export const worklogState = { edit: null, draft: null, formNo: 0, note: "", busy: false, loaded: false, seen: new Map(), retry: 0 };
+export const worklogState = {
+  edit: null,
+  filled: false,
+  draft: null,
+  formNo: 0,
+  note: "",
+  busy: false,
+  loaded: false,
+  seen: new Map(),
+  retry: 0,
+};
 export const worklogDate = (k) => `${+k.slice(5, 7)}/${+k.slice(8, 10)}`;
 export const worklogWho = (l) => CREW_LIST.filter((a) => l.rows?.[a.id]).map((a) => a.name);
 const isWorklogDue = () =>
@@ -73,6 +92,7 @@ export function worklogDateHint(date) {
 /** 업무일지 쓰는 칸을 비우거나, 고칠 업무일지로 채운다. */
 export function resetWorklogForm(log = null) {
   worklogState.edit = log ? log.id : null;
+  worklogState.filled = !!log;
   worklogState.formNo += 1;
   worklogState.draft = { date: log ? log.date : nextWorkday(), rows: { ...log?.rows }, common: log?.common || "" };
   notify();
@@ -117,7 +137,7 @@ export async function worklogTick() {
     if (!worklogState.seen.has(x.id)) worklogState.seen.set(x.id, Date.now());
     return CREW_LIST.every((a) => (x.reads || {})[a.id]) || Date.now() - worklogState.seen.get(x.id) > 180e3;
   });
-  if (!l || pendingWrites.has(`${store.base}/worklog/${l.id}`)) return;
+  if (!l || isWorklogSaving(l.id)) return;
   worklogState.busy = true;
   try {
     let f = await freshWorklog(l.id);
@@ -200,7 +220,15 @@ export function submitWorklog({ date, rows: written, common }) {
   const old = worklogState.edit ? store.wlog.get(worklogState.edit) : null;
   if (worklogState.edit && (old?.status !== "ready" || worklogState.busy))
     return { note: "이미 전달했거나 지운 업무일지라 고칠 수 없어요. 새로 저장하려면 [새로 쓰기]를 눌러 주세요." };
-  const log = { id: old?.id || newId(), date, rows, common: common.trim(), status: "ready", reads: {}, createdAt: old?.createdAt || nowIso() };
+  const log = {
+    id: old?.id || newId(),
+    date,
+    rows,
+    common: common.trim(),
+    status: "ready",
+    reads: {},
+    createdAt: old?.createdAt || nowIso(),
+  };
   worklogState.seen.delete(log.id);
   saveWorklogEntry(log);
   resetWorklogForm();

@@ -12,6 +12,7 @@ import { selectAgent } from "../../talk/service/talk.js";
 import { academicList } from "../service/academic.js";
 import { KIND_TONE, activeContests, calendarView, monthsOf } from "../service/contests.js";
 import { daysLeft, toggleJoin } from "../service/joins.js";
+import "./contests.css";
 
 const LEGEND = [
   ["학사일정 (Nova)", "#8be36b"],
@@ -45,8 +46,8 @@ export function ContestCalendar() {
       </div>
       {isDialogOpen("calPanel") && <CalendarBody />}
       <Disclaimer>
-        일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가
-        자격을 꼭 확인하세요.
+        일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서
+        날짜와 참가 자격을 꼭 확인하세요.
       </Disclaimer>
     </Dialog>
   );
@@ -75,7 +76,11 @@ function CalendarBody() {
         onSelect={(key) => change({ month: key, day: null })}
         months={[
           { key: "all", label: "전체 대회", count: contests.length },
-          ...(months.length ? months : [thisMonth]).map((key) => ({ key, label: monthLabel(key), count: (byMonth.get(key) || []).length })),
+          ...(months.length ? months : [thisMonth]).map((key) => ({
+            key,
+            label: monthLabel(key),
+            count: (byMonth.get(key) || []).length,
+          })),
         ]}
       />
       <div className="cal-body">
@@ -107,7 +112,9 @@ function groupByMonth(events, from) {
 
 function describeDay(events, key) {
   if (!events.length) return null;
-  const title = events.map((c) => (c.academic ? `학사 · ${c.name}` : `${c.end === key ? "마감" : "시작"} · ${c.name}`)).join("\n");
+  const title = events
+    .map((c) => (c.academic ? `학사 · ${c.name}` : `${c.end === key ? "마감" : "시작"} · ${c.name}`))
+    .join("\n");
   return {
     title,
     label: title.replace(/\n/g, ", "),
@@ -202,11 +209,15 @@ function ContestRow({ contest: c }) {
           <div className="ev-top">
             <span className="ev-kind">{c.kind || "대회"}</span>
             <span className="ev-name">{c.name}</span>
-            {join && <span className={`ev-joined${join.submittedAt ? " done" : ""}`}>{join.submittedAt ? "제출 완료" : "참여 중"}</span>}
+            {join && (
+              <span className={`ev-joined${join.submittedAt ? " done" : ""}`}>{join.submittedAt ? "제출 완료" : "참여 중"}</span>
+            )}
           </div>
           <div className="ev-meta">{facts.filter(Boolean).join(" · ")}</div>
           {c.note && <div className="ev-meta">{c.note}</div>}
-          {c.verified === false && <div className="ev-warn">공고마다 일정이 다르게 나와 있어요. 공식 페이지에서 꼭 확인하세요.</div>}
+          {c.verified === false && (
+            <div className="ev-warn">공고마다 일정이 다르게 나와 있어요. 공식 페이지에서 꼭 확인하세요.</div>
+          )}
           <div className="ev-link">{isSafeUrl(c.url) ? `${hostOf(c.url)} 공고 열기 ↗` : "공고 주소 없음"}</div>
         </div>
       </EventCard>
@@ -218,7 +229,11 @@ function ContestRow({ contest: c }) {
 function JoinButton({ contest, join }) {
   const submitted = !!join?.submittedAt;
   const [label, hint, title] = submitted
-    ? ["제출 완료 ✓", "결과는 Finder가 확인", "접수(제출)를 마친 대회예요. 참가 완료를 취소하려면 Astra C에서 '참가 완료 취소'를 누르세요."]
+    ? [
+        "제출 완료 ✓",
+        "결과는 Finder가 확인",
+        "접수(제출)를 마친 대회예요. 참가 완료를 취소하려면 Astra C에서 '참가 완료 취소'를 누르세요.",
+      ]
     : join
       ? ["참여 중 ✓", "누르면 취소", "참여를 취소합니다"]
       : [

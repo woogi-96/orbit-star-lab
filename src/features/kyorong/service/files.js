@@ -5,10 +5,9 @@ import { scene } from "../../../core/scene.js";
 import { bootAt, notify, store } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
 import { nowIso } from "../../../core/time.js";
-import { bigFiles, loadBigFile } from "../../../platform/database.js";
 import { gmail } from "../../../platform/gmail.js";
 import { runtime } from "../../../platform/runtime.js";
-import { readCapsule, saveCapsule } from "../../capsules/repository.js";
+import { forgetBigFile, loadBigFile, readCapsule, saveCapsule } from "../../capsules/repository.js";
 import { capsuleList, dropCapsule, reviewOf, saveCapsuleRecord } from "../../capsules/service/capsules.js";
 import { buildFile } from "../../files/service/build.js";
 import { readAny } from "../../files/service/read.js";
@@ -229,7 +228,7 @@ export async function kyoAnswers(items, marks) {
       delete c.parts;
       delete c.nparts;
       delete c.b64;
-      bigFiles.delete(c.id);
+      forgetBigFile(c.id);
       let txt = "";
       if (b64 && !KYO_DOC_RE.test(f.name)) {
         try {

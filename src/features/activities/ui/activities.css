@@ -1,0 +1,201 @@
+/* 서류함: 이력서 대외활동 목록과 만든 문서 */
+
+.db-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 16px 18px;
+  display: grid;
+  gap: 14px;
+}
+
+#docsPanel h3 {
+  margin: 0 0 6px;
+  font-size: var(--fs-body);
+  color: var(--amber-soft);
+}
+
+.db-note {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  margin: 0 0 8px;
+  line-height: var(--lh-body);
+}
+
+.db-acts {
+  display: grid;
+  gap: 8px;
+}
+
+.db-act {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  background: color-mix(in srgb, var(--amber-soft) 4%, transparent);
+  display: grid;
+  gap: 6px;
+}
+
+.db-act .db-row1 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: baseline;
+  font-size: var(--fs-body);
+}
+
+.db-act .db-when {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--amber-soft);
+}
+
+.db-act .db-st {
+  font-size: var(--fs-note);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid color-mix(in srgb, var(--amber-soft) 45%, transparent);
+  color: var(--amber-soft);
+}
+
+.db-act .db-src {
+  font-size: var(--fs-tag);
+  color: var(--dim);
+  margin-left: auto;
+}
+
+.db-act input[type="text"],
+.db-add input[type="text"],
+.db-add select {
+  background: var(--void);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 6px 8px;
+  font: inherit;
+  font-size: var(--fs-sub);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.db-act .db-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 6px;
+}
+
+.db-act .db-repo {
+  grid-column: 1 / -1;
+}
+
+.db-act .db-by {
+  margin: 2px 0 0;
+  font-size: var(--fs-tag);
+  color: var(--dim);
+}
+
+.db-add {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 0.7fr 0.9fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.db-docs {
+  display: grid;
+  gap: 8px;
+}
+
+.db-doc {
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.db-doc > summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  list-style: none;
+  font-size: var(--fs-body);
+}
+
+.db-doc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.db-doc > summary small {
+  color: var(--dim);
+  font-size: var(--fs-note);
+}
+
+.db-doc .db-paper {
+  margin: 0 12px 10px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+}
+
+.db-paper h4 {
+  margin: 0 0 8px;
+  font-size: var(--fs-body);
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 4px;
+}
+
+.db-paper .dp-item {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 2px 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--ink-line);
+}
+
+.db-paper .dp-item:last-child {
+  border-bottom: 0;
+}
+
+.db-paper .dp-when {
+  font-weight: 700;
+  font-size: var(--fs-sub);
+}
+
+.db-paper .dp-sub {
+  grid-column: 2;
+  color: var(--ink-dim);
+  font-size: var(--fs-sub);
+}
+
+.db-paper .dp-chg {
+  margin-top: 10px;
+  font-size: var(--fs-note);
+  color: var(--ink-warn);
+  background: var(--paper-warn);
+  border-radius: var(--r-sm);
+  padding: 6px 10px;
+}
+
+.db-doc .db-acts2 {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 12px 12px;
+}
+
+@media (max-width: 700px) {
+  .db-add,
+  .db-act .db-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.db-act.left-out {
+  opacity: 0.6;
+}

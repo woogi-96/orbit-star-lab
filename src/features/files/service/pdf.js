@@ -1,6 +1,7 @@
+import { markdownToHtml } from "../../../core/markdown.js";
 import { escapeHtml } from "../../../core/text.js";
 import { HTML2PDF, loadScript } from "../../../platform/cdn.js";
-import { markdownToHtml } from "../../markdown/service/markdown.js";
+import "../pdf-paper.css";
 
 // Lay a capsule out exactly as the PDF export does (A4 content width 703px) and report anything wider than the page.
 export function pdfCheck(s) {

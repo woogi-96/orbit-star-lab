@@ -67,4 +67,3 @@ export const rail = { x: -200, v: 0, state: "away", wait: [], inbound: [], hold:
 export const KYO = { on: false, t0: 0, off: 0, say: "", sayUntil: 0, log: [] };
 
 // Morning: once everyone is in, Nova says "좋은 아침!", the crew answer, and everyone checks the notice board.
-

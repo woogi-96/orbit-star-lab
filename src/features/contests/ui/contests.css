@@ -1,0 +1,396 @@
+/* 대회 달력, Astra C, 대회 알림 */
+
+.cal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 0 4px 8px;
+  font-size: var(--fs-note);
+  color: var(--dim);
+}
+
+.cal-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+  margin-right: 6px;
+  vertical-align: 0;
+}
+
+.event.acad {
+  border-style: dashed;
+}
+
+.cal-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 16px;
+}
+
+.cal-list {
+  overflow-y: auto;
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+
+a.event:hover {
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--white) 3%, transparent);
+}
+
+.ev-date {
+  text-align: center;
+  display: grid;
+  align-content: center;
+  gap: 1px;
+}
+
+.ev-date span {
+  font-size: var(--fs-tag);
+  color: var(--dim);
+}
+
+.ev-date b {
+  font-family: var(--display);
+  font-size: var(--fs-big);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.ev-date em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  color: var(--amber);
+}
+
+.ev-body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ev-top {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ev-name {
+  font-size: var(--fs-lead);
+  overflow-wrap: anywhere;
+}
+
+.ev-kind {
+  font-size: var(--fs-tag);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--tone);
+  color: var(--tone);
+}
+
+.ev-meta {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.ev-link {
+  font-size: var(--fs-note);
+  color: var(--cyan);
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.ev-warn {
+  font-size: var(--fs-note);
+  color: var(--amber);
+}
+
+.ev-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.ev-join {
+  min-width: 84px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--hull);
+  color: var(--text);
+  font-size: var(--fs-sub);
+  padding: 6px 10px;
+  cursor: pointer;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+}
+
+.ev-join small {
+  font-size: var(--fs-tag);
+  color: var(--dim);
+}
+
+.ev-join:hover {
+  border-color: var(--amber);
+}
+
+.ev-join[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--amber) 16%, transparent);
+  border-color: var(--amber);
+  color: var(--amber-soft);
+}
+
+.ev-joined {
+  font-size: var(--fs-tag);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+.ev-joined.done {
+  background: var(--mint);
+  color: var(--on-mint);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mint) 70%, transparent);
+}
+
+.ev-join.done,
+.ev-join.done:hover {
+  background: color-mix(in srgb, var(--mint) 14%, transparent);
+  border: 1.5px solid var(--mint);
+  color: var(--mint-soft);
+  cursor: default;
+  box-shadow:
+    0 0 6px var(--mint),
+    0 0 16px color-mix(in srgb, var(--mint) 55%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--mint) 30%, transparent);
+  animation: evNeon 2.4s ease-in-out infinite;
+}
+
+.ev-join.done small {
+  color: var(--mint-soft);
+}
+
+#alertToast {
+  position: fixed;
+  z-index: 90;
+  top: calc(14px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 32px));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  background: var(--hull);
+  color: var(--white);
+  border: 1px solid var(--amber);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+#alertToast .who {
+  grid-row: span 2;
+  font-family: var(--display);
+  color: var(--amber);
+  font-size: var(--fs-sub);
+}
+
+#alertToast p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-tight);
+}
+
+#alertToast .acts {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+#alertToast button,
+#alertToast a {
+  text-decoration: none;
+  font-size: var(--fs-note);
+  border-radius: var(--r-pill);
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--white) 30%, transparent);
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.my-sec {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  margin: 6px 0 2px;
+  letter-spacing: 0.02em;
+}
+
+.my-ev {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tone);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.my-ev .d {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--tone);
+}
+
+.my-ev .t {
+  font-size: var(--fs-sub);
+  overflow-wrap: anywhere;
+}
+
+.my-ev .w {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  white-space: nowrap;
+}
+
+.my-contest {
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+}
+
+.my-contest summary {
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.my-contest summary b {
+  font-size: var(--fs-body);
+}
+
+.my-contest .dd {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--amber);
+}
+
+.my-contest .muted {
+  font-size: var(--fs-note);
+}
+
+.my-body {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+}
+
+.my-body h4 {
+  font-size: var(--fs-sub);
+  margin: 10px 0 4px;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.my-body ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.my-tl {
+  list-style: none;
+  padding-left: 0 !important;
+}
+
+.my-tl .w {
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--amber);
+}
+
+.my-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.my-acts input.entrant {
+  flex: 1 1 160px;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--fs-note);
+  padding: 4px 8px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+}
+
+.my-done {
+  background: var(--mint);
+  color: var(--on-mint);
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 4px 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-contest .done {
+  font-size: var(--fs-tag);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: var(--mint);
+  color: var(--on-mint);
+}
+
+.my-result {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: var(--r-md);
+  border: 1px solid color-mix(in srgb, var(--mint) 33%, transparent);
+  background: color-mix(in srgb, var(--mint) 7%, transparent);
+}
+
+@media (max-width: 760px) {
+  .cal-body {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+}

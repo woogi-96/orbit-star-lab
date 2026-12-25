@@ -2,7 +2,14 @@ import { actDocTick } from "../features/activities/service/activities.js";
 import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded } from "../features/contests/service/deadlines.js";
 import { checkResults } from "../features/contests/service/joins.js";
-import { crewMuseOrder, crewStudyOrder, libAllOrder, sqlLabNote, workRule2Order, workRuleOrder } from "../features/crew/service/nova-notices.js";
+import {
+  crewMuseOrder,
+  crewStudyOrder,
+  libAllOrder,
+  sqlLabNote,
+  workRule2Order,
+  workRuleOrder,
+} from "../features/crew/service/nova-notices.js";
 import { gradeDailyTick } from "../features/grades/service/daily-mail.js";
 import { reportTick } from "../features/grades/service/report-card.js";
 import { roundReportTick } from "../features/grades/service/round-report.js";

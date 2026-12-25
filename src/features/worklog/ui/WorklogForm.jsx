@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { CREW, SUBJECT_CREW } from "../../../core/crew.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify } from "../../../core/store.js";
 import { ymd } from "../../../core/time.js";
 import { Button } from "../../../design-system/components/Button.jsx";
 import { tone } from "../../../design-system/components/tone.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { resetWorklogForm, submitWorklog, worklogDateHint, worklogState } from "../service/worklog.js";
+import "./worklog.css";
 
 const FIRST_NOTE =
   "퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요).";
@@ -70,7 +71,7 @@ export function WorklogForm() {
         <span className="muted" id="wlNote" aria-live="polite">
           {worklogState.note || FIRST_NOTE}
         </span>
-        <Button id="wlCancel" hidden={!editing} onClick={() => resetWorklogForm()}>
+        <Button id="wlCancel" hidden={!worklogState.filled} onClick={() => resetWorklogForm()}>
           새로 쓰기
         </Button>
         <Button kind="send" type="submit" id="wlSave">

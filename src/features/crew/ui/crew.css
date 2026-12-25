@@ -1,0 +1,141 @@
+/* 조직도 */
+
+.drawer.orgmap {
+  width: min(1080px, 100%);
+}
+
+.org-map-wrap {
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.org-map {
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+  display: block;
+  font-family: var(--display);
+}
+
+.om-link {
+  opacity: 0.75;
+  stroke-linecap: round;
+}
+
+.om-div-box {
+  fill: var(--void);
+  stroke: var(--tone);
+  stroke-width: 2;
+}
+
+.om-div-en {
+  fill: var(--tone);
+  font-family: var(--latin);
+  font-weight: 700;
+  font-size: var(--fs-body);
+  letter-spacing: 0.05em;
+  text-anchor: middle;
+}
+
+.om-div-ko {
+  fill: var(--text);
+  font-size: var(--fs-sub);
+  text-anchor: middle;
+}
+
+.om-leaf {
+  cursor: pointer;
+  outline: none;
+}
+
+.om-leaf-box {
+  fill: var(--hull);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  transition: stroke 0.15s;
+}
+
+.om-leaf:hover .om-leaf-box,
+.om-leaf:focus-visible .om-leaf-box,
+.om-root:hover .om-root-box,
+.om-root:focus-visible .om-root-box {
+  stroke: var(--tone, var(--amber));
+  stroke-width: 2.5;
+}
+
+.om-bar {
+  fill: var(--tone);
+}
+
+.om-ava {
+  fill: var(--tone);
+  opacity: 0.9;
+}
+
+.om-name {
+  fill: var(--text);
+  font-family: var(--latin);
+  font-weight: 700;
+  font-size: var(--fs-lead);
+}
+
+.om-subj {
+  fill: var(--tone);
+  font-size: var(--fs-note);
+}
+
+.om-dot {
+  fill: var(--faint);
+}
+
+.om-dot.running {
+  fill: var(--mint);
+}
+
+.om-dot.queued {
+  fill: var(--amber);
+}
+
+.om-dot.error {
+  fill: var(--alert);
+}
+
+.om-root {
+  cursor: pointer;
+  outline: none;
+  --tone: var(--amber);
+}
+
+.om-root-box {
+  fill: color-mix(in srgb, var(--amber) 16%, transparent);
+  stroke: var(--amber);
+  stroke-width: 2;
+}
+
+.om-root-lab {
+  fill: var(--dim);
+  font-family: var(--latin);
+  font-size: var(--fs-tag);
+  letter-spacing: 0.25em;
+  text-anchor: middle;
+}
+
+.om-root-name {
+  fill: var(--amber);
+  font-family: var(--latin);
+  font-weight: 700;
+  font-size: var(--fs-figure);
+  text-anchor: middle;
+}
+
+.om-root-subj {
+  fill: var(--text);
+  font-size: var(--fs-sub);
+  text-anchor: middle;
+}
+
+.org-map-note {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  margin: 8px 4px 0;
+}

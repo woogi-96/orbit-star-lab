@@ -1,0 +1,333 @@
+/* Command Deck: Crew마다 할 일을 적어 한 번에 지시하는 창 */
+#cmdPanel {
+  --w: 1120px;
+  --height: auto;
+}
+
+.cmd-form {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.cmd-form #cmdText {
+  resize: vertical;
+  min-height: 84px;
+  line-height: var(--lh-body);
+}
+
+.cmd-group {
+  display: grid;
+  gap: 6px;
+}
+
+.cmd-label {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+}
+
+.cmd-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.toggle input {
+  accent-color: var(--amber);
+  width: 16px;
+  height: 16px;
+}
+
+.orders {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+
+.order-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.progress {
+  background: var(--hull);
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  transition: width 0.4s;
+}
+
+.order-meta {
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  color: var(--faint);
+}
+
+.cmd {
+  display: grid;
+  gap: 18px;
+  padding: 14px 16px 16px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.crew-pick input {
+  accent-color: var(--tone);
+  margin: 0;
+  flex: none;
+}
+
+.crew-pick .nm {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.crew-pick b {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.crew-pick small {
+  font-size: var(--fs-tag);
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crew-row textarea:focus {
+  border-color: var(--tone);
+}
+
+.nova-row {
+  display: grid;
+  gap: 8px;
+}
+
+.nova-row textarea {
+  resize: vertical;
+  min-height: 58px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-tight);
+  background: var(--void);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  padding: 8px 10px;
+}
+
+.nova-row textarea:focus {
+  border-color: var(--amber);
+}
+
+.order-after {
+  font-size: var(--fs-note);
+  line-height: var(--lh-body);
+  color: var(--dim);
+  padding-left: 10px;
+  border-left: 3px solid var(--amber);
+}
+
+.cmd-batch .row-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: var(--fs-note);
+  color: var(--dim);
+}
+
+.cmd-label small {
+  color: var(--faint);
+  font-size: var(--fs-note);
+}
+
+.crew-rows {
+  display: grid;
+  gap: 8px;
+}
+
+.crew-row {
+  display: grid;
+  gap: 8px;
+  align-items: stretch;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+
+.crew-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tone);
+  cursor: pointer;
+  min-width: 0;
+  padding: 6px 10px 6px 8px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(120deg, var(--hull), var(--panel));
+}
+
+.crew-pick.on {
+  border-color: var(--tone);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--tone) 26%, var(--hull)), var(--panel));
+}
+
+.crew-face {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 30%, var(--void));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+.crew-face img {
+  width: 38px;
+  height: 36px;
+  object-fit: contain;
+  display: block;
+}
+
+.crew-row textarea {
+  resize: none;
+  max-height: 120px;
+  font-size: var(--fs-sub);
+  line-height: var(--lh-tight);
+  border: 1px solid var(--line);
+  min-height: 50px;
+  border-radius: var(--r-lg);
+  padding: 14px 14px;
+  background: linear-gradient(120deg, var(--panel), var(--void));
+}
+
+.nova-row textarea,
+#cmdPanel #cmdText {
+  border-radius: var(--r-lg);
+}
+
+.cmd-batch {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--cyan) 60%, transparent);
+  border-radius: var(--r-xl);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--sky) 20%, transparent);
+}
+
+#cmdPanel .chips {
+  gap: 6px;
+}
+
+.orders-list {
+  display: grid;
+  max-height: 440px;
+  overflow-y: auto;
+  gap: 14px;
+  padding: 2px 6px 6px 2px;
+}
+
+.order {
+  border: 1px solid var(--line);
+  display: grid;
+  border-left: 4px solid var(--amber);
+  border-radius: var(--r-xl);
+  padding: 14px 14px 14px 16px;
+  gap: 10px;
+  background: linear-gradient(155deg, var(--hull), var(--void) 75%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.order-goal {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-tight);
+}
+
+.order-extra {
+  font-size: var(--fs-note);
+  color: var(--dim);
+  line-height: var(--lh-body);
+}
+
+#cmdPanel .order-top .pill {
+  flex: none;
+  white-space: nowrap;
+  padding: 4px 12px;
+  box-shadow: 0 0 10px color-mix(in srgb, currentColor 32%, transparent);
+}
+
+.order .progress {
+  height: 6px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.order .progress i {
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--cyan), var(--mint) 45%, var(--amber));
+}
+
+.tasks {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.task-chip {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--night-hairline);
+  border-left: 3px solid var(--tone);
+  border-radius: var(--r-pill);
+  background: var(--hull);
+  font-size: var(--fs-note);
+}
+
+.task-chip i {
+  font-style: normal;
+  color: var(--tone);
+}
+
+#cmdPanel .order .tiny {
+  border-radius: var(--r-pill);
+  padding: 6px 14px;
+}
+
+@media (max-width: 860px) {
+  .cmd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .crew-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#orders .listempty {
+  padding: 4px 0;
+}

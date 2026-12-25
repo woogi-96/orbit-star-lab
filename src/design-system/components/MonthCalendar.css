@@ -1,0 +1,113 @@
+/* 달 탭과 한 달 달력 */
+
+.cal-months {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  flex: none;
+}
+
+.cal-month {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cal-month b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-tag);
+  color: var(--amber);
+}
+
+.cal-month[aria-selected="true"] {
+  background: var(--hull);
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  align-content: start;
+}
+
+.cal-dow {
+  font-size: var(--fs-tag);
+  color: var(--faint);
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--white) 2%, transparent);
+  border: 1px solid transparent;
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--faint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+}
+
+.cal-day:disabled {
+  cursor: default;
+}
+
+.cal-day.today {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+.cal-day.has {
+  color: var(--text);
+  background: var(--hull);
+}
+
+.cal-day[aria-pressed="true"] {
+  border-color: var(--amber);
+}
+
+.cal-day .dots {
+  display: flex;
+  gap: 2px;
+}
+
+.cal-day .dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.cal-day .dots i.join {
+  box-shadow: 0 0 0 1.5px var(--amber);
+}
+
+.cal-day .dots i.join.done {
+  box-shadow:
+    0 0 0 1.5px var(--mint),
+    0 0 6px var(--mint);
+}
+
+.cal-cap {
+  grid-column: 1 / -1;
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  padding: 0 2px 4px;
+}

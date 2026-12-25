@@ -1,7 +1,7 @@
 import { safeName } from "../../../core/text.js";
 import { JSZIP, loadScript } from "../../../platform/cdn.js";
-import { loadBigFile } from "../../../platform/database.js";
 import { runtime } from "../../../platform/runtime.js";
+import { loadBigFile } from "../../capsules/repository.js";
 import { fileDataOf, fileNameOf } from "../../capsules/service/capsules.js";
 import { toExamPdf } from "../../exams/service/exams.js";
 import { toDocx } from "./docx.js";

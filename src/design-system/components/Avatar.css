@@ -1,0 +1,58 @@
+/* Crew 얼굴과 상태 점 */
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--panel);
+  font-family: var(--display);
+  font-size: var(--fs-body);
+  position: relative;
+  flex: none;
+}
+
+.avatar.mini {
+  background: var(--hull);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+.avatar .face {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  background-repeat: no-repeat;
+  transform: translate(-50%, -50%) scale(var(--fs, 0.85));
+}
+
+.avatar .dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--panel);
+}
+
+.avatar .dot.running {
+  background: var(--mint);
+  animation: blink 1s steps(2) infinite;
+}
+
+.avatar .dot.queued {
+  background: var(--amber);
+}
+
+.resv-ico {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  vertical-align: -3px;
+  margin-right: 4px;
+  object-fit: contain;
+}

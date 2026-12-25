@@ -17,6 +17,8 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.js"],
+    environment: "jsdom",
+    globalSetup: "tests/support/build-once.js",
     env: { TZ: "Asia/Seoul" },
     testTimeout: 120_000,
     hookTimeout: 120_000,
@@ -28,6 +30,12 @@ function classicScript() {
   return {
     name: "classic-script",
     enforce: "post",
-    transformIndexHtml: { order: "post", handler: (html) => html.replace(/<script type="module" crossorigin/g, "<script defer").replace(/<link rel="stylesheet" crossorigin/g, '<link rel="stylesheet"') },
+    transformIndexHtml: {
+      order: "post",
+      handler: (html) =>
+        html
+          .replace(/<script type="module" crossorigin/g, "<script defer")
+          .replace(/<link rel="stylesheet" crossorigin/g, '<link rel="stylesheet"'),
+    },
   };
 }

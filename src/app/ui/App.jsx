@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { closeTopmost } from "../../core/navigation.js";
 import { ui } from "../../core/store.js";
 import { useStore } from "../../core/use-store.js";
 import { Veil } from "../../design-system/components/Drawer.jsx";
@@ -13,7 +14,6 @@ import { OrgChart } from "../../features/crew/ui/OrgChart.jsx";
 import { MissionControl } from "../../features/grades/ui/MissionControl.jsx";
 import { MeetingStation } from "../../features/kyorong/ui/MeetingStation.jsx";
 import { LectureLibrary } from "../../features/library/ui/LectureLibrary.jsx";
-import { closeTopmost } from "../../features/navigation/service/navigation.js";
 import { NoticeBoard } from "../../features/notices/ui/NoticeBoard.jsx";
 import { OfficePanel } from "../../features/office/ui/OfficePanel.jsx";
 import { Lunaria } from "../../features/papers/ui/Lunaria.jsx";
@@ -21,6 +21,7 @@ import { ReviewDb } from "../../features/quizzes/ui/ReviewDb.jsx";
 import { TalkPanel } from "../../features/talk/ui/TalkPanel.jsx";
 import { Header } from "./Header.jsx";
 import { Sky } from "./Sky.jsx";
+import "./app.css";
 
 /** 화면 전체. 상태가 바뀌면 여기부터 다시 그린다. 창과 서랍은 늘 있고, 열린 것만 보인다. */
 export function App() {
@@ -37,20 +38,18 @@ export function App() {
       <div className="wrap">
         <Header />
         <OfficePanel />
-        <div className="work">
-          <CommandDeck />
-          <TalkPanel />
-          <ContestCalendar />
-          <ReviewDb />
-          <MeetingStation />
-          <MissionControl />
-          <DocBox />
-          <NoticeBoard />
-          <LectureLibrary />
-          <Lunaria />
-          <AstraCalendar />
-          <CapsulePanel />
-        </div>
+        <CommandDeck />
+        <TalkPanel />
+        <ContestCalendar />
+        <ReviewDb />
+        <MeetingStation />
+        <MissionControl />
+        <DocBox />
+        <NoticeBoard />
+        <LectureLibrary />
+        <Lunaria />
+        <AstraCalendar />
+        <CapsulePanel />
       </div>
       <Veil />
       <CapsuleDrawer />

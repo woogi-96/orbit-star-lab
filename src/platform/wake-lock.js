@@ -11,7 +11,8 @@ export function restoreWake() {
 
 export async function syncWake() {
   if (wake.busy) return;
-  const need = wake.on && !wake.denied && store.live.size > 0 && document.visibilityState === "visible" && "wakeLock" in navigator;
+  const need =
+    wake.on && !wake.denied && store.live.size > 0 && document.visibilityState === "visible" && "wakeLock" in navigator;
   wake.busy = true;
   try {
     if (need && !wake.lock) {

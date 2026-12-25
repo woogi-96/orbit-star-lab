@@ -66,8 +66,6 @@ export function bubble(x, y, text, kind) {
   lines.forEach((l, i) => cx.fillText(l, bx + 10, by + 6 + i * 17));
 }
 
-
-
 // 사내 공지 게시판: brushed-metal frame, dark panel with a glowing blue edge, notes pinned with magnets.
 export function wrapText(t, maxW, lines) {
   const out = [];

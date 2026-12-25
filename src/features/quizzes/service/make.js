@@ -10,7 +10,30 @@ import { postMessage } from "../../talk/service/talk.js";
 import { CODE_QUIZ_RULES, planPrompt } from "../prompts.js";
 import { removeQuiz, saveQuiz } from "../repository.js";
 import { parsePlan, parseQuizQs } from "./parse.js";
-import { CODE_QUIZ, QZ_AGENTS, QZ_DAY_MAX, capSaid, dayCapReached, isExam, isSide, lecOf, nextLecture, nextRoundOf, oldPlan, quizId, quizLecs, quizList, quizStarted, quizState, quizzesToday, restDay, reviewId, roundWord, todayQuiz, untouched } from "./quizzes.js";
+import {
+  CODE_QUIZ,
+  QZ_AGENTS,
+  QZ_DAY_MAX,
+  capSaid,
+  dayCapReached,
+  isExam,
+  isSide,
+  lecOf,
+  nextLecture,
+  nextRoundOf,
+  oldPlan,
+  quizId,
+  quizLecs,
+  quizList,
+  quizStarted,
+  quizState,
+  quizzesToday,
+  restDay,
+  reviewId,
+  roundWord,
+  todayQuiz,
+  untouched,
+} from "./quizzes.js";
 import { makeReviewQuiz, reviewSource } from "./review.js";
 
 export async function makeQuiz(agent, lec, round, prev) {

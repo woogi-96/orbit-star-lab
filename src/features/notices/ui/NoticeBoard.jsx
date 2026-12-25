@@ -1,17 +1,18 @@
 import { useState } from "react";
 import { CREW_LIST } from "../../../core/crew.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { formatDay } from "../../../core/time.js";
 import { Button, ConfirmButton } from "../../../design-system/components/Button.jsx";
 import { Dialog, isDialogOpen } from "../../../design-system/components/Dialog.jsx";
 import { Count, Empty } from "../../../design-system/components/Labels.jsx";
 import { tone } from "../../../design-system/components/tone.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { comingWorklogs, worklogState } from "../../worklog/service/worklog.js";
 import { WorklogForm } from "../../worklog/ui/WorklogForm.jsx";
 import { WorklogList } from "../../worklog/ui/WorklogList.jsx";
 import { boardList, boardTab, deleteNotice, freshNotice, postNotice, readsOf, togglePin } from "../service/board.js";
 import { NOTICE_INFO, NOTICE_RULES } from "../service/rules.js";
+import "./notices.css";
 
 /** NOTICE BOARD: 업무일지와 사내 공지 */
 export function NoticeBoard() {
@@ -26,11 +27,25 @@ export function NoticeBoard() {
       sub="사내 공지 게시판 · 공지와 업무일지를 모든 Crew가 매일 아침 확인하고 업무에 반영해요"
     >
       <div className="nb-tabs" role="tablist" aria-label="게시판 종류">
-        <button type="button" role="tab" id="nbTabLog" aria-controls="wlPane" aria-selected={isLog} onClick={() => boardTab("log")}>
+        <button
+          type="button"
+          role="tab"
+          id="nbTabLog"
+          aria-controls="wlPane"
+          aria-selected={isLog}
+          onClick={() => boardTab("log")}
+        >
           📋 업무일지
           <Count id="wlCount" n={comingWorklogs().length} />
         </button>
-        <button type="button" role="tab" id="nbTabNote" aria-controls="nbPane" aria-selected={!isLog} onClick={() => boardTab("note")}>
+        <button
+          type="button"
+          role="tab"
+          id="nbTabNote"
+          aria-controls="nbPane"
+          aria-selected={!isLog}
+          onClick={() => boardTab("note")}
+        >
           📢 공지
           <Count id="nbCount" n={boardList().length} />
         </button>
@@ -99,7 +114,8 @@ function NoticeForm() {
           {note}
         </span>
         <label>
-          <input type="checkbox" id="nbPin" checked={form.pinned} onChange={(e) => change({ pinned: e.target.checked })} /> 상단 고정
+          <input type="checkbox" id="nbPin" checked={form.pinned} onChange={(e) => change({ pinned: e.target.checked })} /> 상단
+          고정
         </label>
         <Button kind="send" type="submit">
           공지 올리기
@@ -128,7 +144,9 @@ const NoticeRules = () => (
 function NoticeList() {
   const list = boardList();
   if (!list.length)
-    return <Empty>아직 올라온 공지가 없어요. 위에 공지를 적어 올리면 내일 아침부터 Nova와 모든 Crew가 출근하자마자 확인해요.</Empty>;
+    return (
+      <Empty>아직 올라온 공지가 없어요. 위에 공지를 적어 올리면 내일 아침부터 Nova와 모든 Crew가 출근하자마자 확인해요.</Empty>
+    );
   return list.map((n) => <Notice key={n.id} notice={n} />);
 }
 

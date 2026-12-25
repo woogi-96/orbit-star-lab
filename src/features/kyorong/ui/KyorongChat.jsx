@@ -17,7 +17,15 @@ export function KyorongChat({ open }) {
   });
   const tail = open && !next ? waitingLine() : "";
   return (
-    <div className="ms-chat" id="museChat" role="log" aria-label="Nova와 크요롱의 대화" tabIndex={0} ref={ref} onScroll={onScroll}>
+    <div
+      className="ms-chat"
+      id="museChat"
+      role="log"
+      aria-label="Nova와 크요롱의 대화"
+      tabIndex={0}
+      ref={ref}
+      onScroll={onScroll}
+    >
       {open && !all.length && <Line who="sys">아직 주고받은 메일이 없어요</Line>}
       {shown.map((e, i) => (
         <Fragment key={e.id}>

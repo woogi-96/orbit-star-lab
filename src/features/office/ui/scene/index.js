@@ -55,8 +55,7 @@ function whenHome(max = 90000) {
   return new Promise((done) => {
     MEET.leave = true;
     const start = Date.now();
-    const check = () =>
-      (!MEET.away && !mgr.path.length) || Date.now() - start > max ? done() : setTimeout(check, 400);
+    const check = () => ((!MEET.away && !mgr.path.length) || Date.now() - start > max ? done() : setTimeout(check, 400));
     check();
   });
 }

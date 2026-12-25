@@ -9,6 +9,7 @@ import { dayBlocks, fmtDay } from "../service/cards.js";
 import { missionControl } from "../service/mission-control.js";
 import { roundReports } from "../service/round-report.js";
 import { WeekReport } from "./WeekReport.jsx";
+import "./grades.css";
 
 /** MISSION CONTROL: 매일 성적 대시보드 */
 export function MissionControl() {

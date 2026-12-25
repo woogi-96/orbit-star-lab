@@ -14,6 +14,7 @@ import { ERROR_TEXT, errorReason } from "../../missions/service/launch.js";
 import { missionCapsules, revisionInfo, sync } from "../../missions/service/missions.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { examPrompt } from "../prompts.js";
+import "../exam-paper.css";
 
 // 우기 지적(2026-12-23): 함수 정리를 시켰는데 "기말 레포트 제외"의 "기말" 때문에 퀴즈가 나왔다.
 export function examAsk(goal, revisionOf) {

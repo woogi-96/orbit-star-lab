@@ -1,0 +1,245 @@
+/* 시험지 PDF. 종이에 인쇄하는 것이라 화면 기준표를 쓰지 않는다. */
+
+.examdoc,
+.examdoc * {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.examdoc pre,
+.examdoc code {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.examdoc {
+  width: 690px;
+  background: #fff;
+  color: #1b1f2a;
+  font:
+    13.5px/1.6 "Apple SD Gothic Neo",
+    "Malgun Gothic",
+    sans-serif;
+}
+
+.examdoc h1 {
+  font-size: 26px;
+  margin: 0 0 6px;
+}
+
+.examdoc .sub {
+  color: #5a6275;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.examdoc .info {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+
+.examdoc .info div {
+  flex: 1;
+  border: 1px solid #c9cedb;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #5a6275;
+  height: 40px;
+}
+
+.examdoc .box {
+  border: 1px solid #d5d9e3;
+  background: #f6f7fa;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.examdoc .part {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 18px 0 4px;
+  padding-bottom: 4px;
+  border-bottom: 2.5px solid #1b1f2a;
+}
+
+.examdoc .sec {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 14px 0 8px;
+  padding: 4px 8px;
+  background: #eceef3;
+  border-left: 4px solid #1b1f2a;
+}
+
+.examdoc .sec small {
+  font-weight: 400;
+  color: #5a6275;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.examdoc .q {
+  margin: 0 0 14px;
+}
+
+.examdoc .qh {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.examdoc .qn {
+  font-weight: 800;
+  min-width: 28px;
+}
+
+.examdoc .qt {
+  flex: 1;
+  white-space: pre-wrap;
+}
+
+.examdoc .q.concept .qt {
+  line-height: 2.15;
+}
+
+.examdoc .tag {
+  font-size: 10px;
+  color: #6b7385;
+  border: 1px solid #c9cedb;
+  border-radius: 10px;
+  padding: 0 6px;
+  white-space: nowrap;
+  margin-left: 4px;
+}
+
+.examdoc .kind {
+  font-size: 10px;
+  color: #6b7385;
+  white-space: nowrap;
+}
+
+.examdoc .diff {
+  font-size: 10px;
+  border-radius: 10px;
+  padding: 0 6px;
+  margin-left: 4px;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.examdoc .d0 {
+  background: #5b8c5a;
+}
+
+.examdoc .d1 {
+  background: #c28a2c;
+}
+
+.examdoc .d2 {
+  background: #b5473a;
+}
+
+.examdoc .lvl {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 3px;
+  padding: 1px 8px;
+  margin: 4px 0 8px;
+}
+
+.examdoc .blank.w {
+  display: inline-block;
+  min-width: 96px;
+  height: 1.25em;
+  vertical-align: -3px;
+  border-bottom: 1.2px solid #1b1f2a;
+  margin: 0 2px;
+}
+
+.examdoc ol.ch {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0 34px;
+}
+
+.examdoc ol.ch li {
+  margin: 1px 0;
+}
+
+.examdoc .ans {
+  margin: 6px 0 0 34px;
+  color: #6b7385;
+  font-size: 12px;
+}
+
+.examdoc .lines {
+  margin: 6px 0 0 34px;
+}
+
+.examdoc .lines div {
+  border-bottom: 1px dotted #9aa1b2;
+  height: 26px;
+}
+
+.examdoc .a {
+  margin: 4px 0 0 34px;
+}
+
+.examdoc .a p {
+  margin: 2px 0 5px;
+  white-space: pre-wrap;
+}
+
+.examdoc .lab {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #1b1f2a;
+  border-radius: 3px;
+  padding: 0 5px;
+  margin-right: 6px;
+}
+
+.examdoc .lab.e {
+  background: #6b7385;
+}
+
+.examdoc table.quick {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.examdoc table.quick td {
+  border: 1px solid #d5d9e3;
+  padding: 2px 4px;
+  vertical-align: top;
+}
+
+.examdoc table.quick td.n {
+  background: #eceef3;
+  font-weight: 700;
+  text-align: center;
+  width: 30px;
+}
+
+.examdoc table.quick td.w {
+  color: #6b7385;
+  width: 48px;
+  text-align: center;
+}
+
+.examdoc .foot {
+  color: #6b7385;
+  font-size: 11px;
+  margin-top: 16px;
+}

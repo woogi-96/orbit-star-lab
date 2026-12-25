@@ -1,10 +1,10 @@
 import { toPlain } from "../../../core/files.js";
 import { newId } from "../../../core/ids.js";
+import { isTouch, openDialog, requestFocus } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
-import { saveProfile } from "../../../platform/database.js";
-import { isTouch, openDialog, requestFocus } from "../../navigation/service/navigation.js";
+import { saveProfile } from "../../profile/repository.js";
 import { resetWorklogForm, worklogState } from "../../worklog/service/worklog.js";
 import { removeBoardPost, saveBoardPost } from "../repository.js";
 import { flushNotices, planNotice } from "./rules.js";

@@ -40,7 +40,10 @@ export function libDone(state) {
   notify();
 }
 
-const readJson = (file) => fetch(file).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const readJson = (file) =>
+  fetch(file)
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
 const addAll = (map, list) => (Array.isArray(list) ? list : []).forEach((e) => e?.id && map.set(e.id, e));
 
 /** 내 컴퓨터에서 열었을 때 옆에 둔 교안·설정 파일을 읽는다. K-MOOC 강좌 목록은 어디서나 읽는다(맥북이 매주 새로 만든다). */
@@ -50,7 +53,10 @@ export function loadLocalFiles() {
   });
   if (!LOCAL) return;
   readJson("library.json").then((list) => {
-    addAll(store.lib, (Array.isArray(list) ? list : []).filter((e) => e?.text));
+    addAll(
+      store.lib,
+      (Array.isArray(list) ? list : []).filter((e) => e?.text),
+    );
     if (store.lib.size) libDone("ready");
   });
   readJson("refs.json").then((list) => addAll(store.ref, list));
@@ -66,7 +72,9 @@ export function loadCenter() {
     })
     .catch(() => {}); // 못 읽으면 centerReady가 10초 뒤 저절로 풀린다
   const keepLocal = (map) => (docs) => docs.forEach((e, id) => map.has(id) || map.set(id, e));
-  readReferences().then(keepLocal(store.ref)).catch(() => {}); // 참고 자료 없이도 일할 수 있다
+  readReferences()
+    .then(keepLocal(store.ref))
+    .catch(() => {}); // 참고 자료 없이도 일할 수 있다
   readLibrary()
     .then(keepLocal(store.lib))
     .then(() => libDone("locked"))

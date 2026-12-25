@@ -1,8 +1,8 @@
+import { openDialog } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { ymd } from "../../../core/time.js";
 import { libList } from "../../library/service/library.js";
-import { openDialog } from "../../navigation/service/navigation.js";
 import { postMessage } from "../../talk/service/talk.js";
 
 export const QZ_AGENTS = ["predict", "stats", "python"];

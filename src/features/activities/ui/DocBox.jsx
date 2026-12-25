@@ -1,11 +1,22 @@
 import { useRef, useState } from "react";
+import { requestFocus } from "../../../core/navigation.js";
 import { notify, store } from "../../../core/store.js";
 import { Button, ConfirmButton } from "../../../design-system/components/Button.jsx";
 import { Dialog, isDialogOpen } from "../../../design-system/components/Dialog.jsx";
 import { copyText } from "../../../platform/clipboard.js";
 import { runtime } from "../../../platform/runtime.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
-import { actList, addActivity, downloadActivityDoc, dropActivity, dropActivityDoc, makeActDoc, updateActivity, wonTag, ymText } from "../service/activities.js";
+import {
+  actList,
+  addActivity,
+  downloadActivityDoc,
+  dropActivity,
+  dropActivityDoc,
+  makeActDoc,
+  updateActivity,
+  wonTag,
+  ymText,
+} from "../service/activities.js";
+import "./activities.css";
 
 /** DOC BOX: Finder가 정리한 이력서 대외활동 문서와 대회 목록 */
 export function DocBox() {
@@ -27,8 +38,8 @@ export function DocBox() {
         <section>
           <h3>저장된 대외활동 문서</h3>
           <p className="db-note">
-            참여한 대회가 늘거나 제출·결과가 바뀌면 Finder가 대외활동을 다시 정리해 새 문서로 저장해요. 문서를 열어 복사하거나 Word로
-            내려받아 이력서의 대외활동(공모전) 칸에 넣으면 돼요.
+            참여한 대회가 늘거나 제출·결과가 바뀌면 Finder가 대외활동을 다시 정리해 새 문서로 저장해요. 문서를 열어 복사하거나
+            Word로 내려받아 이력서의 대외활동(공모전) 칸에 넣으면 돼요.
           </p>
           <div className="db-docs" id="dbDocs">
             {open && <SavedDocs />}
@@ -37,8 +48,9 @@ export function DocBox() {
         <section>
           <h3>대외활동 목록</h3>
           <p className="db-note">
-            일정에서 '참여하기'를 누른 대회와 이력서에 원래 있던 공모전이에요. 문서에는 참가(제출)를 마친 대회만 들어가고, 출품작과 한 줄
-            설명을 적어 두면 함께 들어가요. GitHub 저장소가 있으면 Finder가 README를 보고 한 줄 설명을 간략하게 써 줘요.
+            일정에서 '참여하기'를 누른 대회와 이력서에 원래 있던 공모전이에요. 문서에는 참가(제출)를 마친 대회만 들어가고,
+            출품작과 한 줄 설명을 적어 두면 함께 들어가요. GitHub 저장소가 있으면 Finder가 README를 보고 한 줄 설명을 간략하게 써
+            줘요.
           </p>
           <div className="db-acts" id="dbActs">
             {open && <Activities />}
@@ -143,7 +155,14 @@ function Activity({ item: x }) {
         <span className="db-src">{x.src}</span>
       </div>
       <div className="db-fields" ref={fields} onBlur={save}>
-        <input type="text" maxLength={60} placeholder="출품작 이름" key={"w" + x.work} defaultValue={x.work} aria-label={`${x.name} 출품작`} />
+        <input
+          type="text"
+          maxLength={60}
+          placeholder="출품작 이름"
+          key={"w" + x.work}
+          defaultValue={x.work}
+          aria-label={`${x.name} 출품작`}
+        />
         <input
           type="text"
           maxLength={120}
@@ -193,7 +212,14 @@ function AddActivity() {
   };
   return (
     <form className="db-add" id="dbAdd" onSubmit={submit}>
-      <input type="text" id="dbAddName" maxLength={80} placeholder="대회 이름 (직접 추가)" aria-label="대회 이름" {...field("name")} />
+      <input
+        type="text"
+        id="dbAddName"
+        maxLength={80}
+        placeholder="대회 이름 (직접 추가)"
+        aria-label="대회 이름"
+        {...field("name")}
+      />
       <input type="text" id="dbAddHost" maxLength={40} placeholder="주최" aria-label="주최" {...field("host")} />
       <input type="text" id="dbAddWhen" maxLength={7} placeholder="2026-12" aria-label="참여 시기 (연-월)" {...field("when")} />
       <select id="dbAddSt" aria-label="상태" {...field("status")}>

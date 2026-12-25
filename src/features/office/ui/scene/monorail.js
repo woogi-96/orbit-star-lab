@@ -80,7 +80,13 @@ export function railStep(dt) {
     }
     if (people.some((sp) => sp.leaving)) rail.hold = Math.max(rail.hold, 0.8);
     // During work hours the train waits at the exit; after hours it leaves once everyone going home is aboard.
-    if (flow.offMode && rail.hold <= 0 && !rail.inbound.length && !rail.wait.length && people.every((p) => p.gone || crewBusy(p))) {
+    if (
+      flow.offMode &&
+      rail.hold <= 0 &&
+      !rail.inbound.length &&
+      !rail.wait.length &&
+      people.every((p) => p.gone || crewBusy(p))
+    ) {
       rail.state = "departing";
       rail.v = 20;
     }

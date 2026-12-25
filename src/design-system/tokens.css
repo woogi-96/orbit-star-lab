@@ -1,0 +1,121 @@
+/* 디자인 기준표. 색·글꼴·글자 크기·모서리는 여기에만 값을 적고, 다른 CSS는 이름(var)으로 쓴다. */
+:root {
+  color-scheme: dark;
+
+  /* 바탕: 어두운 것부터 밝은 것 순서 */
+  --void: #0a0e1c;
+  --panel: #121a2e;
+  --hull: #1d2742;
+  --track: #26304f;
+
+  /* 글자: 밝은 것부터 */
+  --white: #fff;
+  --text-strong: #f3f6ff;
+  --text: #e8eefc;
+  --text-soft: #c9d3ec;
+  --dim: #9aa6c4;
+  --faint: #5f6a88;
+
+  /* 선과 가림막 */
+  --line: rgba(111, 214, 224, 0.22);
+  --shade: rgba(4, 6, 14, 0.66);
+
+  /* 뜻이 있는 색: amber 기다림·강조, mint 끝남·맞음, alert 틀림·오류, cyan 고른 것 */
+  --cyan: #6fd6e0;
+  --amber: #ffb547;
+  --amber-soft: #ffd27a;
+  --on-amber: #2a1a00;
+  --mint: #5fd3b0;
+  --mint-soft: #9ff0d6;
+  --on-mint: #08261d;
+  --alert: #ff6b6b;
+  --alert-soft: #ff9aa5;
+
+  /* 화면마다의 강조색: pink Lunaria, violet Review DB, grape 공지, sky·royal 파랑, leaf 크요롱 */
+  --pink: #ff8ab0;
+  --pink-soft: #ffb3cd;
+  --violet: #c8a8ff;
+  --grape: #7c5cf0;
+  --grape-soft: #b39bff;
+  --sky: #7fb2ff;
+  --royal: #2868d6;
+  --leaf: #9ed67e;
+  --leaf-soft: #cfeebd;
+  --on-leaf: #17301a;
+
+  /* 종이(캡슐 본문, 공지, 서류) 위 */
+  --paper: #eef3ff;
+  --paper-warm: #fbfaf6;
+  --paper-ok: #dff3ea;
+  --paper-bad: #fdeaea;
+  --paper-warn: #fff8ec;
+  --paper-violet: #e4defd;
+  --ink: #18203a;
+  --ink-soft: #2b3556;
+  --ink-dim: #5a6380;
+  --ink-line: #c3cad8;
+  --ink-hairline: rgba(24, 32, 58, 0.18);
+  --ink-link: #2f5fd0;
+  --ink-violet: #4a3ad6;
+  --ink-ok: #145a43;
+  --ink-ok-line: #9fd8bf;
+  --ink-bad: #8a2433;
+  --ink-bad-line: #f0b3bc;
+  --ink-warn: #8a4b00;
+  --ink-warn-line: #c08a2e;
+
+  /* 밤하늘 테마(Orbit Talk, Lunaria, Lecture Library, 공지) */
+  --night-deep: #0a1034;
+  --night-raised: #121a4e;
+  --night-chosen: #323887;
+  --night-mine: #1d3a6c;
+  --night-lit: #4c54b0;
+  --night-glow: #656bcb;
+  --night-line: rgba(130, 155, 250, 0.36);
+  --night-hairline: rgba(130, 150, 240, 0.22);
+  --night-dim: #a9b6ec;
+  --iris: #8f8cff;
+
+  /* 글꼴 */
+  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --display: "Black Han Sans", "Apple SD Gothic Neo", sans-serif;
+  --latin: "Orbitron", "Arial", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --logo: "Playfair Display", Georgia, serif;
+  --label: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  /* 글자 크기 9단계 */
+  --fs-tag: 11px;
+  --fs-note: 12px;
+  --fs-sub: 13px;
+  --fs-body: 14px;
+  --fs-lead: 15px;
+  --fs-title: 16px;
+  --fs-head: 18px;
+  --fs-big: 22px;
+  --fs-figure: 26px;
+
+  /* 줄 간격 */
+  --lh-tight: 1.45;
+  --lh-body: 1.55;
+
+  /* 모서리 */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --r-pill: 999px;
+
+  /* 창: 휴대폰의 둥근 모서리와 홈 막대를 피한 자리 */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --window-room: calc(100vh - 32px - var(--safe-top) - var(--safe-bottom));
+  --window-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* 별자리가 그려진 밤하늘 */
+  --night-glow-top: radial-gradient(ellipse 60% 22% at 78% 4%, color-mix(in srgb, var(--ink-link) 38%, transparent), transparent);
+  --night-ground: linear-gradient(180deg, var(--night-deep) 62%, var(--night-raised));
+}

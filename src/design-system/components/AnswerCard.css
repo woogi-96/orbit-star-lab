@@ -1,0 +1,75 @@
+/* 문제·분석 한 칸: 맞음(ok), 틀림(ng), 더할 것(add) */
+
+.qz-q {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--void);
+}
+
+.qz-q p {
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.qz-q p b {
+  color: var(--tone, var(--violet));
+  font-family: var(--mono);
+  margin-right: 6px;
+}
+
+.qz-q textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 64px;
+  resize: vertical;
+  background: var(--hull);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 8px;
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+.qz-q.ok {
+  border-color: var(--mint);
+}
+
+.qz-q.ng {
+  border-color: var(--alert);
+}
+
+.qz-mark {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+
+.qz-q.ok .qz-mark {
+  color: var(--mint);
+}
+
+.qz-q.ng .qz-mark {
+  color: var(--alert-soft);
+}
+
+.qz-fb {
+  font-size: var(--fs-sub);
+  color: var(--dim);
+  line-height: var(--lh-body);
+}
+
+.qz-ans {
+  font-size: var(--fs-sub);
+  color: var(--mint-soft);
+  line-height: var(--lh-body);
+}
+
+.qz-mine {
+  font-size: var(--fs-sub);
+  white-space: pre-wrap;
+  color: var(--text);
+}

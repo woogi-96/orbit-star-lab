@@ -1,0 +1,93 @@
+/* 상태 알약, 결재 도장, 할 일 표, 빈 목록 글 */
+
+.stamp {
+  font-family: var(--display);
+  font-size: var(--fs-note);
+  padding: 2px 10px;
+  border-radius: var(--r-sm);
+  border: 2px solid currentColor;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.stamp.pending {
+  color: var(--amber);
+}
+
+.stamp.draft {
+  color: var(--cyan);
+}
+
+.stamp.approved {
+  color: var(--mint);
+}
+
+.stamp.rejected {
+  color: var(--alert);
+}
+
+.listempty {
+  color: var(--faint);
+  font-size: var(--fs-sub);
+  padding: 16px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-tag);
+  letter-spacing: 0.04em;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  border: 1px solid currentColor;
+}
+
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.idle {
+  color: var(--faint);
+}
+
+.pill.queued,
+.pill.done {
+  color: var(--amber);
+}
+
+.pill.running {
+  color: var(--cyan);
+}
+
+.pill.running::before {
+  animation: blink 1s steps(2) infinite;
+}
+
+.pill.error,
+.pill.stopped {
+  color: var(--alert);
+}
+
+.held {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 4px;
+  font-size: var(--fs-note);
+  color: var(--amber);
+}
+
+.pill.resv {
+  display: inline-flex;
+  align-items: center;
+  background: color-mix(in srgb, var(--amber) 18%, transparent);
+  color: var(--amber-soft);
+  border-color: color-mix(in srgb, var(--amber) 50%, transparent);
+}

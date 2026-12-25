@@ -1,11 +1,11 @@
 import { SUBJECT_OF } from "../../../core/crew.js";
 import { isMarkdownExt } from "../../../core/files.js";
 import { newId } from "../../../core/ids.js";
+import { openCommand, openDialog, requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { commandDeck } from "../../command-deck/service/command-deck.js";
 import { MAT_LIMIT, fairJoin } from "../../missions/service/context.js";
 import { wantFile } from "../../missions/service/formats.js";
-import { openCommand, openDialog, requestFocus } from "../../navigation/service/navigation.js";
 import { selectAgent } from "../../talk/service/talk.js";
 
 export const LIB_LOCK = {
@@ -204,7 +204,16 @@ export function sendLectures(to) {
   selectAgent(to, true);
   list.forEach((e) => {
     if (ui.files.some((f) => f.libId === e.id) || ui.files.length >= 12) return;
-    ui.files.push({ id: newId(), name: "📚 " + libName(e), size: 0, busy: false, text: String(e.text).slice(0, MAT_LIMIT), err: "", lib: true, libId: e.id });
+    ui.files.push({
+      id: newId(),
+      name: "📚 " + libName(e),
+      size: 0,
+      busy: false,
+      text: String(e.text).slice(0, MAT_LIMIT),
+      err: "",
+      lib: true,
+      libId: e.id,
+    });
   });
   requestFocus("msg");
   notify();

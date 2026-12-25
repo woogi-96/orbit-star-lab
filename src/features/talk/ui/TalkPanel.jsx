@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { CREW, CREW_LIST, STATE_LABEL } from "../../../core/crew.js";
+import { CREW, STATE_LABEL } from "../../../core/crew.js";
+import { closeTalk, openTalk, requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { Avatar } from "../../../design-system/components/Avatar.jsx";
 import { Button } from "../../../design-system/components/Button.jsx";
 import { Pill } from "../../../design-system/components/Labels.jsx";
 import { tone } from "../../../design-system/components/tone.js";
 import { openDocs } from "../../activities/service/activities.js";
-import { capsuleList, reviewOf } from "../../capsules/service/capsules.js";
 import { useFileDrop } from "../../files/ui/useFileDrop.js";
 import { agentState } from "../../missions/service/missions.js";
-import { closeTalk, openTalk, requestFocus } from "../../navigation/service/navigation.js";
-import { addFiles, handsUp, selectAgent } from "../service/talk.js";
+import { addFiles } from "../service/talk.js";
 import { Composer } from "./Composer.jsx";
 import { Thread } from "./Thread.jsx";
+import "./talk.css";
 
 /** ORBIT TALK: Crew를 누르면 뜨는 채팅 창 */
 export function TalkPanel() {
@@ -58,7 +58,6 @@ export function TalkPanel() {
         </Button>
       </div>
       <div className="talk">
-        <Contacts />
         <div className="thread-wrap">
           <ThreadHead />
           <Thread
@@ -86,39 +85,6 @@ const TalkLogo = () => (
     RBIT <i>TALK</i>
   </h2>
 );
-
-function Contacts() {
-  const pending = (id) => capsuleList().filter((x) => x.agent === id && reviewOf(x) === "pending").length;
-  return (
-    <nav className="contacts" id="contacts" aria-label="Crew 목록">
-      {CREW_LIST.map((a) => {
-        const { state } = agentState(a.id);
-        const working = state === "running" || state === "queued";
-        return (
-          <button
-            key={a.id}
-            type="button"
-            className="contact"
-            style={tone(a.tone)}
-            aria-pressed={ui.agent === a.id}
-            title={`${a.name} · ${a.subj}`}
-            onClick={() => selectAgent(a.id)}
-          >
-            <Avatar crew={a} state={working ? state : ""} />
-            <span className="c-text">
-              <span className="c-name">
-                <b>{a.name}</b>
-                {pending(a.id) > 0 && <span className="badge">{pending(a.id)}</span>}
-                {handsUp.has(a.id) && <span className="badge">💬 답장</span>}
-              </span>
-              <span className="c-sub">{state === "running" ? "작업 중…" : state === "queued" ? "차례 기다리는 중" : a.subj}</span>
-            </span>
-          </button>
-        );
-      })}
-    </nav>
-  );
-}
 
 function ThreadHead() {
   const crew = CREW[ui.agent];

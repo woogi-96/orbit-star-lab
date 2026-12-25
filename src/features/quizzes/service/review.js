@@ -12,7 +12,22 @@ import { postMessage } from "../../talk/service/talk.js";
 import { CODE_NO_REF, codeReviewQuizPrompt, reviewQuizPrompt, sundayReviewPrompt } from "../prompts.js";
 import { saveQuiz } from "../repository.js";
 import { dedupeQs, parseQuizQs, qKeys } from "./parse.js";
-import { CODE_QUIZ, QZ_AGENTS, examId, isExam, isReview, isSide, lecOf, qLabel, quizList, quizState, restDay, reviewId, scoreText, wrongOn } from "./quizzes.js";
+import {
+  CODE_QUIZ,
+  QZ_AGENTS,
+  examId,
+  isExam,
+  isReview,
+  isSide,
+  lecOf,
+  qLabel,
+  quizList,
+  quizState,
+  restDay,
+  reviewId,
+  scoreText,
+  wrongOn,
+} from "./quizzes.js";
 
 function wrongBetween(a, from, to) {
   const seen = new Set(),

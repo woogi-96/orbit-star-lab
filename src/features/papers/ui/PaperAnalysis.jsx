@@ -1,7 +1,17 @@
 import { Button } from "../../../design-system/components/Button.jsx";
 import { DraftField } from "../../../design-system/components/fields.jsx";
 import { runtime } from "../../../platform/runtime.js";
-import { ANALYSIS_FIELDS, ANALYSIS_MARK, analysisValue, analysisView, approvePaper, cancelRewrite, commitAnalysis, rewriteAnalysis, submitAnalysis } from "../service/analysis.js";
+import {
+  ANALYSIS_FIELDS,
+  ANALYSIS_MARK,
+  analysisValue,
+  analysisView,
+  approvePaper,
+  cancelRewrite,
+  commitAnalysis,
+  rewriteAnalysis,
+  submitAnalysis,
+} from "../service/analysis.js";
 
 const VERDICT_CLASS = { ok: "ok", fix: "ng" };
 
@@ -66,8 +76,8 @@ function AnalysisForm({ paper: p }) {
   return (
     <>
       <p className="muted pl-an-help">
-        논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을 보여 줘요.
-        확인 후 「승인」을 누르면 정리 완료가 초록색으로 켜져요.
+        논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을
+        보여 줘요. 확인 후 「승인」을 누르면 정리 완료가 초록색으로 켜져요.
       </p>
       <form className="pl-an-form" onSubmit={submit}>
         {ANALYSIS_FIELDS.map(([key, label, hint], i) => (

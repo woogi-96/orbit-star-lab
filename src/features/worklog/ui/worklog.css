@@ -1,0 +1,119 @@
+/* 업무일지: 쓰는 칸과 올린 일지 */
+
+.wl-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  font-size: var(--fs-body);
+}
+
+.wl-top .muted {
+  font-size: var(--fs-sub);
+}
+
+.wl-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wl-row {
+  display: grid;
+  gap: 4px;
+}
+
+.wl-row b {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+  color: var(--tone);
+}
+
+.wl-row b small {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.wl-row.nova {
+  grid-column: 1 / -1;
+}
+
+.wl-tasks {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+
+.wl-tasks li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.wl-tasks b {
+  color: var(--ink);
+}
+
+.wl-tasks span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wl-side {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.wl-tasks em.wl-ck {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  border: 1px dashed var(--ink-line);
+  color: var(--ink-dim);
+  background: color-mix(in srgb, var(--white) 60%, transparent);
+}
+
+.wl-tasks em.wl-ck.on {
+  border: 1px solid var(--ink-ok-line);
+  color: var(--ink-ok);
+  background: var(--paper-ok);
+}
+
+.wl-tasks em {
+  font-style: normal;
+  font-size: var(--fs-note);
+  color: var(--ink-violet);
+  white-space: nowrap;
+}
+
+.wl-st {
+  font-size: var(--fs-note);
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--paper-violet);
+  color: var(--ink-violet);
+  white-space: nowrap;
+}
+
+.wl-st.done {
+  background: var(--paper-ok);
+  color: var(--ink-ok);
+}
+
+.wl-st.warn {
+  background: var(--paper-bad);
+  color: var(--ink-bad);
+}
+
+@media (max-width: 620px) {
+  .wl-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

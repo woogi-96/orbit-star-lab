@@ -1,5 +1,5 @@
+import { closeDrawers } from "../../core/navigation.js";
 import { ui } from "../../core/store.js";
-import { closeDrawers } from "../../features/navigation/service/navigation.js";
 import { Button } from "./Button.jsx";
 
 /** 오른쪽에서 열리는 서랍 */

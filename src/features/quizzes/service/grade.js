@@ -12,7 +12,21 @@ import { postMessage } from "../../talk/service/talk.js";
 import { gradeQuizPrompt, noteFeedbackPrompt } from "../prompts.js";
 import { saveQuiz } from "../repository.js";
 import { makeQuiz } from "./make.js";
-import { QZ_DAY_MAX, isExam, isNote, isReview, isSide, lecOf, nextLecture, qLabel, quizState, restDay, roundGo, roundWord, todayQuiz } from "./quizzes.js";
+import {
+  QZ_DAY_MAX,
+  isExam,
+  isNote,
+  isReview,
+  isSide,
+  lecOf,
+  nextLecture,
+  qLabel,
+  quizState,
+  restDay,
+  roundGo,
+  roundWord,
+  todayQuiz,
+} from "./quizzes.js";
 
 // 우기 지시(2026-12-23): 정리글을 Nova가 담당 Crew에게 전달 → Crew가 제대로 이해했는지 확인해 3회차 화면에 코멘트 → 우기가 승인해야 그날 퀴즈가 끝난다.
 export async function finishNote(id) {

@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { CREW } from "../../../core/crew.js";
+import { requestFocus } from "../../../core/navigation.js";
 import { ui } from "../../../core/store.js";
 import { Button } from "../../../design-system/components/Button.jsx";
-import { Attachment, FileInput, GrowingTextarea, MaterialBox, READABLE_FILES } from "../../../design-system/components/fields.jsx";
+import {
+  Attachment,
+  FileInput,
+  GrowingTextarea,
+  MaterialBox,
+  READABLE_FILES,
+} from "../../../design-system/components/fields.jsx";
 import { IMAGES } from "../../../design-system/images.js";
-import { requestFocus } from "../../navigation/service/navigation.js";
 import { dropFile, liveIn, sendFromTalk, stopTalkMission, toggleKyoMode } from "../service/composer.js";
 import { addFiles } from "../service/talk.js";
 
@@ -64,7 +70,9 @@ export function Composer({ text, setText }) {
           id="msg"
           max={160}
           rows={1}
-          placeholder={kyoMode ? "크요롱에게 부탁할 작업" : `${CREW[ui.agent].name}에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)`}
+          placeholder={
+            kyoMode ? "크요롱에게 부탁할 작업" : `${CREW[ui.agent].name}에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)`
+          }
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={sendOnEnter}

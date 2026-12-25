@@ -8,9 +8,28 @@ import { tone } from "../../../design-system/components/tone.js";
 import { runtime } from "../../../platform/runtime.js";
 import { openMC } from "../../grades/service/mission-control.js";
 import { makeQuiz } from "../service/make.js";
-import { QZ_AGENTS, QZ_DAY_MAX, QZ_START, isExam, isNote, isReview, isSide, nextLecture, quizList, quizStarted, quizState, restDay, reviewId, scoreText, showQuiz, todayQuiz, weekDone } from "../service/quizzes.js";
+import {
+  QZ_AGENTS,
+  QZ_DAY_MAX,
+  QZ_START,
+  isExam,
+  isNote,
+  isReview,
+  isSide,
+  nextLecture,
+  quizList,
+  quizStarted,
+  quizState,
+  restDay,
+  reviewId,
+  scoreText,
+  showQuiz,
+  todayQuiz,
+  weekDone,
+} from "../service/quizzes.js";
 import { QuizActions } from "./QuizActions.jsx";
 import { QuizSheet } from "./QuizSheet.jsx";
+import "./quizzes.css";
 
 /** REVIEW DB: Crew가 낸 퀴즈를 과목·주차별로 모아 두고 푸는 곳 */
 export function ReviewDb() {
@@ -50,12 +69,12 @@ export function ReviewDb() {
         {open && quiz && <QuizActions quiz={quiz} />}
       </div>
       <Disclaimer>
-        출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를
-        내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지
-        않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고
-        보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의
-        3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는
-        1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.
+        출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안
+        순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를
+        1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에
+        각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답
+        분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를
+        달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.
       </Disclaimer>
     </Dialog>
   );

@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "format": "prettier --write src tests index.html vite.config.js"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -19,7 +20,11 @@
     "@sinonjs/fake-timers": "^15.5.0",
     "@vitejs/plugin-react": "^6.4.0",
     "jsdom": "^31.3.0",
+    "prettier": "^3.10.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
+  },
+  "prettier": {
+    "printWidth": 130
   }
 }

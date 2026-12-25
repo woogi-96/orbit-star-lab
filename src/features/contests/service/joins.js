@@ -1,8 +1,8 @@
 import { toPlain } from "../../../core/files.js";
+import { openDialog } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { isDate, nowIso, ymd } from "../../../core/time.js";
-import { openDialog } from "../../navigation/service/navigation.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { removeJoin, saveJoin } from "../repository.js";
 import { checkDeadlines, showAlert } from "./deadlines.js";

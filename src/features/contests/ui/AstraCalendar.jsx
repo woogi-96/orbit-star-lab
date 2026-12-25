@@ -1,5 +1,6 @@
 import { Fragment, useRef, useState } from "react";
 import { CREW } from "../../../core/crew.js";
+import { openDialog } from "../../../core/navigation.js";
 import { notify, store } from "../../../core/store.js";
 import { isSafeUrl } from "../../../core/text.js";
 import { isDate, ymd } from "../../../core/time.js";
@@ -8,9 +9,19 @@ import { Dialog, isDialogOpen } from "../../../design-system/components/Dialog.j
 import { Disclaimer, Empty } from "../../../design-system/components/Labels.jsx";
 import { MonthGrid, MonthTabs, dotDate, monthLabel } from "../../../design-system/components/MonthCalendar.jsx";
 import { tone } from "../../../design-system/components/tone.js";
-import { openDialog } from "../../navigation/service/navigation.js";
-import { EV_TONE, RESULT_LABEL, astraView, daysLeft, markSubmitted, myEvents, setResult, toggleJoin, unmarkSubmitted } from "../service/joins.js";
+import {
+  EV_TONE,
+  RESULT_LABEL,
+  astraView,
+  daysLeft,
+  markSubmitted,
+  myEvents,
+  setResult,
+  toggleJoin,
+  unmarkSubmitted,
+} from "../service/joins.js";
 import { PLANNING } from "../service/plan.js";
+import "./contests.css";
 
 const LEGEND = [
   ["접수 시작 · ", EV_TONE.start],
@@ -41,8 +52,8 @@ export function AstraCalendar() {
             {name}
           </Fragment>
         ))}
-        . Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려
-        있을 때).
+        . Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가
+        열려 있을 때).
       </Disclaimer>
     </Dialog>
   );
@@ -71,7 +82,11 @@ function AstraBody() {
         id="myCalMonths"
         selected={month}
         onSelect={(key) => change({ month: key, day: null })}
-        months={months.map((key) => ({ key, label: monthLabel(key), count: events.filter((e) => e.date.startsWith(key)).length || "" }))}
+        months={months.map((key) => ({
+          key,
+          label: monthLabel(key),
+          count: events.filter((e) => e.date.startsWith(key)).length || "",
+        }))}
       />
       <div className="cal-body">
         <MonthGrid id="myCalGrid" month={month} selected={day} onSelect={(key) => change({ day: key })} dayInfo={describe} />

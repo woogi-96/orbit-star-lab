@@ -1,6 +1,13 @@
 // 질문에 적힌 답 형식을 보고 그럴듯한 답을 돌려주는 가짜 Claude. 실제 사용량은 들지 않는다.
 const times = (n, make) => Array.from({ length: n }, (_, i) => make(i + 1));
-const choice = (n) => ({ kind: "choice", level: ["쉬움", "보통", "어려움"][n % 3], q: `보기 ${n}번 문제`, options: times(4, (k) => `보기 ${n}-${k}`), ans: n % 4, point: `이유 ${n}` });
+const choice = (n) => ({
+  kind: "choice",
+  level: ["쉬움", "보통", "어려움"][n % 3],
+  q: `보기 ${n}번 문제`,
+  options: times(4, (k) => `보기 ${n}-${k}`),
+  ans: n % 4,
+  point: `이유 ${n}`,
+});
 
 const quizPlan = () => ({
   sections: times(3, (s) => ({
@@ -29,26 +36,145 @@ const result = (prompt) => ({
   ...(/"contests":/.test(prompt) ? { contests: [] } : {}),
 });
 
+const concept = (name, mastery, status) => ({
+  name,
+  mastery,
+  wrong: 3,
+  status,
+  fix: "다시 읽기",
+  page: "3",
+  why: "헷갈리기 쉬워요",
+});
+const gradeOf = (agent) => ({
+  agent,
+  period: "1주차",
+  crew: "담당",
+  score: "21/30",
+  accuracy: "70%",
+  conclusion: `${agent} 결론`,
+  concepts: [
+    concept("개념 가", 30, "먼저 볼 것"),
+    concept("개념 나", 60, "복습 권장"),
+    concept("개념 다", 95, "잘함"),
+    concept("개념 라", "", ""),
+  ],
+  missions: ["첫 미션", "둘째 미션"],
+  good: ["개념 다"],
+  weak: [{ concept: "개념 가", level: "먼저 다시", note: "꼭 보기" }],
+  wrongTypes: ["빈칸"],
+  redo: ["개념 가 복습"],
+});
+
 /** [질문에 들어 있는 답 형식, 돌려줄 답] 위에서부터 처음 맞는 것을 쓴다. */
 const ANSWERS = [
   [/"sections":\[\{"title":"소주제 이름"/, quizPlan],
   [/"asks":\["\.\.\."/, studyNote],
-  [/"right":\["\.\.\."\]/, () => ({ right: ["핵심을 잘 잡았어요"], fix: [{ mine: "틀린 말", correct: "바른 말" }], missing: ["더 볼 내용"], comment: "잘 정리했어요." })],
-  [/"results":\[\{"ok":true/, (p) => ({ results: times(+(p.match(/문제 순서대로 (\d+)개/)?.[1] || 10), (n) => ({ ok: n % 3 !== 0, feedback: `${n}번 설명`, concept: `개념 ${n}` })), analysis: "3의 배수 문제를 다시 보세요." })],
+  [
+    /"right":\["\.\.\."\]/,
+    () => ({
+      right: ["핵심을 잘 잡았어요"],
+      fix: [{ mine: "틀린 말", correct: "바른 말" }],
+      missing: ["더 볼 내용"],
+      comment: "잘 정리했어요.",
+    }),
+  ],
+  [
+    /"results":\[\{"ok":true/,
+    (p) => ({
+      results: times(+(p.match(/문제 순서대로 (\d+)개/)?.[1] || 10), (n) => ({
+        ok: n % 3 !== 0,
+        feedback: `${n}번 설명`,
+        concept: `개념 ${n}`,
+      })),
+      analysis: "3의 배수 문제를 다시 보세요.",
+    }),
+  ],
   [/"questions":\[\{"kind":"(blank|choice)"/, () => ({ questions: times(10, choice) })],
-  [/"mode": "reply\|announce\|work"/, (p) => (/안녕/.test(p) ? { mode: "reply", reply: "안녕하세요, 우기!" } : { mode: "work", summary: "Orbit이 정리해요.", tasks: [{ agent: "predict", task: "표본 정리", uses: [] }], order_reason: "", muse: [], after: [] })],
-  [/"order": \[\{"n": 1/, () => ({ order: [{ n: 2, uses: [] }, { n: 1, uses: [2] }], reason: "자료를 먼저 정리해야 해요." })],
+  [
+    /"mode": "reply\|announce\|work"/,
+    (p) =>
+      /안녕/.test(p)
+        ? { mode: "reply", reply: "안녕하세요, 우기!" }
+        : {
+            mode: "work",
+            summary: "Orbit이 정리해요.",
+            tasks: [{ agent: "predict", task: "표본 정리", uses: [] }],
+            order_reason: "",
+            muse: [],
+            after: [],
+          },
+  ],
+  [
+    /"order": \[\{"n": 1/,
+    () => ({
+      order: [
+        { n: 2, uses: [] },
+        { n: 1, uses: [2] },
+      ],
+      reason: "자료를 먼저 정리해야 해요.",
+    }),
+  ],
   [/"after": \[\], "self": ""/, () => ({ after: [], self: "", say: "" })],
   [/"can_fix"/, () => ({ ok: true, reason: "요청에 맞아요", fix: "", kyo_check: "", can_fix: true })],
-  [/"title": "결과물 제목"/, () => ({ title: "나눠 만든 노트", kind: "요약 노트", progress: "끝", reply: "다 만들었어요.", muse: [] })],
+  [
+    /"title": "결과물 제목"/,
+    () => ({ title: "나눠 만든 노트", kind: "요약 노트", progress: "끝", reply: "다 만들었어요.", muse: [] }),
+  ],
   [/"capsule": \{"title"/, result],
   [/"progress": "한 줄 보고", "reply"/, () => ({ progress: "답함", reply: "**짧은 답**이에요.", muse: [] })],
-  [/"timeline":\[\{"when"/, () => ({ summary: "준비 요약", skills: ["기획"], crew: [{ agent: "python", needs: "데이터가 필요해요", prep: ["정리", "그림"] }], timeline: [{ when: "2027-01-10", todo: "주제 정하기", owner: "predict" }], check: ["참가 자격"] })],
-  [/"overall":"총평/, () => ({ overall: "좋아요", checked: "초록 확인", fields: ["q", "data", "vars", "method", "result", "limit"].map((key, i) => ({ key, verdict: ["ok", "add", "fix"][i % 3], feedback: "의견", better: "고친 글" })) })],
-  [/"always":\[/, () => ({ summary: "세 회차를 잘 마쳤어요.", trend: "점점 올라가요.", often: [{ concept: "개념 3", count: "2/3", why: "헷갈려요", tip: "다시 읽기" }], always: [{ concept: "개념 1", count: "3/3", note: "잘 알아요" }], next: "다음 주차로" })],
-  [/"mustKnow":\[/, () => ({ summary: "오늘 정리", weak: ["개념 3"], lacking: [], plan: "다시 보기", items: [], concepts: [], mustKnow: [] })],
-  [/"wrongTypes":\["틀린 유형"\]/, () => ({ subjects: ["predict", "stats", "python"].map((agent) => ({ agent, period: "", crew: "담당", score: "14/20", accuracy: "70%", conclusion: `${agent} 결론`, concepts: [{ name: "개념 가", mastery: 40, wrong: 3, status: "먼저 볼 것", fix: "다시 읽기", page: "3", why: "헷갈림" }], missions: ["미션 하나"], good: ["개념 나"], weak: [], wrongTypes: ["빈칸"], redo: ["개념 가 복습"] })) })],
-  [/"brief":"우기에게 보고할 요약/, () => ({ brief: "- 새 소식이 왔어요", tasks: [{ agent: "paper", task: "소식 정리" }], reqs: [] })],
+  [
+    /"timeline":\[\{"when"/,
+    () => ({
+      summary: "준비 요약",
+      skills: ["기획"],
+      crew: [{ agent: "python", needs: "데이터가 필요해요", prep: ["정리", "그림"] }],
+      timeline: [{ when: "2027-01-10", todo: "주제 정하기", owner: "predict" }],
+      check: ["참가 자격"],
+    }),
+  ],
+  [
+    /"overall":"총평/,
+    () => ({
+      overall: "좋아요",
+      checked: "초록 확인",
+      fields: ["q", "data", "vars", "method", "result", "limit"].map((key, i) => ({
+        key,
+        verdict: ["ok", "add", "fix"][i % 3],
+        feedback: "의견",
+        better: "고친 글",
+      })),
+    }),
+  ],
+  [
+    /"always":\[/,
+    () => ({
+      summary: "세 회차를 잘 마쳤어요.",
+      trend: "점점 올라가요.",
+      often: [{ concept: "개념 3", count: "2/3", why: "헷갈려요", tip: "다시 읽기" }],
+      always: [{ concept: "개념 1", count: "3/3", note: "잘 알아요" }],
+      next: "다음 주차로",
+    }),
+  ],
+  [
+    /\{"items":\[\{"t":"빈칸/,
+    () => ({
+      items: [
+        { t: "빈칸", d: "쉬움", q: "____은 가운데 값이다", a: "평균", e: "해설 1" },
+        { t: "OX", d: "중간", q: "표본은 모집단보다 크다", a: "X", e: "해설 2" },
+        { t: "객관식", d: "어려움", q: "맞는 것을 고른다", c: ["보기 1", "보기 2", "보기 3", "보기 4"], a: "②", e: "해설 3" },
+        { t: "서술", d: "중간", q: "뜻을 적는다", a: "뜻", e: "해설 4" },
+      ],
+    }),
+  ],
+  [
+    /"mustKnow":\[/,
+    () => ({ summary: "오늘 정리", weak: ["개념 3"], lacking: [], plan: "다시 보기", items: [], concepts: [], mustKnow: [] }),
+  ],
+  [/"wrongTypes":\["틀린 유형"\]/, () => ({ subjects: ["predict", "stats", "python"].map(gradeOf) })],
+  [
+    /"brief":"우기에게 보고할 요약/,
+    () => ({ brief: "- 새 소식이 왔어요", tasks: [{ agent: "paper", task: "소식 정리" }], reqs: [] }),
+  ],
   [/"case": "already\|send\|none"/, () => ({ case: "none", muse: [], reply: "" })],
 ];
 
@@ -56,3 +182,19 @@ export function answerLikeClaude(prompt) {
   const found = ANSWERS.find(([shape]) => shape.test(prompt));
   return found ? found[1](prompt) : {};
 }
+
+/** 몇 가지 질문에만 다르게 답하는 Claude. 답이 배열이면 차례로 하나씩 쓰고, 마지막 것은 되풀이한다. */
+export function answerDifferently(...others) {
+  const used = new Map();
+  return (prompt) => {
+    const hit = others.find(([shape]) => shape.test(prompt));
+    if (!hit) return answerLikeClaude(prompt);
+    const turns = Array.isArray(hit[1]) ? hit[1] : [hit[1]];
+    const turn = used.get(hit) || 0;
+    used.set(hit, turn + 1);
+    const answer = turns[Math.min(turn, turns.length - 1)];
+    return typeof answer === "function" ? answer(prompt) : answer;
+  };
+}
+
+export const claudeError = (code, message = code) => Object.assign(new Error(message), { code });

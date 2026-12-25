@@ -16,13 +16,17 @@ export function WeekReport({ block }) {
       </div>
       {!card && (
         <p className="gd-wait">
-          ⏳ {block.done}/{QZ_DAY_MAX}회차 진행 중 · {QZ_DAY_MAX}회차까지 풀면 합산 성적표가 Nova에게 가고 크요롱에게 분석을 부탁해요.
+          ⏳ {block.done}/{QZ_DAY_MAX}회차 진행 중 · {QZ_DAY_MAX}회차까지 풀면 합산 성적표가 Nova에게 가고 크요롱에게 분석을
+          부탁해요.
         </p>
       )}
       {card && (
         <>
           <div className="rp-top">
-            <Gauge percent={card.total ? Math.round((100 * card.score) / card.total) : null} sub={`${card.score}/${card.total}`} />
+            <Gauge
+              percent={card.total ? Math.round((100 * card.score) / card.total) : null}
+              sub={`${card.score}/${card.total}`}
+            />
             <Conclusion block={block} />
           </div>
           <RedoList analysis={ga} />
@@ -44,7 +48,14 @@ const Gauge = ({ percent, sub }) => (
   <div className="rp-gauge" role="img" aria-label={`정답률 ${percent == null ? "없음" : percent + "%"} ${sub}`}>
     <svg viewBox="0 0 112 112" aria-hidden="true">
       <circle className="bg" cx={56} cy={56} r={RADIUS} />
-      <circle className="fg" cx={56} cy={56} r={RADIUS} strokeDasharray={ROUND} strokeDashoffset={ROUND * (1 - (percent || 0) / 100)} />
+      <circle
+        className="fg"
+        cx={56}
+        cy={56}
+        r={RADIUS}
+        strokeDasharray={ROUND}
+        strokeDashoffset={ROUND * (1 - (percent || 0) / 100)}
+      />
     </svg>
     <div className="in">
       <b>{percent == null ? "-" : `${percent}%`}</b>
@@ -112,7 +123,9 @@ function masteryRows(ga) {
   const known = new Set(rows.map((r) => r.name));
   const good = (ga.good || []).filter((name) => !known.has(name)).map((name) => ({ ...bare, name, status: "잘함" }));
   // 크요롱이 개념 표를 안 보냈으면 약한 개념 목록을 막대 없이 보여 준다(숫자는 지어내지 않는다).
-  const weak = rows.length ? [] : (ga.weak || []).map((w) => ({ ...bare, name: w.concept, status: w.level || "", why: w.note || "" }));
+  const weak = rows.length
+    ? []
+    : (ga.weak || []).map((w) => ({ ...bare, name: w.concept, status: w.level || "", why: w.note || "" }));
   return [...weak, ...rows, ...good];
 }
 

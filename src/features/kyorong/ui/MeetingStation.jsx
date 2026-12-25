@@ -6,6 +6,7 @@ import { callView, copyMuseCall, museCallMsg, museWaiting, sendTestMail } from "
 import { allowSender, ignoreNews, inbox, museCheck, museList, museLit } from "../service/inbox.js";
 import { KyorongChat } from "./KyorongChat.jsx";
 import { RequestBoard } from "./RequestBoard.jsx";
+import "./kyorong.css";
 
 /** MEETING STATION: 크요롱에게 부탁한 일의 진행 상황과 Nova·크요롱의 대화 */
 export function MeetingStation() {
@@ -45,10 +46,10 @@ export function MeetingStation() {
       <details className="ms-more">
         <summary>메일은 언제 확인하나요?</summary>
         <Disclaimer>
-          대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그 밖에는
-          10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때와 특별 휴일 전날에 크요롱에게 메일로 한
-          번씩 알려요. 처리를 마친 크요롱 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽
-          설정을 따라요.
+          대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그
+          밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때와 특별 휴일 전날에
+          크요롱에게 메일로 한 번씩 알려요. 처리를 마친 크요롱 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요.
+          크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.
         </Disclaimer>
       </details>
     </Dialog>

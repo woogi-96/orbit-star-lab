@@ -1,10 +1,10 @@
 import { CREW } from "../../../core/crew.js";
 import { base64ToBytes, isMarkdownExt, toPlain } from "../../../core/files.js";
+import { closeDialogs, openDrawer, requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
-import { closeDialogs, openDrawer, requestFocus } from "../../navigation/service/navigation.js";
 import { markCapsuleSeen, removeCapsule, saveCapsule } from "../repository.js";
 
 export const capsuleList = () =>
