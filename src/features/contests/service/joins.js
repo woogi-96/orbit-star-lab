@@ -5,6 +5,7 @@ import { notify, store } from "../../../core/store.js";
 import { isDate, nowIso, ymd } from "../../../core/time.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { removeJoin, saveJoin } from "../repository.js";
+import { alertsOf, forgetAlerts, saveAlerts } from "./alerts.js";
 import { checkDeadlines, showAlert } from "./deadlines.js";
 import { contestPlan } from "./plan.js";
 
@@ -18,6 +19,7 @@ export function toggleJoin(c) {
   if (store.joins.has(c.id)) {
     store.joins.delete(c.id);
     removeJoin(c.id);
+    forgetAlerts(c.id);
     scene.say("manager", "참여 취소, 준비 일정도 멈출게요", null);
   } else {
     const j = { id: c.id, name: c.name, end: c.end, url: c.url || "", joinedAt: nowIso() };
@@ -102,7 +104,7 @@ export function checkResults() {
     if (!j.submittedAt) return;
     const c = store.contests.get(id) || j,
       name = c.name || j.name,
-      done = new Set(j.alerts || []),
+      done = alertsOf(id, j),
       say = [];
     if (isDate(j.resultDate) && !done.has(`rdate:${j.resultDate}`)) {
       done.add(`rdate:${j.resultDate}`);
@@ -123,8 +125,7 @@ export function checkResults() {
       );
     }
     if (!say.length) return;
-    j.alerts = [...done];
-    saveJoin(id, toPlain(j));
+    saveAlerts(id, j, done);
     say.forEach((t) => postMessage({ agent: "finder", role: "agent", text: `[대회 결과] ${t}` }));
     scene.say("finder", "대회 결과 소식 있어요!", "ok");
     showAlert(say[say.length - 1], c, j, "FINDER");

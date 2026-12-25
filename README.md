@@ -243,6 +243,12 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 ## Changelog
 
+### December 26, 2026
+
+| Version | Changes |
+|---|---|
+| v171 | Contest alerts no longer arrive twice when two contests have news at the same time |
+
 ### December 25, 2026
 
 | Version | Changes |

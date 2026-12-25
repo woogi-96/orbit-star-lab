@@ -5,7 +5,8 @@ import { notify, store, ui } from "../../../core/store.js";
 import { isDate, ymd } from "../../../core/time.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
-import { removeContest, removeJoin, saveContest, saveJoin } from "../repository.js";
+import { removeContest, removeJoin, saveContest } from "../repository.js";
+import { alertsOf, saveAlerts } from "./alerts.js";
 import { daysLeft } from "./joins.js";
 import { PLANNING } from "./plan.js";
 
@@ -37,9 +38,8 @@ export function checkDeadlines() {
     const today = ymd(new Date());
     (j.plan?.timeline || []).forEach((x, i) => {
       const key = `todo:${x.when}:${i}`;
-      if (x.when !== today || (j.alerts || []).includes(key)) return;
-      j.alerts = [...(j.alerts || []), key];
-      saveJoin(id, toPlain(j));
+      if (x.when !== today || alertsOf(id, j).has(key)) return;
+      saveAlerts(id, j, alertsOf(id, j).add(key));
       const msg = `오늘 할 일 — 「${c.name || j.name}」: ${x.todo}${CREW[x.owner] ? ` (${CREW[x.owner].name}와 함께)` : ""}`;
       postMessage({ agent: "manager", role: "agent", text: `[준비 일정] ${msg}` });
       scene.say("manager", "오늘 대회 준비 할 일 있어요!", "ok");
@@ -52,15 +52,14 @@ export function checkDeadlines() {
     if (dd < 0 || j.submittedAt) return;
     const k = ALERT_STEPS.find((x) => dd <= x);
     if (k == null) return;
-    const done = new Set(j.alerts || []);
+    const done = alertsOf(id, j);
     if (j.alerted === end) {
       done.add(`${end}:2`);
       done.add(`${end}:7`);
     }
     if (done.has(`${end}:${k}`)) return;
     ALERT_STEPS.filter((x) => x >= k).forEach((x) => done.add(`${end}:${x}`));
-    j.alerts = [...done];
-    saveJoin(id, toPlain(j));
+    saveAlerts(id, j, done);
     const when = dd <= 0 ? "오늘" : dd === 1 ? "내일" : `${dd}일 뒤`;
     const text = `우기, 참여하기로 한 「${c.name || j.name}」 접수 마감이 ${when}(${end.replaceAll("-", ".")})예요. ${ALERT_TIP[k]}`;
     postMessage({
