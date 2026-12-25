@@ -1,0 +1,436 @@
+import { CREW_LIST, SUBJECT_CREW } from "../../../../core/crew.js";
+import { store } from "../../../../core/store.js";
+import { ymd } from "../../../../core/time.js";
+import { reportState } from "../../../grades/service/report-card.js";
+import { agentState, missionList } from "../../../missions/service/missions.js";
+import { boardList, crewNoticeLine, markRead, unreadBy } from "../../../notices/service/board.js";
+import { flushNotices } from "../../../notices/service/rules.js";
+import { WORK_HOURS, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "../../../shift/service/hours.js";
+import { endMailHold, shiftHold, shiftWait } from "../../../shift/service/shift-mail.js";
+import { postMessage } from "../../../talk/service.js";
+import { readWorklogs, todaysWorklogs, unreadWorklogs, worklogLine } from "../../../worklog/service.js";
+import { PLACES, roomOf } from "./map.js";
+import { clockScan } from "./monorail.js";
+import { atHome, endBreak, flashOn, job, leaveSeat, route, startBreak } from "./movement.js";
+import { byId, delivered, flow, mgr, people, prev, rail, reduce, sceneStartedAt, seen, sprites, states } from "./state.js";
+
+export const overtimeNow = () => flow.offMode && (store.live.size > 0 || reportState.busy.size > 0);
+
+// 우기 지시(2026-12-23): Nova는 퇴근 메일을 보내고, Crew가 모두 열차에 탄 뒤 마지막에 퇴근한다.
+const novaLast = () =>
+  !!flow.offMode && !mgr.gone && !mgr.leaving && !mgr.waitTrain && (shiftHold() || sprites.some((sp) => !sp.gone));
+
+export function crewBusy(sp) {
+  const st = states[sp.id]?.state;
+  if (st === "running" || st === "queued") return true;
+  if (reportState.busy.has(sp.id)) return true;
+  if (sp === mgr) return store.live.size > 0 || reportState.busy.size > 0 || sp.queue.length > 0 || endMailHold() || novaLast();
+  return false;
+}
+
+export function leaveWork(sp, instant) {
+  if (sp.gone || sp.leaving || sp.waitTrain) return;
+  if (instant || reduce) {
+    sp.gone = true;
+    sp.atSeat = sp.toSeat = false;
+    sp.path = [];
+    sp.x = sp.home.x;
+    sp.y = sp.home.y;
+    sp.say = "";
+    return;
+  }
+  if (sp.atSeat || sp.toSeat) leaveSeat(sp);
+  sp.leaving = true;
+  sp.queue.push(() => {
+    const rm = sp === mgr ? null : roomOf(sp);
+    sp.path = route(sp, PLACES.door(sp)).map((p, i, arr) =>
+      rm && i === 1
+        ? {
+            ...p,
+            scanOut: true,
+            pause: 1.6,
+            arrive: () => {
+              clockScan(sp, rm, "퇴근");
+            },
+          }
+        : i === arr.length - 1
+          ? {
+              ...p,
+              arrive: () => {
+                sp.leaving = false;
+                sp.waitTrain = true;
+                sp.say = "열차 기다리는 중";
+                rail.wait.push(sp);
+              },
+            }
+          : p,
+    );
+  });
+}
+
+export function arriveWork(sp, instant) {
+  if (!sp.gone || sp.riding) return;
+  if (instant || reduce) {
+    sp.gone = false;
+    sp.x = sp.home.x;
+    sp.y = sp.home.y;
+    sp.path = [];
+    return;
+  }
+  sp.riding = true;
+  rail.inbound.push(sp);
+}
+
+// 우기 지시(2026-12-24): 2026년 마지막 근무(12/31) 퇴근 인사. 자정까지 특근한 날도 그날의 퇴근으로 본다.
+export const lastDay = () => ymd(new Date(Date.now() - 3 * 36e5)) === "2026-12-31";
+export const yearBye = (sp) => {
+  if (performance.now() - (sp.byeAt || -1e9) < 60000) return;
+  sp.byeAt = performance.now();
+  flashOn(sp, "네, 내년에 봐요!", "ok", 5000);
+};
+
+function startOff(first) {
+  const t = performance.now(),
+    bye = !first && lastDay();
+  const left = people.filter((sp) => sp !== mgr && crewBusy(sp));
+  if (bye) {
+    flashOn(
+      mgr,
+      "2026년 마지막 근무가 끝났습니다. 2027년 새해부터는 과목본부에 새로운 크루가 들어올 예정입니다. 따뜻하게 맞이해 주세요.",
+      "say",
+      10500,
+    );
+    sprites
+      .filter((sp) => !sp.gone)
+      .forEach((sp, i) =>
+        setTimeout(
+          () => {
+            if (flow.offMode) {
+              if (crewBusy(sp)) flashOn(sp, "하던 일만 끝내고 갈게요!", "ok", 4000);
+              else yearBye(sp);
+            }
+          },
+          9000 + i * 400,
+        ),
+      );
+  } else if (!first) {
+    if (store.live.size || reportState.busy.size) {
+      flashOn(
+        mgr,
+        `퇴근 시간이지만 남은 업무가 있어요. ${left.length ? left.map((sp) => sp.a.name).join(", ") + "와 " : ""}야근합니다!`,
+        "err",
+        7000,
+      );
+      left.forEach((sp) => flashOn(sp, "야근 시작! 끝내고 갈게요", "err", 5000));
+    } else {
+      flashOn(
+        mgr,
+        shiftWait()
+          ? "오늘 업무 끝! 모두 퇴근하세요. 저는 크요롱에게 메일 보내고 갈게요"
+          : "오늘 업무 끝! 모두 퇴근하세요. 저는 마지막에 갈게요",
+        "ok",
+        4500,
+      );
+      sprites
+        .filter((sp) => !sp.gone)
+        .forEach((sp, i) =>
+          setTimeout(
+            () => {
+              if (flow.offMode) flashOn(sp, "네, 먼저 퇴근할게요!", "ok", 2600);
+            },
+            1200 + i * 400,
+          ),
+        );
+    }
+  }
+  flow.wasOvertime = store.live.size > 0 || reportState.busy.size > 0;
+  [...sprites, mgr].forEach((sp, i) => {
+    sp.arriveAt = 0;
+    sp.offAt = first ? 0 : t + (bye ? 10500 : 2400) + i * 500;
+    if (first && !crewBusy(sp)) leaveWork(sp, true);
+  });
+}
+
+function startWork() {
+  const t = performance.now();
+  people.forEach((sp, i) => {
+    sp.offAt = 0;
+    sp.arriveAt = t + (sp === mgr ? 0 : 1200 + i * 600);
+  });
+  const resv = [...store.talk.values()].filter((m) => m.held && !m.released).length;
+  const mm0 = minuteOf(new Date()),
+    early = !leaveDay() && mm0 >= 300 && mm0 < WORK_HOURS.s,
+    ex = extraOn() && regularOff() && !early,
+    hi = ex ? "특근 출근!" : "좋은 아침!";
+  if (ex || resv)
+    setTimeout(
+      () => flashOn(mgr, resv ? `${hi} 예약된 업무 ${resv}건부터 차례로 처리할게요` : "특근 출근! 지시를 기다릴게요", "ok", 7000),
+      2500,
+    );
+  if (!ex) {
+    clearTimeout(flow.morningTimer);
+    flow.boardHold = performance.now() + 15000;
+    flow.morningTimer = setTimeout(() => morning(), resv ? 9000 : 2500);
+  }
+}
+const RENEW_DAY = "2026-12-24";
+
+// 우기 지시(2026-12-24): 하루만 하는 특별 인사. [Nova의 말, Crew의 대답]
+const DAY_HELLO = {
+  [RENEW_DAY]: [
+    "Orbit Star Lab 학습 연구소가 새단장을 하였습니다. 여러분 앞으로도 우기를 위해서 열심히 일합시다.",
+    "넵! 앞으로도 우기를 위해서 화이팅!",
+  ],
+  "2026-12-31": ["오늘은 2026년 마지막 날입니다. 최선을 다해 봅시다!", "네! 최선을 다하겠습니다!"],
+};
+const morningDue = () => {
+  try {
+    return localStorage.getItem("orbit:morning") !== ymd(new Date());
+  } catch {
+    return true;
+  }
+};
+
+function morning(tries = 0) {
+  if (flow.offMode || flow.breakId || !morningDue()) {
+    flow.boardHold = 0;
+    return;
+  }
+  flow.boardHold = performance.now() + 20000;
+  const here = people.filter((sp) => !sp.gone && !sp.riding);
+  const settled = here.every((sp) => !sp.path.length && (atHome(sp) || crewBusy(sp)));
+  const loading = !store.loaded || (store.db && !store.profileLoaded);
+  if ((here.length < people.length || !settled || mgr.gone || loading) && tries < 60) {
+    flow.morningTimer = setTimeout(() => morning(tries + 1), 1000);
+    return;
+  }
+  if (mgr.gone) return;
+  try {
+    localStorage.setItem("orbit:morning", ymd(new Date()));
+  } catch {}
+  const crew = here.filter((sp) => sp !== mgr);
+  // 우기 지시(2026-12-23): 12/24 하루만 새단장 인사를 하고, 그 뒤로는 평소 인사와 공지·특별 업무 일지 안내를 한다.
+  const day = ymd(new Date()),
+    grand = DAY_HELLO[day],
+    t1 = grand ? (day === RENEW_DAY ? 7500 : 5000) : 1500,
+    t2 = t1 + crew.length * 420 + (grand ? 3200 : 2400),
+    t3 = day === RENEW_DAY ? 0 : 4200;
+  flow.boardHold = performance.now() + t2 + t3 + 15000;
+  flashOn(mgr, grand ? grand[0] : "좋은 아침!", "say", grand ? t1 + 1000 : 3200);
+  crew.forEach((sp, i) =>
+    setTimeout(() => flashOn(sp, grand ? grand[1] : "Nova님도 좋은 아침입니다!", "ok", grand ? 4200 : 3000), t1 + i * 420),
+  );
+  setTimeout(() => {
+    if (flow.offMode) return;
+    const list = boardList(),
+      n = list.length,
+      top = list[0];
+    if (t3) flashOn(mgr, "오늘 공지와 각 크루들은 우기의 특별 업무 일지를 확인하세요", "say", 4600);
+    const team = [mgr, ...crew.filter((sp) => !crewBusy(sp))];
+    team.forEach((sp, i) =>
+      setTimeout(
+        () => {
+          if (flow.offMode || sp.gone) return;
+          const line =
+            worklogLine(sp.id, unreadWorklogs(sp.id)) ||
+            (sp === mgr
+              ? n
+                ? `📋 오늘 공지 ${n}건 · ${top.title.length > 18 ? top.title.slice(0, 18) + "…" : top.title}`
+                : "오늘은 새 공지가 없어요"
+              : n
+                ? "공지 확인했습니다!"
+                : "확인했습니다!");
+          sp.boardGo = performance.now();
+          job(
+            sp,
+            "board",
+            {
+              pause: 3.4,
+              arrive: () => {
+                markRead(sp.id);
+                readWorklogs(sp.id);
+                flashOn(sp, line, "ok", 3600);
+              },
+            },
+            i,
+          );
+        },
+        t3 + 900 + i * 380,
+      ),
+    ); // Nova의 말이 끝난 뒤에 본부에서 나온다
+    if (n)
+      setTimeout(
+        () =>
+          postMessage({
+            agent: "manager",
+            role: "agent",
+            text: `[아침 조회] 좋은 아침! 전 Crew와 사내 공지 게시판을 확인했어요.\n${list
+              .slice(0, 5)
+              .map((x) => `· ${x.pinned ? "📌 " : ""}${x.title}`)
+              .join("\n")}${n > 5 ? `\n· 외 ${n - 5}건` : ""}\n오늘도 공지대로 업무할게요.`,
+          }),
+        t3 + 6000,
+      );
+  }, t2);
+}
+
+// Anyone free who has not read a notice yet walks to the board, reads it and ticks their box.
+export function boardRound() {
+  flushNotices();
+  if (flow.offMode || flow.breakId || performance.now() < flow.boardHold || (!boardList().length && !todaysWorklogs().length)) return;
+  if (!store.loaded || (store.db && !store.profileLoaded)) return;
+  let sent = 0;
+  people.forEach((sp) => {
+    if (sent >= 3 || sp.gone || sp.riding || sp.atSeat || sp.toSeat || sp.path.length || !atHome(sp) || crewBusy(sp)) return;
+    if ((sp.boardGo && performance.now() - sp.boardGo < 60000) || (!unreadBy(sp.id).length && !unreadWorklogs(sp.id).length))
+      return;
+    sp.boardGo = performance.now();
+    const i = sent++;
+    setTimeout(() => {
+      if (flow.offMode || sp.gone) return;
+      job(
+        sp,
+        "board",
+        {
+          pause: 3,
+          arrive: () => {
+            const wl = worklogLine(sp.id, unreadWorklogs(sp.id)),
+              nl = crewNoticeLine(unreadBy(sp.id)),
+              c = markRead(sp.id);
+            readWorklogs(sp.id);
+            flashOn(sp, wl ? wl : nl ? `${nl} · 체크 ✓` : c ? `공지 ${c}건 읽었어요 · 체크 ✓` : "공지 확인했습니다!", "ok", 3800);
+          },
+        },
+        i,
+      );
+    }, i * 600);
+  });
+}
+
+export function checkBreak() {
+  if (offDuty() && !flow.offMode) flushNotices();
+  const off = offDuty(),
+    firstOff = flow.offMode === undefined;
+  if (off !== flow.offMode) {
+    flow.offMode = off;
+    if (off) startOff(firstOff);
+    else if (!firstOff) startWork();
+    // Opened the page in the first hour of the workday: run the morning check-in once.
+    else {
+      const mm = minuteOf(new Date());
+      if (
+        !(extraOn() && regularOff()) &&
+        mm >= WORK_HOURS.s &&
+        mm < (DAY_HELLO[ymd(new Date())] ? WORK_HOURS.e - 10 : WORK_HOURS.s + 60)
+      ) {
+        flow.boardHold = performance.now() + 15000;
+        flow.morningTimer = setTimeout(() => morning(), 3000);
+      }
+    }
+  }
+  const b = off ? null : currentBreak(),
+    id = b ? b.id : null;
+  if (id === flow.breakId) return;
+  const first = flow.breakId === undefined;
+  flow.breakId = id;
+  if (b) startBreak(b, first);
+  else if (!first) endBreak();
+}
+
+function flashFor(state) {
+  if (state === "done") return ["임무 완료!", "ok", 7000];
+  if (state === "error") return ["문제 발생", "err", 9000];
+  if (state === "stopped") return ["중단", "err", 5000];
+  return null;
+}
+
+function sync() {
+  CREW_LIST.forEach((a) => {
+    const st = agentState(a.id),
+      p = prev[a.id];
+    const who = a.id === "manager" ? mgr : byId[a.id];
+    if (p && p !== st.state) {
+      const f = flashFor(st.state);
+      if (f) flashOn(who, ...f);
+      // Work given during a break pulls that crew member back to their desk.
+      if ((st.state === "running" || st.state === "queued") && (who.atSeat || who.toSeat)) leaveSeat(who);
+      // Urgent work outside work hours calls that crew member back in.
+      if ((st.state === "running" || st.state === "queued") && who.gone) arriveWork(who);
+    }
+    prev[a.id] = st.state;
+    states[a.id] = st;
+  });
+  // Nova walks the assignments over to each crew member.
+  missionList().forEach((m) => {
+    if (m.chat !== "manager" || !m.tasks?.length || delivered.has(m.id)) return;
+    delivered.add(m.id);
+    if (!store.live.has(m.id)) return;
+    m.tasks
+      .filter((t) => t.agent !== "manager" && byId[t.agent])
+      .forEach((t) => {
+        const target = byId[t.agent];
+        job(
+          mgr,
+          "crew",
+          {
+            pause: 1.4,
+            arrive: () => {
+              flashOn(mgr, `${target.a.short}에게 업무 전달`, null, 2200);
+              flashOn(target, "업무 접수!", "ok", 2500);
+            },
+          },
+          target,
+        );
+      });
+  });
+  // Finished capsules go straight to StarCapsule.
+  for (const s of store.scrolls.values()) {
+    if (seen.has(s.id) || s.review === "draft") continue;
+    seen.add(s.id);
+    if (Date.parse(s.createdAt) <= sceneStartedAt) continue;
+    const viaNova = missionList().find((m) => m.id === s.missionId)?.chat === "manager";
+    if (s.agent === "manager") {
+      if (s.kind === "종합 보고서")
+        job(mgr, "archive", {
+          carry: true,
+          pause: 0.9,
+          arrive: () => {
+            mgr.carrying = false;
+            mgr.stack = 0;
+            flashOn(mgr, "종합 보고서 제출", "ok", 3000);
+          },
+        });
+      else if (viaNova) mgr.stack++;
+      else
+        job(mgr, "archive", {
+          carry: true,
+          pause: 0.8,
+          arrive: () => {
+            mgr.carrying = false;
+          },
+        });
+    } else if (byId[s.agent]) {
+      const sp = byId[s.agent];
+      // 결재는 이미 Nova 자리에서 받았다 → 다시 들르지 않고 바로 StarCapsule로
+      if (sp.queue.some((q) => q.place === "archive")) continue;
+      job(sp, "archive", {
+        carry: true,
+        pause: 0.9,
+        arrive: () => {
+          sp.carrying = false;
+          flashOn(sp, "캡슐에 올렸어요!", "ok", 2400);
+        },
+      });
+    }
+  }
+  const planning = missionList().some((m) => store.live.has(m.id) && m.status === "planning");
+  const busy = SUBJECT_CREW.find((a) => states[a.id]?.state === "running");
+  const ms = states.manager;
+  mgr.status = planning
+    ? "업무 나누는 중…"
+    : ms?.state === "running"
+      ? ms.task.steps?.at(-1)?.text || "정리하는 중"
+      : busy
+        ? `${busy.short} 진행 확인 중`
+        : "";
+}

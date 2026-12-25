@@ -1,0 +1,496 @@
+import { CREW, SUBJECT_CREW } from "../../../core/crew.js";
+import { scene } from "../../../core/scene.js";
+import { notify, store } from "../../../core/store.js";
+import { safeName } from "../../../core/text.js";
+import { nowIso, ymd } from "../../../core/time.js";
+import { gmail, gmailArgs, mailPayload } from "../../../platform/gmail.js";
+import { CENTER, centerReady } from "../../library/service/center.js";
+import { capFiles, kyoMade } from "../../missions/service/after-approval.js";
+import { sync } from "../../missions/service/missions.js";
+import { kyoLater, rejectNotes } from "../../missions/service/nova-review.js";
+import { partsOf } from "../../missions/service/parts.js";
+import { offDuty } from "../../shift/service/hours.js";
+import { postMessage } from "../../talk/service.js";
+import { saveKyoRequest } from "../repository.js";
+import { inbox, museList } from "./inbox.js";
+
+export const museReqList = (arr) =>
+  (Array.isArray(arr) ? arr : [])
+    .filter((x) => x && String(x.name || "").trim() && String(x.task || "").trim())
+    .slice(0, 3)
+    .map((x) => ({
+      name: String(x.name)
+        .replace(/[\r\n]+/g, " ")
+        .trim()
+        .slice(0, 40),
+      crew: CREW[x.crew] ? x.crew : "manager",
+      task: String(x.task).slice(0, 1500),
+      format: String(x.format || "마크다운 정리").slice(0, 200),
+      filename: x.file_name || x.filename ? safeName(x.file_name || x.filename) : "",
+      urgent: x.urgent === true || /긴급|급한|급히|급해|asap|즉시|지금 바로/i.test(`${x.name} ${x.task}`),
+    }));
+
+// 보내기 도구가 있으면 바로 보내고, 없으면 임시보관함 초안(create_draft → send_draft)으로 보낸다.
+export async function museMail(f) {
+  if (!gmail.gm) throw new Error("Gmail에 연결되지 않았어요");
+  await centerReady;
+  if (!f.to) f = { ...f, to: CENTER.museTo };
+  if (!f.to) throw new Error("크요롱 메일 주소가 등록되지 않았어요");
+  let names = [];
+  try {
+    names = ((await gmail.gm.listTools("Gmail"))?.servers?.[0]?.tools || []).map((t) => t.name);
+  } catch {}
+  const has = (n) => !names.length || names.includes(n);
+  if (f.attachments) {
+    // 첨부가 안 되는 연결이면 파일 내용을 본문에 넣어 보낸다
+    let ps = null;
+    try {
+      ps = Object.keys(
+        (await gmail.gm.describeTool("Gmail", has("send_message") ? "send_message" : "create_draft"))?.inputSchema?.properties ||
+          {},
+      );
+    } catch {}
+    if (ps?.length && !ps.includes("attachments")) f = { ...f, attachments: null, body: f.plain };
+  }
+  const skip = (e) => ["tool_error", "bad_request", "not_in_manifest", "server_not_found"].includes(e?.code);
+  for (const t of ["send_message", "send_email"]) {
+    if (!has(t)) continue;
+    try {
+      await gmail.gm.callTool("Gmail", t, await gmailArgs(t, f));
+      return "sent";
+    } catch (e) {
+      if (!skip(e)) throw e;
+      if (f.attachments && e?.code !== "not_in_manifest") {
+        f = { ...f, attachments: null, body: f.plain };
+        try {
+          await gmail.gm.callTool("Gmail", t, await gmailArgs(t, f));
+          return "sent";
+        } catch (e2) {
+          if (!skip(e2)) throw e2;
+        }
+      }
+    }
+  }
+  const r = mailPayload(await gmail.gm.callTool("Gmail", "create_draft", await gmailArgs("create_draft", f)));
+  const draftId = r.id || r.draftId || r.draft?.id || "";
+  if (draftId && has("send_draft")) {
+    try {
+      await gmail.gm.callTool("Gmail", "send_draft", await gmailArgs("send_draft", { draftId }));
+      return "sent";
+    } catch (e) {
+      if (!skip(e)) throw e;
+    }
+  }
+  return "draft";
+}
+
+export async function museAsk(reqs, m, opts = {}) {
+  const base = opts,
+    sent = [];
+  const MIME = {
+    pdf: "application/pdf",
+    md: "text/markdown",
+    csv: "text/csv",
+    ipynb: "application/x-ipynb+json",
+    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  };
+  const b64 = (b) =>
+    new Promise((ok, no) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result).split(",")[1] || "");
+      fr.onerror = () => no(fr.error);
+      fr.readAsDataURL(b);
+    });
+  for (const q of reqs) {
+    const files = base.files || (await capFiles(q.made || kyoMade(q, m)).catch(() => []));
+    const small = files.length && files.reduce((n, x) => n + x.blob.size, 0) < 12e6;
+    const attachments = small
+      ? await Promise.all(
+          files.map(async (x) => ({
+            filename: x.filename,
+            mimeType: MIME[x.filename.split(".").pop().toLowerCase()] || "text/plain",
+            content: await b64(x.blob),
+          })),
+        )
+      : null;
+    opts = { ...base, urgent: !!(base.urgent || q.urgent || m?.urgent) };
+    const id = "nr-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const crewName = CREW[q.crew]?.name || "Nova";
+    const subject = `[Nova] ${q.name}`;
+    // 우기 지시(2026-12-24): 제목은 작업 이름만, 본문은 담당 Crew 한 줄만 쓴다. 지시 문장은 넣지 않는다. 우기가 직접 쓴 부탁(own)만 쓴 글 그대로 보낸다.
+    const body = q.own ? String(q.task) : `${crewName} 담당이야.`;
+    const names = files.map((x) => x.filename).join(", ");
+    const full = files.length
+      ? `${body}\n\n■ 파일 내용 (첨부할 수 없어서 본문에 넣었어)\n${files
+          .map((x) => `「${x.filename}」\n${x.text.slice(0, 60000) || "(본문으로 옮길 수 없는 파일)"}`)
+          .join("\n\n---\n\n")
+          .slice(0, 120000)}`
+      : body;
+    const doc = {
+      name: q.name,
+      crew: q.crew,
+      task: q.task,
+      format: q.format,
+      ...(names ? { files: names.slice(0, 400) } : {}),
+      ...(q.filename ? { filename: q.filename } : {}),
+      ...(base.caps ? { caps: base.caps } : {}),
+      ...(base.sos ? { sos: base.sos } : {}),
+      subject,
+      to: CENTER.museTo,
+      status: "sending",
+      at: nowIso(),
+      missionId: m?.id || "",
+      ...(opts.urgent ? { urgent: true, error: String(opts.error || "").slice(0, 200) } : {}),
+    };
+    store.museReq.set(id, { ...doc, id });
+    saveKyoRequest(id, doc);
+    notify();
+    if (!inbox.walking) {
+      scene.kyoIn("부탁 받았어! 다녀올게");
+      setTimeout(() => {
+        if (!inbox.walking) scene.kyoOut("금방 올게!");
+      }, 3200);
+    }
+    let status = "failed",
+      err = "";
+    const mail = {
+      to: CENTER.museTo,
+      subject,
+      body: attachments ? body : full,
+      ...(attachments ? { attachments, plain: full } : {}),
+    };
+    try {
+      status = await museMail(mail);
+    } catch (e) {
+      err = String(e?.message || e?.code || e).slice(0, 200);
+    }
+    Object.assign(store.museReq.get(id), { status, err });
+    saveKyoRequest(id, { ...doc, status, err });
+    notify();
+    postMessage({
+      agent: "manager",
+      role: "agent",
+      text:
+        status === "sent"
+          ? `[${opts.urgent ? "📞 크요롱 긴급 호출" : "크요롱에게 요청"}] "${subject}" 메일을 ${CENTER.museTo}로 보냈어요. 담당: ${crewName} · 결과 형식: ${q.format}.${names ? ` 함께 보낸 파일: ${names}.${base.missed ? ` 빠진 결과물: ${base.missed}.` : ""}` : ""} 결과가 [Muse] 메일로 오면 ${crewName}에게 전달할게요.`
+          : status === "draft"
+            ? `[크요롱에게 요청] Gmail 연결이 바로 보내기를 지원하지 않아서 "${subject}" 메일을 Gmail 임시보관함에 초안으로 만들었어요. Gmail에서 보내기만 눌러 주세요.`
+            : `[크요롱에게 요청] "${subject}" 메일을 보내지 못했어요 (${err}).`,
+    });
+    sent.push(status);
+  }
+  return sent;
+}
+
+// 우기가 Nova 채팅의 크요롱 버튼을 누르고 쓴 부탁 → Nova가 그대로 크요롱에게 작업 요청 메일을 보낸다.
+export function kyoRequest(text, material, files) {
+  const one = String(text).replace(/\s+/g, " ").trim();
+  const name = (one.length > 30 ? one.slice(0, 30) + "…" : one) || "우기의 부탁";
+  postMessage({ agent: "manager", role: "user", text: `🦖 크요롱에게 부탁: ${text}`, ...(files.length ? { files } : {}) });
+  scene.say("manager", "크요롱에게 메일 보내는 중", "ok");
+  const task = (material ? `${text}\n\n[함께 보낸 자료]\n${material}` : text).slice(0, 4000);
+  museAsk([{ name, crew: "manager", own: true, task, format: "메일 본문으로 정리 (파일이 필요하면 첨부)" }], {
+    goal: text,
+    id: "",
+  }).catch((e) =>
+    postMessage({
+      agent: "manager",
+      role: "agent",
+      text: `[크요롱에게 요청] 메일을 보내지 못했어요 (${String(e?.message || e).slice(0, 120)}).`,
+    }),
+  );
+}
+
+// Crew → Nova → 크요롱: Crew가 못 하는 일을 Nova에게 말하면 Nova가 크요롱에게 메일을 보낸다.
+// 우기 지시(2026-12-23): 크요롱의 답장 → Crew → 크요롱 메일 → 답장…으로 끝없이 도는 일을 막는다.
+export const museBorn = (m) => !!m?.sos || /^\s*(\[대기\]\s*)?\[(Muse 전달|크요롱 확인 반영)\]/.test(String(m?.goal || ""));
+export const KYO_HOUR = 3; // Crew 한 명이 스스로 한 시간에 부탁할 수 있는 횟수
+export const KYO_HELD =
+  "※ 같은 일이 되풀이되지 않게 크요롱에게 다시 메일을 보내지 않았어요. 더 부탁할 일이 있으면 우기가 말해 주세요.";
+export const kyoRecent = (a) =>
+  Math.max(
+    sentMails.filter((x) => x.a === a && x.t > Date.now() - 36e5).length,
+    [...store.museReq.values()].filter((q) => q.crew === a && q.by !== "claude" && Date.parse(q.at) > Date.now() - 36e5).length,
+  );
+export const sentMails = []; // 메일은 조금 뒤에 나가므로 부탁한 순간에 센다
+
+export function crewMuse(run, task, arr) {
+  const lately = kyoRecent(task.agent);
+  if (Array.isArray(arr) && arr.length && (museBorn(run.m) || (task.agent !== "manager" && lately >= KYO_HOUR))) {
+    if (!task.kyoHeld) {
+      task.kyoHeld = true;
+      task.steps.push({ t: nowIso(), text: "되풀이를 막으려고 크요롱에게 다시 부탁하지 않음" });
+      sync(run);
+    }
+    return 0;
+  }
+  // 반려된 일을 Crew가 못 고친다고 하면, 짧은 부탁 대신 우기 요청·첨부파일·결과물을 한 번에 보낸다(reviewLoop)
+  if (Array.isArray(arr) && arr.length && rejectNotes.has(task) && !partsOf(task).length) {
+    task.askKyo = true;
+    task.museAsked = true;
+    return arr.length;
+  }
+  // 만든 결과물의 확인은 Nova 결재 뒤에 파일을 붙여 보낸다
+  if (Array.isArray(arr) && task.agent !== "manager" && partsOf(task).length) {
+    const chk = arr.filter(
+      (q) =>
+        q &&
+        /확인|검토|점검|검수|스타일|피드백|렌더링/.test(String(q.name || "")) &&
+        !/\[반려된 결과물/.test(String(q.task || "")),
+    );
+    if (chk.length && kyoLater(run, task, chk[0])) {
+      arr = arr.filter((q) => !chk.includes(q));
+      if (!arr.length) return chk.length;
+    }
+  }
+  run.museSeen = run.museSeen || new Set();
+  const all = museReqList((Array.isArray(arr) ? arr : []).map((x) => ({ ...x, crew: task.agent }))),
+    reqs = all.filter((q) => !run.museSeen.has(q.name) && run.museSeen.add(q.name));
+  if (run.m.novaOrder || run.m.after?.length) {
+    // 결재 뒤 Nova가 보낼 일을 Crew가 또 부탁하면 메일이 두 번 가므로 뺀다
+    const dup = (q) => /확인|검토|점검|피드백|전달|보내/.test(q.name) && !/\[반려된 결과물/.test(q.task);
+    for (let i = reqs.length - 1; i >= 0; i--)
+      if (dup(reqs[i])) {
+        all.splice(all.indexOf(reqs[i]), 1);
+        reqs.splice(i, 1);
+      }
+  }
+  if (all.length) task.museAsked = true;
+  if (!reqs.length) return all.length; // 이번 임무에서 이미 보낸 요청
+  reqs.forEach(() => sentMails.push({ a: task.agent, t: Date.now() }));
+  const hold = heldMails.get(task); // 아직 만드는 중이면, 다 만든 뒤 파일을 붙여 보낸다
+  if (hold) hold.push(...reqs);
+  else crewMail(run, task, reqs);
+  return reqs.length;
+}
+export const heldMails = new WeakMap();
+
+export function kyoFlush(run, task) {
+  let reqs = heldMails.get(task) || [];
+  heldMails.delete(task);
+  if (task.agent !== "manager" && partsOf(task).length && !run.ctl.signal.aborted && task.status === "done") {
+    const chk = reqs.filter((q) => /확인|검토|점검|검수|스타일|피드백|렌더링/.test(q.name));
+    if (chk.length && kyoLater(run, task, chk[0])) reqs = reqs.filter((q) => !chk.includes(q));
+  }
+  if (reqs.length) crewMail(run, task, reqs);
+}
+
+function crewMail(run, task, reqs) {
+  reqs.forEach((q) => {
+    q.made = kyoMade(q, run.m, task);
+  });
+  const made = partsOf(task)
+    .map((p) => `「${p.title}」\n${String(p.content).slice(0, 6000)}`)
+    .join("\n---\n")
+    .slice(0, 8000);
+  if (made)
+    reqs.forEach((q) => {
+      if (/확인|검토|점검|스타일|피드백/.test(`${q.name} ${q.task}`) && !/\[반려된 결과물/.test(q.task))
+        q.task += `\n\n[확인할 결과물 앞부분]\n${made}`;
+    });
+  const who = CREW[task.agent]?.name || task.agent;
+  if (task.agent !== "manager") {
+    postMessage({
+      agent: "manager",
+      role: "agent",
+      text: `[${who} → Nova] 센터 안에서 못 하는 작업이라 크요롱에게 부탁해 달래요: ${reqs.map((q) => q.name).join(", ")}. 크요롱에게 메일로 요청할게요.`,
+    });
+    scene.visitNova(task.agent, "Nova, 이건 크요롱에게 부탁해 줘!", `알겠어, ${who}! 크요롱에게 요청할게`, () =>
+      museAsk(reqs, run.m),
+    );
+  } else museAsk(reqs, run.m);
+}
+export const museOpenReqs = () =>
+  [...store.museReq.values()]
+    .filter((r) => r.status === "sent" || r.status === "draft")
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)))
+    .slice(-10);
+
+// 크요롱이 첨부해 보낸 파일 → StarCapsule (우기가 정한 파일 이름 그대로). 텍스트 파일은 내용 그대로, 그 밖의 파일은 원본 그대로 저장한다.
+export const KYO_DOC_RE = /\.(pdf|docx|xlsx|pptx)$/i;
+
+// 이 답장이 어느 요청의 답인지: 요청 번호 → 제목 → "제목 (수정본)"처럼 뒤에 말이 붙은 제목
+export function museReqOf(m) {
+  const at = Date.parse(m.receivedAt || m.date),
+    l = [...store.museReq.entries()]
+      .map(([id, q]) => ({ ...q, id }))
+      .filter((q) => Date.parse(q.at) <= at + 60e3)
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  const n = resName(m) || "";
+  return (
+    l.find((q) => String(m.body || "").includes(q.id)) ||
+    l.find((q) => n && n === q.name) ||
+    l.find((q) => n && q.name && n.startsWith(q.name)) ||
+    l.find((q) => q.files && q.nova?.mail === m.id && q.nova.state === "done") ||
+    kyoLoose(m)
+  );
+}
+
+// 맞는 요청이 없는 "작업 결과" 메일(크요롱이 스스로 다시 만들어 보낸 파일): 메일에 적힌 담당 Crew의 결과물로 본다
+function kyoLoose(m) {
+  const name = resName(m),
+    at = Date.parse(m.receivedAt || m.date);
+  if (!name || !(at >= Date.parse("2026-12-23T03:00:00Z")) || !(m.files || []).some((f) => KYO_DOC_RE.test(f.name))) return null;
+  const t = `${name}\n${m.body || ""}`,
+    near = (t.match(/담당[^\n]{0,40}/g) || []).join(" "),
+    who = (x) => SUBJECT_CREW.find((a) => x.includes(a.name));
+  return {
+    id: "mail-" + m.id,
+    name,
+    crew: (who(near) || who(t))?.id || "manager",
+    at: m.receivedAt || m.date,
+    task: name,
+    files: "크요롱이 보낸 완성 파일",
+    loose: true,
+  };
+}
+
+// 확인·수정을 부탁한 요청에 완성 파일이 첨부돼 왔으면 그 일은 끝난 것이다.
+export const kyoFinal = (m, q) =>
+  !!q &&
+  (m.files || []).some((f) => KYO_DOC_RE.test(f.name)) &&
+  (!!q.sos || !!q.files || /확인|검토|점검|스타일|수정|렌더링|피드백/.test(q.name));
+
+// 우기 지시(2026-12-23): 크요롱에게 부탁한 작업의 목록과 상태. 실제 메일 기록에서만 만든다(Claude 사용량 없음).
+// "진행 중"은 메일을 보냈고 답장을 기다리는 상태다. 크요롱이 읽었는지는 알 수 없어서 읽었다고 쓰지 않는다.
+export const requestView = { tab: "all", open: new Set(), sig: "" };
+const resName = (m) => {
+  const t = String(m.subject || "").trim();
+  return (
+    (t.match(/작업\s*결과\s*[:：]\s*(.+)$/) || [])[1]?.trim() || ([...store.museReq.values()].some((q) => q.name === t) ? t : "")
+  );
+};
+export const mailFits = (m, q) =>
+  Date.parse(m.receivedAt || m.date) >= Date.parse(q.at) - 60e3 &&
+  (String(m.body || "").includes(q.id) || (!!resName(m) && resName(m) === q.name));
+const replyOf = (q) =>
+  (q.nova?.mail && store.muse.get(q.nova.mail)) ||
+  museList()
+    .filter(
+      (m) =>
+        m.status !== "ignored" &&
+        Date.parse(m.receivedAt || m.date) >= Date.parse(q.at) - 60e3 &&
+        (String(m.body || "").includes(q.id) || (resName(m) && resName(m) === q.name)),
+    )
+    .at(-1) ||
+  null;
+
+export function kyoReqs() {
+  const out = [];
+  store.museReq.forEach((q, id) => {
+    if (q.by === "claude") return;
+    const mail = replyOf({ ...q, id }),
+      st =
+        q.status === "done"
+          ? "done"
+          : q.status === "sent"
+            ? mail?.status === "new"
+              ? "got"
+              : mail?.status === "read" && !mail.failed && !mail.judged && !q.nova
+                ? "got"
+                : "wait"
+            : q.status;
+    out.push({
+      id,
+      src: "req",
+      name: q.name,
+      crew: q.crew,
+      at: q.at,
+      doneAt: q.doneAt || (st === "done" ? mail?.readAt || "" : ""),
+      st,
+      task: q.task,
+      format: q.format,
+      files: q.files || "",
+      err: q.err || "",
+      urgent: q.urgent,
+      mail,
+      mine: q.doneBy === "user",
+      nova: q.nova || null,
+    });
+  });
+  const seen = new Set();
+  store.grades.forEach((g, id) => {
+    if (g.type !== "req") return;
+    const k = `${g.subject}|${String(g.at).slice(0, 16)}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    const all = [...store.grades.values()].filter((x) => x.type === "req" && `${x.subject}|${String(x.at).slice(0, 16)}` === k),
+      done = all.every((x) => x.doneAt || x.status === "done");
+    out.push({
+      id,
+      src: "grade",
+      name: String(g.subject || "성적 분석").replace(/^\s*(?:📞)?\s*\[Nova\]\s*/, ""),
+      crew: "manager",
+      at: g.at,
+      doneAt: done
+        ? all
+            .map((x) => x.doneAt || "")
+            .sort()
+            .at(-1)
+        : "",
+      st: done ? "done" : g.status === "sent" ? "wait" : g.status,
+      task: "성적 자료를 보내고 분석을 부탁했어요. 답이 오면 Mission Control에 올라가요.",
+      format: "",
+      files: "",
+      err: g.err || "",
+      urgent: g.urgent,
+      mail: null,
+    });
+  });
+  const rank = (x) => (x.st === "done" || x.st === "again" ? 1 : 0);
+  return out
+    .filter((x) => Date.parse(x.at))
+    .sort((x, y) => rank(x) - rank(y) || String(y.doneAt || y.at).localeCompare(String(x.doneAt || x.at)));
+}
+export const REQUEST_STATUS = {
+  sending: ["running", "보내는 중"],
+  wait: ["running", "진행 중"],
+  got: ["running", "답장 확인 중"],
+  done: ["done", "완료"],
+  again: ["", "다시 부탁함"],
+  draft: ["error", "보내기 전"],
+  failed: ["error", "보내기 실패"],
+};
+const krTime = (t) => {
+  const d = new Date(t);
+  return isNaN(d)
+    ? ""
+    : `${ymd(d) === ymd(new Date()) ? "오늘" : `${d.getMonth() + 1}/${d.getDate()}`} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+};
+const krSpan = (ms) => {
+  const n = Math.max(0, Math.floor(ms / 60000));
+  return n < 1
+    ? "1분 미만"
+    : n < 60
+      ? `${n}분`
+      : n < 1440
+        ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ""}`
+        : `${Math.floor(n / 1440)}일`;
+};
+
+export function krLine(x) {
+  const who = `담당 ${CREW[x.crew]?.name || "Nova"}`,
+    sent = krTime(x.at);
+  if (x.st === "done")
+    return `${who} · ${sent} 보냄 → ${x.doneAt ? `${krTime(x.doneAt)} ${x.mine ? "직접 완료로 표시" : `완료 (${krSpan(Date.parse(x.doneAt) - Date.parse(x.at))} 걸림)`}` : "완료"}`;
+  if (x.st === "wait")
+    return `${who} · ${sent} 보냄 · ${x.nova ? `${krTime(x.nova.at)} 답장 확인, 아직 진행 중` : `답장 기다린 지 ${krSpan(Date.now() - Date.parse(x.at))}`}`;
+  if (x.st === "got")
+    return `${who} · ${sent} 보냄 · 답장이 와서 ${offDuty() ? "Nova가 출근하면 읽어요" : "Nova가 읽는 중이에요"}`;
+  if (x.st === "draft") return `${who} · ${sent} · Gmail 임시보관함에 있어요. Gmail에서 보내기를 눌러 주세요`;
+  if (x.st === "failed") return `${who} · ${sent} · 메일을 보내지 못했어요${x.err ? ` (${x.err})` : ""}`;
+  return `${who} · ${sent}`;
+}
+export const kyoWaitN = () => {
+  let n = 0;
+  store.museReq.forEach((q) => {
+    if (q.status === "sent" && q.by !== "claude") n++;
+  });
+  const k = new Set();
+  store.grades.forEach((g) => {
+    if (g.type === "req" && g.status === "sent" && !g.doneAt) k.add(`${g.subject}|${String(g.at).slice(0, 16)}`);
+  });
+  return n + k.size;
+};

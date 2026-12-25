@@ -1,0 +1,156 @@
+import { toPlain } from "../../../core/files.js";
+import { newId } from "../../../core/ids.js";
+import { scene } from "../../../core/scene.js";
+import { notify, store, ui } from "../../../core/store.js";
+import { nowIso } from "../../../core/time.js";
+import { saveProfile } from "../../../platform/database.js";
+import { isTouch, openDialog, requestFocus } from "../../navigation/service.js";
+import { resetWorklogForm, worklogState } from "../../worklog/service.js";
+import { saveBoardPost } from "../repository.js";
+import { flushNotices, planNotice } from "./rules.js";
+
+// Only 우기 posts here (profile.board). Every crew prompt reads it through profileText / withNotices.
+const BOARD_KEEP = 30;
+
+// Claude Code link: board posts marked for Claude Code are copied to arcana/ccboard/{id} (status waiting).
+// Claude Code (in 우기's Claude Code session) reads that collection, does the work on 우기's computer,
+// and writes status/reply back to the same doc. Claude Code's own posts are ccboard docs with from: "claude".
+const claudeCodePosts = () =>
+  [...store.cc.values()]
+    .filter((c) => c.from === "claude" && c.title)
+    .map((c) => ({
+      id: c.id,
+      t: c.createdAt,
+      title: c.title,
+      text: c.text || "",
+      pinned: !!c.pinned,
+      reads: c.reads || {},
+      fromCC: true,
+    }));
+
+export function boardList() {
+  return [...(store.profile.board || []), ...claudeCodePosts()]
+    .filter((n) => n && n.title)
+    .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.t).localeCompare(String(a.t)));
+}
+
+function keepBoard(list) {
+  const pinned = list.filter((n) => n.pinned),
+    rest = list
+      .filter((n) => !n.pinned)
+      .sort((a, b) => String(a.t).localeCompare(String(b.t)))
+      .slice(-BOARD_KEEP);
+  return [...pinned, ...rest].sort((a, b) => String(a.t).localeCompare(String(b.t)));
+}
+
+export function noticeText() {
+  const cut = Date.now() - 30 * 864e5;
+  const ns = boardList()
+    .filter((n) => n.pinned || Date.parse(n.t) > cut)
+    .slice(0, 8);
+  if (!ns.length) return "";
+  return (
+    "Orbit 사내 공지 게시판(우기가 직접 올린 공지. Nova와 전 Crew가 매일 아침 확인하고 업무에 반영한다):\n" +
+    ns
+      .map(
+        (n) =>
+          `- ${n.pinned ? "[상단 고정] " : ""}${n.fromCC ? "[Claude Code가 올림] " : ""}${String(n.t).slice(0, 10)} 「${n.title}」${n.text ? " " + String(n.text).replace(/\s+/g, " ").slice(0, 500) : ""}`,
+      )
+      .join("\n")
+  );
+}
+export const withNotices = (p) => {
+  const t = noticeText();
+  return t ? `${p}\n\n${t}\n(공지 내용은 업무에 반영하되, 답의 형식은 위에서 정한 형식을 그대로 지킨다.)` : p;
+};
+export const freshNotice = (n) => Date.now() - Date.parse(n.t) < 864e5;
+
+// Read check: each crew member ticks their own box once they have read a notice at the board.
+export const readsOf = (n) => (n && n.reads && typeof n.reads === "object" ? n.reads : {});
+export const unreadBy = (id) => boardList().filter((n) => !readsOf(n)[id]);
+
+export function markRead(id) {
+  if (store.db && !store.profileLoaded) return 0;
+  if (!unreadBy(id).length) return 0;
+  let c = 0;
+  const t = nowIso();
+  store.profile = {
+    ...store.profile,
+    board: (store.profile.board || []).map((n) =>
+      n && n.title && !readsOf(n)[id] ? (c++, { ...n, reads: { ...readsOf(n), [id]: t } }) : n,
+    ),
+  };
+  store.cc.forEach((x, k) => {
+    if (x.from === "claude" && x.title && !readsOf(x)[id]) {
+      c++;
+      const nx = { ...x, reads: { ...readsOf(x), [id]: t } };
+      store.cc.set(k, nx);
+      const { id: _i, ...doc } = nx;
+      saveBoardPost(k, toPlain(doc));
+    }
+  });
+  saveProfile();
+  notify();
+  if (c) setTimeout(flushNotices, 1200);
+  return c;
+}
+
+// What a crew member says after reading a notice at the board.
+export function crewNoticeLine(list) {
+  const a = list.flatMap((n) => n.acts || n.plan || []).find((x) => x.name !== "안내" && x.icon !== "⚠️");
+  if (!a) return null;
+  return (
+    {
+      야근: `야근 확인! ${a.detail.replace(" 근무", "")} 남을게요`,
+      "야근 취소": "야근 취소 확인했어요",
+      휴무: `휴무 확인! ${a.detail.split(" 센터")[0]} 쉴게요`,
+      "휴무 취소": "휴무 취소 확인, 정상 출근할게요",
+      "퀴즈 쉼": `${a.detail.split(" 퀴즈")[0]} 퀴즈는 쉴게요`,
+      "퀴즈 재개": "퀴즈 다시 낼게요",
+      "업무 지시": "업무 지시 확인! Nova 배정대로 할게요",
+    }[a.name] || null
+  );
+}
+
+export function updateBoard(fn) {
+  store.profile = { ...store.profile, board: keepBoard(fn(store.profile.board || [])) };
+  saveProfile();
+  notify();
+}
+
+export function openNotices(tab) {
+  openDialog("noticePanel");
+  boardTab(tab === "log" ? "log" : "note");
+  if (tab !== "log" && !isTouch()) requestFocus("nbTitle");
+}
+
+export function boardTab(tab) {
+  ui.boardTab = tab;
+  if (tab === "log" && !worklogState.draft) resetWorklogForm();
+  notify();
+}
+
+/** 공지를 올리고, 화면에 보여 줄 말을 돌려준다. 근무 규칙이 든 공지는 전 Crew가 읽으면 바로 반영된다. */
+export function postNotice({ title, text, pinned }) {
+  const notice = { id: newId(), t: nowIso(), title: title.slice(0, 80), text: text.slice(0, 1500), pinned };
+  updateBoard((list) => [...list, notice]);
+  const plan = planNotice(notice.id);
+  const applied = plan && flushNotices();
+  if (!plan) scene.announce(`게시판에 새 공지가 올라왔어요: ${notice.title}`);
+  scene.checkBoard();
+  if (applied) {
+    const acts = (store.profile.board || []).find((x) => x.id === notice.id)?.acts;
+    return "게시하고 반영했어요: " + (acts || []).map((a) => `${a.icon} ${a.name} ${a.detail}`).join(" · ");
+  }
+  if (plan) {
+    const summary = plan
+      .filter((a) => a.name !== "안내" && a.icon !== "⚠️")
+      .map((a) => `${a.name} ${a.detail}`)
+      .join(" · ");
+    scene.announce(`새 공지! 「${notice.title}」 모두 게시판에서 확인해 주세요${summary ? ` · ${summary}` : ""}`);
+    return "게시했어요. 전 Crew가 게시판에서 확인하면 바로 반영돼요" + (summary ? `: ${summary}` : ".");
+  }
+  return store.db
+    ? "게시했어요. Crew가 차례로 게시판에 와서 읽고 자기 칸에 체크해요. 퇴근 뒤에 올린 공지는 다음 날 아침에 확인해요."
+    : "게시했어요. 로그인하지 않은 화면이라 새로고침하면 사라져요.";
+}

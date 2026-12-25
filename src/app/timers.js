@@ -1,0 +1,79 @@
+import { actDocTick } from "../features/activities/service.js";
+import { announceNewAcademic } from "../features/contests/service/academic.js";
+import { announceNewContests, checkDeadlines, purgeEnded } from "../features/contests/service/deadlines.js";
+import { checkResults } from "../features/contests/service/joins.js";
+import { crewMuseOrder, crewStudyOrder, libAllOrder, sqlLabNote, workRule2Order, workRuleOrder } from "../features/crew/service/nova-notices.js";
+import { gradeDailyTick } from "../features/grades/service/daily-mail.js";
+import { reportTick } from "../features/grades/service/report-card.js";
+import { roundReportTick } from "../features/grades/service/round-report.js";
+import { replyTick } from "../features/kyorong/service/chat.js";
+import { kyoLate, kyoTick } from "../features/kyorong/service/files.js";
+import { inboxTick, museTrashTick, novaTidyTick } from "../features/kyorong/service/inbox.js";
+import { museJudge } from "../features/kyorong/service/news.js";
+import { sosTick } from "../features/kyorong/service/sos.js";
+import { judgeTick } from "../features/learning/service.js";
+import { crewReqTick } from "../features/missions/service/crew-requests.js";
+import { startWaitingTasks } from "../features/missions/service/queue.js";
+import { beatTick, cutTick } from "../features/missions/service/resume.js";
+import { dailyQuizTick, dropStaleQuizzes } from "../features/quizzes/service/make.js";
+import { examTick } from "../features/quizzes/service/review.js";
+import { leaveCancelNotice } from "../features/shift/service/clock.js";
+import { endMailTick, shiftTick } from "../features/shift/service/shift-mail.js";
+import { worklogTick } from "../features/worklog/service.js";
+import { syncWake } from "../platform/wake-lock.js";
+
+// 페이지가 열려 있는 동안 스스로 돌아가는 일 전부. 무엇이 얼마나 자주 도는지 여기서 한눈에 본다.
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
+
+const JOBS = [
+  // 시계와 화면
+  [syncWake, 3 * SECOND],
+  [leaveCancelNotice, 5 * SECOND],
+
+  // 업무
+  [startWaitingTasks, 5 * SECOND],
+  [crewReqTick, 4 * SECOND],
+  [worklogTick, 5 * SECOND],
+  [beatTick, MINUTE],
+  [cutTick, 20 * SECOND],
+
+  // Nova가 전 Crew에게 알리는 규칙
+  [sqlLabNote, 20 * SECOND],
+  [crewStudyOrder, 20 * SECOND],
+  [crewMuseOrder, 20 * SECOND],
+  [libAllOrder, 20 * SECOND],
+  [workRuleOrder, 20 * SECOND],
+  [workRule2Order, 20 * SECOND],
+  [judgeTick, 15 * SECOND],
+
+  // 대회와 학사일정
+  [checkDeadlines, MINUTE],
+  [checkResults, MINUTE],
+  [announceNewContests, MINUTE],
+  [announceNewAcademic, MINUTE],
+  [purgeEnded, 10 * MINUTE],
+  [actDocTick, 10 * MINUTE],
+
+  // 퀴즈와 성적
+  [dailyQuizTick, MINUTE],
+  [dropStaleQuizzes, MINUTE],
+  [reportTick, MINUTE],
+  [examTick, MINUTE],
+  [roundReportTick, MINUTE],
+  [gradeDailyTick, 2 * MINUTE],
+
+  // 크요롱과 메일
+  [shiftTick, 10 * SECOND],
+  [endMailTick, 30 * SECOND],
+  [kyoTick, 15 * SECOND],
+  [replyTick, 15 * SECOND],
+  [sosTick, 30 * SECOND],
+  [museJudge, MINUTE],
+  [kyoLate, MINUTE],
+  [inboxTick, MINUTE],
+  [museTrashTick, 5 * MINUTE],
+  [novaTidyTick, 10 * MINUTE],
+];
+
+export const startTimers = () => JOBS.forEach(([job, every]) => setInterval(job, every));

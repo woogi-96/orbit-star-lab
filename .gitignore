@@ -8,3 +8,7 @@ center.json
 .env
 _dev/
 .DS_Store
+
+# Tools and build output
+node_modules/
+dist/
