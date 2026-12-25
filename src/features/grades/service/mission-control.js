@@ -1,10 +1,10 @@
 import { toPlain } from "../../../core/files.js";
 import { notify, store } from "../../../core/store.js";
-import { openDialog } from "../../navigation/service.js";
+import { openDialog } from "../../navigation/service/navigation.js";
 import { QZ_AGENTS, gradedList, quizList } from "../../quizzes/service/quizzes.js";
 import { saveGrade } from "../repository.js";
 
-export const missionControl = { seen: Number(localStorage.getItem("orbit.mcSeen") || 0) };
+export const missionControl = { seen: Number(localStorage.getItem("orbit.mcSeen") || 0), day: null, why: new Set() };
 export const mcNew = () =>
   QZ_AGENTS.reduce(
     (n, a) =>

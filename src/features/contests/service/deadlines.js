@@ -4,7 +4,7 @@ import { scene } from "../../../core/scene.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { isDate, ymd } from "../../../core/time.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { removeContest, removeJoin, saveContest, saveJoin } from "../repository.js";
 import { daysLeft } from "./joins.js";
 import { PLANNING } from "./plan.js";

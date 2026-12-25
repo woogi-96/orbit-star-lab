@@ -1,14 +1,14 @@
 import { notify } from "../../../../core/store.js";
-import { showCapsules } from "../../../capsules/service.js";
+import { showCapsules } from "../../../capsules/service/capsules.js";
 import { openMyCal } from "../../../contests/service/joins.js";
 import { openMC } from "../../../grades/service/mission-control.js";
 import { openMuse } from "../../../kyorong/service/chat.js";
 import { openLectures } from "../../../library/service/library.js";
-import { openCommand, openDialog } from "../../../navigation/service.js";
+import { openCommand, openDialog } from "../../../navigation/service/navigation.js";
 import { openNotices } from "../../../notices/service/board.js";
 import { openPapers } from "../../../papers/service/papers.js";
 import { openReview } from "../../../quizzes/service/quizzes.js";
-import { selectAgent } from "../../../talk/service.js";
+import { selectAgent } from "../../../talk/service/talk.js";
 import { cv } from "./canvas.js";
 import { ARCHIVE, ASTRABTN, BOARDS, CMDBTN, LECBTN, MEETB, MGR, NOTICEB, PAPERBTN, REVIEWBTN, SIT } from "./map.js";
 import { shiftW } from "./movement.js";

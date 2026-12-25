@@ -8,7 +8,7 @@ import { gradeDailyCheck } from "../../grades/service/daily-mail.js";
 import { roundReport } from "../../grades/service/round-report.js";
 import { withNotices } from "../../notices/service/board.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { gradeQuizPrompt, noteFeedbackPrompt } from "../prompts.js";
 import { saveQuiz } from "../repository.js";
 import { makeQuiz } from "./make.js";

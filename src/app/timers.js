@@ -1,4 +1,4 @@
-import { actDocTick } from "../features/activities/service.js";
+import { actDocTick } from "../features/activities/service/activities.js";
 import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded } from "../features/contests/service/deadlines.js";
 import { checkResults } from "../features/contests/service/joins.js";
@@ -11,7 +11,7 @@ import { kyoLate, kyoTick } from "../features/kyorong/service/files.js";
 import { inboxTick, museTrashTick, novaTidyTick } from "../features/kyorong/service/inbox.js";
 import { museJudge } from "../features/kyorong/service/news.js";
 import { sosTick } from "../features/kyorong/service/sos.js";
-import { judgeTick } from "../features/learning/service.js";
+import { judgeTick } from "../features/learning/service/learning.js";
 import { crewReqTick } from "../features/missions/service/crew-requests.js";
 import { startWaitingTasks } from "../features/missions/service/queue.js";
 import { beatTick, cutTick } from "../features/missions/service/resume.js";
@@ -19,7 +19,7 @@ import { dailyQuizTick, dropStaleQuizzes } from "../features/quizzes/service/mak
 import { examTick } from "../features/quizzes/service/review.js";
 import { leaveCancelNotice } from "../features/shift/service/clock.js";
 import { endMailTick, shiftTick } from "../features/shift/service/shift-mail.js";
-import { worklogTick } from "../features/worklog/service.js";
+import { worklogTick } from "../features/worklog/service/worklog.js";
 import { syncWake } from "../platform/wake-lock.js";
 
 // 페이지가 열려 있는 동안 스스로 돌아가는 일 전부. 무엇이 얼마나 자주 도는지 여기서 한눈에 본다.

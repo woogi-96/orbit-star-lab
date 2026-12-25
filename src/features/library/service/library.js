@@ -2,11 +2,11 @@ import { SUBJECT_OF } from "../../../core/crew.js";
 import { isMarkdownExt } from "../../../core/files.js";
 import { newId } from "../../../core/ids.js";
 import { notify, store, ui } from "../../../core/store.js";
-import { commandDeck } from "../../command-deck/service.js";
+import { commandDeck } from "../../command-deck/service/command-deck.js";
 import { MAT_LIMIT, fairJoin } from "../../missions/service/context.js";
 import { wantFile } from "../../missions/service/formats.js";
-import { openCommand, openDialog, requestFocus } from "../../navigation/service.js";
-import { selectAgent } from "../../talk/service.js";
+import { openCommand, openDialog, requestFocus } from "../../navigation/service/navigation.js";
+import { selectAgent } from "../../talk/service/talk.js";
 
 export const LIB_LOCK = {
   locked: ["교안 서재가 잠겨 있어요", "교안은 센터 주인만 볼 수 있어요. 주인이 Claude에 로그인해서 열면 교안이 나타나요."],

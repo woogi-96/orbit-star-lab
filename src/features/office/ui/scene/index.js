@@ -1,25 +1,25 @@
 import { CREW_LIST } from "../../../../core/crew.js";
 import { connectScene } from "../../../../core/scene.js";
-import { ui } from "../../../../core/store.js";
-import { sync } from "../../../missions/service/missions.js";
-import { selectAgent } from "../../../talk/service.js";
+import { subscribe, ui } from "../../../../core/store.js";
+import { selectAgent } from "../../../talk/service/talk.js";
 import { announce, atDesk, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
 import { attachCanvas } from "./canvas.js";
 import { loop } from "./draw/frame.js";
 import { pick } from "./input.js";
 import { kyoIn, kyoOut } from "./kyorong.js";
 import { MEET, mgr } from "./state.js";
-import { boardRound } from "./workday.js";
+import { boardRound, syncCrew } from "./workday.js";
 
 /** 사무실 그림을 켠다. 캔버스는 React가 만들고, 그 안의 움직임과 그림은 이 폴더가 맡는다. */
 export function startOffice(canvas) {
   attachCanvas(canvas);
   canvas.addEventListener("click", pick);
   canvas.addEventListener("keydown", chooseByKey);
+  subscribe(syncCrew); // 업무 상태가 바뀌면 캐릭터도 따라 움직인다
   setInterval(boardRound, 15000);
   requestAnimationFrame(loop);
   connectScene({
-    sync,
+    sync: syncCrew,
     say,
     announce,
     meeting,

@@ -1,15 +1,15 @@
-import { toPlain } from "../../core/files.js";
-import { scene } from "../../core/scene.js";
-import { notify, store, ui } from "../../core/store.js";
-import { isDate, nowIso, ymd } from "../../core/time.js";
-import { saveJoin } from "../contests/repository.js";
-import { saveFile } from "../files/service/build.js";
-import { toDocx } from "../files/service/docx.js";
-import { deskWork } from "../missions/service/missions.js";
-import { openDialog } from "../navigation/service.js";
-import { offDuty } from "../shift/service/hours.js";
-import { postMessage } from "../talk/service.js";
-import { removeActivity, removeActivityDoc, saveActivity, saveActivityDoc } from "./repository.js";
+import { toPlain } from "../../../core/files.js";
+import { scene } from "../../../core/scene.js";
+import { notify, store, ui } from "../../../core/store.js";
+import { isDate, nowIso, ymd } from "../../../core/time.js";
+import { saveJoin } from "../../contests/repository.js";
+import { saveFile } from "../../files/service/build.js";
+import { toDocx } from "../../files/service/docx.js";
+import { deskWork } from "../../missions/service/missions.js";
+import { openDialog } from "../../navigation/service/navigation.js";
+import { offDuty } from "../../shift/service/hours.js";
+import { postMessage } from "../../talk/service/talk.js";
+import { removeActivity, removeActivityDoc, saveActivity, saveActivityDoc } from "../repository.js";
 
 export const activityState = { loaded: false, docsLoaded: false, busy: false };
 export const ymText = (d) => {

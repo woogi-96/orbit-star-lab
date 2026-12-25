@@ -9,7 +9,7 @@ import { saveCapsule } from "../../capsules/repository.js";
 import { withNotices } from "../../notices/service/board.js";
 import { CODE_QUIZ, NUM4, QZ_AGENTS, gradedOn, isExam, isNote, isSide, lecOf, mineText, nextLecture, quizLecs, quizStarted, quizState, rightText, scoreText, wrongOn } from "../../quizzes/service/quizzes.js";
 import { leaveDay } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { reportCardPrompt } from "../prompts.js";
 
 export const reportState = { busy: new Set(), failAt: {} };

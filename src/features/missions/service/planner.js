@@ -5,7 +5,7 @@ import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { museAsk, museReqList } from "../../kyorong/service/requests.js";
 import { kyoSaid, kyoVerify } from "../../kyorong/service/verify.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { assignPrompt, taskOrderPrompt } from "../prompts.js";
 import { afterList, afterWho, tellAfter } from "./after-approval.js";
 import { errorReason } from "./launch.js";

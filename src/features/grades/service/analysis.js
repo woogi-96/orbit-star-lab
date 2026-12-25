@@ -13,7 +13,7 @@ import { CENTER } from "../../library/service/center.js";
 import { deskWork } from "../../missions/service/missions.js";
 import { QZ_AGENTS, examId, isSide, quizList } from "../../quizzes/service/quizzes.js";
 import { makeSunReview } from "../../quizzes/service/review.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readAnalysisPrompt } from "../prompts.js";
 import { saveGrade } from "../repository.js";
 import { dayChain, dayKey, dayLabel, gaClean, gaList, subjOfText } from "./daily-mail.js";

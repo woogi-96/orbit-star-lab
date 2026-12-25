@@ -3,7 +3,7 @@ import { scene } from "../../../core/scene.js";
 import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { QZ_DAY_MAX, isNote, isSide, lecOf, quizList } from "../../quizzes/service/quizzes.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { saveGrade } from "../repository.js";
 import { dayChain, dayKey } from "./daily-mail.js";
 import { periodKey, quizPeriod, roundName } from "./periods.js";

@@ -4,7 +4,7 @@ import { store } from "../../../core/store.js";
 import { ymd } from "../../../core/time.js";
 import { loadBigFile } from "../../../platform/database.js";
 import { runtime } from "../../../platform/runtime.js";
-import { capsuleList, fileNameOf, reviewOf } from "../../capsules/service.js";
+import { capsuleList, fileNameOf, reviewOf } from "../../capsules/service/capsules.js";
 import { readAny } from "../../files/service/read.js";
 import { CENTER } from "../../library/service/center.js";
 import { noticeText } from "../../notices/service/board.js";

@@ -5,9 +5,15 @@ import { runtime } from "../../../platform/runtime.js";
 import { LIB_TRIGGER } from "../../library/service/library.js";
 import { currentPause } from "../../shift/service/hours.js";
 import { saveMessage } from "../../talk/repository.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { launch } from "./launch.js";
 import { busy, novaOn } from "./missions.js";
+
+/** 휴게·예약·대기열로 기다리는 업무. 먼저 지시한 것부터 */
+export const heldMessages = () =>
+  [...store.talk.values()]
+    .filter((m) => m.held && !m.released)
+    .sort((a, b) => String(a.createdAt).localeCompare(String(b.createdAt)));
 
 export function releaseHeld(m, force = false) {
   if (

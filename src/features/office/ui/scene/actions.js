@@ -1,8 +1,9 @@
 import { FONT } from "./art.js";
 import { cx } from "./canvas.js";
 import { ell, rr } from "./draw/shapes.js";
-import { MGR, PLACES } from "./map.js";
+import { MGR } from "./map.js";
 import { atHome, flashOn, homeStep, job, leaveSeat, route } from "./movement.js";
+import { PLACES } from "./places.js";
 import { DESKDOC, KYO, MEET, byId, flow, mgr, reduce, sprites } from "./state.js";
 
 export const say = (id, text, kind) => {

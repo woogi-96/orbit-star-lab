@@ -3,9 +3,9 @@ import { notify, store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { CENTER } from "../../library/service/center.js";
-import { postMessage, setHandUp } from "../../talk/service.js";
+import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { analysisReviewPrompt } from "../prompts.js";
-import { updatePaper } from "./papers.js";
+import { approveMsg, updatePaper } from "./papers.js";
 
 // Scout's paper-analysis method, taken from the owner's private notes (CENTER.scout).
 export const scoutMethod = () => `
@@ -32,7 +32,7 @@ export const ANALYSIS_FIELDS = [
   ["limit", "해석과 한계", "일반화 범위와 연구의 한계"],
 ];
 export const ANALYSIS_MARK = { ok: "✓ 맞음", add: "＋ 보충", fix: "✗ 수정", empty: "○ 빈칸" };
-export const analysisView = { busy: new Set(), err: {}, hint: {}, draft: {}, dirty: false };
+export const analysisView = { busy: new Set(), err: {}, hint: {}, draft: {} };
 export const analysisValue = (p, k) => analysisView.draft[p.id]?.[k] ?? p.analysis?.[k] ?? "";
 
 export function commitAnalysis(id) {
@@ -99,4 +99,38 @@ export async function reviewAnalysis(id) {
     analysisView.busy.delete(id);
     notify();
   }
+}
+
+/** 여섯 칸을 Scout에게 낸다. */
+export function submitAnalysis(paper) {
+  if (ANALYSIS_FIELDS.some(([key]) => String(analysisValue(paper, key)).trim())) {
+    delete analysisView.hint[paper.id];
+    reviewAnalysis(paper.id);
+    return;
+  }
+  analysisView.err[paper.id] = "한 칸 이상 적어 주세요.";
+  notify();
+}
+
+/** Scout의 검토를 받아들이고 정리를 끝낸다. */
+export function approvePaper(id) {
+  const paper = store.papers.get(id);
+  Object.assign(paper, { status: 3, approved: true, updatedAt: nowIso() });
+  updatePaper(paper);
+  approveMsg(paper);
+  notify();
+}
+
+/** 검토받은 분석을 고쳐서 다시 낸다. */
+export function rewriteAnalysis(id) {
+  const paper = store.papers.get(id);
+  paper.editing = true;
+  analysisView.draft[id] = { ...paper.review.mine, ...paper.analysis };
+  notify();
+}
+
+export function cancelRewrite(id) {
+  store.papers.get(id).editing = false;
+  delete analysisView.draft[id];
+  notify();
 }

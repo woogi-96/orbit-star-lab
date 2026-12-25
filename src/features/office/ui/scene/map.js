@@ -1,5 +1,3 @@
-import { mgr, sprites } from "./state.js";
-
 export const W = 960,
   H = 560;
 export const DESKS = [
@@ -35,37 +33,6 @@ export const SEATS = [
   [803, 511],
   [909, 511],
 ];
-export const PLACES = {
-  manager: (sp) => {
-    const L = sp.home.x < MGR.x,
-      n = sprites.filter((o) => o !== sp && o.review && o.home.x < MGR.x === L).length;
-    return { x: MGR.x + (L ? -1 : 1) * (46 + 30 * Math.min(n, 2)), y: 182, lane: AISLE_TOP };
-  },
-  crew: (sp, target) => ({ x: target.home.x + 34, y: target.aisle, lane: target.aisle }),
-  archive: () => ({ x: 752, y: 122 + Math.random() * 40, lane: "corr" }),
-  seat: (sp) => {
-    const [x, y] = SEATS[sp.seat];
-    const way = y === SOFA_Y ? 484 : x > LTABLE.x ? 484 : y;
-    return {
-      x,
-      y,
-      lane: "corr",
-      via: [
-        { x: CORR, y: way },
-        { x, y: way },
-      ],
-    };
-  },
-  window: () => ({ x: 640, y: AISLE_TOP, lane: AISLE_TOP }),
-  podium: () => ({ x: 430, y: AISLE_TOP, lane: AISLE_TOP }),
-  snack: () => ({ x: 806, y: 532, lane: AISLE_LOW }),
-  plant: () => ({ x: 60, y: AISLE_MID, lane: AISLE_MID }),
-  door: () => ({ x: CORR, y: 548, lane: "corr" }),
-  strip: () => ({ x: 300 + Math.random() * 160, y: AISLE_MID, lane: AISLE_MID }),
-  board: (sp, i) => ({ x: 530 + (i || 0) * 30, y: AISLE_TOP, lane: AISLE_TOP }),
-  meeting: () => ({ x: 227, y: 160, lane: AISLE_TOP }),
-};
-
 // Notice board beside Nova's desk (사내 공지 게시판)
 export const NOTICEB = { x: 514, y: 98, w: 232, h: 94 };
 
@@ -88,7 +55,7 @@ export const roomOf = (sp) =>
 export const doorOut = (r, sp) => (r.side === "left" ? { x: r.wx - 6, y: r.dy } : { x: r.dx, y: sp.aisle });
 
 // 자리에 오면 책상 왼쪽에 앉는다. 걸어 다니는 길은 그대로 두고, 앉은 만큼(0~1)만 아래로 내려 그린다.
-export const SIT = (sp) => (sp === mgr ? 36 : 32) * (sp.sit || 0);
+export const SIT = (sp) => (sp.id === "manager" ? 36 : 32) * (sp.sit || 0);
 export const RAIL_Y = 540,
   DOCK_X = CORR - 68;
 

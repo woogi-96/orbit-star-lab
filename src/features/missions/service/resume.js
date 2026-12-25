@@ -7,10 +7,10 @@ import { goalHead } from "../../../core/text.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { rateSleep } from "../../../platform/sample-gate.js";
-import { capsuleList } from "../../capsules/service.js";
+import { capsuleList } from "../../capsules/service/capsules.js";
 import { sosAsk, sosFail, sosJob } from "../../kyorong/service/sos.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readBeat, readMission, saveMission, sendBeat } from "../repository.js";
 import { MAT_TOTAL } from "./context.js";
 

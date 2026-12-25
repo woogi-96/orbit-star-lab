@@ -1,4 +1,4 @@
-import { notify, ui } from "../../core/store.js";
+import { notify, ui } from "../../../core/store.js";
 
 // Command Deck, 일정, 서재 같은 큰 창은 사무실 위에 한 번에 하나만 열린다. 이름은 화면의 id와 같다.
 export function openDialog(id) {
@@ -52,4 +52,11 @@ export function closeTopmost() {
     ui.capsulesOpen = false;
     notify();
   } else closeDialogs();
+}
+
+export function openTalk() {
+  closeDialogs();
+  ui.focus = null;
+  ui.talkOpen = true;
+  notify();
 }

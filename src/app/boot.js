@@ -4,7 +4,7 @@ import { centerSet, libDone, loadCenter, loadLocalFiles } from "../features/libr
 import { processPendingNotices } from "../features/notices/service/rules.js";
 import { quizState } from "../features/quizzes/service/quizzes.js";
 import { offDuty } from "../features/shift/service/hours.js";
-import { restoreAgent } from "../features/talk/service.js";
+import { restoreAgent } from "../features/talk/service/talk.js";
 import { readProfile } from "../platform/database.js";
 import { gmail } from "../platform/gmail.js";
 import { runtime } from "../platform/runtime.js";

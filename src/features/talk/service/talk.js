@@ -1,11 +1,11 @@
-import { CREW } from "../../core/crew.js";
-import { newId } from "../../core/ids.js";
-import { notify, store, ui } from "../../core/store.js";
-import { nowIso } from "../../core/time.js";
-import { readAny } from "../files/service/read.js";
-import { MAT_LIMIT } from "../missions/service/context.js";
-import { closeDialogs, isTouch, requestFocus } from "../navigation/service.js";
-import { saveMessage } from "./repository.js";
+import { CREW } from "../../../core/crew.js";
+import { newId } from "../../../core/ids.js";
+import { notify, store, ui } from "../../../core/store.js";
+import { nowIso } from "../../../core/time.js";
+import { readAny } from "../../files/service/read.js";
+import { MAT_LIMIT } from "../../missions/service/context.js";
+import { closeDialogs, isTouch, requestFocus } from "../../navigation/service/navigation.js";
+import { saveMessage } from "../repository.js";
 
 // 답장한 Crew는 우기가 그 대화를 열 때까지 모니터가 반짝인다(우기 지시 2026-12-23: 손 흔들기 대신).
 export const handsUp = new Set(

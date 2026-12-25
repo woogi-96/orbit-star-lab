@@ -3,15 +3,17 @@ import { store } from "../../../../core/store.js";
 import { ymd } from "../../../../core/time.js";
 import { reportState } from "../../../grades/service/report-card.js";
 import { agentState, missionList } from "../../../missions/service/missions.js";
+import { heldMessages } from "../../../missions/service/queue.js";
 import { boardList, crewNoticeLine, markRead, unreadBy } from "../../../notices/service/board.js";
 import { flushNotices } from "../../../notices/service/rules.js";
 import { WORK_HOURS, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "../../../shift/service/hours.js";
 import { endMailHold, shiftHold, shiftWait } from "../../../shift/service/shift-mail.js";
-import { postMessage } from "../../../talk/service.js";
-import { readWorklogs, todaysWorklogs, unreadWorklogs, worklogLine } from "../../../worklog/service.js";
-import { PLACES, roomOf } from "./map.js";
+import { postMessage } from "../../../talk/service/talk.js";
+import { readWorklogs, todaysWorklogs, unreadWorklogs, worklogLine } from "../../../worklog/service/worklog.js";
+import { roomOf } from "./map.js";
 import { clockScan } from "./monorail.js";
 import { atHome, endBreak, flashOn, job, leaveSeat, route, startBreak } from "./movement.js";
+import { PLACES } from "./places.js";
 import { byId, delivered, flow, mgr, people, prev, rail, reduce, sceneStartedAt, seen, sprites, states } from "./state.js";
 
 export const overtimeNow = () => flow.offMode && (store.live.size > 0 || reportState.busy.size > 0);
@@ -157,7 +159,7 @@ function startWork() {
     sp.offAt = 0;
     sp.arriveAt = t + (sp === mgr ? 0 : 1200 + i * 600);
   });
-  const resv = [...store.talk.values()].filter((m) => m.held && !m.released).length;
+  const resv = heldMessages().length;
   const mm0 = minuteOf(new Date()),
     early = !leaveDay() && mm0 >= 300 && mm0 < WORK_HOURS.s,
     ex = extraOn() && regularOff() && !early,
@@ -344,7 +346,7 @@ function flashFor(state) {
   return null;
 }
 
-function sync() {
+export function syncCrew() {
   CREW_LIST.forEach((a) => {
     const st = agentState(a.id),
       p = prev[a.id];

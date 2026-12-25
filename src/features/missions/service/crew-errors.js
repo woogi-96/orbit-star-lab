@@ -3,7 +3,7 @@ import { scene } from "../../../core/scene.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { sosAsk, sosFail, sosJob } from "../../kyorong/service/sos.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { novaFixPrompt } from "../prompts.js";
 import { errorReason } from "./launch.js";
 import { sync } from "./missions.js";

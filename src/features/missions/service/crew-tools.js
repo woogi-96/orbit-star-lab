@@ -2,7 +2,7 @@ import { CREW, KINDS, SUBJECT_CREW } from "../../../core/crew.js";
 import { newId } from "../../../core/ids.js";
 import { store } from "../../../core/store.js";
 import { isDate, nowIso, ymd } from "../../../core/time.js";
-import { reviewOf } from "../../capsules/service.js";
+import { reviewOf } from "../../capsules/service/capsules.js";
 import { saveContest } from "../../contests/repository.js";
 import { contestKey, contestList } from "../../contests/service/contests.js";
 import { crewMuse } from "../../kyorong/service/requests.js";

@@ -1,12 +1,13 @@
 import { toPlain } from "../../../core/files.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
+import { saveProfile } from "../../../platform/database.js";
 import { gmail, mailPayload } from "../../../platform/gmail.js";
 import { readAny } from "../../files/service/read.js";
 import { GA_RES_RE } from "../../grades/service/periods.js";
 import { CENTER } from "../../library/service/center.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readNews, saveNews } from "../repository.js";
 import { museNovaGo } from "./news.js";
 
@@ -356,4 +357,26 @@ export function inboxTick() {
     inbox.slot = slot;
     museCheck(false);
   } else museNovaGo();
+}
+
+/** 보류한 메일의 보낸 주소를 믿고, 그 주소에서 온 메일을 모두 읽는다. */
+export function allowSender(from) {
+  store.profile = { ...store.profile, museFrom: [...new Set([...(store.profile.museFrom || []), from])] };
+  saveProfile();
+  store.muse.forEach((mail, id) => {
+    if (mail.status !== "held" || mail.from !== from) return;
+    mail.status = "new";
+    const { id: _id, ...doc } = mail;
+    saveNews(id, toPlain(doc));
+  });
+  notify();
+  museNovaGo();
+}
+
+export function ignoreNews(mail) {
+  mail.status = "ignored";
+  const { id, ...doc } = mail;
+  saveNews(id, toPlain(doc));
+  notify();
+  museFile([mail]);
 }

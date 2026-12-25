@@ -1,19 +1,19 @@
-import { CREW } from "../../core/crew.js";
-import { newId } from "../../core/ids.js";
-import { scene } from "../../core/scene.js";
-import { store } from "../../core/store.js";
-import { escapeHtml, goalHead, safeName } from "../../core/text.js";
-import { nowIso } from "../../core/time.js";
-import { HTML2PDF, loadScript } from "../../platform/cdn.js";
-import { runtime } from "../../platform/runtime.js";
-import { saveCapsule } from "../capsules/repository.js";
-import { pdfFrom } from "../files/service/pdf.js";
-import { sosAsk, sosDone, sosJob } from "../kyorong/service/sos.js";
-import { isGarbled, libName } from "../library/service/library.js";
-import { ERROR_TEXT, errorReason } from "../missions/service/launch.js";
-import { missionCapsules, revisionInfo, sync } from "../missions/service/missions.js";
-import { postMessage } from "../talk/service.js";
-import { examPrompt } from "./prompts.js";
+import { CREW } from "../../../core/crew.js";
+import { newId } from "../../../core/ids.js";
+import { scene } from "../../../core/scene.js";
+import { store } from "../../../core/store.js";
+import { escapeHtml, goalHead, safeName } from "../../../core/text.js";
+import { nowIso } from "../../../core/time.js";
+import { HTML2PDF, loadScript } from "../../../platform/cdn.js";
+import { runtime } from "../../../platform/runtime.js";
+import { saveCapsule } from "../../capsules/repository.js";
+import { pdfFrom } from "../../files/service/pdf.js";
+import { sosAsk, sosDone, sosJob } from "../../kyorong/service/sos.js";
+import { isGarbled, libName } from "../../library/service/library.js";
+import { ERROR_TEXT, errorReason } from "../../missions/service/launch.js";
+import { missionCapsules, revisionInfo, sync } from "../../missions/service/missions.js";
+import { postMessage } from "../../talk/service/talk.js";
+import { examPrompt } from "../prompts.js";
 
 // 우기 지적(2026-12-23): 함수 정리를 시켰는데 "기말 레포트 제외"의 "기말" 때문에 퀴즈가 나왔다.
 export function examAsk(goal, revisionOf) {

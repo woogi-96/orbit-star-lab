@@ -16,3 +16,14 @@ export const safeName = (t) =>
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 80) || "capsule";
+
+/** 새 탭으로 열어도 되는 주소인지. https만 연다. */
+export const isSafeUrl = (url) => /^https:\/\//.test(String(url || ""));
+
+export function hostOf(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+}

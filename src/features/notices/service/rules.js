@@ -6,7 +6,7 @@ import { saveProfile } from "../../../platform/database.js";
 import { sendTask } from "../../missions/service/send-task.js";
 import { clockIn, clockOut } from "../../shift/service/clock.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readsOf } from "./board.js";
 
 // A notice is split into lines/sentences; each clause is matched to the first rule below (order matters:

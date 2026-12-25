@@ -3,7 +3,7 @@ import { store } from "../../../../../core/store.js";
 import { ymd } from "../../../../../core/time.js";
 import { boardList, freshNotice, readsOf } from "../../../../notices/service/board.js";
 import { noticeDates, shortDate } from "../../../../notices/service/rules.js";
-import { hasSeenWorklog, worklogDate, worklogTeam, worklogWho } from "../../../../worklog/service.js";
+import { hasSeenWorklog, worklogDate, worklogTeam, worklogWho } from "../../../../worklog/service/worklog.js";
 import { FONT } from "../art.js";
 import { cx } from "../canvas.js";
 import { NOTICEB } from "../map.js";

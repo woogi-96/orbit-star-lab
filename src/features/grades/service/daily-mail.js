@@ -6,7 +6,7 @@ import { museMail } from "../../kyorong/service/requests.js";
 import { CENTER } from "../../library/service/center.js";
 import { deskWork } from "../../missions/service/missions.js";
 import { QZ_AGENTS, QZ_DAY_MAX, isSide, quizList, quizState } from "../../quizzes/service/quizzes.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { gradeMailBody } from "../prompts.js";
 import { saveGrade } from "../repository.js";
 import { mcDoneMaybe } from "./analysis.js";
@@ -190,4 +190,17 @@ export function gradeDailyTick() {
   gradeDayMaybe(today);
   mcDoneMaybe(yest);
   mcDoneMaybe(today);
+}
+
+/** 우기가 결과판에서 누른 분석 요청 */
+export function askAnalysisAgain(day, urgent) {
+  if (dayAllDone(day)) {
+    gradeMailDay(day, { manual: true, urgent });
+    return;
+  }
+  postMessage({
+    agent: "manager",
+    role: "agent",
+    text: `[성적 분석 요청] ${day}에는 아직 3과목 성적표가 다 모이지 않았어요. 3과목이 다 모이면 Nova가 메일 한 통으로 부탁해요.`,
+  });
 }

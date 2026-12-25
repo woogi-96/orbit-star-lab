@@ -11,7 +11,7 @@ import { GA_RES_RE } from "../../grades/service/periods.js";
 import { sendTask } from "../../missions/service/send-task.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { shiftState } from "../../shift/service/shift-mail.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readNewsPrompt, requestStatusPrompt } from "../prompts.js";
 import { claimNews, saveKyoRequest, saveNews } from "../repository.js";
 import { kyoAnswers, kyoCaps, kyoFileUp } from "./files.js";

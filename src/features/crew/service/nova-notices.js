@@ -6,7 +6,7 @@ import { saveProfile } from "../../../platform/database.js";
 import { libList } from "../../library/service/library.js";
 import { clockIn } from "../../shift/service/clock.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 
 // Nova tells every crew member the new rule once: results come to Nova first, only what passes goes to StarCapsule.
 // Query가 새로 받은 실습 SQL을 학습했다고 한 번 보고한다.

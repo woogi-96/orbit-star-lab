@@ -9,7 +9,7 @@ import { readMission } from "../../missions/repository.js";
 import { MAT_TOTAL } from "../../missions/service/context.js";
 import { againArgs } from "../../missions/service/resume.js";
 import { WORK_HOURS, minuteOf, offDuty } from "../../shift/service/hours.js";
-import { postMessage, setHandUp } from "../../talk/service.js";
+import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { sosAnswerPrompt } from "../prompts.js";
 import { saveKyoRequest } from "../repository.js";
 import { museLit } from "./inbox.js";

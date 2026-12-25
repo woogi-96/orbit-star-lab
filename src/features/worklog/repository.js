@@ -10,3 +10,4 @@ export const putWorklog = (id, doc) => docRef(`worklog/${id}`).set(doc);
 export const readSentMark = (id) => readDoc(`wlsent/${id}`);
 export const putSentMark = (id, doc) => docRef(`wlsent/${id}`).set(doc);
 export const dropSentMark = (id) => docRef(`wlsent/${id}`).delete();
+export const removeSentMark = (id) => deleteDoc("wlsent", id);

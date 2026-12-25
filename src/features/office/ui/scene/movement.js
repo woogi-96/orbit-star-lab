@@ -1,4 +1,5 @@
-import { CORR, PLACES, doorOut, roomOf } from "./map.js";
+import { CORR, doorOut, roomOf } from "./map.js";
+import { PLACES } from "./places.js";
 import { MEET, flow, mgr, people, reduce, view } from "./state.js";
 import { crewBusy } from "./workday.js";
 

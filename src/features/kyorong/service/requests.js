@@ -10,7 +10,7 @@ import { sync } from "../../missions/service/missions.js";
 import { kyoLater, rejectNotes } from "../../missions/service/nova-review.js";
 import { partsOf } from "../../missions/service/parts.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { saveKyoRequest } from "../repository.js";
 import { inbox, museList } from "./inbox.js";
 

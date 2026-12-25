@@ -4,9 +4,9 @@ import { scene } from "../../../core/scene.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { saveProfile } from "../../../platform/database.js";
-import { isTouch, openDialog, requestFocus } from "../../navigation/service.js";
-import { resetWorklogForm, worklogState } from "../../worklog/service.js";
-import { saveBoardPost } from "../repository.js";
+import { isTouch, openDialog, requestFocus } from "../../navigation/service/navigation.js";
+import { resetWorklogForm, worklogState } from "../../worklog/service/worklog.js";
+import { removeBoardPost, saveBoardPost } from "../repository.js";
 import { flushNotices, planNotice } from "./rules.js";
 
 // Only 우기 posts here (profile.board). Every crew prompt reads it through profileText / withNotices.
@@ -135,9 +135,14 @@ export function postNotice({ title, text, pinned }) {
   const notice = { id: newId(), t: nowIso(), title: title.slice(0, 80), text: text.slice(0, 1500), pinned };
   updateBoard((list) => [...list, notice]);
   const plan = planNotice(notice.id);
-  const applied = plan && flushNotices();
-  if (!plan) scene.announce(`게시판에 새 공지가 올라왔어요: ${notice.title}`);
+  const note = announceNotice(notice, plan);
   scene.checkBoard();
+  return note;
+}
+
+/** 새 공지를 사무실에 알리고, 게시판에 보여 줄 말을 돌려준다. */
+function announceNotice(notice, plan) {
+  const applied = plan && flushNotices();
   if (applied) {
     const acts = (store.profile.board || []).find((x) => x.id === notice.id)?.acts;
     return "게시하고 반영했어요: " + (acts || []).map((a) => `${a.icon} ${a.name} ${a.detail}`).join(" · ");
@@ -150,7 +155,21 @@ export function postNotice({ title, text, pinned }) {
     scene.announce(`새 공지! 「${notice.title}」 모두 게시판에서 확인해 주세요${summary ? ` · ${summary}` : ""}`);
     return "게시했어요. 전 Crew가 게시판에서 확인하면 바로 반영돼요" + (summary ? `: ${summary}` : ".");
   }
+  scene.announce(`게시판에 새 공지가 올라왔어요: ${notice.title}`);
   return store.db
     ? "게시했어요. Crew가 차례로 게시판에 와서 읽고 자기 칸에 체크해요. 퇴근 뒤에 올린 공지는 다음 날 아침에 확인해요."
     : "게시했어요. 로그인하지 않은 화면이라 새로고침하면 사라져요.";
+}
+
+export function togglePin(notice) {
+  if (notice.fromCC) saveBoardPost(notice.id, { ...toPlain(store.cc.get(notice.id)), pinned: !notice.pinned });
+  else updateBoard((list) => list.map((x) => (x.id === notice.id ? { ...x, pinned: !x.pinned } : x)));
+}
+
+export function deleteNotice(notice) {
+  if (!notice.fromCC) updateBoard((list) => list.filter((x) => x.id !== notice.id));
+  if (!store.cc.has(notice.id)) return;
+  store.cc.delete(notice.id);
+  removeBoardPost(notice.id);
+  notify();
 }

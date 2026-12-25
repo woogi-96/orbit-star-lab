@@ -9,7 +9,11 @@ export const USER = "tester";
 export const ROOT = `data/users/${USER}`;
 export const BASE = `${ROOT}/arcana`;
 
-const seeded = (n) => () => { n |= 0; n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >>> 15), 1 | n); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+// 늘 거의 같은 값(0.37…)이 나오는 무작위 수. 캐릭터가 늘 같은 선택을 하고, id는 서로 다르다.
+const steadyRandom = () => {
+  let n = 0;
+  return () => 0.37 + (n++ % 9000) * 1e-6;
+};
 
 /**
  * @param page  { html, scripts: [코드] }  화면 HTML과 실행할 스크립트
@@ -21,22 +25,27 @@ export async function openLab(page, opts = {}) {
   const vc = new VirtualConsole();
   vc.on("jsdomError", (e) => trace.errors.push(String(e.detail?.stack || e.cause?.stack || e.message).split("\n").slice(0, 6).join("\n")));
   vc.on("error", (...a) => trace.errors.push(a.map(String).join(" ").slice(0, 400)));
-  const dom = new JSDOM(page.html, { url: "https://orbit.test/index.html", runScripts: "outside-only", pretendToBeVisual: false, virtualConsole: vc });
+  const dom = new JSDOM(page.html, { url: "https://orbit.test/index.html", runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window;
 
   const clock = FakeTimers.withGlobal(w).install({ now: Date.parse(now), toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance", "queueMicrotask"].filter((k) => k !== "queueMicrotask") });
   w.requestAnimationFrame = (cb) => w.setTimeout(() => cb(w.performance.now()), frame);
   w.cancelAnimationFrame = (id) => w.clearTimeout(id);
-  w.Math.random = seeded(20261225);
+  w.Math.random = steadyRandom();
   w.matchMedia = (q) => ({ matches: /prefers-reduced-motion/.test(q) ? reduce : /max-width:\s*(\d+)/.test(q) ? width <= +q.match(/max-width:\s*(\d+)/)[1] : false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {} });
   w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   w.Element.prototype.scrollIntoView = function () {};
   w.Element.prototype.scrollTo = function () {};
   w.HTMLElement.prototype.setPointerCapture = function () {};
+  Object.defineProperty(w.HTMLCanvasElement.prototype, "clientWidth", { get: () => 1400 });
+  Object.defineProperty(w.HTMLCanvasElement.prototype, "clientHeight", { get: () => 760 });
   const ctxs = new WeakMap();
   w.HTMLCanvasElement.prototype.getContext = function () { if (!ctxs.has(this)) ctxs.set(this, createFakeContext(this)); return ctxs.get(this); };
   w.HTMLCanvasElement.prototype.toBlob = function (cb) { cb(new w.Blob(["png"], { type: "image/png" })); };
   w.HTMLCanvasElement.prototype.toDataURL = () => "data:image/png;base64,AA==";
+  Object.defineProperty(w.HTMLImageElement.prototype, "complete", { get: () => true });
+  Object.defineProperty(w.HTMLImageElement.prototype, "naturalWidth", { get: () => 64 });
+  Object.defineProperty(w.HTMLImageElement.prototype, "naturalHeight", { get: () => 64 });
   w.HTMLImageElement.prototype.decode = () => Promise.resolve();
   w.Path2D = class { constructor() { this.nodeName = "PATH2D"; } moveTo() {} lineTo() {} arc() {} rect() {} closePath() {} addPath() {} bezierCurveTo() {} quadraticCurveTo() {} ellipse() {} roundRect() {} };
   w.Notification = class { constructor(t, o) { trace.notes.push([t, o?.body]); } static permission = "default"; static requestPermission() { return Promise.resolve("default"); } };

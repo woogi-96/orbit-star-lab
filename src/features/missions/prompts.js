@@ -1,12 +1,12 @@
 import { CREW, KINDS, SUBJECTS } from "../../core/crew.js";
 import { DOCS, DOC_LABEL, isMarkdownExt } from "../../core/files.js";
 import { ymd } from "../../core/time.js";
-import { approvedBody, approvedHint } from "../capsules/service.js";
+import { approvedBody, approvedHint } from "../capsules/service/capsules.js";
 import { academicText } from "../contests/service/academic.js";
 import { contestText } from "../contests/service/contests.js";
 import { kyoHint, kyoLessons } from "../kyorong/service/lessons.js";
 import { museBorn } from "../kyorong/service/requests.js";
-import { decLine } from "../learning/service.js";
+import { decLine } from "../learning/service/learning.js";
 import { CENTER } from "../library/service/center.js";
 import { scoutMethod } from "../papers/service/analysis.js";
 import { lunariaText } from "../papers/service/papers.js";

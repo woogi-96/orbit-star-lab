@@ -451,7 +451,7 @@ export function room(t) {
     const PB = PAPERBTN,
       papers = [...store.papers.values()].filter((p) => p.kind !== "memo");
     const unread = papers.filter((p) => !p.status).length,
-      hot = paperView.hotUntil || unread;
+      hot = paperView.justFiled || unread;
     wallBtn(
       PB,
       "paper",

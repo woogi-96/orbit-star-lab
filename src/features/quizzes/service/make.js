@@ -6,7 +6,7 @@ import { runtime } from "../../../platform/runtime.js";
 import { periodLabel } from "../../grades/service/periods.js";
 import { withNotices } from "../../notices/service/board.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { CODE_QUIZ_RULES, planPrompt } from "../prompts.js";
 import { removeQuiz, saveQuiz } from "../repository.js";
 import { parsePlan, parseQuizQs } from "./parse.js";

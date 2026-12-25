@@ -10,11 +10,6 @@ export const ell = (x, y, rx, ry) => {
   cx.beginPath();
   cx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
 };
-const shade = (hex, f) => {
-  const n = parseInt(hex.slice(1), 16);
-  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f));
-  return `rgb(${c.join(",")})`;
-};
 
 function wrap(text, max, lines) {
   const out = [];
@@ -71,23 +66,7 @@ export function bubble(x, y, text, kind) {
   lines.forEach((l, i) => cx.fillText(l, bx + 10, by + 6 + i * 17));
 }
 
-function eye(x, y, r, look = 0) {
-  cx.fillStyle = "#ffffff";
-  ell(x, y, r, r * 1.08);
-  cx.fill();
-  cx.fillStyle = "#141a33";
-  ell(x + look * r * 0.3, y + r * 0.12, r * 0.58, r * 0.62);
-  cx.fill();
-  cx.fillStyle = "#ffffff";
-  ell(x + look * r * 0.3 - r * 0.22, y - r * 0.2, r * 0.2, r * 0.2);
-  cx.fill();
-}
 
-function blush(x, y) {
-  cx.fillStyle = "rgba(255,140,170,.45)";
-  ell(x, y, 3.2, 1.8);
-  cx.fill();
-}
 
 // 사내 공지 게시판: brushed-metal frame, dark panel with a glowing blue edge, notes pinned with magnets.
 export function wrapText(t, maxW, lines) {

@@ -4,7 +4,7 @@ import { store } from "../../../core/store.js";
 import { isDate, ymd } from "../../../core/time.js";
 import { CENTER } from "../../library/service/center.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { saveAcademicEvent } from "../repository.js";
 
 // Nova가 학교 홈페이지에서 가져온 학사일정 (db academic). 대회와 섞이지 않게 kind "학사일정", 초록색으로 표시한다.

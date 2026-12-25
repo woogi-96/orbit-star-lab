@@ -1,6 +1,6 @@
 import { store } from "../../core/store.js";
 import { CENTER } from "../library/service/center.js";
-import { decLine } from "./service.js";
+import { decLine } from "./service/learning.js";
 
 export function judgePrompt({ ds }) {
   return `너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(${CENTER.grad} 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤 결과물을 승인하고 반려했는지 알아야 한다.

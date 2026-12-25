@@ -2,15 +2,15 @@ import { newId } from "../../../core/ids.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
-import { openDialog } from "../../navigation/service.js";
-import { postMessage, setHandUp } from "../../talk/service.js";
-import { writePaperDoc } from "../repository.js";
+import { openDialog } from "../../navigation/service/navigation.js";
+import { postMessage, setHandUp } from "../../talk/service/talk.js";
+import { removePaper, writePaperDoc } from "../repository.js";
 import { analysisView } from "./analysis.js";
 
-let PAPERHOT = 0;
 export const PAPER_STEPS = ["읽음 완료", "분석 완료", "정리 완료"];
 export const PAPER_HINT = `\n논문 서재(Lunaria): 우기의 자료(<학습자료>)나 메시지에 실제로 나온 논문만 "papers" 배열에 넣는다. 인터넷에 접속할 수 없으니 자료에 없는 논문을 지어내지 않는다(없으면 빈 배열). 형식: "papers":[{"title":"","authors":"","year":"","venue":"","link":"자료에 PDF 주소·논문 페이지 주소·DOI가 있을 때만 https 주소(DOI는 https://doi.org/ 뒤에 붙임)","summary":"3문장 요약","method":"연구방법","findings":"주요 결과","keywords":["",""]}]. 논문 정리는 서재에 들어가므로 capsule에는 검색 전략이나 비교 메모만 쓰고, 쓸 것이 없으면 capsule은 null로 둔다. 데이터를 정리한 엑셀 표·CSV·파이썬 코드처럼 논문이 아닌 파일은 capsule의 file_type을 xlsx(마크다운 표, '### 시트이름' 아래 표)·csv·py로 정해 만든다. 이런 파일은 Lunaria가 아니라 StarCapsule에 올라가 우기가 내려받는다. 출처(기관·URL·기준 시점)를 꼭 적는다.`;
-export const paperView = { filter: "all", q: "", open: new Set() };
+// justFiled: 방금 논문을 꽂아 벽의 서재가 잠깐 빛난다
+export const paperView = { filter: "all", q: "", open: new Set(), justFiled: false };
 export const normalizeTitle = (t) =>
   String(t || "")
     .toLowerCase()
@@ -59,9 +59,9 @@ export function savePapers(run, task, list) {
     n++;
   });
   if (n) {
-    paperView.hotUntil = 1;
+    paperView.justFiled = true;
     setTimeout(() => {
-      paperView.hotUntil = 0;
+      paperView.justFiled = false;
     }, 15000);
     task.steps.push({ t: nowIso(), text: `🌙 논문 ${n}편을 Lunaria에 정리` });
     scene.say(task.agent, `논문 ${n}편 Lunaria에 담았어요`, "ok");
@@ -119,6 +119,7 @@ export function lunariaText() {
 
 export function setPaperStatus(p, k) {
   const cur = p.status || 0;
+  delete analysisView.hint[p.id];
   if (k > cur + 1) return; // 순서대로: 읽음 완료 → 분석 완료 → 정리 완료
   if (k === 3 && cur < 3 && !p.review) {
     paperView.open.add(p.id);
@@ -180,5 +181,18 @@ export function addPaper(title) {
   };
   store.papers.set(id, { ...paper, id });
   writePaperDoc(id, paper);
+  notify();
+}
+
+export function deletePaper(id) {
+  store.papers.delete(id);
+  removePaper(id);
+  notify();
+}
+
+export function setPaperLink(paper, link) {
+  paper.link = link;
+  paper.updatedAt = nowIso();
+  updatePaper(paper);
   notify();
 }

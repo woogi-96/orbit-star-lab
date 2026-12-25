@@ -5,7 +5,7 @@ export function createFakeContext(canvas) {
   const calls = [];
   const state = { canvas, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1, font: "10px sans-serif", globalAlpha: 1, textAlign: "start", textBaseline: "alphabetic" };
   const gradient = (kind, args) => { const g = { __g: [kind, ...args.map(num)], addColorStop: (o, c) => g.__g.push([num(o), c]) }; return g; };
-  const show = (v) => (v && v.__g ? v.__g : v && v.nodeName === "IMG" ? { img: String(v.src).length } : v && v.nodeName === "CANVAS" ? { canvas: [v.width, v.height] } : v && v.nodeName === "PATH2D" ? "path" : num(v));
+  const show = (v) => (v && v.__g ? v.__g : v && v.nodeName === "IMG" ? "img" : v && v.nodeName === "CANVAS" ? { canvas: [v.width, v.height] } : v && v.nodeName === "PATH2D" ? "path" : num(v));
   const known = {
     createLinearGradient: (...a) => gradient("lin", a), createRadialGradient: (...a) => gradient("rad", a), createConicGradient: (...a) => gradient("con", a),
     createPattern: () => ({ __g: ["pattern"] }),

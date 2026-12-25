@@ -1,0 +1,71 @@
+import { CREW } from "../../../core/crew.js";
+import { notify, store, ui } from "../../../core/store.js";
+import { runtime } from "../../../platform/runtime.js";
+import { examAsk } from "../../exams/service/exams.js";
+import { kyoRequest } from "../../kyorong/service/requests.js";
+import { fairJoin } from "../../missions/service/context.js";
+import { releaseHeld } from "../../missions/service/queue.js";
+import { sendTask } from "../../missions/service/send-task.js";
+import { requestFocus } from "../../navigation/service/navigation.js";
+import { postMessage } from "./talk.js";
+
+// 채팅 입력칸에 쓴 것을 업무로 보낸다.
+export const liveIn = (agent) => [...store.live.values()].find((run) => run.m.chat === agent);
+
+/** 이 채팅에서 시작한 업무를 멈춘다. */
+export const stopTalkMission = (agent) => liveIn(agent)?.ctl.abort();
+
+/** 메시지와 첨부를 보낸다. 보냈으면 true, 못 보냈으면 이유를 ui.notice에 남기고 false. */
+export function sendFromTalk({ text: typed, material: pasted }) {
+  if (ui.files.some((f) => f.busy)) return refuse("파일을 읽는 중이에요. 잠시 뒤 보내 주세요.");
+  const files = ui.files.filter((f) => !f.err && f.text);
+  const text = typed.trim() || (files.length ? "첨부한 파일을 확인해 주세요." : "");
+  if (!text) return false;
+  const lectures = files.filter((f) => f.lib).map((f) => f.libId);
+  const exam = lectures.length > 0 && examAsk(text);
+  const material = fairJoin([
+    ...(exam ? files.filter((f) => !f.lib) : files).map((f) => ({ head: `[${f.name}]${f.cut ? " (앞부분만)" : ""}`, text: f.text })),
+    { head: "", text: pasted.trim() },
+  ]);
+  const names = files.map((f) => f.name);
+  if (ui.kyoMode && ui.agent === "manager") {
+    kyoRequest(text, material, names);
+    ui.kyoMode = false;
+  } else {
+    const error = sendTask(ui.agent, text, material, false, names, null, exam ? lectures : null);
+    if (error) return refuse(error);
+  }
+  ui.notice = "";
+  ui.files = [];
+  ui.threadToBottom = true;
+  notify();
+  return true;
+}
+
+function refuse(why) {
+  ui.notice = why;
+  notify();
+  return false;
+}
+
+/** 휴게·예약으로 기다리는 업무를 지금 시작한다. */
+export function startHeldFromTalk(message) {
+  const crew = CREW[message.agent].name;
+  if (releaseHeld(message, true))
+    postMessage({ agent: message.agent, role: "system", text: `⚡ 지금 바로 처리: ${crew}이(가) 앞 업무와 함께 바로 시작해요.` });
+  else
+    refuse(
+      runtime.sample ? `${crew}이(가) 다른 임무를 하는 중입니다. 끝난 뒤 다시 눌러 주세요.` : "이 화면에서는 Crew를 움직일 수 없습니다.",
+    );
+}
+
+export function toggleKyoMode() {
+  ui.kyoMode = !ui.kyoMode;
+  requestFocus("msg");
+  notify();
+}
+
+export function dropFile(file) {
+  ui.files = ui.files.filter((x) => x !== file);
+  notify();
+}

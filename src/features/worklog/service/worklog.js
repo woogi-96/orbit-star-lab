@@ -1,20 +1,21 @@
-import { CREW_LIST, SUBJECT_CREW } from "../../core/crew.js";
-import { toPlain } from "../../core/files.js";
-import { newId } from "../../core/ids.js";
-import { scene } from "../../core/scene.js";
-import { notify, store } from "../../core/store.js";
-import { isDate, nowIso, ymd } from "../../core/time.js";
-import { pendingWrites } from "../../platform/database.js";
-import { runtime } from "../../platform/runtime.js";
-import { NOVA_LINE } from "../missions/service/formats.js";
-import { sendTask } from "../missions/service/send-task.js";
-import { WORK_HOURS, currentPause, leaveDays, minuteOf, offDuty } from "../shift/service/hours.js";
-import { shiftState } from "../shift/service/shift-mail.js";
-import { dropSentMark, putSentMark, putWorklog, readSentMark, readWorklog, saveWorklog } from "./repository.js";
+import { CREW_LIST, SUBJECT_CREW } from "../../../core/crew.js";
+import { toPlain } from "../../../core/files.js";
+import { newId } from "../../../core/ids.js";
+import { scene } from "../../../core/scene.js";
+import { notify, store } from "../../../core/store.js";
+import { isDate, nowIso, ymd } from "../../../core/time.js";
+import { pendingWrites } from "../../../platform/database.js";
+import { runtime } from "../../../platform/runtime.js";
+import { NOVA_LINE } from "../../missions/service/formats.js";
+import { sendTask } from "../../missions/service/send-task.js";
+import { requestFocus } from "../../navigation/service/navigation.js";
+import { WORK_HOURS, currentPause, leaveDays, minuteOf, offDuty } from "../../shift/service/hours.js";
+import { shiftState } from "../../shift/service/shift-mail.js";
+import { dropSentMark, putSentMark, putWorklog, readSentMark, readWorklog, removeSentMark, removeWorklog, saveWorklog } from "../repository.js";
 
 // 우기 지시(2026-12-23): 우기가 날짜별로 미리 적어 두면, 그날 출근한 Crew가 게시판에서 읽고 각자 맡은 업무를 시작한다.
 // 문서: arcana/worklog/{id} = { date, rows: { crewId: 업무 }, common, status: "ready"|"sent", reads, claim, createdAt, sentAt }
-export const worklogState = { edit: null, draft: null, note: null, busy: false, loaded: false, seen: new Map(), retry: 0 };
+export const worklogState = { edit: null, draft: null, formNo: 0, note: "", busy: false, loaded: false, seen: new Map(), retry: 0 };
 export const worklogDate = (k) => `${+k.slice(5, 7)}/${+k.slice(8, 10)}`;
 export const worklogWho = (l) => CREW_LIST.filter((a) => l.rows?.[a.id]).map((a) => a.name);
 const isWorklogDue = () =>
@@ -72,6 +73,7 @@ export function worklogDateHint(date) {
 /** 업무일지 쓰는 칸을 비우거나, 고칠 업무일지로 채운다. */
 export function resetWorklogForm(log = null) {
   worklogState.edit = log ? log.id : null;
+  worklogState.formNo += 1;
   worklogState.draft = { date: log ? log.date : nextWorkday(), rows: { ...log?.rows }, common: log?.common || "" };
   notify();
 }
@@ -205,4 +207,34 @@ export function submitWorklog({ date, rows: written, common }) {
   if (!store.db) return { note: "저장했어요. 로그인하지 않은 화면이라 새로고침하면 사라져요." };
   if (date === today && !offDuty()) return { note: "저장했어요. Crew가 지금 게시판으로 확인하러 가요." };
   return { note: `저장했어요. ${worklogDate(date)} 아침에 출근하면 Crew가 확인하고 업무를 시작해요.` };
+}
+
+/** 아직 전달하지 않은, 오늘부터의 업무일지 */
+export function comingWorklogs() {
+  const today = ymd(new Date());
+  return [...store.wlog.values()]
+    .filter((l) => l.status === "ready" && l.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+export function editWorklog(log) {
+  resetWorklogForm(log);
+  worklogState.note = `${worklogDate(log.date)} 업무일지를 고치고 있어요.`;
+  requestFocus("wlDate");
+}
+
+/** 지난 업무일지의 내용을 가져와 새로 쓴다. */
+export function reuseWorklog(log) {
+  resetWorklogForm({ ...log, id: null, date: nextWorkday() });
+  worklogState.note = "같은 내용을 가져왔어요. 날짜를 확인하고 저장해 주세요.";
+  requestFocus("wlDate");
+}
+
+export function deleteWorklog(log) {
+  if (worklogState.busy) return;
+  store.wlog.delete(log.id);
+  if (worklogState.edit === log.id) resetWorklogForm();
+  removeWorklog(log.id);
+  removeSentMark(log.id);
+  notify();
 }

@@ -5,7 +5,7 @@ import { REPORT_ASK, reportAsk } from "../../grades/service/report-card.js";
 import { QZ_AGENTS } from "../../quizzes/service/quizzes.js";
 import { clockIn, clockOut, overtimeNotice } from "../../shift/service/clock.js";
 import { currentPause, extraOn, offDuty, pauseText, regularOff } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { launch } from "./launch.js";
 import { busy, novaOn } from "./missions.js";
 

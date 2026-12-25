@@ -9,7 +9,7 @@ import { inbox, museCheck } from "../../kyorong/service/inbox.js";
 import { museMail } from "../../kyorong/service/requests.js";
 import { CENTER, centerReady } from "../../library/service/center.js";
 import { deskWork } from "../../missions/service/missions.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { readShift, saveShift } from "../repository.js";
 import { leaveDays, offDuty } from "./hours.js";
 

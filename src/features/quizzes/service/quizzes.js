@@ -2,8 +2,8 @@ import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { ymd } from "../../../core/time.js";
 import { libList } from "../../library/service/library.js";
-import { openDialog } from "../../navigation/service.js";
-import { postMessage } from "../../talk/service.js";
+import { openDialog } from "../../navigation/service/navigation.js";
+import { postMessage } from "../../talk/service/talk.js";
 
 export const QZ_AGENTS = ["predict", "stats", "python"];
 
@@ -148,3 +148,18 @@ export function openReview(agent) {
   openDialog("reviewPanel");
   notify();
 }
+
+/** 퀴즈 하나를 펼친다. id가 없으면 목록으로 돌아간다. */
+export function showQuiz(id, agent) {
+  if (agent) quizState.subj = agent;
+  if (id) quizState.err = "";
+  quizState.open = id;
+  notify();
+}
+
+/** 쓰던 답. 채점하기 전까지 여기에 모아 둔다. */
+export const draftAnswer = (quiz, i) => quizState.draft[quiz.id]?.[i] ?? quiz.answers?.[i] ?? "";
+export const writeAnswer = (quiz, i, value) => {
+  (quizState.draft[quiz.id] ||= {})[i] = value;
+};
+export const isGrading = (quiz) => quizState.busy.has("grade:" + quiz.id);

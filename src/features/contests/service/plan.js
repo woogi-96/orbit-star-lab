@@ -7,7 +7,7 @@ import { isDate, nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { ERROR_TEXT } from "../../missions/service/launch.js";
 import { sync } from "../../missions/service/missions.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { contestPlanPrompt } from "../prompts.js";
 import { saveJoin } from "../repository.js";
 import { checkDeadlines } from "./deadlines.js";

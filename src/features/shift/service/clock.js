@@ -4,7 +4,7 @@ import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { saveProfile } from "../../../platform/database.js";
 import { reportState } from "../../grades/service/report-card.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { BREAKS, LEAVE_CANCEL, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "./hours.js";
 import { shiftNow } from "./shift-mail.js";
 

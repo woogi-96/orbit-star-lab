@@ -1,8 +1,9 @@
 import { DIVISIONS } from "../../../../core/crew.js";
 import { TRAIN_IMG } from "./art.js";
 import { cx } from "./canvas.js";
-import { CORR, DOCK_X, H, PLACES, RAIL_Y } from "./map.js";
+import { CORR, DOCK_X, H, RAIL_Y } from "./map.js";
 import { backHome, route } from "./movement.js";
+import { PLACES } from "./places.js";
 import { flow, people, rail, reduce, view } from "./state.js";
 import { crewBusy } from "./workday.js";
 

@@ -6,7 +6,7 @@ import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { saveCrewRequest } from "../repository.js";
 import { launch } from "./launch.js";
 import { busy } from "./missions.js";

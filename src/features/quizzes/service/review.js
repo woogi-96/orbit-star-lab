@@ -8,7 +8,7 @@ import { gasOf } from "../../grades/service/analysis.js";
 import { scoreCard } from "../../grades/service/cards.js";
 import { periodQuizzes, periodShort, periodSun } from "../../grades/service/periods.js";
 import { withNotices } from "../../notices/service/board.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { CODE_NO_REF, codeReviewQuizPrompt, reviewQuizPrompt, sundayReviewPrompt } from "../prompts.js";
 import { saveQuiz } from "../repository.js";
 import { dedupeQs, parseQuizQs, qKeys } from "./parse.js";

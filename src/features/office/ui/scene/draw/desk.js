@@ -1,4 +1,4 @@
-import { handsUp } from "../../../../talk/service.js";
+import { handsUp } from "../../../../talk/service/talk.js";
 import { DISPLAY, FONT } from "../art.js";
 import { cx } from "../canvas.js";
 import { DESKS, LAMP, LTABLE, MGR, SEATS } from "../map.js";

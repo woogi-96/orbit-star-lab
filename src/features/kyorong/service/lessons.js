@@ -3,7 +3,7 @@ import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { crewGoal } from "../../missions/service/formats.js";
-import { postMessage } from "../../talk/service.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { lessonPrompt } from "../prompts.js";
 import { removeLesson, saveLesson } from "../repository.js";
 import { forgottenCapsules } from "./files.js";

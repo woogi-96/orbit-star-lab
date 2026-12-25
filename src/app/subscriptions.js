@@ -1,5 +1,5 @@
 import { bootAt, notify, store, ui } from "../core/store.js";
-import { activityState } from "../features/activities/service.js";
+import { activityState } from "../features/activities/service/activities.js";
 import { removeCapsule } from "../features/capsules/repository.js";
 import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded, purgeState } from "../features/contests/service/deadlines.js";
@@ -9,7 +9,7 @@ import { museNovaGo } from "../features/kyorong/service/news.js";
 import { cutCollect } from "../features/missions/service/resume.js";
 import { dropStaleQuizzes } from "../features/quizzes/service/make.js";
 import { quizState } from "../features/quizzes/service/quizzes.js";
-import { worklogState } from "../features/worklog/service.js";
+import { worklogState } from "../features/worklog/service/worklog.js";
 import { loadBigFile, partCount, watchDocs } from "../platform/database.js";
 
 // 저장소의 기록이 바뀌면(이 페이지, 다른 탭, 맥북의 예약 작업) store에 옮기고 화면에 알린다.

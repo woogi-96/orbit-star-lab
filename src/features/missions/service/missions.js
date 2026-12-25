@@ -2,7 +2,7 @@ import { toPlain } from "../../../core/files.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
-import { capsuleList } from "../../capsules/service.js";
+import { capsuleList } from "../../capsules/service/capsules.js";
 import { saveMission } from "../repository.js";
 
 export const missionList = () => {
