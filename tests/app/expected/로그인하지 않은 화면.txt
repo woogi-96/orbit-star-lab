@@ -1,0 +1,172 @@
+════ 채팅 창 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:30 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+      button#openCal.ghost
+        “일정”
+        span#calCount
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+          “저장 안 됨: 로그인하면 기록이 남습니다”
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #b48cff
+          span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Orbit”
+              span.th-sub
+                “데이터기반예측”
+              span.idle.pill
+                “대기”
+            div.th-task
+              “아직 맡긴 임무가 없습니다.”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #b48cff
+            span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+              span.face
+            div
+              div.b
+                “Knowledge Base의 Orbit입니다. 데이터기반예측 자료를 주시면 정리 노트, 학습 퀴즈, 보조자료까지 만들어 드려요.”
+          div.starter
+            button.chip
+              “첨부한 강의 자료 정리하고 퀴즈 만들어줘”
+            button.chip
+              “회귀 평가지표 보조자료 만들어줘”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            textarea#msg placeholder="Orbit에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+
+════ 잠긴 교안 서재 ════
+  section#lecPanel.dialog.panel aria-label="교안 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LECTURE”
+          i
+            “LIBRARY”
+        span
+          “굿노트 교안 · 모든 Crew가 함께 보는 공용 서재”
+      div.head-right
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#lecFilters.chips
+        button.all.chip aria-pressed="true"
+          “전체”
+          b
+            “0”
+      div.pl-row
+        input#lecSearch aria-label="교안 검색" placeholder="주차·제목·내용 검색"
+    div#lecList.pl-list
+      div.lec-lock role="status"
+        svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" viewBox="0 0 48 48"
+          path d="M15 21v-6a9 9 0 0 1 18 0v6"
+          rect height="20" rx="5" width="28" x="10" y="21"
+          path d="M24 29v5"
+        b
+          “교안 서재가 잠겨 있어요”
+        p
+          “교안은 센터 주인만 볼 수 있어요. 주인이 Claude에 로그인해서 열면 교안이 나타나요.”
+    div.lec-send
+      span#lecPicked.muted
+        “교안을 체크하면 Crew에게 보낼 수 있어요”
+      select#lecTo aria-label="보낼 곳" = "manager"
+        option
+          “Command Deck (일괄 지시)”
+        option
+          “Nova 채팅”
+        option
+          “Orbit 채팅”
+        option
+          “Quanty 채팅”
+        option
+          “Query 채팅”
+        option
+          “Pyro 채팅”
+        option
+          “Scout 채팅”
+        option
+          “Finder 채팅”
+      button#lecSendBtn.ghost
+        “선택한 교안 보내기”
+    p.disclaimer
+      “메시지에 "통계 3주차 교안 참고해", "데이터기반 예측 교안 보고"처럼 과목·주차를 적으면 이 서재에서 맞는 교안을 찾아 Crew에게 자동으로 붙여 줘요.”
+
+════ 남긴 기록 ════
+

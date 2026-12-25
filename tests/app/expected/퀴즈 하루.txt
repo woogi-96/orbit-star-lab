@@ -1,0 +1,4248 @@
+════ 오늘의 퀴즈가 나온 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:32 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 5”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “① 오늘 첫 퀴즈: 전날 오답 복습을 먼저 풀어 주세요 →”
+        span
+          “다음 출제: 2주차 「지수평활 이해」 (출근 시간에 자동 출제)”
+    div#rvList.pl-list
+      div.rv-week #ffb547
+        h4
+          b
+            “복습”
+          “전날 오답 복습 · 매일 첫 퀴즈”
+        div.rv-rounds
+          button.open.rv-round
+            “12/28 · 풀기”
+      div.rv-week #c39bff
+        h4
+          b
+            “기출”
+          “일요일 복습(이번 주 성적표 기반) · 월별 오답기출(말일)”
+        div.rv-rounds
+          button.open.rv-round title="2026-12-21~2026-12-26 오답"
+            “12/21~12/27 일요일 복습 · 10문제 풀기”
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 복습 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 5”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/26 오답 복습 (오늘 첫 퀴즈)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “④ 보기 3-4”
+    div#rvBar.lec-send
+      span.muted
+        “빈칸을 채우고 객관식 답을 골라 Nova에게 제출하면 Orbit가 채점해요.”
+      button.ghost
+        “Nova에게 제출”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 복습 제출 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 5”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/26 오답 복습 (오늘 첫 퀴즈)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “④ 보기 3-4”
+    div#rvBar.lec-send
+      span.muted
+        “Nova가 Orbit에게 전달했어요. Orbit가 채점하고 오답을 분석하는 중…”
+      button.ghost
+        “채점 중…”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 복습 채점 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:33 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/26 오답 복습 (오늘 첫 퀴즈)”
+        span.muted
+          “1/3”
+      div.ng.qz-q
+        span.qz-mark
+          “Orbit의 오답 분석”
+        div.qz-fb
+          “3의 배수 문제를 다시 보세요.”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt.right
+            input name="qz-predict-rv-2026-12-28-0" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-0" [ ]
+            span
+              “④ 보기 1-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “1번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt.wrong
+            input name="qz-predict-rv-2026-12-28-1" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt.right
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-1" [ ]
+            span
+              “④ 보기 2-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 2-3 — 이유 2”
+        div.qz-fb
+          “2번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt.wrong
+            input name="qz-predict-rv-2026-12-28-2" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt.right
+            input name="qz-predict-rv-2026-12-28-2" [ ]
+            span
+              “④ 보기 3-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 보기 3-4 — 이유 3”
+        div.qz-fb
+          “3번 설명”
+    div#rvBar.lec-send
+      span.muted
+        “아직 틀린 문제는 내일 다시 복습해요. 다음 주차 퀴즈로 넘어가요.”
+      button.ghost
+        “결과판 보기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 복습 뒤 목록 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:34 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “오늘의 퀴즈: 2주차 「지수평활 이해」 · 3회차까지 풀어야 다음 주차로”
+    div#rvList.pl-list
+      div.rv-week #ffb547
+        h4
+          b
+            “복습”
+          “전날 오답 복습 · 매일 첫 퀴즈”
+        div.rv-rounds
+          button.rv-round
+            “12/28 · 1/3”
+      div.rv-week #c39bff
+        h4
+          b
+            “기출”
+          “일요일 복습(이번 주 성적표 기반) · 월별 오답기출(말일)”
+        div.rv-rounds
+          button.open.rv-round title="2026-12-21~2026-12-26 오답"
+            “12/21~12/27 일요일 복습 · 10문제 풀기”
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+      div.rv-week #b48cff
+        h4
+          b
+            “2주차”
+          “지수평활 이해”
+        div.rv-rounds
+          button.open.rv-round title="2026-12-28 출제"
+            “1회차 · 풀기”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 기출 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/21~12/27 일요일 복습 (10문제)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “④ 보기 3-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “④ 보기 4-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “④ 보기 5-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “② 보기 6-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “④ 보기 6-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “④ 보기 7-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “④ 보기 8-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “④ 보기 9-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “② 보기 10-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “④ 보기 10-4”
+    div#rvBar.lec-send
+      span.muted
+        “빈칸을 채우고 객관식 답을 골라 Nova에게 제출하면 Orbit가 채점해요.”
+      button.ghost
+        “Nova에게 제출”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 기출 제출 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/21~12/27 일요일 복습 (10문제)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “④ 보기 3-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [v]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “④ 보기 4-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [v]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “④ 보기 5-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [v]
+            span
+              “② 보기 6-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “④ 보기 6-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [v]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “④ 보기 7-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [v]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “④ 보기 8-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [v]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “④ 보기 9-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [v]
+            span
+              “② 보기 10-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “④ 보기 10-4”
+    div#rvBar.lec-send
+      span.muted
+        “Nova가 Orbit에게 전달했어요. Orbit가 채점하고 오답을 분석하는 중…”
+      button.ghost
+        “채점 중…”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 기출 채점 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:35 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 12/21~12/27 일요일 복습 (10문제)”
+        span.muted
+          “3/10”
+      div.ng.qz-q
+        span.qz-mark
+          “Orbit의 오답 분석”
+        div.qz-fb
+          “3의 배수 문제를 다시 보세요.”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-0" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-0" [ ]
+            span
+              “④ 보기 1-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “1번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-1" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-1" [ ]
+            span
+              “④ 보기 2-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 2-3 — 이유 2”
+        div.qz-fb
+          “2번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-2" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-2" [ ]
+            span
+              “④ 보기 3-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 보기 3-4 — 이유 3”
+        div.qz-fb
+          “3번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-3" [v]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-3" [ ]
+            span
+              “④ 보기 4-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ① 보기 4-1 — 이유 4”
+        div.qz-fb
+          “4번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-4" [v]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-4" [ ]
+            span
+              “④ 보기 5-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “5번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-5" [v]
+            span
+              “② 보기 6-2”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-5" [ ]
+            span
+              “④ 보기 6-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 6-3 — 이유 6”
+        div.qz-fb
+          “6번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-6" [v]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-6" [ ]
+            span
+              “④ 보기 7-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 보기 7-4 — 이유 7”
+        div.qz-fb
+          “7번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-7" [v]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-7" [ ]
+            span
+              “④ 보기 8-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ① 보기 8-1 — 이유 8”
+        div.qz-fb
+          “8번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-8" [v]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-8" [ ]
+            span
+              “④ 보기 9-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “9번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-m.qz-lv
+            “객관식 · 보통”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt.wrong
+            input name="qz-predict-exw-2026-12-27-9" [v]
+            span
+              “② 보기 10-2”
+          label.qz-opt.right
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-exw-2026-12-27-9" [ ]
+            span
+              “④ 보기 10-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 10-3 — 이유 10”
+        div.qz-fb
+          “10번 설명”
+    div#rvBar.lec-send
+      span.muted
+        “10문제 중 3문제 정답. 틀린 문제의 해설을 다시 확인해 보세요.”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 기출 뒤 목록 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:36 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “오늘의 퀴즈: 2주차 「지수평활 이해」 · 3회차까지 풀어야 다음 주차로”
+    div#rvList.pl-list
+      div.rv-week #ffb547
+        h4
+          b
+            “복습”
+          “전날 오답 복습 · 매일 첫 퀴즈”
+        div.rv-rounds
+          button.rv-round
+            “12/28 · 1/3”
+      div.rv-week #c39bff
+        h4
+          b
+            “기출”
+          “일요일 복습(이번 주 성적표 기반) · 월별 오답기출(말일)”
+        div.rv-rounds
+          button.rv-round title="2026-12-21~2026-12-26 오답"
+            “12/21~12/27 일요일 복습 · 3/10”
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+      div.rv-week #b48cff
+        h4
+          b
+            “2주차”
+          “지수평활 이해”
+        div.rv-rounds
+          button.open.rv-round title="2026-12-28 출제"
+            “1회차 · 풀기”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 1회차 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 1회차 (개념 정리 빈칸)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-sec #b48cff
+        h4
+          “소주제 1”
+        p
+          “소주제 1의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-1번 문장의”
+          input.qz-blank aria-label="1번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-2번 문장의”
+          input.qz-blank aria-label="2번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-3번 문장의”
+          input.qz-blank aria-label="3번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-4번 문장의”
+          input.qz-blank aria-label="4번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-sec #b48cff
+        h4
+          “소주제 2”
+        p
+          “소주제 2의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-1번 문장의”
+          input.qz-blank aria-label="5번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-2번 문장의”
+          input.qz-blank aria-label="6번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-3번 문장의”
+          input.qz-blank aria-label="7번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-sec #b48cff
+        h4
+          “소주제 3”
+        p
+          “소주제 3의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-1번 문장의”
+          input.qz-blank aria-label="8번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-2번 문장의”
+          input.qz-blank aria-label="9번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-3번 문장의”
+          input.qz-blank aria-label="10번 빈칸" placeholder="빈칸"
+          “을(를) 채운다”
+    div#rvBar.lec-send
+      span.muted
+        “빈칸을 채워 개념 정리를 완성하고 Nova에게 제출하면 Orbit가 채점해요.”
+      button.ghost
+        “Nova에게 제출”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 1회차 제출 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 6”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 1회차 (개념 정리 빈칸)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-sec #b48cff
+        h4
+          “소주제 1”
+        p
+          “소주제 1의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-1번 문장의”
+          input.qz-blank aria-label="1번 빈칸" placeholder="빈칸" = "정답0"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-2번 문장의”
+          input.qz-blank aria-label="2번 빈칸" placeholder="빈칸" = "정답1"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-3번 문장의”
+          input.qz-blank aria-label="3번 빈칸" placeholder="빈칸" = "정답2"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-4번 문장의”
+          input.qz-blank aria-label="4번 빈칸" placeholder="빈칸" = "정답3"
+          “을(를) 채운다”
+      div.qz-sec #b48cff
+        h4
+          “소주제 2”
+        p
+          “소주제 2의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-1번 문장의”
+          input.qz-blank aria-label="5번 빈칸" placeholder="빈칸" = "정답4"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-2번 문장의”
+          input.qz-blank aria-label="6번 빈칸" placeholder="빈칸" = "정답5"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-3번 문장의”
+          input.qz-blank aria-label="7번 빈칸" placeholder="빈칸" = "모름"
+          “을(를) 채운다”
+      div.qz-sec #b48cff
+        h4
+          “소주제 3”
+        p
+          “소주제 3의 안내”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-1번 문장의”
+          input.qz-blank aria-label="8번 빈칸" placeholder="빈칸" = "모름"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-2번 문장의”
+          input.qz-blank aria-label="9번 빈칸" placeholder="빈칸" = "모름"
+          “을(를) 채운다”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-3번 문장의”
+          input.qz-blank aria-label="10번 빈칸" placeholder="빈칸" = "모름"
+          “을(를) 채운다”
+    div#rvBar.lec-send
+      span.muted
+        “Nova가 Orbit에게 전달했어요. Orbit가 채점하고 오답을 분석하는 중…”
+      button.ghost
+        “채점 중…”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 1회차 채점 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:37 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 7”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 1회차 (개념 정리 빈칸)”
+        span.muted
+          “7/10”
+      div.ng.qz-q
+        span.qz-mark
+          “Orbit의 오답 분석”
+        div.qz-fb
+          “3의 배수 문제를 다시 보세요.”
+      div.qz-sec #b48cff
+        h4
+          “소주제 1”
+        p
+          “소주제 1의 안내”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-1번 문장의”
+          span.qz-fill
+            “정답0”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “1번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-2번 문장의”
+          span.qz-fill
+            “정답1”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “2번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-3번 문장의”
+          span.qz-fill
+            “정답2”
+          “을(를) 채운다”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: 정답13”
+        div.qz-fb
+          “3번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1-4번 문장의”
+          span.qz-fill
+            “정답3”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “4번 설명”
+      div.qz-sec #b48cff
+        h4
+          “소주제 2”
+        p
+          “소주제 2의 안내”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-1번 문장의”
+          span.qz-fill
+            “정답4”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “5번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-2번 문장의”
+          span.qz-fill
+            “정답5”
+          “을(를) 채운다”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: 정답22”
+        div.qz-fb
+          “6번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2-3번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “7번 설명”
+      div.qz-sec #b48cff
+        h4
+          “소주제 3”
+        p
+          “소주제 3의 안내”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-1번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “8번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-2번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 채운다”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: 정답32”
+        div.qz-fb
+          “9번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3-3번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 채운다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “10번 설명”
+    div#rvBar.lec-send
+      span.muted
+        “2회차가 올라와 있어요. 3회차까지 마쳐야 다음 주차로 넘어가요.”
+      button.ghost
+        “2회차 풀기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 1회차 뒤 목록 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:38 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 7”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “오늘의 퀴즈: 2주차 「지수평활 이해」 · 3회차까지 풀어야 다음 주차로”
+    div#rvList.pl-list
+      div.rv-week #ffb547
+        h4
+          b
+            “복습”
+          “전날 오답 복습 · 매일 첫 퀴즈”
+        div.rv-rounds
+          button.rv-round
+            “12/28 · 1/3”
+      div.rv-week #c39bff
+        h4
+          b
+            “기출”
+          “일요일 복습(이번 주 성적표 기반) · 월별 오답기출(말일)”
+        div.rv-rounds
+          button.rv-round title="2026-12-21~2026-12-26 오답"
+            “12/21~12/27 일요일 복습 · 3/10”
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+      div.rv-week #b48cff
+        h4
+          b
+            “2주차”
+          “지수평활 이해”
+        div.rv-rounds
+          button.rv-round title="2026-12-28 출제"
+            “1회차 · 7/10”
+          button.open.rv-round title="2026-12-28 출제"
+            “2회차 · 풀기”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 2회차 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 7”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 2회차 (객관식 쉬움→어려움)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-sec #b48cff
+        h4
+          “쉬움”
+        span
+          “3문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “④ 보기 3-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “② 보기 6-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “④ 보기 6-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “④ 보기 9-4”
+      div.qz-sec #b48cff
+        h4
+          “중간”
+        span
+          “4문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “④ 보기 4-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “④ 보기 7-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “② 보기 10-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “④ 보기 10-4”
+      div.qz-sec #b48cff
+        h4
+          “어려움”
+        span
+          “3문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “④ 보기 5-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “④ 보기 8-4”
+    div#rvBar.lec-send
+      span.muted
+        “답을 골라 Nova에게 제출하면 Orbit가 채점해요.”
+      button.ghost
+        “Nova에게 제출”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 2회차 제출 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 7”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 2회차 (객관식 쉬움→어려움)”
+        span.muted
+          “2026-12-28 출제”
+      div.qz-sec #b48cff
+        h4
+          “쉬움”
+        span
+          “3문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “④ 보기 3-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [v]
+            span
+              “② 보기 6-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “④ 보기 6-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [v]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “④ 보기 9-4”
+      div.qz-sec #b48cff
+        h4
+          “중간”
+        span
+          “4문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “④ 보기 1-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [v]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “④ 보기 4-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [v]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “④ 보기 7-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [v]
+            span
+              “② 보기 10-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “④ 보기 10-4”
+      div.qz-sec #b48cff
+        h4
+          “어려움”
+        span
+          “3문제”
+      div.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “④ 보기 2-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [v]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “④ 보기 5-4”
+      div.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [v]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “④ 보기 8-4”
+    div#rvBar.lec-send
+      span.muted
+        “Nova가 Orbit에게 전달했어요. Orbit가 채점하고 오답을 분석하는 중…”
+      button.ghost
+        “채점 중…”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 2회차 채점 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:39 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 8”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 2회차 (객관식 쉬움→어려움)”
+        span.muted
+          “3/10”
+      div.ng.qz-q
+        span.qz-mark
+          “Orbit의 오답 분석”
+        div.qz-fb
+          “3의 배수 문제를 다시 보세요.”
+      div.qz-sec #b48cff
+        h4
+          “쉬움”
+        span
+          “3문제”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 3번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “① 보기 3-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-0" [v]
+            span
+              “② 보기 3-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “③ 보기 3-3”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-0" [ ]
+            span
+              “④ 보기 3-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 보기 3-4 — 이유 3”
+        div.qz-fb
+          “1번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 6번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “① 보기 6-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-1" [v]
+            span
+              “② 보기 6-2”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “③ 보기 6-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-1" [ ]
+            span
+              “④ 보기 6-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 6-3 — 이유 6”
+        div.qz-fb
+          “2번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “보기 9번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “① 보기 9-1”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-2" [v]
+            span
+              “② 보기 9-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “③ 보기 9-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-2" [ ]
+            span
+              “④ 보기 9-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “3번 설명”
+      div.qz-sec #b48cff
+        h4
+          “중간”
+        span
+          “4문제”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 1번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “① 보기 1-1”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-3" [v]
+            span
+              “② 보기 1-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “③ 보기 1-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-3" [ ]
+            span
+              “④ 보기 1-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “4번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 4번 문제”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “① 보기 4-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-4" [v]
+            span
+              “② 보기 4-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “③ 보기 4-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-4" [ ]
+            span
+              “④ 보기 4-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ① 보기 4-1 — 이유 4”
+        div.qz-fb
+          “5번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 7번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “① 보기 7-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-5" [v]
+            span
+              “② 보기 7-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “③ 보기 7-3”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-5" [ ]
+            span
+              “④ 보기 7-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 보기 7-4 — 이유 7”
+        div.qz-fb
+          “6번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “보기 10번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “① 보기 10-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-6" [v]
+            span
+              “② 보기 10-2”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “③ 보기 10-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-6" [ ]
+            span
+              “④ 보기 10-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 10-3 — 이유 10”
+        div.qz-fb
+          “7번 설명”
+      div.qz-sec #b48cff
+        h4
+          “어려움”
+        span
+          “3문제”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 2번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “① 보기 2-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-7" [v]
+            span
+              “② 보기 2-2”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “③ 보기 2-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-7" [ ]
+            span
+              “④ 보기 2-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ③ 보기 2-3 — 이유 2”
+        div.qz-fb
+          “8번 설명”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 5번 문제”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “① 보기 5-1”
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-8" [v]
+            span
+              “② 보기 5-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “③ 보기 5-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-8" [ ]
+            span
+              “④ 보기 5-4”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “9번 설명”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “보기 8번 문제”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “① 보기 8-1”
+          label.qz-opt.wrong
+            input name="qz-predict-w02-r2-20261228-9" [v]
+            span
+              “② 보기 8-2”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “③ 보기 8-3”
+          label.qz-opt
+            input name="qz-predict-w02-r2-20261228-9" [ ]
+            span
+              “④ 보기 8-4”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ① 보기 8-1 — 이유 8”
+        div.qz-fb
+          “10번 설명”
+    div#rvBar.lec-send
+      span.muted
+        “3회차가 올라와 있어요. 3회차까지 마쳐야 다음 주차로 넘어가요.”
+      button.ghost
+        “3회차 정리하기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 2회차 뒤 목록 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:40 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 8”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “오늘의 퀴즈: 2주차 「지수평활 이해」 · 3회차까지 풀어야 다음 주차로”
+    div#rvList.pl-list
+      div.rv-week #ffb547
+        h4
+          b
+            “복습”
+          “전날 오답 복습 · 매일 첫 퀴즈”
+        div.rv-rounds
+          button.rv-round
+            “12/28 · 1/3”
+      div.rv-week #c39bff
+        h4
+          b
+            “기출”
+          “일요일 복습(이번 주 성적표 기반) · 월별 오답기출(말일)”
+        div.rv-rounds
+          button.rv-round title="2026-12-21~2026-12-26 오답"
+            “12/21~12/27 일요일 복습 · 3/10”
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+      div.rv-week #b48cff
+        h4
+          b
+            “2주차”
+          “지수평활 이해”
+        div.rv-rounds
+          button.rv-round title="2026-12-28 출제"
+            “1회차 · 7/10”
+          button.rv-round title="2026-12-28 출제"
+            “2회차 · 3/10”
+          button.open.rv-round title="2026-12-28 출제"
+            “3회차 · 정리하기”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 한참 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:43 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+
+════ 3회차 정리 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 8”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 3회차 (오늘 배운 내용 정리)”
+        span.muted
+          “2026-12-28 출제”
+      div.nt #b48cff
+        section.nt-s
+          h4
+            “오늘 배운 것”
+          p
+            “오늘 배운 것을 두 문장으로 정리했어요.”
+        section.nt-s
+          h4
+            “핵심 개념”
+          dl.nt-c
+            div
+              dt
+                “용어 1”
+              dd
+                “용어 1의 뜻”
+              dd.ex
+                “예: 예시 1”
+            div
+              dt
+                “용어 2”
+              dd
+                “용어 2의 뜻”
+              dd.ex
+                “예: 예시 2”
+            div
+              dt
+                “용어 3”
+              dd
+                “용어 3의 뜻”
+              dd.ex
+                “예: 예시 3”
+        section.nt-s
+          h4
+            “헷갈리기 쉬운 짝”
+          div.nt-v
+            b
+              “가 ↔ 나”
+            p
+              “가와 나의 차이”
+        section.nt-s
+          h4
+            “오늘 틀린 것 다시 보기 · 10개”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답13”
+              span
+                “1회차 · 내 답 정답2”
+            p
+              “1-3번 문장의 ____ 을(를) 채운다”
+            p.why
+              “헷갈리기 쉬워요”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답22”
+              span
+                “1회차 · 내 답 정답5”
+            p
+              “2-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답32”
+              span
+                “1회차 · 내 답 모름”
+            p
+              “3-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 3-4”
+              span
+                “2회차 · 내 답 ② 보기 3-2”
+            p
+              “보기 3번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 6-3”
+              span
+                “2회차 · 내 답 ② 보기 6-2”
+            p
+              “보기 6번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 4-1”
+              span
+                “2회차 · 내 답 ② 보기 4-2”
+            p
+              “보기 4번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 7-4”
+              span
+                “2회차 · 내 답 ② 보기 7-2”
+            p
+              “보기 7번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 10-3”
+              span
+                “2회차 · 내 답 ② 보기 10-2”
+            p
+              “보기 10번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 2-3”
+              span
+                “2회차 · 내 답 ② 보기 2-2”
+            p
+              “보기 2번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 8-1”
+              span
+                “2회차 · 내 답 ② 보기 8-2”
+            p
+              “보기 8번 문제”
+        section.nt-s
+          h4
+            “내 말로 정리하기”
+          ul
+            li
+              “첫째 물음”
+            li
+              “둘째 물음”
+          textarea.nt-t aria-label="오늘 배운 내용을 내 말로 정리" maxlength="3000" placeholder="위 물음을 떠올리며 오늘 배운 것을 편하게 적어 보세요." rows="6"
+    div#rvBar.lec-send
+      span.muted
+        “점수는 없어요. 정리한 글을 내면 Nova가 Orbit에게 전달하고, Orbit가 확인해서 글 아래에 코멘트를 남겨요.”
+      button.ghost
+        “Nova에게 제출”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 정리를 낸 뒤 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 8”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 3회차 (오늘 배운 내용 정리)”
+        span.muted
+          “2026-12-28 출제”
+      div.nt #b48cff
+        section.nt-s
+          h4
+            “오늘 배운 것”
+          p
+            “오늘 배운 것을 두 문장으로 정리했어요.”
+        section.nt-s
+          h4
+            “핵심 개념”
+          dl.nt-c
+            div
+              dt
+                “용어 1”
+              dd
+                “용어 1의 뜻”
+              dd.ex
+                “예: 예시 1”
+            div
+              dt
+                “용어 2”
+              dd
+                “용어 2의 뜻”
+              dd.ex
+                “예: 예시 2”
+            div
+              dt
+                “용어 3”
+              dd
+                “용어 3의 뜻”
+              dd.ex
+                “예: 예시 3”
+        section.nt-s
+          h4
+            “헷갈리기 쉬운 짝”
+          div.nt-v
+            b
+              “가 ↔ 나”
+            p
+              “가와 나의 차이”
+        section.nt-s
+          h4
+            “오늘 틀린 것 다시 보기 · 10개”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답13”
+              span
+                “1회차 · 내 답 정답2”
+            p
+              “1-3번 문장의 ____ 을(를) 채운다”
+            p.why
+              “헷갈리기 쉬워요”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답22”
+              span
+                “1회차 · 내 답 정답5”
+            p
+              “2-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답32”
+              span
+                “1회차 · 내 답 모름”
+            p
+              “3-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 3-4”
+              span
+                “2회차 · 내 답 ② 보기 3-2”
+            p
+              “보기 3번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 6-3”
+              span
+                “2회차 · 내 답 ② 보기 6-2”
+            p
+              “보기 6번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 4-1”
+              span
+                “2회차 · 내 답 ② 보기 4-2”
+            p
+              “보기 4번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 7-4”
+              span
+                “2회차 · 내 답 ② 보기 7-2”
+            p
+              “보기 7번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 10-3”
+              span
+                “2회차 · 내 답 ② 보기 10-2”
+            p
+              “보기 10번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 2-3”
+              span
+                “2회차 · 내 답 ② 보기 2-2”
+            p
+              “보기 2번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 8-1”
+              span
+                “2회차 · 내 답 ② 보기 8-2”
+            p
+              “보기 8번 문제”
+        section.nt-s
+          h4
+            “내 말로 정리하기”
+          ul
+            li
+              “첫째 물음”
+            li
+              “둘째 물음”
+          textarea.nt-t aria-label="오늘 배운 내용을 내 말로 정리" maxlength="3000" placeholder="위 물음을 떠올리며 오늘 배운 것을 편하게 적어 보세요." rows="6" = "제가 이해한 대로 적었어요"
+    div#rvBar.lec-send
+      span.muted
+        “Nova가 Orbit에게 전달했어요. Orbit가 제대로 이해했는지 확인하는 중…”
+      button.ghost
+        “확인 중…”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 승인한 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:44 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 8”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 5”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 2주차 「지수평활 이해」 · 3회차 (오늘 배운 내용 정리)”
+        span.muted
+          “정리 완료”
+      div.nt #b48cff
+        section.nt-s
+          h4
+            “오늘 배운 것”
+          p
+            “오늘 배운 것을 두 문장으로 정리했어요.”
+        section.nt-s
+          h4
+            “핵심 개념”
+          dl.nt-c
+            div
+              dt
+                “용어 1”
+              dd
+                “용어 1의 뜻”
+              dd.ex
+                “예: 예시 1”
+            div
+              dt
+                “용어 2”
+              dd
+                “용어 2의 뜻”
+              dd.ex
+                “예: 예시 2”
+            div
+              dt
+                “용어 3”
+              dd
+                “용어 3의 뜻”
+              dd.ex
+                “예: 예시 3”
+        section.nt-s
+          h4
+            “헷갈리기 쉬운 짝”
+          div.nt-v
+            b
+              “가 ↔ 나”
+            p
+              “가와 나의 차이”
+        section.nt-s
+          h4
+            “오늘 틀린 것 다시 보기 · 10개”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답13”
+              span
+                “1회차 · 내 답 정답2”
+            p
+              “1-3번 문장의 ____ 을(를) 채운다”
+            p.why
+              “헷갈리기 쉬워요”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답22”
+              span
+                “1회차 · 내 답 정답5”
+            p
+              “2-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “정답32”
+              span
+                “1회차 · 내 답 모름”
+            p
+              “3-2번 문장의 ____ 을(를) 채운다”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 3-4”
+              span
+                “2회차 · 내 답 ② 보기 3-2”
+            p
+              “보기 3번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 6-3”
+              span
+                “2회차 · 내 답 ② 보기 6-2”
+            p
+              “보기 6번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 4-1”
+              span
+                “2회차 · 내 답 ② 보기 4-2”
+            p
+              “보기 4번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “④ 보기 7-4”
+              span
+                “2회차 · 내 답 ② 보기 7-2”
+            p
+              “보기 7번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 10-3”
+              span
+                “2회차 · 내 답 ② 보기 10-2”
+            p
+              “보기 10번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “③ 보기 2-3”
+              span
+                “2회차 · 내 답 ② 보기 2-2”
+            p
+              “보기 2번 문제”
+          details.nt-w (접힘)
+            summary
+              b
+                “① 보기 8-1”
+              span
+                “2회차 · 내 답 ② 보기 8-2”
+            p
+              “보기 8번 문제”
+        section.nt-s
+          h4
+            “내 말로 정리하기”
+          p.nt-mine
+            “제가 이해한 대로 적었어요”
+          div.nt-f.nt-k
+            b
+              “Orbit의 코멘트”
+            p
+              “잘 정리했어요.”
+            div.nt-g.ok
+              h5
+                “제대로 이해했어요”
+              ul
+                li
+                  “핵심을 잘 잡았어요”
+            div.ng.nt-g
+              h5
+                “바로잡을 내용”
+              ul
+                li
+                  span.was
+                    “내가 쓴 말: 틀린 말”
+                  “바른 말”
+            div.add.nt-g
+              h5
+                “더 알아 두면 좋은 내용”
+              ul
+                li
+                  “더 볼 내용”
+    div#rvBar.lec-send
+      span.muted
+        “3회차까지 마쳤어요. 2주차 완료! 내일은 다음 주차로 넘어가요.”
+      button.ghost
+        “결과판 보기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 하루를 마친 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:46 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[아침 조회] 좋은 아침! 전 Crew와 사내 공지 게시판을 확인했어요.\n· 📌 이번 주는 복습 위주로\n· 일정 업데이트 끝\n· 지난 공지\n오늘도 공지대로 업무할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n1. Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.\n2. 크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.\n3. 못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 \"[Nova] 작업 요청\" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"}]}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n우기님이 \"교안 서재에 있는 파일 전부\", \"교안 서재 전부\"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"}],"workRuleAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.\n2. 제가 확인하고, 다르면 이유를 알려 돌려보낼게요.\n3. 크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.\n4. 크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.\n5. 담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n6. 우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.\n1. 제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.\n2. 다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.\n3. 크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n4. 담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요."}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#19 {"id":"#19","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#20 {"id":"#20","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#21 {"id":"#21","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#22 {"id":"#22","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#23 {"id":"#23","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#24 {"id":"#24","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#25 {"id":"#25","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#27 {"id":"#27","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#28 {"id":"#28","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#29 {"id":"#29","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#30 {"id":"#30","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#31 {"id":"#31","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#32 {"id":"#32","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#33 {"id":"#33","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#34 {"id":"#34","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#35 {"id":"#35","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#36 {"id":"#36","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z","manager":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z","manager":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/quizzes/qz-predict-rv-2026-12-28 {"agent":"predict","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#37 {"id":"#37","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-rv-2026-12-28 {"agent":"stats","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#38 {"id":"#38","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exw-2026-12-27 {"agent":"predict","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#39 {"id":"#39","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Review DB] 데이터기반예측 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-exw-2026-12-27 {"agent":"stats","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#40 {"id":"#40","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Review DB] 통계와 데이터분석 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-2026-12-26-w1-3 {"agent":"predict","week":1,"title":"이동평균 기초","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/talk/#41 {"id":"#41","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Orbit가 데이터기반예측 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-2026-12-26-w1-3 {"agent":"stats","week":1,"title":"확률분포 소개","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/talk/#43 {"id":"#43","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#44 {"id":"#44","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/talk/#45 {"id":"#45","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#46 {"id":"#46","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#47 {"id":"#47","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#48 {"id":"#48","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#49 {"id":"#49","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#50 {"id":"#50","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[Review DB] 우기가 데이터기반예측 전날 오답 복습 답안을 제출했어요. Orbit에게 전달해서 채점과 오답 분석을 맡길게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-rv-2026-12-28 {"agent":"predict","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":["1","1","1"],"results":[{"ok":true,"feedback":"1번 설명","concept":"개념 1"},{"ok":false,"feedback":"2번 설명","concept":"개념 2"},{"ok":false,"feedback":"3번 설명","concept":"개념 3"}],"status":"graded","score":1,"analysis":"3의 배수 문제를 다시 보세요.","expl":true,"gradedAt":"2026-12-28T01:32Z","mastered":false}
+저장 set data/users/tester/arcana/talk/#51 {"id":"#51","createdAt":"2026-12-28T01:32Z","agent":"predict","role":"agent","text":"[Mission Control] 데이터기반예측 전날 오답 복습 결과 1/3을(를) 결과판에 올렸어요."}
+저장 set data/users/tester/arcana/talk/#52 {"id":"#52","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[Review DB] Orbit 채점 결과: 데이터기반예측 전날 오답 복습 1/3. 아직 틀린 2문제는 내일 다시 복습해요. 이제 Orbit가 오늘 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r1-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:32Z","type":"mixed","questions":[{"kind":"blank","q":"1-1번 문장의 ____ 을(를) 채운다","answer":"정답11","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-2번 문장의 ____ 을(를) 채운다","answer":"정답12","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-4번 문장의 ____ 을(를) 채운다","answer":"정답14","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"2-1번 문장의 ____ 을(를) 채운다","answer":"정답21","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"2-3번 문장의 ____ 을(를) 채운다","answer":"정답23","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"3-1번 문장의 ____ 을(를) 채운다","answer":"정답31","point":"","sec":"소주제 3","lead":"소주제 3의 안내"},{"kind":"blank","q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","point":"","sec":"소주제 3","lead":"소주제 3의 안내"},{"kind":"blank","q":"3-3번 문장의 ____ 을(를) 채운다","answer":"정답33","point":"","sec":"소주제 3","lead":"소주제 3의 안내"}],"plan":2,"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#53 {"id":"#53","createdAt":"2026-12-28T01:32Z","agent":"predict","role":"agent","text":"[Review DB] 2주차 「지수평활 이해」 1회차 개념 정리 빈칸 10문제를 올렸어요. 빈칸을 채우면 오늘 주차 개념 정리가 완성돼요."}
+저장 set data/users/tester/arcana/talk/#54 {"id":"#54","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#55 {"id":"#55","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#56 {"id":"#56","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#57 {"id":"#57","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#58 {"id":"#58","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#59 {"id":"#59","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#60 {"id":"#60","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#61 {"id":"#61","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#62 {"id":"#62","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[Review DB] 우기가 데이터기반예측 12/21~12/27 일요일 복습 답안을 제출했어요. Orbit에게 전달해서 채점과 오답 분석을 맡길게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exw-2026-12-27 {"agent":"predict","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":["1","1","1","1","1","1","1","1","1","1"],"results":[{"ok":true,"feedback":"1번 설명","concept":"개념 1"},{"ok":false,"feedback":"2번 설명","concept":"개념 2"},{"ok":false,"feedback":"3번 설명","concept":"개념 3"},{"ok":false,"feedback":"4번 설명","concept":"개념 4"},{"ok":true,"feedback":"5번 설명","concept":"개념 5"},{"ok":false,"feedback":"6번 설명","concept":"개념 6"},{"ok":false,"feedback":"7번 설명","concept":"개념 7"},{"ok":false,"feedback":"8번 설명","concept":"개념 8"},{"ok":true,"feedback":"9번 설명","concept":"개념 9"},{"ok":false,"feedback":"10번 설명","concept":"개념 10"}],"status":"graded","basedOn":"cards","score":3,"analysis":"3의 배수 문제를 다시 보세요.","expl":true,"gradedAt":"2026-12-28T01:34Z","mastered":false}
+저장 set data/users/tester/arcana/talk/#63 {"id":"#63","createdAt":"2026-12-28T01:34Z","agent":"predict","role":"agent","text":"[Mission Control] 데이터기반예측 12/21~12/27 일요일 복습 결과 3/10을(를) 결과판에 올렸어요."}
+저장 set data/users/tester/arcana/talk/#64 {"id":"#64","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[Review DB] Orbit 채점 결과: 데이터기반예측 12/21~12/27 일요일 복습 3/10. 틀린 7문제의 해설을 Review DB에서 확인해 보세요."}
+저장 set data/users/tester/arcana/talk/#65 {"id":"#65","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#66 {"id":"#66","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#67 {"id":"#67","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#68 {"id":"#68","createdAt":"2026-12-28T01:35Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#69 {"id":"#69","createdAt":"2026-12-28T01:35Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#70 {"id":"#70","createdAt":"2026-12-28T01:35Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#71 {"id":"#71","createdAt":"2026-12-28T01:35Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#72 {"id":"#72","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#73 {"id":"#73","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#74 {"id":"#74","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[Review DB] 우기가 데이터기반예측 2주차 1회차 답안을 제출했어요. Orbit에게 전달해서 채점과 오답 분석을 맡길게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r1-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:32Z","type":"mixed","questions":[{"kind":"blank","q":"1-1번 문장의 ____ 을(를) 채운다","answer":"정답11","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-2번 문장의 ____ 을(를) 채운다","answer":"정답12","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"1-4번 문장의 ____ 을(를) 채운다","answer":"정답14","point":"","sec":"소주제 1","lead":"소주제 1의 안내"},{"kind":"blank","q":"2-1번 문장의 ____ 을(를) 채운다","answer":"정답21","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"2-3번 문장의 ____ 을(를) 채운다","answer":"정답23","point":"","sec":"소주제 2","lead":"소주제 2의 안내"},{"kind":"blank","q":"3-1번 문장의 ____ 을(를) 채운다","answer":"정답31","point":"","sec":"소주제 3","lead":"소주제 3의 안내"},{"kind":"blank","q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","point":"","sec":"소주제 3","lead":"소주제 3의 안내"},{"kind":"blank","q":"3-3번 문장의 ____ 을(를) 채운다","answer":"정답33","point":"","sec":"소주제 3","lead":"소주제 3의 안내"}],"plan":2,"answers":["정답0","정답1","정답2","정답3","정답4","정답5","모름","모름","모름","모름"],"results":[{"ok":true,"feedback":"1번 설명","concept":"개념 1"},{"ok":true,"feedback":"2번 설명","concept":"개념 2"},{"ok":false,"feedback":"3번 설명","concept":"개념 3"},{"ok":true,"feedback":"4번 설명","concept":"개념 4"},{"ok":true,"feedback":"5번 설명","concept":"개념 5"},{"ok":false,"feedback":"6번 설명","concept":"개념 6"},{"ok":true,"feedback":"7번 설명","concept":"개념 7"},{"ok":true,"feedback":"8번 설명","concept":"개념 8"},{"ok":false,"feedback":"9번 설명","concept":"개념 9"},{"ok":true,"feedback":"10번 설명","concept":"개념 10"}],"status":"graded","score":7,"analysis":"3의 배수 문제를 다시 보세요.","expl":true,"gradedAt":"2026-12-28T01:36Z","mastered":false}
+저장 set data/users/tester/arcana/talk/#75 {"id":"#75","createdAt":"2026-12-28T01:36Z","agent":"predict","role":"agent","text":"[Mission Control] 데이터기반예측 2주차 1회차 결과 7/10을(를) 결과판에 올렸어요."}
+저장 set data/users/tester/arcana/talk/#76 {"id":"#76","createdAt":"2026-12-28T01:36Z","agent":"predict","role":"agent","text":"[Review DB] 2주차 1회차 7/10. 오답 분석: 3의 배수 문제를 다시 보세요.\n이 분석을 바탕으로 2주차 2회차(객관식 쉬움→어려움)를 준비할게요. 3회차까지 마쳐야 다음 주차로 넘어가요. 다 만들면 결과 화면의 \"2회차 풀기\"를 눌러 주세요."}
+저장 set data/users/tester/arcana/talk/#77 {"id":"#77","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[Review DB] Orbit 채점 결과: 데이터기반예측 2주차 1회차 7/10. 틀린 3문제를 분석해서 Orbit가 2회차(객관식 쉬움→어려움)를 준비해요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r2-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":2,"date":"2026-12-28","createdAt":"2026-12-28T01:36Z","type":"mixed","questions":[{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"}],"plan":2,"answers":[],"results":[],"status":"open","parent":"qz-predict-w02-r1-20261228"}
+저장 set data/users/tester/arcana/talk/#78 {"id":"#78","createdAt":"2026-12-28T01:36Z","agent":"predict","role":"agent","text":"[Review DB] 2주차 「지수평활 이해」 2회차 객관식 쉬움→어려움 10문제를 올렸어요. 1회차에서 정리한 개념을 쉬움 → 중간 → 어려움 순서로 풀어 보세요."}
+저장 set data/users/tester/arcana/talk/#79 {"id":"#79","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#80 {"id":"#80","createdAt":"2026-12-28T01:36Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#81 {"id":"#81","createdAt":"2026-12-28T01:37Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#82 {"id":"#82","createdAt":"2026-12-28T01:37Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#83 {"id":"#83","createdAt":"2026-12-28T01:37Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#84 {"id":"#84","createdAt":"2026-12-28T01:37Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#85 {"id":"#85","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#86 {"id":"#86","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#87 {"id":"#87","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[Review DB] 우기가 데이터기반예측 2주차 2회차 답안을 제출했어요. Orbit에게 전달해서 채점과 오답 분석을 맡길게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r2-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":2,"date":"2026-12-28","createdAt":"2026-12-28T01:36Z","type":"mixed","questions":[{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"}],"plan":2,"answers":["1","1","1","1","1","1","1","1","1","1"],"results":[{"ok":false,"feedback":"1번 설명","concept":"개념 1"},{"ok":false,"feedback":"2번 설명","concept":"개념 2"},{"ok":true,"feedback":"3번 설명","concept":"개념 3"},{"ok":true,"feedback":"4번 설명","concept":"개념 4"},{"ok":false,"feedback":"5번 설명","concept":"개념 5"},{"ok":false,"feedback":"6번 설명","concept":"개념 6"},{"ok":false,"feedback":"7번 설명","concept":"개념 7"},{"ok":false,"feedback":"8번 설명","concept":"개념 8"},{"ok":true,"feedback":"9번 설명","concept":"개념 9"},{"ok":false,"feedback":"10번 설명","concept":"개념 10"}],"status":"graded","parent":"qz-predict-w02-r1-20261228","score":3,"analysis":"3의 배수 문제를 다시 보세요.","expl":true,"gradedAt":"2026-12-28T01:38Z","mastered":false}
+저장 set data/users/tester/arcana/talk/#88 {"id":"#88","createdAt":"2026-12-28T01:38Z","agent":"predict","role":"agent","text":"[Mission Control] 데이터기반예측 2주차 2회차 결과 3/10을(를) 결과판에 올렸어요."}
+저장 set data/users/tester/arcana/talk/#89 {"id":"#89","createdAt":"2026-12-28T01:38Z","agent":"predict","role":"agent","text":"[Review DB] 2주차 2회차 3/10. 오답 분석: 3의 배수 문제를 다시 보세요.\n이 분석을 바탕으로 2주차 3회차(오늘 배운 내용 정리)를 준비할게요. 3회차까지 마쳐야 다음 주차로 넘어가요. 다 만들면 결과 화면의 \"3회차 정리하기\"를 눌러 주세요."}
+저장 set data/users/tester/arcana/talk/#90 {"id":"#90","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[Review DB] Orbit 채점 결과: 데이터기반예측 2주차 2회차 3/10. 틀린 7문제를 분석해서 Orbit가 3회차(오늘 배운 내용 정리)를 준비해요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r3-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":3,"date":"2026-12-28","createdAt":"2026-12-28T01:38Z","type":"note","questions":[],"plan":2,"note":{"summary":"오늘 배운 것을 두 문장으로 정리했어요.","concepts":[{"term":"용어 1","desc":"용어 1의 뜻","ex":"예시 1"},{"term":"용어 2","desc":"용어 2의 뜻","ex":"예시 2"},{"term":"용어 3","desc":"용어 3의 뜻","ex":"예시 3"}],"compare":[{"a":"가","b":"나","diff":"가와 나의 차이"}],"wrong":[{"round":1,"q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","mine":"정답2","why":"헷갈리기 쉬워요"},{"round":1,"q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","mine":"정답5","why":""},{"round":1,"q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","mine":"모름","why":""},{"round":2,"q":"보기 3번 문제","answer":"④ 보기 3-4","mine":"② 보기 3-2","why":""},{"round":2,"q":"보기 6번 문제","answer":"③ 보기 6-3","mine":"② 보기 6-2","why":""},{"round":2,"q":"보기 4번 문제","answer":"① 보기 4-1","mine":"② 보기 4-2","why":""},{"round":2,"q":"보기 7번 문제","answer":"④ 보기 7-4","mine":"② 보기 7-2","why":""},{"round":2,"q":"보기 10번 문제","answer":"③ 보기 10-3","mine":"② 보기 10-2","why":""},{"round":2,"q":"보기 2번 문제","answer":"③ 보기 2-3","mine":"② 보기 2-2","why":""},{"round":2,"q":"보기 8번 문제","answer":"① 보기 8-1","mine":"② 보기 8-2","why":""}],"asks":["첫째 물음","둘째 물음"]},"answers":[],"results":[],"status":"open","parent":"qz-predict-w02-r2-20261228"}
+저장 set data/users/tester/arcana/talk/#91 {"id":"#91","createdAt":"2026-12-28T01:38Z","agent":"predict","role":"agent","text":"[Review DB] 2주차 「지수평활 이해」 3회차 오늘 배운 내용 정리를 올렸어요. 문제는 없어요. 핵심 개념과 오늘 틀린 것을 읽고, 내 말로 한 번 정리해 보세요."}
+저장 set data/users/tester/arcana/talk/#92 {"id":"#92","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#93 {"id":"#93","createdAt":"2026-12-28T01:38Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#94 {"id":"#94","createdAt":"2026-12-28T01:39Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#95 {"id":"#95","createdAt":"2026-12-28T01:39Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#96 {"id":"#96","createdAt":"2026-12-28T01:39Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#97 {"id":"#97","createdAt":"2026-12-28T01:39Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/docs/act-my6m0wao {"type":"activities","title":"이력서 대외활동 업데이트 (2026-12-28)","at":"2026-12-28T01:40Z","sig":"[[\"연말 경진대회\",\"어느 재단\",\"2026-12\",false,\"\",\"\"],[\"지난 가을 공모전\",\"\",\"2026-11\",false,\"작품\",\"설명\"],[\"예전 공모전\",\"학교\",\"2025-05\",true,\"앱\",\"설명\"]]","items":[{"name":"연말 경진대회","host":"어느 재단","when":"2026-12","won":false,"work":"","desc":"","src":"일정에서 참여"},{"name":"지난 가을 공모전","host":"","when":"2026-11","won":false,"work":"작품","desc":"설명","src":"일정에서 참여"},{"name":"예전 공모전","host":"학교","when":"2025-05","won":true,"work":"앱","desc":"설명","src":"이력서"}],"md":"## 대외활동 (공모전 · 대회)\n\n- **2026.12** 연말 경진대회 · 어느 재단\n- **2026.11** 지난 가을 공모전\n- 　출품작: 작품 — 설명\n- **2025.05** 예전 공모전 · 학교 · 수상\n- 　출품작: 앱 — 설명","text":"대외활동 (공모전 · 대회)\n2026.12  연말 경진대회 · 어느 재단\n2026.11  지난 가을 공모전\n         출품작: 작품 — 설명\n2025.05  예전 공모전 · 학교 · 수상\n         출품작: 앱 — 설명","changes":["추가: 연말 경진대회","추가: 지난 가을 공모전"]}
+저장 set data/users/tester/arcana/talk/#98 {"id":"#98","createdAt":"2026-12-28T01:40Z","agent":"finder","role":"agent","text":"[대외활동 업데이트] 우기가 참가한 대회 3건을 이력서 대외활동 형식으로 정리해서 서류함에 저장했어요.\n- 추가: 연말 경진대회\n- 추가: 지난 가을 공모전\nFinder 채팅 위 '🗂 서류함'에서 복사하거나 Word로 내려받을 수 있어요."}
+저장 set data/users/tester/arcana/talk/#99 {"id":"#99","createdAt":"2026-12-28T01:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#100 {"id":"#100","createdAt":"2026-12-28T01:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#101 {"id":"#101","createdAt":"2026-12-28T01:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#102 {"id":"#102","createdAt":"2026-12-28T01:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#103 {"id":"#103","createdAt":"2026-12-28T01:41Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#104 {"id":"#104","createdAt":"2026-12-28T01:41Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#105 {"id":"#105","createdAt":"2026-12-28T01:41Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#106 {"id":"#106","createdAt":"2026-12-28T01:41Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#107 {"id":"#107","createdAt":"2026-12-28T01:42Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#108 {"id":"#108","createdAt":"2026-12-28T01:42Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#109 {"id":"#109","createdAt":"2026-12-28T01:42Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#110 {"id":"#110","createdAt":"2026-12-28T01:42Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#111 {"id":"#111","createdAt":"2026-12-28T01:43Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#112 {"id":"#112","createdAt":"2026-12-28T01:43Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#113 {"id":"#113","createdAt":"2026-12-28T01:43Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r3-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":3,"date":"2026-12-28","createdAt":"2026-12-28T01:38Z","type":"note","questions":[],"plan":2,"note":{"summary":"오늘 배운 것을 두 문장으로 정리했어요.","concepts":[{"term":"용어 1","desc":"용어 1의 뜻","ex":"예시 1"},{"term":"용어 2","desc":"용어 2의 뜻","ex":"예시 2"},{"term":"용어 3","desc":"용어 3의 뜻","ex":"예시 3"}],"compare":[{"a":"가","b":"나","diff":"가와 나의 차이"}],"wrong":[{"round":1,"q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","mine":"정답2","why":"헷갈리기 쉬워요"},{"round":1,"q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","mine":"정답5","why":""},{"round":1,"q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","mine":"모름","why":""},{"round":2,"q":"보기 3번 문제","answer":"④ 보기 3-4","mine":"② 보기 3-2","why":""},{"round":2,"q":"보기 6번 문제","answer":"③ 보기 6-3","mine":"② 보기 6-2","why":""},{"round":2,"q":"보기 4번 문제","answer":"① 보기 4-1","mine":"② 보기 4-2","why":""},{"round":2,"q":"보기 7번 문제","answer":"④ 보기 7-4","mine":"② 보기 7-2","why":""},{"round":2,"q":"보기 10번 문제","answer":"③ 보기 10-3","mine":"② 보기 10-2","why":""},{"round":2,"q":"보기 2번 문제","answer":"③ 보기 2-3","mine":"② 보기 2-2","why":""},{"round":2,"q":"보기 8번 문제","answer":"① 보기 8-1","mine":"② 보기 8-2","why":""}],"asks":["첫째 물음","둘째 물음"]},"answers":["제가 이해한 대로 적었어요"],"results":[],"status":"open","parent":"qz-predict-w02-r2-20261228","check":{"right":["핵심을 잘 잡았어요"],"fix":[{"mine":"틀린 말","correct":"바른 말"}],"missing":["더 볼 내용"],"comment":"잘 정리했어요.","at":"2026-12-28T01:43Z"}}
+저장 set data/users/tester/arcana/talk/#114 {"id":"#114","createdAt":"2026-12-28T01:43Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#115 {"id":"#115","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#116 {"id":"#116","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r3-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":3,"date":"2026-12-28","createdAt":"2026-12-28T01:38Z","type":"note","questions":[],"plan":2,"note":{"summary":"오늘 배운 것을 두 문장으로 정리했어요.","concepts":[{"term":"용어 1","desc":"용어 1의 뜻","ex":"예시 1"},{"term":"용어 2","desc":"용어 2의 뜻","ex":"예시 2"},{"term":"용어 3","desc":"용어 3의 뜻","ex":"예시 3"}],"compare":[{"a":"가","b":"나","diff":"가와 나의 차이"}],"wrong":[{"round":1,"q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","mine":"정답2","why":"헷갈리기 쉬워요"},{"round":1,"q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","mine":"정답5","why":""},{"round":1,"q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","mine":"모름","why":""},{"round":2,"q":"보기 3번 문제","answer":"④ 보기 3-4","mine":"② 보기 3-2","why":""},{"round":2,"q":"보기 6번 문제","answer":"③ 보기 6-3","mine":"② 보기 6-2","why":""},{"round":2,"q":"보기 4번 문제","answer":"① 보기 4-1","mine":"② 보기 4-2","why":""},{"round":2,"q":"보기 7번 문제","answer":"④ 보기 7-4","mine":"② 보기 7-2","why":""},{"round":2,"q":"보기 10번 문제","answer":"③ 보기 10-3","mine":"② 보기 10-2","why":""},{"round":2,"q":"보기 2번 문제","answer":"③ 보기 2-3","mine":"② 보기 2-2","why":""},{"round":2,"q":"보기 8번 문제","answer":"① 보기 8-1","mine":"② 보기 8-2","why":""}],"asks":["첫째 물음","둘째 물음"]},"answers":["제가 이해한 대로 적었어요"],"results":[],"status":"graded","parent":"qz-predict-w02-r2-20261228","check":{"right":["핵심을 잘 잡았어요"],"fix":[{"mine":"틀린 말","correct":"바른 말"}],"missing":["더 볼 내용"],"comment":"잘 정리했어요.","at":"2026-12-28T01:43Z"},"score":0,"analysis":"","gradedAt":"2026-12-28T01:44Z","mastered":true}
+저장 set data/users/tester/arcana/talk/#117 {"id":"#117","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[Review DB] Orbit: 우기가 3회차 코멘트를 확인하고 승인해서 데이터기반예측 2주차가 끝났어요. 다음에는 다음 주차로 넘어가요."}
+저장 set data/users/tester/arcana/grades/card-d-2026-12-28-predict-w2 {"type":"card","agent":"predict","period":"2026-12-28","day":"2026-12-28","week":"2","title":"지수평활 이해","subject":"데이터기반 예측","crew":"Orbit","score":10,"total":20,"noteRound":true,"right":["개념 4"],"wrong":[{"q":"1-3번 문장의 ____ 을(를) 채운다","concept":"개념 3"},{"q":"2-2번 문장의 ____ 을(를) 채운다","concept":"개념 6"},{"q":"3-2번 문장의 ____ 을(를) 채운다","concept":"개념 9"},{"q":"보기 3번 문제","concept":"개념 1"},{"q":"보기 6번 문제","concept":"개념 2"},{"q":"보기 4번 문제","concept":"개념 5"},{"q":"보기 7번 문제","concept":"개념 6"},{"q":"보기 10번 문제","concept":"개념 7"},{"q":"보기 2번 문제","concept":"개념 8"},{"q":"보기 8번 문제","concept":"개념 10"}],"at":"2026-12-28T01:44Z"}
+저장 set data/users/tester/arcana/talk/#118 {"id":"#118","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[성적표] Orbit → Nova (2주차 1~3회차 합산)\n- 교안 주차: 2주차 「지수평활 이해」 · 푼 날짜: 2026-12-28\n- 과목: 데이터기반 예측 · 담당 Crew: Orbit\n- 3회차 합산 점수: 10/20 (50%) · 1회차 개념 빈칸과 2회차 객관식 점수예요. 3회차는 문제 없이 오늘 내용을 정리하는 시간이라 점수가 없어요.\n- 맞힌 개념: 개념 4\n- 틀린 문제와 개념:\n  1. 1-3번 문장의 ____ 을(를) 채운다 → 개념: 개념 3\n  2. 2-2번 문장의 ____ 을(를) 채운다 → 개념: 개념 6\n  3. 3-2번 문장의 ____ 을(를) 채운다 → 개념: 개념 9\n  4. 보기 3번 문제 → 개념: 개념 1\n  5. 보기 6번 문제 → 개념: 개념 2\n  6. 보기 4번 문제 → 개념: 개념 5\n  7. 보기 7번 문제 → 개념: 개념 6\n  8. 보기 10번 문제 → 개념: 개념 7\n  9. 보기 2번 문제 → 개념: 개념 8\n  10. 보기 8번 문제 → 개념: 개념 10"}
+저장 set data/users/tester/arcana/talk/#119 {"id":"#119","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-w02-r3-20261228 {"agent":"predict","week":2,"libId":"p2","title":"지수평활 이해","round":3,"date":"2026-12-28","createdAt":"2026-12-28T01:38Z","type":"note","questions":[],"plan":2,"note":{"summary":"오늘 배운 것을 두 문장으로 정리했어요.","concepts":[{"term":"용어 1","desc":"용어 1의 뜻","ex":"예시 1"},{"term":"용어 2","desc":"용어 2의 뜻","ex":"예시 2"},{"term":"용어 3","desc":"용어 3의 뜻","ex":"예시 3"}],"compare":[{"a":"가","b":"나","diff":"가와 나의 차이"}],"wrong":[{"round":1,"q":"1-3번 문장의 ____ 을(를) 채운다","answer":"정답13","mine":"정답2","why":"헷갈리기 쉬워요"},{"round":1,"q":"2-2번 문장의 ____ 을(를) 채운다","answer":"정답22","mine":"정답5","why":""},{"round":1,"q":"3-2번 문장의 ____ 을(를) 채운다","answer":"정답32","mine":"모름","why":""},{"round":2,"q":"보기 3번 문제","answer":"④ 보기 3-4","mine":"② 보기 3-2","why":""},{"round":2,"q":"보기 6번 문제","answer":"③ 보기 6-3","mine":"② 보기 6-2","why":""},{"round":2,"q":"보기 4번 문제","answer":"① 보기 4-1","mine":"② 보기 4-2","why":""},{"round":2,"q":"보기 7번 문제","answer":"④ 보기 7-4","mine":"② 보기 7-2","why":""},{"round":2,"q":"보기 10번 문제","answer":"③ 보기 10-3","mine":"② 보기 10-2","why":""},{"round":2,"q":"보기 2번 문제","answer":"③ 보기 2-3","mine":"② 보기 2-2","why":""},{"round":2,"q":"보기 8번 문제","answer":"① 보기 8-1","mine":"② 보기 8-2","why":""}],"asks":["첫째 물음","둘째 물음"]},"answers":["제가 이해한 대로 적었어요"],"results":[],"status":"graded","parent":"qz-predict-w02-r2-20261228","check":{"right":["핵심을 잘 잡았어요"],"fix":[{"mine":"틀린 말","correct":"바른 말"}],"missing":["더 볼 내용"],"comment":"잘 정리했어요.","at":"2026-12-28T01:43Z"},"score":0,"analysis":"","gradedAt":"2026-12-28T01:44Z","mastered":true,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 7/10","2회차 3/10","3회차 정리 완료"],"at":"2026-12-28T01:44Z"}}
+저장 set data/users/tester/arcana/talk/#120 {"id":"#120","createdAt":"2026-12-28T01:44Z","agent":"predict","role":"agent","text":"[Mission Control] 2주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#121 {"id":"#121","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[Mission Control] Orbit가 데이터기반예측 2주차 3회차 분석 보고서를 올렸어요(1회차 7/10 → 2회차 3/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/talk/#122 {"id":"#122","createdAt":"2026-12-28T01:44Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#123 {"id":"#123","createdAt":"2026-12-28T01:45Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#124 {"id":"#124","createdAt":"2026-12-28T01:45Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#125 {"id":"#125","createdAt":"2026-12-28T01:45Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#126 {"id":"#126","createdAt":"2026-12-28T01:45Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#127 {"id":"#127","createdAt":"2026-12-28T01:46Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#128 {"id":"#128","createdAt":"2026-12-28T01:46Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 919자 #xruvyg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시
+질문 {"cache":false} 922자 #4etc2n 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장
+질문 {"cache":false} 1192자 #1b47w3b 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 데이터기반예측 퀴즈 성적표(주차별 1~3회차 합산)를 바탕으로 
+질문 {"cache":false} 1197자 #15g9iyy 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 통계와 데이터분석 퀴즈 성적표(주차별 1~3회차 합산)를 
+질문 {"cache":false} 2234자 #14ugw96 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 1주차 「이동평균 기초」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 정리 
+질문 {"cache":false} 2237자 #a1h1v5 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 전문가)다. 우기가 오늘 1주차 「확률분포 소개」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1223자 #tgjdci 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기가 푼 빈칸 채우기 퀴즈를 채점한다. 객관식은 이미 정답 여부가 정해져 있으니 feedback만 쓴다. 빈칸에 들어갈 용어가 정답과 같은 개
+질문 {"cache":false} 1618자 #10osg87 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기(대학원생)가 오늘 데이터기반예측 2주차 「지수평활 이해」을 공부한다. 하루 공부는 1회차 개념 정리 빈칸 → 2회차 객관식 → 3회차 정리
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1976자 #e7rig0 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기가 푼 빈칸 채우기 퀴즈를 채점한다. 객관식은 이미 정답 여부가 정해져 있으니 feedback만 쓴다. 빈칸에 들어갈 용어가 정답과 같은 개
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1482자 #16mxe2a 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기가 푼 빈칸 채우기 퀴즈를 채점한다. 객관식은 이미 정답 여부가 정해져 있으니 feedback만 쓴다. 빈칸에 들어갈 용어가 정답과 같은 개
+질문 {"cache":false} 1880자 #lm7fsp 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기(대학원생)가 오늘 데이터기반예측 2주차 「지수평활 이해」을 공부한다. 하루 공부는 1회차 개념 정리 빈칸 → 2회차 객관식 → 3회차 정리
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1976자 #60xkvg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기가 푼 빈칸 채우기 퀴즈를 채점한다. 객관식은 이미 정답 여부가 정해져 있으니 feedback만 쓴다. 빈칸에 들어갈 용어가 정답과 같은 개
+질문 {"cache":false} 1995자 #1kab68h 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기(대학원생)가 오늘 데이터기반예측 2주차 「지수평활 이해」을 공부한다. 하루 공부는 1회차 개념 정리 빈칸 → 2회차 객관식 → 3회차 정리
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1446자 #1rus4yc 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 우기가 오늘 배운 2주차 「지수평활 이해」을 자기 말로 정리했고, Nova가 그 글을 너에게 전달했다. 우기가 제대로 이해했는지 교안과 비교해 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 2411자 #wkutr1 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 2주차 「지수평활 이해」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 7/10, 2회차 3/10, 3회차 정리 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

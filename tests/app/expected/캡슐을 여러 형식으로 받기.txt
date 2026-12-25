@@ -1,0 +1,363 @@
+════ 다섯 가지로 받은 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:30 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="false"
+          “결재 대기”
+          b
+            “3”
+        button.count aria-pressed="true"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.ghost
+        “열어 본 캡슐 지우기 (2)”
+    div#capList.cap-list
+      button.cap-month aria-expanded="true"
+        b
+          “▾ 2026년 12월”
+        span
+          “2건”
+      button.cap-row #7fb2ff
+        span.bar-tone
+        div
+          div.t
+            “가설검정 정리”
+          div.s
+            “요약 노트 · Quanty ·”
+            em
+              “승인 12월 26일 20:00”
+        span.approved.stamp
+          “승인”
+      button.cap-row #ff8a5c
+        span.bar-tone
+        div
+          div.t
+            “실습 코드”
+          div.s
+            “파일 · practice.py · Pyro ·”
+            em
+              “승인 12월 2일 20:00”
+        span.approved.stamp
+          “승인”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+div#veil.veil
+aside#scrollDrawer.drawer.wide aria-label="캡슐 결재"
+  div.drawer-head
+    div
+      div#sdKind.eyebrow
+        “요약 노트”
+      h3#sdTitle
+        “가설검정 정리”
+      div#sdBy.muted
+        “Quanty · 12월 27일 20:00 · 승인 12월 26일 20:00”
+    button.ghost
+      “닫기”
+  div.drawer-actions
+    span#sdStamp.approved.stamp
+      “승인”
+    button#sdReject.reject
+      “반려”
+    button#sdCopy.ghost
+      “복사됨”
+    select#sdFmt aria-label="받을 파일 형식" = "md"
+      option
+        “Markdown (.md)”
+      option
+        “PDF (.pdf)”
+      option
+        “Word (.docx)”
+      option
+        “Excel (.xlsx)”
+      option
+        “PowerPoint (.pptx)”
+    button#sdSave.approve
+      “다운로드”
+    button#sdDel.ghost
+      “삭제”
+  div#sdBody.sheet
+    h4
+      “가설검정 정리”
+    p
+      “본문”
+      strong
+        “내용”
+      “과”
+      code
+        “코드”
+    h4
+      “작은 제목”
+    ul
+      li
+        “하나”
+    ol
+      li
+        “첫째”
+    table
+      tbody
+        tr
+          th
+            “말”
+          th
+            “뜻”
+        tr
+          td
+            “평균”
+          td
+            “가운데”
+    hr
+    pre
+      code
+        “SELECT 1;”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 캡슐을 지운 뒤 ════
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="false"
+          “결재 대기”
+          b
+            “3”
+        button.count aria-pressed="true"
+          “승인 내역”
+          b
+            “1”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.ghost
+        “열어 본 캡슐 지우기 (1)”
+    div#capList.cap-list
+      button.cap-month aria-expanded="true"
+        b
+          “▾ 2026년 12월”
+        span
+          “1건”
+      button.cap-row #ff8a5c
+        span.bar-tone
+        div
+          div.t
+            “실습 코드”
+          div.s
+            “파일 · practice.py · Pyro ·”
+            em
+              “승인 12월 2일 20:00”
+        span.approved.stamp
+          “승인”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+
+════ 파이썬 파일 캡슐 ════
+div#veil.veil
+aside#scrollDrawer.drawer.wide aria-label="캡슐 결재"
+  div.drawer-head
+    div
+      div#sdKind.eyebrow
+        “파일 · 요약 노트”
+      h3#sdTitle
+        “실습 코드”
+      div#sdBy.muted
+        “Pyro · 12월 2일 20:00 · 승인 12월 2일 20:00”
+    button.ghost
+      “닫기”
+  div.drawer-actions
+    span#sdStamp.approved.stamp
+      “승인”
+    button#sdReject.reject
+      “반려”
+    button#sdCopy.ghost
+      “본문 복사”
+    button#sdSave.approve
+      “다운로드 · practice.py”
+    button#sdDel.ghost
+      “삭제”
+  div#sdBody.sheet
+    div.filecard
+      span.fx
+        “py”
+      b
+        “practice.py”
+      span.sz
+        “9 B”
+    pre.filecode
+      code
+        “print(1)”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[아침 조회] 좋은 아침! 전 Crew와 사내 공지 게시판을 확인했어요.\n· 📌 이번 주는 복습 위주로\n· 일정 업데이트 끝\n· 지난 공지\n오늘도 공지대로 업무할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n1. Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.\n2. 크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.\n3. 못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 \"[Nova] 작업 요청\" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"}]}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n우기님이 \"교안 서재에 있는 파일 전부\", \"교안 서재 전부\"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"}],"workRuleAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.\n2. 제가 확인하고, 다르면 이유를 알려 돌려보낼게요.\n3. 크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.\n4. 크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.\n5. 담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n6. 우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.\n1. 제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.\n2. 다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.\n3. 크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n4. 담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요."}
+저장 delete data/users/tester/arcana/scrolls/c3 
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 update data/users/tester/arcana/scrolls/c4 {"seenAt":"2026-12-28T01:30Z"}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+파일 {"copied":"### 가설검정 정리\n본문 **내용**과 `코드`\n\n#### 작은 제목\n- 하나\n\n1. 첫째\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n---\n\n```sql\nSELECT 1;\n```"}
+파일 {"call":"JSZip","args":"[]"}
+파일 {"call":"JSZip().file","args":"[\"[Content_Types].xml\",\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><Types xmlns=\\\"http://schemas.openxmlformats.org/package/2006/content-types\\\"><Default Extension=\\\"rels\\\" ContentType=\\\"application/vnd.openxmlformats-package.relationships+xml\\\"/><Default Extension=\\\"xml\\\" ContentType=\\\"application/xml\\\"/><Override PartName=\\\"/word/document.xml\\\" ContentType=\\\"application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml\\\"/></Types>\"]"}
+파일 {"call":"JSZip().file","args":"[\"_rels/.rels\",\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><Relationships xmlns=\\\"http://schemas.openxmlformats.org/package/2006/relationships\\\"><Relationship Id=\\\"rId1\\\" Type=\\\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\\\" Target=\\\"word/document.xml\\\"/></Relationships>\"]"}
+파일 {"call":"JSZip().file","args":"[\"word/document.xml\",\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?><w:document xmlns:w=\\\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\\\"><w:body><w:p><w:pPr><w:spacing w:after=\\\"240\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/><w:sz w:val=\\\"40\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">가설검정 정리</w:t></w:r></w:p><w:p><w:pPr><w:keepNext/><w:spacing w:before=\\\"240\\\" w:after=\\\"120\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/><w:sz w:val=\\\"28\\\"/><w:color w:val=\\\"1F3864\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">가설검정 정리</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\\\"120\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">본문 </w:t></w:r><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/></w:rPr><w:t xml:space=\\\"preserve\\\">내용</w:t></w:r><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">과 코드</w:t></w:r></w:p><w:p><w:pPr><w:keepNext/><w:spacing w:before=\\\"240\\\" w:after=\\\"120\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/><w:sz w:val=\\\"24\\\"/><w:color w:val=\\\"1F3864\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">작은 제목</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\\\"60\\\"/><w:ind w:left=\\\"360\\\" w:hanging=\\\"240\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">• 하나</w:t></w:r></w:p><w:p><w:pPr><w:spacing w:after=\\\"60\\\"/><w:ind w:left=\\\"360\\\" w:hanging=\\\"240\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">1. 첫째</w:t></w:r></w:p><w:tbl><w:tblPr><w:tblW w:w=\\\"5000\\\" w:type=\\\"pct\\\"/><w:tblBorders><w:top w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/><w:left w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/><w:bottom w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/><w:right w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/><w:insideH w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/><w:insideV w:val=\\\"single\\\" w:sz=\\\"4\\\" w:space=\\\"0\\\" w:color=\\\"999999\\\"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w=\\\"4650\\\"/><w:gridCol w:w=\\\"4650\\\"/></w:tblGrid><w:tr><w:tc><w:tcPr><w:tcW w:w=\\\"4650\\\" w:type=\\\"dxa\\\"/><w:shd w:val=\\\"clear\\\" w:color=\\\"auto\\\" w:fill=\\\"DCE6F2\\\"/></w:tcPr><w:p><w:pPr><w:spacing w:after=\\\"0\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/></w:rPr><w:t xml:space=\\\"preserve\\\">말</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w=\\\"4650\\\" w:type=\\\"dxa\\\"/><w:shd w:val=\\\"clear\\\" w:color=\\\"auto\\\" w:fill=\\\"DCE6F2\\\"/></w:tcPr><w:p><w:pPr><w:spacing w:after=\\\"0\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:b/></w:rPr><w:t xml:space=\\\"preserve\\\">뜻</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:tcPr><w:tcW w:w=\\\"4650\\\" w:type=\\\"dxa\\\"/></w:tcPr><w:p><w:pPr><w:spacing w:after=\\\"0\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">평균</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w=\\\"4650\\\" w:type=\\\"dxa\\\"/></w:tcPr><w:p><w:pPr><w:spacing w:after=\\\"0\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Malgun Gothic\\\" w:hAnsi=\\\"Malgun Gothic\\\" w:eastAsia=\\\"Malgun Gothic\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">가운데</w:t></w:r></w:p></w:tc></w:tr></w:tbl><w:p><w:pPr></w:pPr></w:p><w:p><w:pPr><w:pBdr><w:bottom w:val=\\\"single\\\" w:sz=\\\"6\\\" w:space=\\\"1\\\" w:color=\\\"999999\\\"/></w:pBdr></w:pPr></w:p><w:p><w:pPr><w:shd w:val=\\\"clear\\\" w:color=\\\"auto\\\" w:fill=\\\"F2F2F2\\\"/><w:spacing w:after=\\\"0\\\"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii=\\\"Consolas\\\" w:hAnsi=\\\"Consolas\\\" w:eastAsia=\\\"Malgun Gothic\\\"/><w:sz w:val=\\\"19\\\"/></w:rPr><w:t xml:space=\\\"preserve\\\">SELECT 1;</w:t></w:r></w:p><w:p><w:pPr></w:pPr></w:p><w:sectPr><w:pgSz w:w=\\\"11906\\\" w:h=\\\"16838\\\"/><w:pgMar w:top=\\\"1440\\\" w:right=\\\"1260\\\" w:bottom=\\\"1440\\\" w:left=\\\"1260\\\" w:header=\\\"720\\\" w:footer=\\\"720\\\" w:gutter=\\\"0\\\"/></w:sectPr></w:body></w:document>\"]"}
+파일 {"call":"JSZip().generateAsync","args":"[{\"type\":\"blob\",\"mimeType\":\"application/vnd.openxmlformats-officedocument.wordprocessingml.document\"}]"}
+파일 {"filename":"가설검정 정리.docx","size":13}
+파일 {"call":"XLSX.utils.book_new","args":"[]"}
+파일 {"call":"XLSX.utils.aoa_to_sheet","args":"[[[\"말\",\"뜻\"],[\"평균\",\"가운데\"]]]"}
+파일 {"call":"XLSX.utils.book_append_sheet","args":"[\"(도구)\",\"(도구)\",\"작은 제목\"]"}
+파일 {"call":"XLSX.write","args":"[\"(도구)\",{\"bookType\":\"xlsx\",\"type\":\"array\"}]"}
+파일 {"filename":"가설검정 정리.xlsx","size":16}
+파일 {"call":"PptxGenJS","args":"[]"}
+파일 {"call":"PptxGenJS().addSlide","args":"[]"}
+파일 {"call":"PptxGenJS().addSlide().addText","args":"[\"가설검정 정리\",{\"x\":0.7,\"y\":2.3,\"w\":12,\"h\":1.5,\"fontSize\":36,\"bold\":true,\"color\":\"FFFFFF\",\"fontFace\":\"Malgun Gothic\"}]"}
+파일 {"call":"PptxGenJS().addSlide().addText","args":"[\"Orbit Star Lab\",{\"x\":0.7,\"y\":3.9,\"w\":12,\"h\":0.5,\"fontSize\":16,\"color\":\"8FD3E0\",\"fontFace\":\"Malgun Gothic\"}]"}
+파일 {"call":"PptxGenJS().addSlide","args":"[]"}
+파일 {"call":"PptxGenJS().addSlide().addShape","args":"[\"(도구)\",{\"x\":0,\"y\":0,\"w\":13.33,\"h\":0.12,\"fill\":{\"color\":\"6FD6E0\"}}]"}
+파일 {"call":"PptxGenJS().addSlide().addText","args":"[\"가설검정 정리\",{\"x\":0.6,\"y\":0.35,\"w\":12.1,\"h\":0.8,\"fontSize\":26,\"bold\":true,\"color\":\"1B1F3B\",\"fontFace\":\"Malgun Gothic\"}]"}
+파일 {"call":"PptxGenJS().addSlide().addText","args":"[[{\"text\":\"본문 내용과 코드\",\"options\":{\"bullet\":false,\"fontFace\":\"Malgun Gothic\",\"fontSize\":18,\"bold\":false,\"breakLine\":true}},{\"text\":\"작은 제목\",\"options\":{\"bullet\":false,\"fontFace\":\"Malgun Gothic\",\"fontSize\":20,\"bold\":true,\"breakLine\":true}},{\"text\":\"하나\",\"options\":{\"bullet\":true,\"fontFace\":\"Malgun Gothic\",\"fontSize\":18,\"bold\":false,\"breakLine\":true}},{\"text\":\"첫째\",\"options\":{\"bullet\":{\"type\":\"number\"},\"fontFace\":\"Malgun Gothic\",\"fontSize\":18,\"bold\":false,\"breakLine\":true}},{\"text\":\"SELECT 1;\",\"options\":{\"bullet\":false,\"fontFace\":\"Consolas\",\"fontSize\":12,\"bold\":false,\"breakLine\":true}}],{\"x\":0.7,\"y\":1.35,\"w\":11.9,\"h\":5.6,\"valign\":\"top\",\"color\":\"222222\",\"paraSpaceAfter\":8}]"}
+파일 {"call":"PptxGenJS().addSlide","args":"[]"}
+파일 {"call":"PptxGenJS().addSlide().addShape","args":"[\"(도구)\",{\"x\":0,\"y\":0,\"w\":13.33,\"h\":0.12,\"fill\":{\"color\":\"6FD6E0\"}}]"}
+파일 {"call":"PptxGenJS().addSlide().addText","args":"[\"가설검정 정리\",{\"x\":0.6,\"y\":0.35,\"w\":12.1,\"h\":0.8,\"fontSize\":26,\"bold\":true,\"color\":\"1B1F3B\",\"fontFace\":\"Malgun Gothic\"}]"}
+파일 {"call":"PptxGenJS().addSlide().addTable","args":"[[[{\"text\":\"말\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}},{\"text\":\"뜻\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}}],[{\"text\":\"평균\",\"options\":{}},{\"text\":\"가운데\",\"options\":{}}]],{\"x\":0.6,\"y\":1.35,\"w\":12.1,\"fontFace\":\"Malgun Gothic\",\"fontSize\":13,\"border\":{\"type\":\"solid\",\"pt\":0.5,\"color\":\"999999\"},\"autoPage\":true}]"}
+파일 {"call":"PptxGenJS().write","args":"[{\"outputType\":\"blob\"}]"}
+파일 {"filename":"가설검정 정리.pptx","size":13}
+파일 {"call":"html2pdf","args":"[]"}
+파일 {"call":"html2pdf().set","args":"[{\"margin\":[12,12,14,12],\"html2canvas\":{\"scale\":2,\"backgroundColor\":\"#ffffff\"},\"jsPDF\":{\"unit\":\"mm\",\"format\":\"a4\"},\"pagebreak\":{\"mode\":[\"css\",\"legacy\"],\"avoid\":[\"tr\",\"pre\",\"li\",\"h3\",\"h4\"]},\"image\":{\"type\":\"jpeg\",\"quality\":0.92}}]"}
+파일 {"call":"html2pdf().set().from","args":"[\"<div class=\\\"pdfdoc\\\"><h1>가설검정 정리</h1><h4>가설검정 정리</h4><p>본문 <strong>내용</strong>과 <code>코드</code></p><h4>작은 제목</h4><ul><li>하나</li></ul><ol><li>첫째</li></ol><table><tbody><tr><th>말</th><th>뜻</th></tr><tr><td>평균</td><td>가운데</td></tr></tbody></table><hr><pre><code>SELECT 1;\\n</code></pre></div>\"]"}
+파일 {"call":"html2pdf().set().from().toPdf","args":"[]"}
+파일 {"call":"html2pdf().set().from().toPdf().outputPdf","args":"[\"blob\"]"}
+파일 {"filename":"가설검정 정리.pdf","size":13}
+파일 {"filename":"가설검정 정리.md","size":124,"text":"# 가설검정 정리\n\n### 가설검정 정리\n본문 **내용**과 `코드`\n\n#### 작은 제목\n- 하나\n\n1. 첫째\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n---\n\n```sql\nSELECT 1;\n```\n"}

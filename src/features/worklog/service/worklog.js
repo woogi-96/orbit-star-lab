@@ -48,7 +48,7 @@ export const todaysWorklogs = () =>
 export const unreadWorklogs = (id) => todaysWorklogs().filter((l) => !(l.reads || {})[id]);
 export const worklogTeam = (l) => CREW_LIST.filter((a) => l.rows?.[a.id]);
 export const hasSeenWorklog = (l) => worklogTeam(l).filter((a) => (l.reads || {})[a.id]).length;
-export const saveWorklogEntry = (l) => {
+const saveWorklogEntry = (l) => {
   const { id, ...d } = l;
   store.wlog.set(id, l);
   saveWorklog(id, toPlain(d));

@@ -45,7 +45,7 @@ export function commitAnalysis(id) {
   return p;
 }
 
-export async function reviewAnalysis(id) {
+async function reviewAnalysis(id) {
   let p = commitAnalysis(id) || store.papers.get(id);
   if (!p || !runtime.sample || analysisView.busy.has(id)) return;
   analysisView.busy.add(id);

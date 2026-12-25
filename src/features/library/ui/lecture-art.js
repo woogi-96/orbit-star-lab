@@ -1,5 +1,5 @@
 // 카드 그림: 교안 제목에 맞는 간단한 선 그림(장식). SVG 안쪽 코드만 적는다.
-export const LECTURE_ART = {
+const LECTURE_ART = {
   bars: `<path class="f" d="M20 86V60h12v26zM42 86V46h12v40zM64 86V54h12v32zM140 86V40h12v46zM162 86V26h12v60zM184 86V34h12v52z"/><path d="M14 70L48 50 78 58 112 36 142 42 194 12M182 13l12-1-3 12"/>`,
   scatter: `<path class="d" d="M24 6v82h176"/><path d="M30 80L192 18"/><g class="p"><circle cx="44" cy="70" r="3"/><circle cx="58" cy="78" r="2.4"/><circle cx="72" cy="58" r="3"/><circle cx="90" cy="64" r="2.4"/><circle cx="104" cy="46" r="3.4"/><circle cx="122" cy="52" r="2.4"/><circle cx="138" cy="32" r="3"/><circle cx="156" cy="40" r="2.4"/><circle cx="172" cy="20" r="3"/></g>`,
   wave: `<path class="d" d="M4 50h208" stroke-dasharray="3 4"/><path d="M4 74C40 74 48 18 84 18s52 62 88 62 30-30 40-34"/><path class="d" d="M4 62C40 62 56 38 88 38s48 28 84 28 32-14 40-18"/>`,

@@ -1,0 +1,120 @@
+════ 첫 화면 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:30 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+      button#openCal.ghost
+        “일정”
+        span#calCount
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+
+════ 채팅을 보내 본 뒤 ════
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #ffb547
+          span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Nova”
+              span.th-sub
+                “학습 총괄 매니저”
+              span.idle.pill
+                “대기”
+            div.th-task
+              “아직 맡긴 임무가 없습니다.”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                “Orbit Star Lab 학습 총괄 매니저 Nova입니다. One Crew, Infinite Knowledge! 여러 과목에 걸친 일이나 학습 계획은 저에게 맡겨 주세요. 알맞은 Crew에게 나눠 맡기고 결과를 모아 보고드릴게요.”
+          div.starter
+            button.chip
+              “4과목 이번 주 학습 계획 세워줘”
+            button.chip
+              “SQLD 정리하고 실습 파일까지 팀으로 만들어줘”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
+              img#kyoBtnImg
+            textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1" = "안녕"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+            “이 화면에서는 Crew를 움직일 수 없습니다. Claude 안에서 이 페이지를 열어 주세요.”
+
+════ 남긴 기록 ════
+

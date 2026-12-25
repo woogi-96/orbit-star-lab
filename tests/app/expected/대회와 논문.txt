@@ -1,0 +1,1297 @@
+════ 참여하기를 누른 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:31 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-legend
+      span #8be36b
+        “학사일정 (Nova)”
+      span #ff8ab0
+        “공모전”
+      span #6fd6e0
+        “해커톤”
+      span #b48cff
+        “경진대회”
+      span #7fb2ff
+        “Kaggle”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “전체 대회”
+        b
+          “3”
+      button.cal-month aria-selected="false" role="tab"
+        “2026년 12월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 2월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-cap
+          “2026년 12월”
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 시작 · 연말 경진대회, 시작 · 새해 데이터 공모전" aria-pressed="false" title="시작 · 연말 경진대회\n시작 · 새해 데이터 공모전"
+          span
+            “1”
+          span.dots
+            i.done.join #b48cff
+            i.join #ff8ab0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i.done.join #b48cff
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.my-sec
+          “2026년 12월 마감 · 1개”
+        div.ev-row
+          a.event #b48cff
+            div.ev-date
+              span
+                “12월 마감”
+              b
+                “30”
+              em
+                “D-2”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “경진대회”
+                span.ev-name
+                  “연말 경진대회”
+                span.done.ev-joined
+                  “제출 완료”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2026.12.30 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.done.ev-join aria-disabled="true" aria-pressed="true" title="접수(제출)를 마친 대회예요. 참가 완료를 취소하려면 Astra C에서 '참가 완료 취소'를 누르세요."
+            “제출 완료 ✓”
+            small
+              “결과는 Finder가 확인”
+        div.my-sec
+          “2027년 1월 마감 · 1개”
+        div.ev-row
+          a.event #ff8ab0
+            div.ev-date
+              span
+                “1월 마감”
+              b
+                “15”
+              em
+                “D-18”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “공모전”
+                span.ev-name
+                  “새해 데이터 공모전”
+                span.ev-joined
+                  “참여 중”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2027.01.15 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.ev-join aria-pressed="true" title="참여를 취소합니다"
+            “참여 중 ✓”
+            small
+              “누르면 취소”
+        div.my-sec
+          “2027년 2월 마감 · 1개”
+        div.ev-row
+          div.event #6fd6e0
+            div.ev-date
+              span
+                “2월 마감”
+              b
+                “10”
+              em
+                “D-44”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “해커톤”
+                span.ev-name
+                  “겨울 해커톤”
+              div.ev-meta
+                “어느 재단 · 마감 2027.02.10 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-meta
+                “팀 가능”
+              div.ev-warn
+                “공고마다 일정이 다르게 나와 있어요. 공식 페이지에서 꼭 확인하세요.”
+              div.ev-link
+                “공고 주소 없음”
+          button.ev-join aria-pressed="false" title="✦ Astra C(벽의 별자리 책)에 추가돼요. Nova가 직원들에게 물어 준비 일정을 세우고 마감 7일·2일 전·당일에 알려 줘요 (Claude 사용량 1회)"
+            “참여하기”
+            small
+              “Astra C에 추가”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ Astra C에 들어온 대회 ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “5”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회, 결과 발표 · 지난 가을 공모전" aria-pressed="false" title="결과 발표 · 연말 경진대회\n결과 발표 · 지난 가을 공모전"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k9.my-contest (접힘)
+          summary
+            b
+              “지난 가을 공모전”
+            span.dd
+              “마감됨”
+            span.muted
+              “마감 2026.11.30”
+            span.done
+              “참가 완료”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.11.29 · 응모 이름 우기팀”
+            div.my-acts
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k3.my-contest (접힘)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (접힘)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-acts
+              input.entrant maxlength="40" placeholder="응모 이름·팀명 (선택, 결과 명단 확인용)"
+              button.my-done title="접수(제출)를 마쳤으면 누르세요. Finder가 결과 발표일과 결과를 확인해 알려 줘요."
+                “참가 완료 ✓”
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ 분석 쓰는 칸 ════
+  section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LUNA”
+          i
+            “RIA”
+        span
+          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+      div.head-right
+        button#paperAsk.ghost
+          “Scout에게 맡기기”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#paperFilters.chips
+        button.pick aria-pressed="true"
+          “전체”
+          b
+            “3”
+        button.pick aria-pressed="false"
+          “안 읽음”
+          b
+            “2”
+        button.pick aria-pressed="false"
+          “읽음 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “정리 완료”
+          b
+            “0”
+      div.pl-row
+        input#paperSearch aria-label="논문 검색" placeholder="제목·저자·키워드 검색"
+        form#paperAdd.pl-add
+          input#paperAddTitle aria-label="논문 제목" placeholder="논문 제목 직접 추가"
+          button.ghost
+            “추가”
+    div#paperList.pl-list
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “직접 넣은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="PDF 열기"
+            “표본에 관한 연구”
+            span.pl-go
+              “PDF ↗”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+        div.pl-meta
+          “홍길동 · 2024 · 표본학회”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “읽은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="true"
+            “접기 ▴”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="true" title="분석 완료 취소"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="Scout 검토 후 「승인」을 누르면 켜져요"
+              “정리 완료”
+        div.pl-body
+          form.pl-link
+            input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
+            button.ghost.tiny
+              “링크 저장”
+          div.pl-an
+            div.pl-an-title
+              “🔬 내 논문 분석 (9주차 논문 해부도)”
+            p.muted.pl-an-help
+              “논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을 보여 줘요. 확인 후 「승인」을 누르면 정리 완료가 초록색으로 켜져요.”
+            form.pl-an-form
+              label.pl-an-f
+                span
+                  “1. 연구 질문”
+                textarea placeholder="원인과 결과의 관계를 어떻게 설정했나" rows="3"
+              label.pl-an-f
+                span
+                  “2. 자료”
+                textarea placeholder="대상 · 표본 수 · 수집 방법" rows="3"
+              label.pl-an-f
+                span
+                  “3. 변수와 척도”
+                textarea placeholder="결과·원인 변수와 측정 수준(명목·서열·등간·비율)" rows="3"
+              label.pl-an-f
+                span
+                  “4. 분석 방법”
+                textarea placeholder="척도에 맞는 통계기법, 분석 순서" rows="3"
+              label.pl-an-f
+                span
+                  “5. 결과”
+                textarea placeholder="계수 · p값 · 효과 크기 · 설명력" rows="3"
+              label.pl-an-f
+                span
+                  “6. 해석과 한계”
+                textarea placeholder="일반화 범위와 연구의 한계" rows="3"
+              div.pl-an-acts
+                button.primary
+                  “Scout에게 제출”
+          div.pl-acts
+            span.muted
+              “직접 추가 · 12월 19일 20:00”
+            button.ghost.tiny
+              “삭제”
+      div.my-sec
+        “Scout 메모 (검색 전략·비교)”
+      details.pl-memo (접힘)
+        summary
+          b
+            “검색 전략”
+          span.muted
+            “· 12월 18일 20:00”
+        div.pl-body.sheet-lite
+          p
+            strong
+              “검색식”
+            “메모”
+          button.ghost.tiny
+            “삭제”
+    p.disclaimer
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+
+════ Scout가 검토한 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:32 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LUNA”
+          i
+            “RIA”
+        span
+          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+      div.head-right
+        button#paperAsk.ghost
+          “Scout에게 맡기기”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#paperFilters.chips
+        button.pick aria-pressed="true"
+          “전체”
+          b
+            “3”
+        button.pick aria-pressed="false"
+          “안 읽음”
+          b
+            “2”
+        button.pick aria-pressed="false"
+          “읽음 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “정리 완료”
+          b
+            “0”
+      div.pl-row
+        input#paperSearch aria-label="논문 검색" placeholder="제목·저자·키워드 검색"
+        form#paperAdd.pl-add
+          input#paperAddTitle aria-label="논문 제목" placeholder="논문 제목 직접 추가"
+          button.ghost
+            “추가”
+    div#paperList.pl-list
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “직접 넣은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="PDF 열기"
+            “표본에 관한 연구”
+            span.pl-go
+              “PDF ↗”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+        div.pl-meta
+          “홍길동 · 2024 · 표본학회”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “읽은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="true"
+            “접기 ▴”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="true" title="분석 완료 취소"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="정리 완료로 표시"
+              “정리 완료”
+        div.pl-body
+          form.pl-link
+            input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
+            button.ghost.tiny
+              “링크 저장”
+          div.pl-an
+            div.pl-an-title
+              “🔬 내 논문 분석 (9주차 논문 해부도)”
+            p.pl-an-overall
+              “Scout 총평 · 좋아요”
+            p.muted.pl-an-checked
+              “대조 근거: 초록 확인”
+            div.ok.pl-an-q.qz-q
+              p
+                b
+                  “1.”
+                “연구 질문”
+                span.qz-mark
+                  “✓ 맞음”
+              div.qz-mine
+                “연구 질문을 적었다”
+              div.qz-fb
+                “의견”
+            div.add.pl-an-q.qz-q
+              p
+                b
+                  “2.”
+                “자료”
+                span.qz-mark
+                  “＋ 보충”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ng.pl-an-q.qz-q
+              p
+                b
+                  “3.”
+                “변수와 척도”
+                span.qz-mark
+                  “✗ 수정”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ok.pl-an-q.qz-q
+              p
+                b
+                  “4.”
+                “분석 방법”
+                span.qz-mark
+                  “✓ 맞음”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+            div.add.pl-an-q.qz-q
+              p
+                b
+                  “5.”
+                “결과”
+                span.qz-mark
+                  “＋ 보충”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ng.pl-an-q.qz-q
+              p
+                b
+                  “6.”
+                “해석과 한계”
+                span.qz-mark
+                  “✗ 수정”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.pl-an-acts
+              button.primary
+                “승인”
+              button.ghost.tiny
+                “고쳐서 다시 제출”
+          div.pl-acts
+            span.muted
+              “직접 추가 · 12월 19일 20:00”
+            button.ghost.tiny
+              “삭제”
+      div.my-sec
+        “Scout 메모 (검색 전략·비교)”
+      details.pl-memo (접힘)
+        summary
+          b
+            “검색 전략”
+          span.muted
+            “· 12월 18일 20:00”
+        div.pl-body.sheet-lite
+          p
+            strong
+              “검색식”
+            “메모”
+          button.ghost.tiny
+            “삭제”
+    p.disclaimer
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+
+════ 승인한 뒤 ════
+  section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LUNA”
+          i
+            “RIA”
+        span
+          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+      div.head-right
+        button#paperAsk.ghost
+          “Scout에게 맡기기”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#paperFilters.chips
+        button.pick aria-pressed="true"
+          “전체”
+          b
+            “3”
+        button.pick aria-pressed="false"
+          “안 읽음”
+          b
+            “2”
+        button.pick aria-pressed="false"
+          “읽음 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “정리 완료”
+          b
+            “1”
+      div.pl-row
+        input#paperSearch aria-label="논문 검색" placeholder="제목·저자·키워드 검색"
+        form#paperAdd.pl-add
+          input#paperAddTitle aria-label="논문 제목" placeholder="논문 제목 직접 추가"
+          button.ghost
+            “추가”
+    div#paperList.pl-list
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “직접 넣은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="PDF 열기"
+            “표본에 관한 연구”
+            span.pl-go
+              “PDF ↗”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+        div.pl-meta
+          “홍길동 · 2024 · 표본학회”
+      div.done.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “읽은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="true"
+            “접기 ▴”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="true" title="분석 완료로 표시"
+              “분석 완료”
+            button.pl-step aria-pressed="true" title="정리 완료 취소"
+              “정리 완료”
+        div.pl-body
+          form.pl-link
+            input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
+            button.ghost.tiny
+              “링크 저장”
+          div.pl-an
+            div.pl-an-title
+              “🔬 내 논문 분석 (9주차 논문 해부도)”
+            p.pl-an-overall
+              “Scout 총평 · 좋아요”
+            p.muted.pl-an-checked
+              “대조 근거: 초록 확인”
+            div.ok.pl-an-q.qz-q
+              p
+                b
+                  “1.”
+                “연구 질문”
+                span.qz-mark
+                  “✓ 맞음”
+              div.qz-mine
+                “연구 질문을 적었다”
+              div.qz-fb
+                “의견”
+            div.add.pl-an-q.qz-q
+              p
+                b
+                  “2.”
+                “자료”
+                span.qz-mark
+                  “＋ 보충”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ng.pl-an-q.qz-q
+              p
+                b
+                  “3.”
+                “변수와 척도”
+                span.qz-mark
+                  “✗ 수정”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ok.pl-an-q.qz-q
+              p
+                b
+                  “4.”
+                “분석 방법”
+                span.qz-mark
+                  “✓ 맞음”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+            div.add.pl-an-q.qz-q
+              p
+                b
+                  “5.”
+                “결과”
+                span.qz-mark
+                  “＋ 보충”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.ng.pl-an-q.qz-q
+              p
+                b
+                  “6.”
+                “해석과 한계”
+                span.qz-mark
+                  “✗ 수정”
+              div.qz-mine
+                “(빈칸)”
+              div.qz-fb
+                “의견”
+              div.pl-an-blabel
+                “Scout 수정·보충본”
+              div.pl-an-better.qz-ans
+                “고친 글”
+            div.pl-an-acts
+              span.pl-an-ok
+                “✓ 승인함 · 정리 완료”
+              button.ghost.tiny
+                “고쳐서 다시 제출”
+          div.pl-acts
+            span.muted
+              “직접 추가 · 12월 19일 20:00”
+            button.ghost.tiny
+              “삭제”
+      div.my-sec
+        “Scout 메모 (검색 전략·비교)”
+      details.pl-memo (접힘)
+        summary
+          b
+            “검색 전략”
+          span.muted
+            “· 12월 18일 20:00”
+        div.pl-body.sheet-lite
+          p
+            strong
+              “검색식”
+            “메모”
+          button.ghost.tiny
+            “삭제”
+    p.disclaimer
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[아침 조회] 좋은 아침! 전 Crew와 사내 공지 게시판을 확인했어요.\n· 📌 이번 주는 복습 위주로\n· 일정 업데이트 끝\n· 지난 공지\n오늘도 공지대로 업무할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n1. Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.\n2. 크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.\n3. 못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 \"[Nova] 작업 요청\" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"}]}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n우기님이 \"교안 서재에 있는 파일 전부\", \"교안 서재 전부\"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"}],"workRuleAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.\n2. 제가 확인하고, 다르면 이유를 알려 돌려보낼게요.\n3. 크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.\n4. 크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.\n5. 담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n6. 우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.\n1. 제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.\n2. 다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.\n3. 크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n4. 담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요."}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T01:30Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#19 {"id":"#19","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#20 {"id":"#20","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#21 {"id":"#21","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#22 {"id":"#22","createdAt":"2026-12-28T01:30Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#23 {"id":"#23","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#24 {"id":"#24","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#25 {"id":"#25","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T01:30Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#27 {"id":"#27","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#28 {"id":"#28","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#29 {"id":"#29","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#30 {"id":"#30","createdAt":"2026-12-28T01:30Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#31 {"id":"#31","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#32 {"id":"#32","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#33 {"id":"#33","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#34 {"id":"#34","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#35 {"id":"#35","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/talk/#36 {"id":"#36","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z","manager":"2026-12-28T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T01:30Z","stats":"2026-12-28T01:30Z","predict":"2026-12-28T01:30Z","paper":"2026-12-28T01:30Z","finder":"2026-12-28T01:30Z","python":"2026-12-28T01:30Z","manager":"2026-12-28T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T01:30Z","libAllAt":"2026-12-28T01:30Z","notices":[{"t":"2026-12-28T01:30Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T01:30Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T01:30Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T01:30Z","workRule2At":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/quizzes/qz-predict-rv-2026-12-28 {"agent":"predict","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#37 {"id":"#37","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-rv-2026-12-28 {"agent":"stats","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#38 {"id":"#38","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exw-2026-12-27 {"agent":"predict","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#39 {"id":"#39","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Review DB] 데이터기반예측 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-exw-2026-12-27 {"agent":"stats","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T01:31Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#40 {"id":"#40","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Review DB] 통계와 데이터분석 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-2026-12-26-w1-3 {"agent":"predict","week":1,"title":"이동평균 기초","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/talk/#41 {"id":"#41","createdAt":"2026-12-28T01:31Z","agent":"predict","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Orbit가 데이터기반예측 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-2026-12-26-w1-3 {"agent":"stats","week":1,"title":"확률분포 소개","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/talk/#43 {"id":"#43","createdAt":"2026-12-28T01:31Z","agent":"stats","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#44 {"id":"#44","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/talk/#45 {"id":"#45","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/papers/#46 {"kind":"paper","title":"직접 넣은 논문","authors":"","year":"","venue":"","link":"","summary":"","method":"","findings":"","keywords":[],"status":0,"by":"me","createdAt":"2026-12-28T01:31Z"}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z"}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
+저장 set data/users/tester/arcana/talk/#47 {"id":"#47","createdAt":"2026-12-28T01:31Z","agent":"paper","role":"agent","text":"[Lunaria 분석 검토] 「읽은 논문」 분석을 읽었어요. 고칠 칸 2개, 보충할 칸 2개가 있어요. Lunaria에서 칸마다 제 수정본을 보고, 괜찮으면 「승인」을 눌러 주세요."}
+저장 set data/users/tester/arcana/talk/#48 {"id":"#48","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#49 {"id":"#49","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#50 {"id":"#50","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#51 {"id":"#51","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","approved":true,"updatedAt":"2026-12-28T01:32Z","analysis":{"q":"연구 질문을 적었다"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
+저장 set data/users/tester/arcana/talk/#52 {"id":"#52","createdAt":"2026-12-28T01:32Z","agent":"paper","role":"agent","text":"[Lunaria] 「읽은 논문」 분석을 승인하셨어요. 정리 완료! 🌙 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 919자 #xruvyg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시
+질문 {"cache":false} 922자 #4etc2n 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장
+질문 {"cache":false} 1192자 #1b47w3b 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 데이터기반예측 퀴즈 성적표(주차별 1~3회차 합산)를 바탕으로 
+질문 {"cache":false} 1197자 #15g9iyy 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 통계와 데이터분석 퀴즈 성적표(주차별 1~3회차 합산)를 
+질문 {"cache":false} 2234자 #14ugw96 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 1주차 「이동평균 기초」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 정리 
+질문 {"cache":false} 2237자 #a1h1v5 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 전문가)다. 우기가 오늘 1주차 「확률분포 소개」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false,"webSearch":true} 2226자 #11ezz8b 너는 Orbit Star Lab의 Scout(논문 분석 전문가)다. 우기가 Lunaria의 논문을 읽고 9주차 「논문 해부도」 여섯 칸으로 분석을 써서 제출했다. 퀴즈 오답 정리처럼 칸마다 검토한다. [Scout의 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

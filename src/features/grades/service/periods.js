@@ -2,7 +2,7 @@ import { ymd } from "../../../core/time.js";
 import { isExam, isReview, quizList } from "../../quizzes/service/quizzes.js";
 
 export const GA_RES_RE = /성적\s*분석\s*결과/;
-export const mondayOf = (d) => {
+const mondayOf = (d) => {
   const x = new Date(d);
   x.setHours(12, 0, 0, 0);
   x.setDate(x.getDate() - ((x.getDay() + 6) % 7));

@@ -1,0 +1,267 @@
+════ 반려하고 지운 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:30 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="true"
+          “결재 대기”
+          b
+            “2”
+        button.count aria-pressed="false"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.ghost
+        “열어 본 캡슐 지우기 (1)”
+    div#capList.cap-list
+      button.cap-row #b48cff
+        span.bar-tone
+        div
+          div.t
+            “표본 정리”
+          div.s
+            “요약 노트 · Orbit ·”
+            em
+              “12월 27일 20:00 · v2”
+            span.seen
+              “· 열어 봄”
+        span.pending.stamp
+          “결재 대기”
+      button.cap-row #5fd3b0
+        span.bar-tone
+        div
+          div.t
+            “조인 정리”
+          div.s
+            “요약 노트 · Query ·”
+            em
+              “12월 27일 20:00”
+        span.draft.stamp
+          “확인 중”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 비우기를 한 번 누른 뒤 ════
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="true"
+          “결재 대기”
+          b
+            “2”
+        button.count aria-pressed="false"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.arm.ghost
+        “한 번 더 누르면 1개 삭제 (되돌릴 수 없어요)”
+    div#capList.cap-list
+      button.cap-row.gone #b48cff
+        span.bar-tone
+        div
+          div.t
+            “표본 정리”
+          div.s
+            “요약 노트 · Orbit ·”
+            em
+              “12월 27일 20:00 · v2”
+            span.seen
+              “· 열어 봄”
+        span.pending.stamp
+          “결재 대기”
+      button.cap-row #5fd3b0
+        span.bar-tone
+        div
+          div.t
+            “조인 정리”
+          div.s
+            “요약 노트 · Query ·”
+            em
+              “12월 27일 20:00”
+        span.draft.stamp
+          “확인 중”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+
+════ 비운 뒤 ════
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="true"
+          “결재 대기”
+          b
+            “1”
+        button.count aria-pressed="false"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+    div#capList.cap-list
+      button.cap-row #5fd3b0
+        span.bar-tone
+        div
+          div.t
+            “조인 정리”
+          div.s
+            “요약 노트 · Query ·”
+            em
+              “12월 27일 20:00”
+        span.draft.stamp
+          “확인 중”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 update data/users/tester/arcana/scrolls/c1 {"seenAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"rejected","agent":"manager","title":"주간 계획","kind":"학습 계획","ext":"","request":"두 과목 준비 [원하는 결과물] 요약 노트","reason":"필요 없어요","head":"### 주간 계획 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-28T01:30Z"}],"judgeNew":1}
+저장 delete data/users/tester/arcana/scrolls/c1 
+저장 delete data/users/tester/arcana/scrolls/c2 

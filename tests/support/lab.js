@@ -53,11 +53,10 @@ export async function openLab(page, opts = {}) {
   });
   const w = dom.window;
 
+  w.setImmediate = setImmediate; // 가짜 시계가 한 칸 갈 때마다 실제로 1ms씩 쉬지 않게 한다
   const clock = FakeTimers.withGlobal(w).install({
     now: Date.parse(now),
-    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance", "queueMicrotask"].filter(
-      (k) => k !== "queueMicrotask",
-    ),
+    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance"],
   });
   w.requestAnimationFrame = (cb) => w.setTimeout(() => cb(w.performance.now()), frame);
   w.cancelAnimationFrame = (id) => w.clearTimeout(id);

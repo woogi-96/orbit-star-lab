@@ -1,0 +1,3600 @@
+════ 사무실 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오후 12:05 ·”
+        b
+          “점심시간 ~12:30”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ Command Deck ════
+  section#cmdPanel.dialog.panel aria-label="Nova 업무 지시" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “COMMAND”
+          i
+            “DECK”
+        span
+          “학습 총괄 매니저 Nova에게 업무 지시”
+      div.head-right
+        span#cmdState.muted
+          “Nova · 휴게 중”
+        button.ghost
+          “닫기”
+    div.cmd
+      form#cmdForm.cmd-form
+        div.cmd-group
+          span.cmd-label
+            “① 직원별 업무 지시”
+            small
+              “· 업무를 적은 직원에게 Nova가 그대로 전달해요”
+          div#cmdRows.crew-rows
+            div.crew-row #b48cff
+              label.crew-pick
+                input aria-label="Orbit 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Orbit”
+                  small
+                    “데이터기반예측”
+              textarea aria-label="Orbit에게 시킬 업무" placeholder="Orbit에게 시킬 업무" rows="1"
+            div.crew-row #7fb2ff
+              label.crew-pick
+                input aria-label="Quanty 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Quanty”
+                  small
+                    “통계와 데이터분석”
+              textarea aria-label="Quanty에게 시킬 업무" placeholder="Quanty에게 시킬 업무" rows="1"
+            div.crew-row #5fd3b0
+              label.crew-pick
+                input aria-label="Query 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Query”
+                  small
+                    “SQLD”
+              textarea aria-label="Query에게 시킬 업무" placeholder="Query에게 시킬 업무" rows="1"
+            div.crew-row #ff8a5c
+              label.crew-pick
+                input aria-label="Pyro 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Pyro”
+                  small
+                    “파이썬 실습”
+              textarea aria-label="Pyro에게 시킬 업무" placeholder="Pyro에게 시킬 업무" rows="1"
+            div.crew-row #ff8ab0
+              label.crew-pick
+                input aria-label="Scout 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Scout”
+                  small
+                    “논문 분석”
+              textarea aria-label="Scout에게 시킬 업무" placeholder="Scout에게 시킬 업무" rows="1"
+            div.crew-row #ffd27a
+              label.crew-pick
+                input aria-label="Finder 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Finder”
+                  small
+                    “AI 대회 일정”
+              textarea aria-label="Finder에게 시킬 업무" placeholder="Finder에게 시킬 업무" rows="1"
+        div.cmd-group
+          label.cmd-label for="cmdNova"
+            “② Nova에게 요청”
+            small
+              “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
+          div.nova-row
+            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
+            div.chips
+              button.pick
+                “결재 나면 크요롱에게 보내기”
+              button.pick
+                “크요롱에게 검토 받기”
+        div.cmd-batch
+          div.row-tools
+            span.cmd-label
+              “일괄 지시”
+            button#cmdAll.ghost.tiny
+              “전체 선택”
+            button#cmdNone.ghost.tiny
+              “선택 해제”
+            span#cmdPicked
+              “선택 없음 · Nova가 정해요”
+          label.field for="cmdText"
+            textarea#cmdText placeholder="체크한 직원 모두에게 함께 전달할 업무 (예: 다음 주 중간고사 대비로 맞춰 줘). 아무도 체크하지 않으면 Nova가 알맞은 직원을 정해요. Ctrl+Enter로 지시" rows="2"
+          div.cmd-group
+            span.cmd-label
+              “원하는 결과물 (여러 개 고를 수 있어요)”
+            div#cmdOut.chips
+              button.pick aria-pressed="false"
+                “요약 노트”
+              button.pick aria-pressed="false"
+                “학습 퀴즈”
+              button.pick aria-pressed="false"
+                “보조자료”
+              button.pick aria-pressed="false"
+                “SQL 실습 파일”
+              button.pick aria-pressed="false"
+                “파이썬 실습 파일”
+              button.pick aria-pressed="false"
+                “학습 계획”
+              button.pick aria-pressed="false"
+                “논문 정리”
+              button.pick aria-pressed="false"
+                “대회 일정”
+              button.pick aria-pressed="false"
+                “PDF 파일”
+              button.pick aria-pressed="false"
+                “Word 파일”
+              button.pick aria-pressed="false"
+                “Excel 파일”
+              button.pick aria-pressed="false"
+                “PPT 파일”
+              button.pick aria-pressed="false"
+                “시험지(문제지·해설지)”
+          div#cmdLibList.att-list
+          details#cmdMatBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#cmdMatCount
+            div.mat-body
+              textarea#cmdMat placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록 등을 붙여 넣으면 Nova가 Crew에게 함께 넘깁니다."
+              div.mat-tools
+                label.ghost for="cmdFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                button#cmdLibBtn.ghost
+                  “📚 교안 서재 열기”
+                span
+                  “교안을 고르고 '시험지'를 요청하면 주차별 문제지·해설지가 만들어져요.”
+          div.cmd-actions
+            label.toggle for="cmdUrgent"
+              input#cmdUrgent [ ]
+              “급한 업무 (휴게·퇴근 시간에도 바로 처리)”
+            button#cmdSend.send
+              “일괄 지시”
+        div#cmdNotice.notice
+      div.orders
+        div.cmd-label
+          “지시 현황”
+        div#orders.orders-list
+          div.order
+            div.order-top
+              div.order-goal
+                “두 과목 준비”
+              span.done.pill
+                “완료”
+            div.order-extra
+              “[원하는 결과물] 요약 노트”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="하나" #b48cff
+                “1. Orbit”
+                i
+                  “완료”
+              span.task-chip title="둘" #7fb2ff
+                “2. Quanty”
+                i
+                  “오류”
+            div.order-meta
+              “12월 26일 20:00 · Crew 2명 · 완료 1/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+
+════ 공지 ════
+  section#noticePanel.dialog.panel aria-label="Orbit 사내 공지 게시판" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “NOTICE”
+          i
+            “BOARD”
+        span
+          “사내 공지 게시판 · 공지와 업무일지를 모든 Crew가 매일 아침 확인하고 업무에 반영해요”
+      div.head-right
+        button.ghost
+          “닫기”
+    div.nb-tabs aria-label="게시판 종류" role="tablist"
+      button#nbTabLog aria-controls="wlPane" aria-selected="false" role="tab"
+        “📋 업무일지”
+        span#wlCount
+          “1”
+      button#nbTabNote aria-controls="nbPane" aria-selected="true" role="tab"
+        “📢 공지”
+        span#nbCount
+          “3”
+    div#nbPane.nb-pane aria-labelledby="nbTabNote" role="tabpanel"
+      form#nbForm.nb-form
+        input#nbTitle aria-label="공지 제목" maxlength="80" placeholder="공지 제목 (예: 이번 주는 중간고사 대비 위주로)"
+        textarea#nbText aria-label="공지 내용" maxlength="1500" placeholder="내용 (선택) · 모든 Crew에게 전할 자세한 내용"
+        div.nb-row
+          span#nbNote.muted aria-live="polite"
+            “올린 공지는 Nova와 모든 Crew가 30일 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요.”
+          label
+            input#nbPin [ ]
+            “상단 고정”
+          button.send
+            “공지 올리기”
+      details#nbRules.nb-rules (접힘)
+        summary
+          “공지 처리 규칙 보기 · 공지를 올리면 Nova가 종류별로 바로 반영해요”
+        ul#nbRuleList
+          li
+            “🌙 야근 취소: 그날 야근을 없애요(오늘이면 바로 퇴근). 날짜가 없으면 오늘.”
+          li
+            “🌙 야근: 그날 Crew가 19:00에 퇴근하지 않고 24:00까지 근무해요. 날짜가 없으면 오늘.”
+          li
+            “🏖 휴무 취소: 정했던 휴무를 취소해요.”
+          li
+            “🏖 휴무: 그날 센터 전체가 쉬어요(퀴즈·업무 없음, 메시지는 다음 출근일에 처리). 날짜가 꼭 있어야 해요.”
+          li
+            “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
+          li
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+          li
+            “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
+          li
+            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 30일 동안 업무·퀴즈를 할 때 읽고 지켜요.”
+          li
+            “날짜 쓰는 법: 12월 16일, 12/16, 16일, 12/24~12/26, 오늘·내일·모레, 토요일. 한 공지에 여러 줄로 여러 지시를 함께 써도 돼요.”
+      div#nbList.pl-list
+        article.nb-item.pinned
+          div.nb-head
+            h3.nb-title
+              “이번 주는 복습 위주로”
+            span.nb-new
+              “NEW”
+          p.nb-body
+            “천천히 해요”
+          div.nb-reads
+            span.nb-reads-h
+              “Crew 확인 1/7”
+            span.nb-chk.on title="Nova · 12월 27일 20:00 확인" #ffb547
+              span.box aria-checked="true" aria-disabled="true" aria-label="Nova 확인함" role="checkbox"
+                “✓”
+              “Nova”
+            span.nb-chk title="Orbit · 아직 확인 전" #b48cff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Orbit 아직 확인 전" role="checkbox"
+              “Orbit”
+            span.nb-chk title="Quanty · 아직 확인 전" #7fb2ff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Quanty 아직 확인 전" role="checkbox"
+              “Quanty”
+            span.nb-chk title="Query · 아직 확인 전" #5fd3b0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Query 아직 확인 전" role="checkbox"
+              “Query”
+            span.nb-chk title="Pyro · 아직 확인 전" #ff8a5c
+              span.box aria-checked="false" aria-disabled="true" aria-label="Pyro 아직 확인 전" role="checkbox"
+              “Pyro”
+            span.nb-chk title="Scout · 아직 확인 전" #ff8ab0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Scout 아직 확인 전" role="checkbox"
+              “Scout”
+            span.nb-chk title="Finder · 아직 확인 전" #ffd27a
+              span.box aria-checked="false" aria-disabled="true" aria-label="Finder 아직 확인 전" role="checkbox"
+              “Finder”
+          div.nb-acts
+            b
+              “공지 처리”
+            span.nb-act
+              “ℹ️ 안내 · Nova와 Crew가 읽고 업무에 반영해요”
+          div.nb-cc
+            b
+              “🤖 Claude Code · 완료”
+            “맥북에서도 확인했어요 (12월 27일 21:00)”
+          div.nb-meta
+            span
+              “📌 상단 고정 · 우기 · 12월 27일 20:00”
+            button
+              “고정 해제”
+            button
+              “삭제”
+        article.from-cc.nb-item
+          div.nb-head
+            h3.nb-title
+              “일정 업데이트 끝”
+            span.nb-new
+              “NEW”
+          p.nb-body
+            “새 대회 하나”
+          div.nb-reads
+            span.nb-reads-h
+              “Crew 확인 0/7”
+            span.nb-chk title="Nova · 아직 확인 전" #ffb547
+              span.box aria-checked="false" aria-disabled="true" aria-label="Nova 아직 확인 전" role="checkbox"
+              “Nova”
+            span.nb-chk title="Orbit · 아직 확인 전" #b48cff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Orbit 아직 확인 전" role="checkbox"
+              “Orbit”
+            span.nb-chk title="Quanty · 아직 확인 전" #7fb2ff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Quanty 아직 확인 전" role="checkbox"
+              “Quanty”
+            span.nb-chk title="Query · 아직 확인 전" #5fd3b0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Query 아직 확인 전" role="checkbox"
+              “Query”
+            span.nb-chk title="Pyro · 아직 확인 전" #ff8a5c
+              span.box aria-checked="false" aria-disabled="true" aria-label="Pyro 아직 확인 전" role="checkbox"
+              “Pyro”
+            span.nb-chk title="Scout · 아직 확인 전" #ff8ab0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Scout 아직 확인 전" role="checkbox"
+              “Scout”
+            span.nb-chk title="Finder · 아직 확인 전" #ffd27a
+              span.box aria-checked="false" aria-disabled="true" aria-label="Finder 아직 확인 전" role="checkbox"
+              “Finder”
+          div.nb-meta
+            span
+              “Claude Code · 12월 27일 22:00”
+            button
+              “상단 고정”
+            button
+              “삭제”
+        article.nb-item
+          div.nb-head
+            h3.nb-title
+              “지난 공지”
+          div.nb-reads
+            span.nb-reads-h
+              “Crew 확인 0/7”
+            span.nb-chk title="Nova · 아직 확인 전" #ffb547
+              span.box aria-checked="false" aria-disabled="true" aria-label="Nova 아직 확인 전" role="checkbox"
+              “Nova”
+            span.nb-chk title="Orbit · 아직 확인 전" #b48cff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Orbit 아직 확인 전" role="checkbox"
+              “Orbit”
+            span.nb-chk title="Quanty · 아직 확인 전" #7fb2ff
+              span.box aria-checked="false" aria-disabled="true" aria-label="Quanty 아직 확인 전" role="checkbox"
+              “Quanty”
+            span.nb-chk title="Query · 아직 확인 전" #5fd3b0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Query 아직 확인 전" role="checkbox"
+              “Query”
+            span.nb-chk title="Pyro · 아직 확인 전" #ff8a5c
+              span.box aria-checked="false" aria-disabled="true" aria-label="Pyro 아직 확인 전" role="checkbox"
+              “Pyro”
+            span.nb-chk title="Scout · 아직 확인 전" #ff8ab0
+              span.box aria-checked="false" aria-disabled="true" aria-label="Scout 아직 확인 전" role="checkbox"
+              “Scout”
+            span.nb-chk title="Finder · 아직 확인 전" #ffd27a
+              span.box aria-checked="false" aria-disabled="true" aria-label="Finder 아직 확인 전" role="checkbox"
+              “Finder”
+          div.nb-acts
+            b
+              “공지 처리”
+            span.nb-act
+              “📌 안내 · 확인”
+          div.nb-meta
+            span
+              “우기 · 12월 20일 20:00”
+            button
+              “상단 고정”
+            button
+              “삭제”
+
+════ 업무일지 ════
+  section#noticePanel.dialog.panel aria-label="Orbit 사내 공지 게시판" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “NOTICE”
+          i
+            “BOARD”
+        span
+          “사내 공지 게시판 · 공지와 업무일지를 모든 Crew가 매일 아침 확인하고 업무에 반영해요”
+      div.head-right
+        button.ghost
+          “닫기”
+    div.nb-tabs aria-label="게시판 종류" role="tablist"
+      button#nbTabLog aria-controls="wlPane" aria-selected="true" role="tab"
+        “📋 업무일지”
+        span#wlCount
+          “1”
+      button#nbTabNote aria-controls="nbPane" aria-selected="false" role="tab"
+        “📢 공지”
+        span#nbCount
+          “3”
+    div#wlPane.nb-pane aria-labelledby="nbTabLog" role="tabpanel"
+      form#wlForm.nb-form
+        div.wl-top
+          label
+            “일할 날짜”
+            input#wlDate min="2026-12-28" = "2026-12-29"
+          span#wlDateHint.muted
+            “12/29(화) 출근하면 확인해요”
+        div#wlRows.wl-rows
+          label.wl-row #b48cff
+            b
+              “Orbit”
+              small
+                “· 데이터기반예측”
+            textarea#wl-predict maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.wl-row #7fb2ff
+            b
+              “Quanty”
+              small
+                “· 통계와 데이터분석”
+            textarea#wl-stats maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.wl-row #5fd3b0
+            b
+              “Query”
+              small
+                “· SQLD”
+            textarea#wl-sqld maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.wl-row #ff8a5c
+            b
+              “Pyro”
+              small
+                “· 파이썬 실습”
+            textarea#wl-python maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.wl-row #ff8ab0
+            b
+              “Scout”
+              small
+                “· 논문 분석”
+            textarea#wl-paper maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.wl-row #ffd27a
+            b
+              “Finder”
+              small
+                “· AI 대회 일정”
+            textarea#wl-finder maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+          label.nova.wl-row #ffb547
+            b
+              “Nova”
+              small
+                “· 다른 Crew 업무가 끝난 뒤 할 일”
+            textarea#wl-manager maxlength="380" placeholder="그날 꼭 할 일 (비워 두면 평소 일만 해요)"
+        input#wlCommon aria-label="공통 지시" maxlength="180" placeholder="공통 지시 (선택) · 업무를 적은 Crew 모두에게 함께 전해요"
+        div.nb-row
+          span#wlNote.muted aria-live="polite"
+            “퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요).”
+          button#wlSave.send
+            “업무일지 저장”
+      div#wlList.pl-list
+        article.nb-item
+          div.nb-head
+            h3.nb-title
+              “12/29(화) 업무일지”
+            span.wl-st
+              “예정”
+          ul.wl-tasks
+            li
+              b
+                “Nova”
+              span
+                “모아서 보고”
+              div.wl-side
+                em.wl-ck #ffb547
+                  “확인 전”
+            li
+              b
+                “Orbit”
+              span
+                “교안 정리”
+              div.wl-side
+                em.wl-ck #b48cff
+                  “확인 전”
+            li
+              b
+                “공통”
+              span
+                “꼼꼼히”
+              em
+          div.nb-reads
+            span.nb-reads-h
+              “맡은 Crew 확인 0/2”
+          div.nb-meta
+            span
+              “우기 · 12월 27일 20:00 작성”
+            button
+              “고치기”
+            button
+              “삭제”
+        article.nb-item
+          div.nb-head
+            h3.nb-title
+              “12/22(화) 업무일지”
+            span.done.wl-st
+              “전달함 · 11:00”
+          ul.wl-tasks
+            li
+              b
+                “Quanty”
+              span
+                “퀴즈 점검”
+              div.wl-side
+                em.on.wl-ck #7fb2ff
+                  “✓ 확인 10:00”
+                em
+                  “대기열”
+          div.nb-reads
+            span.all.nb-reads-h
+              “맡은 Crew 모두 확인 ✓ 1/1”
+          div.nb-meta
+            span
+              “우기 · 12월 21일 20:00 작성”
+            button
+              “다시 쓰기”
+            button
+              “삭제”
+
+════ 일정 ════
+  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-legend
+      span #8be36b
+        “학사일정 (Nova)”
+      span #ff8ab0
+        “공모전”
+      span #6fd6e0
+        “해커톤”
+      span #b48cff
+        “경진대회”
+      span #7fb2ff
+        “Kaggle”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “전체 대회”
+        b
+          “3”
+      button.cal-month aria-selected="false" role="tab"
+        “2026년 12월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 2월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-cap
+          “2026년 12월”
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 시작 · 연말 경진대회, 시작 · 새해 데이터 공모전" aria-pressed="false" title="시작 · 연말 경진대회\n시작 · 새해 데이터 공모전"
+          span
+            “1”
+          span.dots
+            i.done.join #b48cff
+            i.join #ff8ab0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i.done.join #b48cff
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.my-sec
+          “2026년 12월 마감 · 1개”
+        div.ev-row
+          a.event #b48cff
+            div.ev-date
+              span
+                “12월 마감”
+              b
+                “30”
+              em
+                “D-2”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “경진대회”
+                span.ev-name
+                  “연말 경진대회”
+                span.done.ev-joined
+                  “제출 완료”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2026.12.30 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.done.ev-join aria-disabled="true" aria-pressed="true" title="접수(제출)를 마친 대회예요. 참가 완료를 취소하려면 Astra C에서 '참가 완료 취소'를 누르세요."
+            “제출 완료 ✓”
+            small
+              “결과는 Finder가 확인”
+        div.my-sec
+          “2027년 1월 마감 · 1개”
+        div.ev-row
+          a.event #ff8ab0
+            div.ev-date
+              span
+                “1월 마감”
+              b
+                “15”
+              em
+                “D-18”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “공모전”
+                span.ev-name
+                  “새해 데이터 공모전”
+                span.ev-joined
+                  “참여 중”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2027.01.15 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.ev-join aria-pressed="true" title="참여를 취소합니다"
+            “참여 중 ✓”
+            small
+              “누르면 취소”
+        div.my-sec
+          “2027년 2월 마감 · 1개”
+        div.ev-row
+          div.event #6fd6e0
+            div.ev-date
+              span
+                “2월 마감”
+              b
+                “10”
+              em
+                “D-44”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “해커톤”
+                span.ev-name
+                  “겨울 해커톤”
+              div.ev-meta
+                “어느 재단 · 마감 2027.02.10 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-meta
+                “팀 가능”
+              div.ev-warn
+                “공고마다 일정이 다르게 나와 있어요. 공식 페이지에서 꼭 확인하세요.”
+              div.ev-link
+                “공고 주소 없음”
+          button.ev-join aria-pressed="false" title="✦ Astra C(벽의 별자리 책)에 추가돼요. Nova가 직원들에게 물어 준비 일정을 세우고 마감 7일·2일 전·당일에 알려 줘요 (Claude 사용량 1회)"
+            “참여하기”
+            small
+              “Astra C에 추가”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+
+════ 일정 · 다음 달 ════
+  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-legend
+      span #8be36b
+        “학사일정 (Nova)”
+      span #ff8ab0
+        “공모전”
+      span #6fd6e0
+        “해커톤”
+      span #b48cff
+        “경진대회”
+      span #7fb2ff
+        “Kaggle”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="false" role="tab"
+        “전체 대회”
+        b
+          “3”
+      button.cal-month aria-selected="false" role="tab"
+        “2026년 12월”
+        b
+          “2”
+      button.cal-month aria-selected="true" role="tab"
+        “2027년 1월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 2월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        div
+        div
+        div
+        button.cal-day aria-pressed="false"
+          span
+            “1”
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day.has aria-label="1월 4일 · 학사 · 겨울 계절학기" aria-pressed="false" title="학사 · 겨울 계절학기"
+          span
+            “4”
+          span.dots
+            i #8be36b
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day.has aria-label="1월 15일 · 마감 · 새해 데이터 공모전" aria-pressed="false" title="마감 · 새해 데이터 공모전"
+          span
+            “15”
+          span.dots
+            i.join #ff8ab0
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day.has aria-label="1월 20일 · 학사 · 겨울 계절학기" aria-pressed="false" title="학사 · 겨울 계절학기"
+          span
+            “20”
+          span.dots
+            i #8be36b
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day aria-pressed="false"
+          span
+            “30”
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.ev-row
+          a.event #ff8ab0
+            div.ev-date
+              span
+                “1월 마감”
+              b
+                “15”
+              em
+                “D-18”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “공모전”
+                span.ev-name
+                  “새해 데이터 공모전”
+                span.ev-joined
+                  “참여 중”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2027.01.15 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.ev-join aria-pressed="true" title="참여를 취소합니다"
+            “참여 중 ✓”
+            small
+              “누르면 취소”
+        div.acad.event #8be36b
+          div.ev-date
+            span
+              “1월”
+            b
+              “4”
+            em
+              “D-7”
+          div.ev-body
+            div.ev-top
+              span.ev-kind
+                “학사일정”
+              span.ev-name
+                “겨울 계절학기”
+            div.ev-meta
+              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
+            div.ev-link
+              “학교 학사일정 열기 ↗”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+
+════ 일정 · 하루 ════
+  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-legend
+      span #8be36b
+        “학사일정 (Nova)”
+      span #ff8ab0
+        “공모전”
+      span #6fd6e0
+        “해커톤”
+      span #b48cff
+        “경진대회”
+      span #7fb2ff
+        “Kaggle”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="false" role="tab"
+        “전체 대회”
+        b
+          “3”
+      button.cal-month aria-selected="false" role="tab"
+        “2026년 12월”
+        b
+          “2”
+      button.cal-month aria-selected="true" role="tab"
+        “2027년 1월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 2월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        div
+        div
+        div
+        button.cal-day aria-pressed="false"
+          span
+            “1”
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day.has aria-label="1월 4일 · 학사 · 겨울 계절학기" aria-pressed="true" title="학사 · 겨울 계절학기"
+          span
+            “4”
+          span.dots
+            i #8be36b
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day.has aria-label="1월 15일 · 마감 · 새해 데이터 공모전" aria-pressed="false" title="마감 · 새해 데이터 공모전"
+          span
+            “15”
+          span.dots
+            i.join #ff8ab0
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day.has aria-label="1월 20일 · 학사 · 겨울 계절학기" aria-pressed="false" title="학사 · 겨울 계절학기"
+          span
+            “20”
+          span.dots
+            i #8be36b
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day aria-pressed="false"
+          span
+            “30”
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.acad.event #8be36b
+          div.ev-date
+            span
+              “1월”
+            b
+              “4”
+            em
+              “D-7”
+          div.ev-body
+            div.ev-top
+              span.ev-kind
+                “학사일정”
+              span.ev-name
+                “겨울 계절학기”
+            div.ev-meta
+              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
+            div.ev-link
+              “학교 학사일정 열기 ↗”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+
+════ Astra C ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “5”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회, 결과 발표 · 지난 가을 공모전" aria-pressed="false" title="결과 발표 · 연말 경진대회\n결과 발표 · 지난 가을 공모전"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k9.my-contest (접힘)
+          summary
+            b
+              “지난 가을 공모전”
+            span.dd
+              “마감됨”
+            span.muted
+              “마감 2026.11.30”
+            span.done
+              “참가 완료”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.11.29 · 응모 이름 우기팀”
+            div.my-acts
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k3.my-contest (접힘)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (접힘)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-acts
+              input.entrant maxlength="40" placeholder="응모 이름·팀명 (선택, 결과 명단 확인용)"
+              button.my-done title="접수(제출)를 마쳤으면 누르세요. Finder가 결과 발표일과 결과를 확인해 알려 줘요."
+                “참가 완료 ✓”
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ Lunaria ════
+  section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LUNA”
+          i
+            “RIA”
+        span
+          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+      div.head-right
+        button#paperAsk.ghost
+          “Scout에게 맡기기”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#paperFilters.chips
+        button.pick aria-pressed="true"
+          “전체”
+          b
+            “2”
+        button.pick aria-pressed="false"
+          “안 읽음”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “읽음 완료”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “정리 완료”
+          b
+            “0”
+      div.pl-row
+        input#paperSearch aria-label="논문 검색" placeholder="제목·저자·키워드 검색"
+        form#paperAdd.pl-add
+          input#paperAddTitle aria-label="논문 제목" placeholder="논문 제목 직접 추가"
+          button.ghost
+            “추가”
+    div#paperList.pl-list
+      div.pl-item
+        div.pl-head
+          a.pl-title title="PDF 열기"
+            “표본에 관한 연구”
+            span.pl-go
+              “PDF ↗”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+        div.pl-meta
+          “홍길동 · 2024 · 표본학회”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “읽은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="true" title="읽음 완료 취소"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="분석 완료로 표시"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+      div.my-sec
+        “Scout 메모 (검색 전략·비교)”
+      details.pl-memo (접힘)
+        summary
+          b
+            “검색 전략”
+          span.muted
+            “· 12월 18일 20:00”
+        div.pl-body.sheet-lite
+          p
+            strong
+              “검색식”
+            “메모”
+          button.ghost.tiny
+            “삭제”
+    p.disclaimer
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+
+════ Lunaria · 논문 펼침 ════
+  section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LUNA”
+          i
+            “RIA”
+        span
+          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+      div.head-right
+        button#paperAsk.ghost
+          “Scout에게 맡기기”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#paperFilters.chips
+        button.pick aria-pressed="true"
+          “전체”
+          b
+            “2”
+        button.pick aria-pressed="false"
+          “안 읽음”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “읽음 완료”
+          b
+            “1”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “정리 완료”
+          b
+            “0”
+      div.pl-row
+        input#paperSearch aria-label="논문 검색" placeholder="제목·저자·키워드 검색"
+        form#paperAdd.pl-add
+          input#paperAddTitle aria-label="논문 제목" placeholder="논문 제목 직접 추가"
+          button.ghost
+            “추가”
+    div#paperList.pl-list
+      div.pl-item
+        div.pl-head
+          a.pl-title title="PDF 열기"
+            “표본에 관한 연구”
+            span.pl-go
+              “PDF ↗”
+          button.pl-more aria-expanded="true"
+            “접기 ▴”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+        div.pl-meta
+          “홍길동 · 2024 · 표본학회”
+        div.pl-body
+          h4
+            “요약”
+          p
+            “요약”
+          h4
+            “연구방법”
+          p
+            “방법”
+          h4
+            “주요 결과”
+          p
+            “결과”
+          div.pl-kw
+            span
+              “표본”
+            span
+              “추정”
+          form.pl-link
+            input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)" = "https://paper.example/a.pdf"
+            button.ghost.tiny
+              “링크 저장”
+          div.pl-acts
+            span.muted
+              “Scout 정리 · 12월 20일 20:00”
+            button.ghost.tiny
+              “삭제”
+      div.pl-item
+        div.pl-head
+          a.pl-title title="링크가 없어 Google Scholar에서 찾아요"
+            “읽은 논문”
+            span.pl-go
+              “🔎”
+          button.pl-more aria-expanded="false"
+            “자세히 ▾”
+          div.pl-steps aria-label="진행 단계" role="group"
+            button.pl-step aria-pressed="true" title="읽음 완료 취소"
+              “읽음 완료”
+            button.pl-step aria-pressed="false" title="분석 완료로 표시"
+              “분석 완료”
+            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
+              “정리 완료”
+      div.my-sec
+        “Scout 메모 (검색 전략·비교)”
+      details.pl-memo (접힘)
+        summary
+          b
+            “검색 전략”
+          span.muted
+            “· 12월 18일 20:00”
+        div.pl-body.sheet-lite
+          p
+            strong
+              “검색식”
+            “메모”
+          button.ghost.tiny
+            “삭제”
+    p.disclaimer
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+
+════ 교안 서재 ════
+  section#lecPanel.dialog.panel aria-label="교안 서재" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “LECTURE”
+          i
+            “LIBRARY”
+        span
+          “굿노트 교안 · 모든 Crew가 함께 보는 공용 서재”
+      div.head-right
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#lecFilters.chips
+        button.all.chip aria-pressed="true"
+          “전체”
+          b
+            “6”
+        button.chip aria-pressed="false" #7fb2ff
+          “데이터기반 예측”
+          b
+            “2”
+        button.chip aria-pressed="false" #5fd3b0
+          “통계와 데이터분석”
+          b
+            “2”
+        button.chip aria-pressed="false" #a585ff
+          “SQL 정형 데이터 분석”
+          b
+            “1”
+        button.chip aria-pressed="false" #ffa940
+          “실습노트북 (통계·파이썬 기초)”
+          b
+            “1”
+      div.pl-row
+        input#lecSearch aria-label="교안 검색" placeholder="주차·제목·내용 검색"
+    div#lecList.pl-list
+      details.lec-item (접힘) #7fb2ff
+        summary
+          div.lec-top
+            b
+              “데이터기반 1주차”
+            input aria-label="데이터기반 예측 1주차 · 이동평균 기초 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              path.d d="M4 50h208" stroke-dasharray="3 4"
+              path d="M4 74C40 74 48 18 84 18s52 62 88 62 30-30 40-34"
+              path.d d="M4 62C40 62 56 38 88 38s48 28 84 28 32-14 40-18"
+          span.lec-t
+            “이동평균 기초”
+          div.lec-foot
+            em
+              “450자”
+            u
+              “교안 보기 →”
+      details.lec-item (접힘) #7fb2ff
+        summary
+          div.lec-top
+            b
+              “데이터기반 2주차”
+            input aria-label="데이터기반 예측 2주차 · 지수평활 이해 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              path.d d="M24 6v82h176M60 88V20M100 88V20M140 88V20M180 88V14M24 66h176M24 44h176M24 22h176" stroke-dasharray="1 7"
+              path.f d="M24 86C100 82 150 52 196 10v78H24z"
+              path d="M24 86C100 82 150 52 196 10"
+          span.lec-t
+            “지수평활 이해”
+          div.lec-foot
+            em
+              “450자”
+            u
+              “교안 보기 →”
+      details.lec-item (접힘) #ffa940
+        summary
+          div.lec-top
+            b
+              “통계 2주차”
+            i
+              “실습”
+            input aria-label="통계 실습 2주차 · 가설검정 실습 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              path.f d="M14 84C70 84 76 14 108 14s38 70 94 70z"
+              path d="M14 84C70 84 76 14 108 14s38 70 94 70M108 14v70"
+              path.d d="M8 84h200M74 84V56M142 84V56"
+          span.lec-t
+            “가설검정 실습”
+          div.lec-foot
+            em
+              “30자”
+            u
+              “교안 보기 →”
+      details.lec-item (접힘) #a585ff
+        summary
+          div.lec-top
+            b
+              “SQL 1주차”
+            input aria-label="SQL 정형 데이터 분석 1주차 · JOIN 기초 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              circle.f cx="86" cy="48" r="34"
+              circle.f cx="130" cy="48" r="34"
+              circle cx="86" cy="48" r="34"
+              circle cx="130" cy="48" r="34"
+          span.lec-t
+            “JOIN 기초”
+          div.lec-foot
+            em
+              “450자”
+            u
+              “교안 보기 →”
+      details.lec-item (접힘) #5fd3b0
+        summary
+          div.lec-top
+            b
+              “통계 1주차”
+            input aria-label="통계와 데이터분석 1주차 · 확률분포 소개 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              path.f d="M14 84C70 84 76 14 108 14s38 70 94 70z"
+              path d="M14 84C70 84 76 14 108 14s38 70 94 70M108 14v70"
+              path.d d="M8 84h200M74 84V56M142 84V56"
+          span.lec-t
+            “확률분포 소개”
+          div.lec-foot
+            em
+              “450자”
+            u
+              “교안 보기 →”
+      details.lec-item (접힘) #5fd3b0
+        summary
+          div.lec-top
+            b
+              “통계 2주차”
+            input aria-label="통계와 데이터분석 2주차 · 가설검정 순서 선택" [ ]
+          div.lec-art aria-hidden="true"
+            svg fill="none" preserveAspectRatio="xMidYMid meet" viewBox="0 0 216 94"
+              path.f d="M14 84C70 84 76 14 108 14s38 70 94 70z"
+              path d="M14 84C70 84 76 14 108 14s38 70 94 70M108 14v70"
+              path.d d="M8 84h200M74 84V56M142 84V56"
+          span.lec-t
+            “가설검정 순서”
+          div.lec-foot
+            em
+              “450자”
+            u
+              “교안 보기 →”
+    div.lec-send
+      span#lecPicked.muted
+        “교안을 체크하면 Crew에게 보낼 수 있어요”
+      select#lecTo aria-label="보낼 곳" = "manager"
+        option
+          “Command Deck (일괄 지시)”
+        option
+          “Nova 채팅”
+        option
+          “Orbit 채팅”
+        option
+          “Quanty 채팅”
+        option
+          “Query 채팅”
+        option
+          “Pyro 채팅”
+        option
+          “Scout 채팅”
+        option
+          “Finder 채팅”
+      button#lecSendBtn.ghost
+        “선택한 교안 보내기”
+    p.disclaimer
+      “메시지에 "통계 3주차 교안 참고해", "데이터기반 예측 교안 보고"처럼 과목·주차를 적으면 이 서재에서 맞는 교안을 찾아 Crew에게 자동으로 붙여 줘요.”
+
+════ Review DB ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+        span
+          “다음 출제: 2주차 「지수평활 이해」 (출근 시간에 자동 출제)”
+        button.rv-round
+          “지금 출제”
+    div#rvList.pl-list
+      div.rv-week #b48cff
+        h4
+          b
+            “1주차”
+          “이동평균 기초”
+          span.rv-done
+            “완료”
+        div.rv-rounds
+          button.rv-round title="2026-12-26 출제"
+            “1회차 · 8/10”
+          button.rv-round title="2026-12-26 출제"
+            “2회차 · 9/10”
+          button.rv-round title="2026-12-26 출제"
+            “3회차 · 정리 완료”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ Review DB · 채점한 빈칸 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 1주차 「이동평균 기초」 · 1회차 (개념 정리 빈칸)”
+        span.muted
+          “8/10”
+      div.ng.qz-q
+        span.qz-mark
+          “Orbit의 오답 분석”
+        div.qz-fb
+          “뒤쪽을 다시 보세요”
+      div.qz-sec #b48cff
+        h4
+          “첫 소주제”
+        p
+          “안내 한 줄”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “1번 문장의”
+          span.qz-fill
+            “답1”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “2번 문장의”
+          span.qz-fill
+            “답2”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “3번 문장의”
+          span.qz-fill
+            “답3”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “4번 문장의”
+          span.qz-fill
+            “답4”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “5번 문장의”
+          span.qz-fill
+            “답5”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.qz-sec #b48cff
+        h4
+          “둘째 소주제”
+        p
+          “안내 한 줄”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “6번 문장의”
+          span.qz-fill
+            “답6”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “7번 문장의”
+          span.qz-fill
+            “답7”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “8번 문장의”
+          span.qz-fill
+            “답8”
+          “을(를) 고른다”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “9번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 고른다”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: 답9”
+        div.qz-fb
+          “다시 보세요”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-b.qz-lv
+            “빈칸 · 개념”
+          “10번 문장의”
+          span.qz-fill
+            “모름”
+          “을(를) 고른다”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: 답10”
+        div.qz-fb
+          “다시 보세요”
+    div#rvBar.lec-send
+      span.muted
+        “2회차가 올라와 있어요. 3회차까지 마쳐야 다음 주차로 넘어가요.”
+      button.ghost
+        “2회차 풀기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ Review DB · 채점한 객관식 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 1주차 「이동평균 기초」 · 2회차 (객관식 쉬움→어려움)”
+        span.muted
+          “9/10”
+      div.qz-sec #b48cff
+        h4
+          “쉬움”
+        span
+          “4문제”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q1”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “1번 질문”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-0" [v]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-0" [ ]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-0" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-0" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q2”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “2번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-1" [ ]
+            span
+              “① 가”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-1" [v]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-1" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-1" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q3”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “3번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-2" [ ]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-2" [ ]
+            span
+              “② 나”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-2" [v]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-2" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ng.qz-q #b48cff
+        p
+          b
+            “Q4”
+          span.lv-e.qz-lv
+            “객관식 · 쉬움”
+          “4번 질문”
+        div.qz-opts
+          label.qz-opt.wrong
+            input name="qz-predict-2026-12-26-w1-2-3" [v]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-3" [ ]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-3" [ ]
+            span
+              “③ 다”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-3" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: ④ 라 — 이유”
+        div.qz-fb
+          “다시 보세요”
+      div.qz-sec #b48cff
+        h4
+          “중간”
+        span
+          “4문제”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q5”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “5번 질문”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-4" [v]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-4" [ ]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-4" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-4" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q6”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “6번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-5" [ ]
+            span
+              “① 가”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-5" [v]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-5" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-5" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q7”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “7번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-6" [ ]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-6" [ ]
+            span
+              “② 나”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-6" [v]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-6" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q8”
+          span.lv-m.qz-lv
+            “객관식 · 중간”
+          “8번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-7" [ ]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-7" [ ]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-7" [ ]
+            span
+              “③ 다”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-7" [v]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.qz-sec #b48cff
+        h4
+          “어려움”
+        span
+          “2문제”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q9”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “9번 질문”
+        div.qz-opts
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-8" [v]
+            span
+              “① 가”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-8" [ ]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-8" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-8" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+      div.ok.qz-q #b48cff
+        p
+          b
+            “Q10”
+          span.lv-h.qz-lv
+            “객관식 · 어려움”
+          “10번 질문”
+        div.qz-opts
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-9" [ ]
+            span
+              “① 가”
+          label.qz-opt.right
+            input name="qz-predict-2026-12-26-w1-2-9" [v]
+            span
+              “② 나”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-9" [ ]
+            span
+              “③ 다”
+          label.qz-opt
+            input name="qz-predict-2026-12-26-w1-2-9" [ ]
+            span
+              “④ 라”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “맞았어요”
+    div#rvBar.lec-send
+      span.muted
+        “3회차가 올라와 있어요. 3회차까지 마쳐야 다음 주차로 넘어가요.”
+      button.ghost
+        “3회차 정리하기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ Review DB · 정리 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="true"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="false"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Orbit · 1주차 「이동평균 기초」 · 3회차 (오늘 배운 내용 정리)”
+        span.muted
+          “정리 완료”
+      div.nt #b48cff
+        section.nt-s
+          h4
+            “오늘 배운 것”
+          p
+            “오늘의 요약”
+        section.nt-s
+          h4
+            “핵심 개념”
+          dl.nt-c
+            div
+              dt
+                “표본”
+              dd
+                “뽑은 것”
+              dd.ex
+                “예: 100명”
+        section.nt-s
+          h4
+            “헷갈리기 쉬운 짝”
+          div.nt-v
+            b
+              “표본 ↔ 모집단”
+            p
+              “크기”
+        section.nt-s
+          h4
+            “오늘 틀린 것 다시 보기 · 1개”
+          details.nt-w (접힘)
+            summary
+              b
+                “답1”
+              span
+                “1회차 · 내 답 틀린 답”
+            p
+              “문제”
+            p.why
+              “까닭”
+        section.nt-s
+          h4
+            “내 말로 정리하기”
+          p.nt-mine
+            “배운 것을 적었어요”
+          div.nt-f.nt-k
+            b
+              “Orbit의 코멘트”
+            p
+              “잘했어요”
+            div.nt-g.ok
+              h5
+                “제대로 이해했어요”
+              ul
+                li
+                  “좋아요”
+    div#rvBar.lec-send
+      span.muted
+        “3회차까지 마쳤어요. 1주차 완료! 내일은 다음 주차로 넘어가요.”
+      button.ghost
+        “결과판 보기”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ Mission Control ════
+  section#mcPanel.dialog.panel aria-label="Orbit Mission Control 퀴즈 결과판" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “MISSION”
+          i
+            “CONTROL”
+        span
+          “매일 성적 대시보드 · 과목별 교안 주차 1~3회차 → Crew 성적표 → Nova → 크요롱 분석 → 날짜별로 올라와요”
+      div.head-right
+        button#mcToReview.ghost
+          “Review DB 열기”
+        button.ghost
+          “닫기”
+    div#mcList.pl-list
+      div.gd
+        div.gd-nav
+          button.ghost
+            “◀ 이전 날”
+          span.gd-per
+            “12/26(토)”
+          span.sp
+          button.ghost
+            “다음 날 ▶”
+          button.ghost
+            “오늘로”
+        div.gd-req
+          span
+            b
+              “12/26(토) 성적표 2건 · 분석 도착 0건”
+            “· 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 메일 한 통에 과목별로 따로 담아 크요롱에게 분석을 부탁해요”
+        div.gd-sum
+          div.gd-sum-c #b48cff
+            span.nm
+              “데이터기반 예측 · Orbit · 교안 1주차”
+            div.acc
+              “85%”
+              small
+                “17/20 · 3회차 합산”
+            div.top.wait
+              “⏳ 분석 대기 중”
+          div.gd-sum-c #7fb2ff
+            span.nm
+              “통계와 데이터분석 · Quanty · 교안 1주차”
+            div.acc
+              “85%”
+              small
+                “17/20 · 3회차 합산”
+            div.top.wait
+              “⏳ 분석 대기 중”
+          div.gd-sum-c #ff8a5c
+            span.nm
+              “실습노트북 (통계·파이썬 기초) · Pyro”
+            div.acc
+              “-”
+              small
+                “3회차 합산 정답률”
+            div.top.wait
+              “이날 푼 퀴즈 없음”
+        div.gd-cards
+          div.gd-card #b48cff
+            h3
+              “데이터기반 예측”
+              small
+                “담당 Orbit”
+              span.gd-badge.wait
+                “⏳ 분석 대기 중”
+            div.rp
+              div.rp-head
+                b
+                  “교안 1주차”
+                “「이동평균 기초」 · 1~3회차 합산”
+              div.rp-top
+                div.rp-gauge aria-label="정답률 85% 17/20" role="img"
+                  svg aria-hidden="true" viewBox="0 0 112 112"
+                    circle.bg cx="56" cy="56" r="46"
+                    circle.fg cx="56" cy="56" r="46" stroke-dasharray="289.02652413026095" stroke-dashoffset="43.35397861953915"
+                  div.in
+                    b
+                      “85%”
+                    span
+                      “17/20”
+                div
+                  div.rp-con.wait
+                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 메일로 요청해요”
+              div.gd-redo
+                h4
+                  “✅ 다시 해야 할 것”
+                p.wait
+                  “분석 대기 중이에요. 크요롱의 분석이 오면 여기에 체크리스트가 생겨요.”
+              div.gd-sec
+                h5
+                  “개념별 숙련도 · 막대를 누르면 왜 틀렸는지 펼쳐져요”
+                p.gd-wait
+                  “⏳ 분석 대기 중”
+              div.gd-rq
+                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                  “크요롱에게 다시 요청”
+                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                  “📞 급하게 요청”
+          div.gd-card #7fb2ff
+            h3
+              “통계와 데이터분석”
+              small
+                “담당 Quanty”
+              span.gd-badge.wait
+                “⏳ 분석 대기 중”
+            div.rp
+              div.rp-head
+                b
+                  “교안 1주차”
+                “「확률분포 소개」 · 1~3회차 합산”
+              div.rp-top
+                div.rp-gauge aria-label="정답률 85% 17/20" role="img"
+                  svg aria-hidden="true" viewBox="0 0 112 112"
+                    circle.bg cx="56" cy="56" r="46"
+                    circle.fg cx="56" cy="56" r="46" stroke-dasharray="289.02652413026095" stroke-dashoffset="43.35397861953915"
+                  div.in
+                    b
+                      “85%”
+                    span
+                      “17/20”
+                div
+                  div.rp-con.wait
+                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 메일로 요청해요”
+              div.gd-redo
+                h4
+                  “✅ 다시 해야 할 것”
+                p.wait
+                  “분석 대기 중이에요. 크요롱의 분석이 오면 여기에 체크리스트가 생겨요.”
+              div.gd-sec
+                h5
+                  “개념별 숙련도 · 막대를 누르면 왜 틀렸는지 펼쳐져요”
+                p.gd-wait
+                  “⏳ 분석 대기 중”
+              div.gd-rq
+                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                  “크요롱에게 다시 요청”
+                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                  “📞 급하게 요청”
+          div.gd-card #ff8a5c
+            h3
+              “실습노트북 (통계·파이썬 기초)”
+              small
+                “담당 Pyro”
+              span.gd-badge.wait
+                “이날 기록 없음”
+            p.gd-wait
+              “이날 푼 퀴즈가 없어요.”
+
+════ Meeting Station ════
+  section#musePanel.dialog.panel aria-label="Meeting Station · Muse 소식함" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “MEETING”
+          i
+            “STATION”
+        span
+          “크요롱에게 부탁한 일의 진행 상황과 Nova·크요롱의 대화예요”
+      div.head-right
+        span#museState.muted
+          “새 소식 없음”
+        button#museAskTest.ghost title="크요롱에게 [Nova] 연결 테스트 메일을 보내요"
+          “🦖 크요롱에게 테스트 요청”
+        button#museCheck.ghost
+          “메일 확인”
+        button.ghost
+          “닫기”
+    div.ms-main
+      section.ms-board aria-label="크요롱에게 부탁한 작업"
+        div.ms-bhead
+          div
+            b
+              “크요롱에게 부탁한 작업”
+            div.kr-meta
+              “진행 중·완료는 Nova가 답장을 읽고 표시해요”
+          div#kyoTabs.ms-tabs
+            button aria-pressed="true"
+              “전체 2”
+            button aria-pressed="false"
+              “진행 중 1”
+            button aria-pressed="false"
+              “완료 1”
+        div#kyoReqs.ms-reqs tabindex="0"
+          details.kr (접힘)
+            summary
+              div.kr-top
+                b
+                  “자료 조사”
+                span.pill.running
+                  “진행 중”
+              div.kr-meta
+                “담당 Scout · 오늘 09:00 보냄 · 답장 기다린 지 3시간 5분”
+            div.kr-more
+              p
+                b
+                  “부탁한 내용”
+                “통계 자료”
+              p
+                b
+                  “받고 싶은 형식”
+                “표”
+          details.done.kr (접힘)
+            summary
+              div.kr-top
+                b
+                  “그림 그리기”
+                span.done.pill
+                  “완료”
+              div.kr-meta
+                “담당 Nova · 12/27 10:00 보냄 → 12/27 12:00 완료 (2시간 걸림)”
+            div.kr-more
+              p
+                b
+                  “부탁한 내용”
+                “포스터 그림 한 장”
+              p
+                b
+                  “받고 싶은 형식”
+                “png”
+      div#museChat.ms-chat aria-label="Nova와 크요롱의 대화" role="log" tabindex="0"
+        div.ms-day
+          “12월 27일”
+        div.ms-row.nova
+          span.ms-av
+            “N”
+          div
+            div.ms-b
+              “크요롱! 「그림 그리기」 부탁하는 메일 보냈어. 메일 확인해 줘!”
+            div.ms-t
+              “Nova · 10:00”
+        div.kyo.ms-row
+          span.ms-av
+            img
+          div
+            div.ms-b
+              “Nova, 부탁한 메일 확인했어! 「[Muse] 작업 결과: 그림」 메일로 보냈으니 확인해 줘.”
+            div.ms-t
+              “크요롱 · 12:00”
+        div.ms-row.nova
+          span.ms-av
+            “N”
+          div
+            div.ms-b
+              “메일 왔다! 바로 확인할게.”
+            div.ms-t
+              “Nova · 12:00”
+        div.ms-row.sys
+          div
+            div.ms-b
+              “처음 보는 주소에서 온 [Muse] 메일을 보류했어요. 아래 메일 목록에서 확인해 주세요.”
+        div.ms-day
+          “12월 28일”
+        div.ms-row.nova
+          span.ms-av
+            “N”
+          div
+            div.ms-b
+              “크요롱! 「자료 조사」 부탁하는 메일 보냈어. 메일 확인해 줘!”
+            div.ms-t
+              “Nova · 09:00”
+        div.ms-row.sys
+          div
+            div.ms-b
+              “크요롱의 답장을 기다리는 중 · 3시간째”
+    div#museCall.ms-call.on
+      div.ms-call-t
+        b#museCallHead
+          “답장이 늦으면 크요롱을 직접 불러 보세요. 누르면 이 글이 복사되고 Muse가 열려요.”
+        span#museCallText
+          “방금 내 Gmail로 "[Nova] 자료 조사" 메일을 보냈어. 지금 바로 확인하고, 결과를 제목이 [Muse]로 시작하는 메일로 보내 줘.”
+      a#museCallBtn.ms-call-b
+        “🦖 크요롱 바로 부르기”
+    details.ms-more (접힘)
+      summary
+        “크요롱이 보낸 메일 자세히 보기”
+      div#museList.pl-list
+        div.pl-item
+          div.pl-head
+            span.pl-title
+              “[Muse] 모르는 메일”
+            span.error.pill
+              “보류”
+          div.pl-meta
+            “2026-12-27 04:00 · who@example.test”
+          div.pl-acts
+            span.muted
+              “처음 보는 주소라 열지 않았어요. Muse가 보낸 게 맞나요?”
+            button.ghost
+              “이 주소 허용”
+            button.ghost
+              “무시”
+        div.done.pl-item
+          div.pl-head
+            a.pl-title
+              “[Muse] 작업 결과: 그림”
+            span.done.pill
+              “확인 완료”
+          div.pl-meta
+            “2026-12-27 03:00 · friend@example.test”
+          div.pl-body
+            p
+              “그림을 보냈어”
+          div.pl-kw
+            span
+              “→ Scout”
+    details.ms-more (접힘)
+      summary
+        “메일은 언제 확인하나요?”
+      p.disclaimer
+        “대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그 밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때와 특별 휴일 전날에 크요롱에게 메일로 한 번씩 알려요. 처리를 마친 크요롱 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.”
+
+════ StarCapsule ════
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="true"
+          “결재 대기”
+          b
+            “3”
+        button.count aria-pressed="false"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.ghost
+        “열어 본 캡슐 지우기 (1)”
+    div#capList.cap-list
+      button.cap-row #ffb547
+        span.bar-tone
+        div
+          div.t
+            “주간 계획”
+          div.s
+            “학습 계획 · Nova ·”
+            em
+              “12월 27일 20:00”
+        span.pending.stamp
+          “결재 대기”
+      button.cap-row #b48cff
+        span.bar-tone
+        div
+          div.t
+            “표본 정리”
+          div.s
+            “요약 노트 · Orbit ·”
+            em
+              “12월 27일 20:00 · v2”
+            span.seen
+              “· 열어 봄”
+        span.pending.stamp
+          “결재 대기”
+      button.cap-row #5fd3b0
+        span.bar-tone
+        div
+          div.t
+            “조인 정리”
+          div.s
+            “요약 노트 · Query ·”
+            em
+              “12월 27일 20:00”
+        span.draft.stamp
+          “확인 중”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+
+════ StarCapsule · 승인 내역 ════
+  section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"
+    div.panel-head
+      div.brand
+        h2
+          “STAR”
+          i
+            “CAPSULE”
+        span
+          “업무 결과 결재함”
+      button#capClose.ghost
+        “닫기”
+    div.filters
+      div#counts.counts aria-label="결재 상태" role="group"
+        button.count aria-pressed="false"
+          “결재 대기”
+          b
+            “3”
+        button.count aria-pressed="true"
+          “승인 내역”
+          b
+            “2”
+      select#capAgent aria-label="Crew별 보기" = "all"
+        option
+          “모든 Crew”
+        option
+          “Nova”
+        option
+          “Orbit”
+        option
+          “Quanty”
+        option
+          “Query”
+        option
+          “Pyro”
+        option
+          “Scout”
+        option
+          “Finder”
+      button#capClear.ghost
+        “열어 본 캡슐 지우기 (2)”
+    div#capList.cap-list
+      button.cap-month aria-expanded="true"
+        b
+          “▾ 2026년 12월”
+        span
+          “2건”
+      button.cap-row #7fb2ff
+        span.bar-tone
+        div
+          div.t
+            “가설검정 정리”
+          div.s
+            “요약 노트 · Quanty ·”
+            em
+              “승인 12월 26일 20:00”
+        span.approved.stamp
+          “승인”
+      button.cap-row #ff8a5c
+        span.bar-tone
+        div
+          div.t
+            “실습 코드”
+          div.s
+            “파일 · practice.py · Pyro ·”
+            em
+              “승인 12월 2일 20:00”
+        span.approved.stamp
+          “승인”
+    p.disclaimer
+      “Crew들의 결과물은 AI가 만든 것이니 시험이나 과제에 쓰기 전에 교재와 강의로 확인하세요. Crew가 일할 때마다 이 페이지를 연 사람의 Claude 사용량이 쓰입니다. 대화, 임무, 캡슐은 본인만 볼 수 있게 저장됩니다.”
+
+════ 승인한 캡슐 ════
+div#veil.veil
+aside#scrollDrawer.drawer.wide aria-label="캡슐 결재"
+  div.drawer-head
+    div
+      div#sdKind.eyebrow
+        “요약 노트”
+      h3#sdTitle
+        “가설검정 정리”
+      div#sdBy.muted
+        “Quanty · 12월 27일 20:00 · 승인 12월 26일 20:00”
+    button.ghost
+      “닫기”
+  div.drawer-actions
+    span#sdStamp.approved.stamp
+      “승인”
+    button#sdReject.reject
+      “반려”
+    button#sdCopy.ghost
+      “본문 복사”
+    select#sdFmt aria-label="받을 파일 형식" = "md"
+      option
+        “Markdown (.md)”
+      option
+        “PDF (.pdf)”
+      option
+        “Word (.docx)”
+      option
+        “Excel (.xlsx)”
+      option
+        “PowerPoint (.pptx)”
+    button#sdSave.approve
+      “다운로드”
+    button#sdDel.ghost
+      “삭제”
+  div#sdBody.sheet
+    h4
+      “가설검정 정리”
+    p
+      “본문”
+      strong
+        “내용”
+      “과”
+      code
+        “코드”
+    h4
+      “작은 제목”
+    ul
+      li
+        “하나”
+    ol
+      li
+        “첫째”
+    table
+      tbody
+        tr
+          th
+            “말”
+          th
+            “뜻”
+        tr
+          td
+            “평균”
+          td
+            “가운데”
+    hr
+    pre
+      code
+        “SELECT 1;”
+
+════ Finder 채팅 ════
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #ffd27a
+          span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Finder”
+              span.th-sub
+                “AI 대회 일정”
+              span.idle.pill
+                “대기”
+            div.th-task
+              “아직 맡긴 임무가 없습니다.”
+          button.ghost.th-docs title="Finder가 정리한 이력서 대외활동 문서를 모아 둔 곳"
+            “🗂 서류함 1”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                “Discovery Hub의 Finder입니다. 개인으로 나갈 만한 AI 공모전·해커톤·경진대회 일정을 정리해 두었어요. 상단의 '일정' 버튼에서 월별로 볼 수 있고, 저에게는 추천이나 준비 계획을 맡겨 주세요. 대회 공고 내용을 붙여 주시면 일정표에 추가할게요.”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요.”
+                p
+                  “확인: https://contest.example/a”
+                p
+                  “Astra C에서 수상 여부를 눌러 기록해 주세요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 접수] "교안 서재 전부"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요.”
+              div.meta
+                “12:05”
+          div.agent.msg #ffd27a
+            span.avatar.mini title="Finder · AI 대회 일정" #ffd27a
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요.”
+              div.meta
+                “12:05”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            textarea#msg placeholder="Finder에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+
+════ 서류함 ════
+  section#docsPanel.dialog.panel aria-label="Finder 서류함" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “DOC”
+          i
+            “BOX”
+        span
+          “Finder 서류함 · 우기가 참여한 대회를 이력서 대외활동 형식으로 정리해 저장해요”
+      div.head-right
+        button#dbMake.ghost title="Finder에게 지금 대외활동을 정리해 달라고 요청"
+          “요청”
+        button.ghost
+          “닫기”
+    div.db-body
+      section
+        h3
+          “저장된 대외활동 문서”
+        p.db-note
+          “참여한 대회가 늘거나 제출·결과가 바뀌면 Finder가 대외활동을 다시 정리해 새 문서로 저장해요. 문서를 열어 복사하거나 Word로 내려받아 이력서의 대외활동(공모전) 칸에 넣으면 돼요.”
+        div#dbDocs.db-docs
+          details.db-doc (펼침)
+            summary
+              span
+                “📄 이력서 대외활동 (표본)”
+              small
+                “1건 · 2026-12-20 11:00 · 최신”
+            div.db-paper
+              h4
+                “대외활동 (공모전 · 대회)”
+              div.dp-item
+                span.dp-when
+                  “2025.05”
+                span
+                  “예전 공모전 · 학교 · 수상”
+                span.dp-sub
+                  “출품작: 앱 — 설명”
+              div.dp-chg
+                “이번에 바뀐 것: 처음 정리”
+            div.db-acts2
+              button.ghost.tiny
+                “텍스트 복사”
+              button.ghost.tiny
+                “Word로 내려받기”
+              button.ghost.tiny
+                “삭제”
+      section
+        h3
+          “대외활동 목록”
+        p.db-note
+          “일정에서 '참여하기'를 누른 대회와 이력서에 원래 있던 공모전이에요. 문서에는 참가(제출)를 마친 대회만 들어가고, 출품작과 한 줄 설명을 적어 두면 함께 들어가요. GitHub 저장소가 있으면 Finder가 README를 보고 한 줄 설명을 간략하게 써 줘요.”
+        div#dbActs.db-acts
+          div.db-act
+            div.db-row1
+              span.db-when
+                “2026.12”
+              b
+                “새해 데이터 공모전”
+              span.db-st
+                “문서 제외 · 아직 참가 전”
+              span.db-src
+                “일정에서 참여”
+            div.db-fields
+              input aria-label="새해 데이터 공모전 출품작" maxlength="60" placeholder="출품작 이름"
+              input aria-label="새해 데이터 공모전 한 줄 설명" maxlength="120" placeholder="한 줄 설명 (무엇을 만들었는지)"
+              input.db-repo aria-label="새해 데이터 공모전 GitHub 저장소" inputmode="url" maxlength="160" placeholder="GitHub 저장소 주소 (넣어 두면 Finder가 README를 보고 한 줄 설명을 써요)"
+          div.db-act
+            div.db-row1
+              span.db-when
+                “2026.12”
+              b
+                “연말 경진대회”
+              span.db-st
+                “참가 완료”
+              span.db-src
+                “일정에서 참여”
+            div.db-fields
+              input aria-label="연말 경진대회 출품작" maxlength="60" placeholder="출품작 이름"
+              input aria-label="연말 경진대회 한 줄 설명" maxlength="120" placeholder="한 줄 설명 (무엇을 만들었는지)"
+              input.db-repo aria-label="연말 경진대회 GitHub 저장소" inputmode="url" maxlength="160" placeholder="GitHub 저장소 주소 (넣어 두면 Finder가 README를 보고 한 줄 설명을 써요)"
+          div.db-act
+            div.db-row1
+              span.db-when
+                “2026.11”
+              b
+                “지난 가을 공모전”
+              span.db-st
+                “참가 완료”
+              span.db-src
+                “일정에서 참여”
+            div.db-fields
+              input aria-label="지난 가을 공모전 출품작" maxlength="60" placeholder="출품작 이름" = "작품"
+              input aria-label="지난 가을 공모전 한 줄 설명" maxlength="120" placeholder="한 줄 설명 (무엇을 만들었는지)" = "설명"
+              input.db-repo aria-label="지난 가을 공모전 GitHub 저장소" inputmode="url" maxlength="160" placeholder="GitHub 저장소 주소 (넣어 두면 Finder가 README를 보고 한 줄 설명을 써요)"
+          div.db-act
+            div.db-row1
+              span.db-when
+                “2025.05”
+              b
+                “예전 공모전”
+              span.db-st
+                “수상”
+              span.db-src
+                “이력서”
+            div.db-fields
+              input aria-label="예전 공모전 출품작" maxlength="60" placeholder="출품작 이름" = "앱"
+              input aria-label="예전 공모전 한 줄 설명" maxlength="120" placeholder="한 줄 설명 (무엇을 만들었는지)" = "설명"
+              input.db-repo aria-label="예전 공모전 GitHub 저장소" inputmode="url" maxlength="160" placeholder="GitHub 저장소 주소 (넣어 두면 Finder가 README를 보고 한 줄 설명을 써요)"
+            button.ghost.tiny
+              “목록에서 빼기”
+        form#dbAdd.db-add
+          input#dbAddName aria-label="대회 이름" maxlength="80" placeholder="대회 이름 (직접 추가)"
+          input#dbAddHost aria-label="주최" maxlength="40" placeholder="주최"
+          input#dbAddWhen aria-label="참여 시기 (연-월)" maxlength="7" placeholder="2026-12"
+          select#dbAddSt aria-label="상태" = "참가"
+            option
+              “참가”
+            option
+              “출품”
+            option
+              “수상”
+            option
+              “출품 예정”
+          button.ghost
+            “추가”
+
+════ 조직도 ════
+div#veil.veil
+aside#orgDrawer.drawer.orgmap.wide aria-label="조직도"
+  div.drawer-head
+    div
+      div.eyebrow
+        “One Crew, Infinite Knowledge”
+      h3
+        “Orbit Star Lab 조직도”
+    button.ghost
+      “닫기”
+  div#orgBody.drawer-body
+    div.org-map-wrap
+      svg.org-map aria-label="Orbit Star Lab 조직도" role="img" viewBox="0 0 1200 406"
+        g.om-links
+          path.om-link d="M482,203 C463.5,203 463.5,119 445,119" fill="none" stroke="#7fb2ff" stroke-width="3"
+          path.om-link d="M285,119 C266.5,119 266.5,77 248,77" fill="none" stroke="#7fb2ff" stroke-width="2"
+          path.om-link d="M285,119 C266.5,119 266.5,161 248,161" fill="none" stroke="#7fb2ff" stroke-width="2"
+          path.om-link d="M482,203 C463.5,203 463.5,245 445,245" fill="none" stroke="#ff8a5c" stroke-width="3"
+          path.om-link d="M285,245 C266.5,245 266.5,245 248,245" fill="none" stroke="#ff8a5c" stroke-width="2"
+          path.om-link d="M482,203 C463.5,203 463.5,329 445,329" fill="none" stroke="#c8a8ff" stroke-width="3"
+          path.om-link d="M718,203 C736.5,203 736.5,161 755,161" fill="none" stroke="#ff8ab0" stroke-width="3"
+          path.om-link d="M915,161 C933.5,161 933.5,119 952,119" fill="none" stroke="#ff8ab0" stroke-width="2"
+          path.om-link d="M915,161 C933.5,161 933.5,203 952,203" fill="none" stroke="#ff8ab0" stroke-width="2"
+          path.om-link d="M718,203 C736.5,203 736.5,287 755,287" fill="none" stroke="#5fd3b0" stroke-width="3"
+          path.om-link d="M915,287 C933.5,287 933.5,287 952,287" fill="none" stroke="#5fd3b0" stroke-width="2"
+        g
+          g.om-div transform="translate(285,90)" #7fb2ff
+            rect.om-div-box height="58" rx="14" width="160"
+            text.om-div-en x="80" y="25"
+              “Knowledge Base”
+            text.om-div-ko x="80" y="44"
+              “과목본부”
+            title
+              “과목 자료를 정리하고 퀴즈와 보조자료를 만듭니다”
+          g.om-leaf aria-label="Orbit 데이터기반예측 대화하기" role="button" tabindex="0" transform="translate(52,48)" #b48cff
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-predict
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-predict)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#24367f" rx="16.8" ry="10.5"
+                image height="34.86" width="39.36438202247191" x="11.886955056179776" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Orbit”
+            text.om-subj x="58" y="43"
+              “데이터기반예측”
+            circle.done.om-dot cx="182" cy="14" r="5"
+            title
+              “Orbit · 데이터기반예측 — 완료. 누르면 대화”
+          g.om-leaf aria-label="Quanty 통계와 데이터분석 대화하기" role="button" tabindex="0" transform="translate(52,132)" #7fb2ff
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-stats
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-stats)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#2ba39c" rx="16.8" ry="10.5"
+                image height="34.86" width="36.92272189349112" x="12.507278106508874" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Quanty”
+            text.om-subj x="58" y="43"
+              “통계와 데이터분석”
+            circle.error.om-dot cx="182" cy="14" r="5"
+            title
+              “Quanty · 통계와 데이터분석 — 오류. 누르면 대화”
+          g.om-div transform="translate(285,216)" #ff8a5c
+            rect.om-div-box height="58" rx="14" width="160"
+            text.om-div-en x="80" y="25"
+              “Tech Bay”
+            text.om-div-ko x="80" y="44"
+              “실습본부”
+            title
+              “직접 손으로 해 보는 코드 실습을 이끕니다”
+          g.om-leaf aria-label="Pyro 파이썬 실습 대화하기" role="button" tabindex="0" transform="translate(52,216)" #ff8a5c
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-python
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-python)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#2f7a43" rx="16.8" ry="10.5"
+                image height="34.86" width="38.79898305084746" x="12.344474576271185" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Pyro”
+            text.om-subj x="58" y="43"
+              “파이썬 실습”
+            circle.idle.om-dot cx="182" cy="14" r="5"
+            title
+              “Pyro · 파이썬 실습 — 대기. 누르면 대화”
+          g.om-div transform="translate(285,300)" #c8a8ff
+            rect.om-div-box height="58" rx="14" width="160"
+            text.om-div-en x="80" y="25"
+              “Review DB”
+            text.om-div-ko x="80" y="44"
+              “Review DB 본부”
+            title
+              “Orbit·Quanty·Pyro가 매일 낸 빈칸 채우기 퀴즈를 과목·주차별로 보관하고 채점합니다”
+          g.om-div transform="translate(755,132)" #ff8ab0
+            rect.om-div-box height="58" rx="14" width="160"
+            text.om-div-en x="80" y="25"
+              “Discovery Hub”
+            text.om-div-ko x="80" y="44"
+              “자료 조사 본부”
+            title
+              “논문 자료와 AI 대회 일정을 찾고 정리합니다”
+          g.om-leaf aria-label="Scout 논문 분석 대화하기" role="button" tabindex="0" transform="translate(952,90)" #ff8ab0
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-paper
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-paper)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#8a5230" rx="16.8" ry="10.5"
+                image height="34.86" width="38.77685393258427" x="12.454898876404496" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Scout”
+            text.om-subj x="58" y="43"
+              “논문 분석”
+            circle.idle.om-dot cx="182" cy="14" r="5"
+            title
+              “Scout · 논문 분석 — 대기. 누르면 대화”
+          g.om-leaf aria-label="Finder AI 대회 일정 대화하기" role="button" tabindex="0" transform="translate(952,174)" #ffd27a
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-finder
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-finder)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#d8401f" rx="16.8" ry="10.5"
+                image height="34.86" width="38.97269662921348" x="12.23947191011236" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Finder”
+            text.om-subj x="58" y="43"
+              “AI 대회 일정”
+            circle.idle.om-dot cx="182" cy="14" r="5"
+            title
+              “Finder · AI 대회 일정 — 대기. 누르면 대화”
+          g.om-div transform="translate(755,258)" #5fd3b0
+            rect.om-div-box height="58" rx="14" width="160"
+            text.om-div-en x="80" y="25"
+              “Extra Lab”
+            text.om-div-ko x="80" y="44"
+              “비교과과목본부”
+            title
+              “정규 과목 밖의 비교과 과목(SQL 정형 데이터 분석)을 실습으로 익힙니다”
+          g.om-leaf aria-label="Query SQLD 대화하기" role="button" tabindex="0" transform="translate(952,258)" #5fd3b0
+            rect.om-leaf-box height="58" rx="14" width="196"
+            rect.om-bar height="42" rx="2.5" width="5" x="0" y="8"
+            circle.om-ava cx="32" cy="29" r="22"
+            g
+              clippath#omf-sqld
+                circle cx="32" cy="29" r="21"
+              g clip-path="url(#omf-sqld)"
+                circle cx="32" cy="29" fill="#1b2447" r="21"
+                ellipse cx="32" cy="50" fill="#2f6fdc" rx="16.8" ry="10.5"
+                image height="34.86" width="35.256136363636365" x="14.134250000000002" y="10.099999999999998"
+            text.om-name x="58" y="25"
+              “Query”
+            text.om-subj x="58" y="43"
+              “SQLD”
+            circle.idle.om-dot cx="182" cy="14" r="5"
+            title
+              “Query · SQLD — 대기. 누르면 대화”
+          g.om-root aria-label="Nova 학습 총괄 매니저 대화하기" role="button" tabindex="0" transform="translate(482,153)"
+            rect.om-root-box height="100" rx="22" width="236"
+            text.om-root-lab x="118" y="26"
+              “ORBIT STAR LAB”
+            text.om-root-name x="118" y="58"
+              “Nova”
+            text.om-root-subj x="118" y="82"
+              “학습 총괄 매니저 · 대기”
+            title
+              “Nova가 업무를 나눠 각 본부 Crew에게 전달하고 결과를 검토합니다. 누르면 대화”
+    p.org-map-note
+      “One Crew, Infinite Knowledge · 직원을 누르면 그 직원과 대화할 수 있어요. 오른쪽 위 점은 지금 상태예요(초록 작업 중 · 주황 대기열 · 회색 대기).”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T03:05Z"}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n1. Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.\n2. 크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.\n3. 못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 \"[Nova] 작업 요청\" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T03:05Z","libAllAt":"2026-12-28T03:05Z","notices":[{"t":"2026-12-28T03:05Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"}]}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n우기님이 \"교안 서재에 있는 파일 전부\", \"교안 서재 전부\"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T03:05Z","libAllAt":"2026-12-28T03:05Z","notices":[{"t":"2026-12-28T03:05Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T03:05Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"}],"workRuleAt":"2026-12-28T03:05Z"}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.\n2. 제가 확인하고, 다르면 이유를 알려 돌려보낼게요.\n3. 크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.\n4. 크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.\n5. 담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n6. 우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T03:05Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T03:05Z","libAllAt":"2026-12-28T03:05Z","notices":[{"t":"2026-12-28T03:05Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T03:05Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T03:05Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T03:05Z","workRule2At":"2026-12-28T03:05Z"}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T03:05Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.\n1. 제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.\n2. 다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.\n3. 크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n4. 담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요."}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T03:05Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T03:05Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T03:05Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T03:05Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T03:05Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T03:05Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T03:05Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T03:05Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T03:05Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#19 {"id":"#19","createdAt":"2026-12-28T03:05Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#20 {"id":"#20","createdAt":"2026-12-28T03:05Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#21 {"id":"#21","createdAt":"2026-12-28T03:05Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#22 {"id":"#22","createdAt":"2026-12-28T03:05Z","agent":"python","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#23 {"id":"#23","createdAt":"2026-12-28T03:05Z","agent":"python","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#24 {"id":"#24","createdAt":"2026-12-28T03:05Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#25 {"id":"#25","createdAt":"2026-12-28T03:05Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T03:05Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#27 {"id":"#27","createdAt":"2026-12-28T03:05Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#28 {"id":"#28","createdAt":"2026-12-28T03:05Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#29 {"id":"#29","createdAt":"2026-12-28T03:05Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#30 {"id":"#30","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#31 {"id":"#31","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#32 {"id":"#32","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#33 {"id":"#33","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

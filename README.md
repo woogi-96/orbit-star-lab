@@ -24,7 +24,8 @@ The app's screens and commands are in Korean.
 - [Working hours](#working-hours)
 - [Private data](#private-data)
 - [Runtime](#runtime)
-- [Files](#files)
+- [Code](#code)
+- [Build and test](#build-and-test)
 - [Changelog](#changelog)
 
 ## Meet the crew
@@ -158,7 +159,7 @@ This repository contains no lecture material, personal details, mail addresses o
 - **Crew knowledge:** detailed course knowledge, study notes and mail settings are read from the same private storage. Without them, the crew works with general instructions.
 - **Chats, grades, quizzes and files:** saved separately for each signed-in user. Nobody else can read them.
 
-To use your own material on your own computer, place these optional files next to `index.html` and open the page through a local web server:
+To use your own material on your own computer, place these optional files next to `index.html` and run `npm run dev`:
 
 | File | Contents |
 |---|---|
@@ -166,7 +167,7 @@ To use your own material on your own computer, place these optional files next t
 | `refs.json` | Study notes in the same format |
 | `private.json` | `{ "museTo", "grad", "gradFull", "acadUrl", "roles", "scout" }`, all optional |
 
-These files are listed in `.gitignore`, so they stay on your computer.
+These files are listed in `.gitignore` and are left out of the build, so they stay on your computer.
 
 ## Runtime
 
@@ -179,14 +180,74 @@ The page uses the Claude artifact runtime:
 
 The crew can only do real work when the page is open inside Claude. On ordinary web hosting the page is displayed, but a message to the crew returns a note asking to open it in Claude.
 
-## Files
+## Code
 
-- `index.html`: the whole page in one file (only the fonts load from Google Fonts)
-- `assets/cover-v162.gif`: cover animation, recorded from v162
-- `assets/orbit-star-lab-v162.mp4`: the same day as a sharper 42-second video
-- `.gitignore`: keeps private files out of the repository
+The screens are written in React. The office itself is drawn on a canvas, which React only holds in place.
+
+```
+src/
+  main.jsx          starts the app
+  app/              puts the features together: start-up, watching saved data, timers, page frame
+  features/         one folder per feature, all with the same shape
+    notices/
+      ui/             screens and their styles (.jsx, .css)
+      service/        rules and steps of the feature
+      prompts.js      instructions sent to Claude
+      repository.js   reading and writing saved data
+  design-system/    colors, sizes, images and shared components
+  core/             state, dates, text and other helpers used everywhere
+  platform/         the Claude runtime: database, Gmail, downloads, usage limits
+tests/
+  core/, features/  tests for single rules
+  app/              whole-app tests; expected/ holds the recorded screens
+  scenarios/        what the whole-app tests do, step by step
+  support/          a made-up browser, database, Claude and Gmail
+assets/             cover animation and video for this page
+```
+
+| Feature folder | What it holds |
+|---|---|
+| `office` | The office scene, crew movement and drawings |
+| `missions` | Handing out tasks, the queue, Nova's review and retries |
+| `command-deck` | The Command Deck |
+| `talk` | Orbit Talk |
+| `capsules` | StarCapsule and approvals |
+| `notices`, `worklog` | Notice Board and work logs |
+| `quizzes`, `grades` | Review DB and Mission Control |
+| `exams` | Practice exam papers |
+| `contests`, `activities` | Calendar, Astra C and résumé activities |
+| `papers`, `library` | Lunaria and the Lecture Library |
+| `kyorong` | Meeting Station and mail with Kyorong |
+| `shift` | Working hours, clocking in and out |
+| `files` | Reading uploads and making PDF, Word, Excel, PowerPoint and ipynb files |
+| `learning`, `profile`, `crew` | Woogi's style notes, settings and the crew chart |
+
+**Layers.** Calls go one way: `ui` → `service` → `repository` → `platform`. A screen never touches the database, and a service never touches a screen. Colors and font sizes are written as values only in `design-system/tokens.css`. `tests/core/layers.test.js` checks these rules.
+
+**Saved data.** Scheduled jobs outside the page read and write the same documents under `data/users/<id>/arcana/`. Do not rename those paths, ids or fields.
+
+## Build and test
+
+You need [Node.js](https://nodejs.org) 22.22 or later.
+
+| Command | What it does |
+|---|---|
+| `npm install` | Installs the tools (once) |
+| `npm run dev` | Opens the page on your computer and updates it as you edit |
+| `npm test` | Runs every test (about a minute and a half) |
+| `npm test -- -u` | Records the screens again after an intended change. Check the changed lines in `tests/app/expected/` before committing |
+| `npm run build` | Makes the finished page in `dist/` |
+| `npm run format` | Tidies the code layout |
+
+Edit only `src/`. `dist/` is made from it by the build and is not committed. To update the artifact, publish everything inside `dist/`: `index.html` and the `assets/` folder next to it. Leave the other files already in the artifact, such as `kmooc.json`, where they are.
 
 ## Changelog
+
+### December 25, 2026
+
+| Version | Changes |
+|---|---|
+| v170 | Rebuilt from one 10,059-line file into React screens, feature folders and layers, with the same screens, rules and saved data · One set of colors, font sizes and shared buttons for every screen · Automatic tests · Notice Board and Command Deck fill the screen on phones · Deleting a résumé document now works inside Claude and asks for a second press |
 
 ### December 24, 2026
 

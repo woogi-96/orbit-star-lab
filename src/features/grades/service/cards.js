@@ -113,7 +113,7 @@ export function sendWeekCard(a, day, week) {
 }
 
 // v119(우기 최종 지시): 주차(월~일)별 대시보드. 과목 카드 = 주차별 분석 보고서(3회차 합산). 회차별 점수·일요일 복습은 보여 주지 않는다.
-export function weekBlocks(key, a) {
+function weekBlocks(key, a) {
   const wk = quizList(a).filter((q) => !isSide(q) && q.status === "graded" && quizPeriod(q) === key);
   const pairs = [...new Map(wk.map((q) => [`${q.date}|${q.week}`, [q.date, String(q.week)]])).values()];
   return pairs

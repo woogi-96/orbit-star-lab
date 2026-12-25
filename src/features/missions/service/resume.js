@@ -16,7 +16,7 @@ import { MAT_TOTAL } from "./context.js";
 
 // 우기 지시(2026-12-24): 페이지가 닫히거나 새 버전으로 바뀌어 끊긴 일은 최근 것부터 자동으로 다시 시킨다.
 // 다른 기기에서 하고 있는 일은 건드리지 않게, 일하는 페이지는 1분마다 신호(beats)를 남긴다. 한 일은 두 번까지만 다시 시킨다.
-export const resumeState = { list: new Map(), first: true, busy: false, me: newId() };
+const resumeState = { list: new Map(), first: true, busy: false, me: newId() };
 const CUT_QUIET = 3 * 60e3,
   CUT_AGE = 12 * 3600e3;
 

@@ -1,0 +1,139 @@
+════ 한 해의 끝 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/31(목) 오후 11:59 ·”
+        b
+          “퇴근 · 업무 시작 10:00”
+      button#shiftBtn.ghost.shift
+        “지금 출근”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “2”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 새해 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “1/1(금) 오전 12:00 ·”
+        b
+          “퇴근 · 업무 시작 10:00”
+      button#shiftBtn.ghost.shift
+        “지금 출근”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “2”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-31T14:59Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-31T14:59Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-31T14:59Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-31T14:59Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-31T15:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-31T15:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exm-2026-12 {"agent":"predict","kind":"exam","examType":"month","week":"기출","title":"12월 월별 오답기출","period":"2026-12-01~2026-12-31","round":1,"date":"2027-01-01","createdAt":"2026-12-31T15:00Z","type":"mixed","questions":[{"kind":"blank","sec":"둘째 소주제","lead":"안내 한 줄","q":"9번 문장의 ____ 을(를) 고른다","answer":"답9","point":"","src":"1주차 1회차","srcDate":"2026-12-26"},{"kind":"blank","sec":"둘째 소주제","lead":"안내 한 줄","q":"10번 문장의 ____ 을(를) 고른다","answer":"답10","point":"","src":"1주차 1회차","srcDate":"2026-12-26"},{"kind":"choice","level":"쉬움","q":"4번 질문","options":["가","나","다","라"],"ans":3,"answer":"라","point":"이유","src":"1주차 2회차","srcDate":"2026-12-26"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-31T15:00Z","agent":"predict","role":"agent","text":"[Review DB] 데이터기반예측 12월 월별 오답기출을 올렸어요. 12/01~12/31에 틀린 3문제를 그대로 모은 기출문제예요. Review DB에서 풀어 Nova에게 제출해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-exm-2026-12 {"agent":"stats","kind":"exam","examType":"month","week":"기출","title":"12월 월별 오답기출","period":"2026-12-01~2026-12-31","round":1,"date":"2027-01-01","createdAt":"2026-12-31T15:00Z","type":"mixed","questions":[{"kind":"blank","sec":"둘째 소주제","lead":"안내 한 줄","q":"9번 문장의 ____ 을(를) 고른다","answer":"답9","point":"","src":"1주차 1회차","srcDate":"2026-12-26"},{"kind":"blank","sec":"둘째 소주제","lead":"안내 한 줄","q":"10번 문장의 ____ 을(를) 고른다","answer":"답10","point":"","src":"1주차 1회차","srcDate":"2026-12-26"},{"kind":"choice","level":"쉬움","q":"4번 질문","options":["가","나","다","라"],"ans":3,"answer":"라","point":"이유","src":"1주차 2회차","srcDate":"2026-12-26"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-31T15:00Z","agent":"stats","role":"agent","text":"[Review DB] 통계와 데이터분석 12월 월별 오답기출을 올렸어요. 12/01~12/31에 틀린 3문제를 그대로 모은 기출문제예요. Review DB에서 풀어 Nova에게 제출해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exw-2026-12-27 {"agent":"predict","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2027-01-01","createdAt":"2026-12-31T15:00Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-31T15:00Z","agent":"predict","role":"agent","text":"[Review DB] 데이터기반예측 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-exw-2026-12-27 {"agent":"stats","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2027-01-01","createdAt":"2026-12-31T15:00Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-31T15:00Z","agent":"stats","role":"agent","text":"[Review DB] 통계와 데이터분석 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-2026-12-26-w1-3 {"agent":"predict","week":1,"title":"이동평균 기초","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-31T15:00Z"}}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-31T15:00Z","agent":"predict","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-31T15:00Z","agent":"manager","role":"agent","text":"[Mission Control] Orbit가 데이터기반예측 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-2026-12-26-w1-3 {"agent":"stats","week":1,"title":"확률분포 소개","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-31T15:00Z"}}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-31T15:00Z","agent":"stats","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-31T15:00Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-31T15:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1192자 #1b47w3b 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 데이터기반예측 퀴즈 성적표(주차별 1~3회차 합산)를 바탕으로 
+질문 {"cache":false} 1197자 #15g9iyy 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 통계와 데이터분석 퀴즈 성적표(주차별 1~3회차 합산)를 
+질문 {"cache":false} 2234자 #14ugw96 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 1주차 「이동평균 기초」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 정리 
+질문 {"cache":false} 2237자 #a1h1v5 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 전문가)다. 우기가 오늘 1주차 「확률분포 소개」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

@@ -1,0 +1,1105 @@
+════ 예약한 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오후 9:00 ·”
+        b
+          “퇴근 · 업무 시작 10:00”
+      button#shiftBtn.ghost.shift
+        “지금 출근”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+          img.resv-ico
+          “예약 1”
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #ffb547
+          span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Nova”
+              span.th-sub
+                “학습 총괄 매니저”
+              span.idle.pill
+                “대기”
+            div.th-task
+              “아직 맡긴 임무가 없습니다.”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                “Orbit Star Lab 학습 총괄 매니저 Nova입니다. One Crew, Infinite Knowledge! 여러 과목에 걸친 일이나 학습 계획은 저에게 맡겨 주세요. 알맞은 Crew에게 나눠 맡기고 결과를 모아 보고드릴게요.”
+          div.me.msg
+            div
+              div.b
+                “이번 주 계획 세워 줘”
+              div.meta
+                “10:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                h4
+                  “이번 주”
+                p
+                  “네!”
+                  strong
+                    “계획”
+                  “을 세울게요”
+                ul
+                  li
+                    “하나”
+                  li
+                    “둘”
+                ol
+                  li
+                    “먼저”
+                  li
+                    “다음”
+                table
+                  tbody
+                    tr
+                      th
+                        “날”
+                      th
+                        “할 일”
+                    tr
+                      td
+                        “월”
+                      td
+                        “복습”
+                p
+                  code
+                    “mean()”
+                  “을 쓴 코드예요.”
+                pre
+                  code
+                    “print(1)”
+              div.caps
+                button.cap-chip #ffb547
+                  span
+                    “「주간 계획」”
+                  span.pending.stamp
+                    “결재 대기”
+              div.meta
+                “11:00”
+          div.me.msg
+            div
+              div.b
+                “내일 할 일 정리해 줘”
+              div.meta
+                “21:00”
+              div.held
+                img.resv-ico
+                “예약 · 다음 출근 10:00에 처리”
+                button.tiny
+                  “지금 바로 처리”
+          div.msg.sys
+            div.b
+              “📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 "지금 바로 처리"를 눌러 주세요.”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
+              img#kyoBtnImg
+            textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 예약이 보이는 Command Deck ════
+  section#cmdPanel.dialog.panel aria-label="Nova 업무 지시" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “COMMAND”
+          i
+            “DECK”
+        span
+          “학습 총괄 매니저 Nova에게 업무 지시”
+      div.head-right
+        span#cmdState.muted
+          “Nova · 퇴근”
+        button.ghost
+          “닫기”
+    div.cmd
+      form#cmdForm.cmd-form
+        div.cmd-group
+          span.cmd-label
+            “① 직원별 업무 지시”
+            small
+              “· 업무를 적은 직원에게 Nova가 그대로 전달해요”
+          div#cmdRows.crew-rows
+            div.crew-row #b48cff
+              label.crew-pick
+                input aria-label="Orbit 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Orbit”
+                  small
+                    “데이터기반예측”
+              textarea aria-label="Orbit에게 시킬 업무" placeholder="Orbit에게 시킬 업무" rows="1"
+            div.crew-row #7fb2ff
+              label.crew-pick
+                input aria-label="Quanty 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Quanty”
+                  small
+                    “통계와 데이터분석”
+              textarea aria-label="Quanty에게 시킬 업무" placeholder="Quanty에게 시킬 업무" rows="1"
+            div.crew-row #5fd3b0
+              label.crew-pick
+                input aria-label="Query 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Query”
+                  small
+                    “SQLD”
+              textarea aria-label="Query에게 시킬 업무" placeholder="Query에게 시킬 업무" rows="1"
+            div.crew-row #ff8a5c
+              label.crew-pick
+                input aria-label="Pyro 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Pyro”
+                  small
+                    “파이썬 실습”
+              textarea aria-label="Pyro에게 시킬 업무" placeholder="Pyro에게 시킬 업무" rows="1"
+            div.crew-row #ff8ab0
+              label.crew-pick
+                input aria-label="Scout 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Scout”
+                  small
+                    “논문 분석”
+              textarea aria-label="Scout에게 시킬 업무" placeholder="Scout에게 시킬 업무" rows="1"
+            div.crew-row #ffd27a
+              label.crew-pick
+                input aria-label="Finder 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Finder”
+                  small
+                    “AI 대회 일정”
+              textarea aria-label="Finder에게 시킬 업무" placeholder="Finder에게 시킬 업무" rows="1"
+        div.cmd-group
+          label.cmd-label for="cmdNova"
+            “② Nova에게 요청”
+            small
+              “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
+          div.nova-row
+            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
+            div.chips
+              button.pick
+                “결재 나면 크요롱에게 보내기”
+              button.pick
+                “크요롱에게 검토 받기”
+        div.cmd-batch
+          div.row-tools
+            span.cmd-label
+              “일괄 지시”
+            button#cmdAll.ghost.tiny
+              “전체 선택”
+            button#cmdNone.ghost.tiny
+              “선택 해제”
+            span#cmdPicked
+              “선택 없음 · Nova가 정해요”
+          label.field for="cmdText"
+            textarea#cmdText placeholder="체크한 직원 모두에게 함께 전달할 업무 (예: 다음 주 중간고사 대비로 맞춰 줘). 아무도 체크하지 않으면 Nova가 알맞은 직원을 정해요. Ctrl+Enter로 지시" rows="2"
+          div.cmd-group
+            span.cmd-label
+              “원하는 결과물 (여러 개 고를 수 있어요)”
+            div#cmdOut.chips
+              button.pick aria-pressed="false"
+                “요약 노트”
+              button.pick aria-pressed="false"
+                “학습 퀴즈”
+              button.pick aria-pressed="false"
+                “보조자료”
+              button.pick aria-pressed="false"
+                “SQL 실습 파일”
+              button.pick aria-pressed="false"
+                “파이썬 실습 파일”
+              button.pick aria-pressed="false"
+                “학습 계획”
+              button.pick aria-pressed="false"
+                “논문 정리”
+              button.pick aria-pressed="false"
+                “대회 일정”
+              button.pick aria-pressed="false"
+                “PDF 파일”
+              button.pick aria-pressed="false"
+                “Word 파일”
+              button.pick aria-pressed="false"
+                “Excel 파일”
+              button.pick aria-pressed="false"
+                “PPT 파일”
+              button.pick aria-pressed="false"
+                “시험지(문제지·해설지)”
+          div#cmdLibList.att-list
+          details#cmdMatBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#cmdMatCount
+            div.mat-body
+              textarea#cmdMat placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록 등을 붙여 넣으면 Nova가 Crew에게 함께 넘깁니다."
+              div.mat-tools
+                label.ghost for="cmdFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                button#cmdLibBtn.ghost
+                  “📚 교안 서재 열기”
+                span
+                  “교안을 고르고 '시험지'를 요청하면 주차별 문제지·해설지가 만들어져요.”
+          div.cmd-actions
+            label.toggle for="cmdUrgent"
+              input#cmdUrgent [ ]
+              “급한 업무 (휴게·퇴근 시간에도 바로 처리)”
+            button#cmdSend.send
+              “일괄 지시”
+        div#cmdNotice.notice
+      div.orders
+        div.cmd-label
+          “지시 현황”
+        div#orders.orders-list
+          div.order
+            div.order-top
+              div.order-goal
+                “내일 할 일 정리해 줘”
+              span.pill.resv
+                img.resv-ico
+                “예약”
+            div.starter
+              button.tiny
+                “지금 바로 처리”
+              button.tiny
+                “예약 취소”
+            div.order-meta
+              “12월 28일 21:00 지시 · 다음 출근 10:00에 처리”
+          div.order
+            div.order-top
+              div.order-goal
+                “두 과목 준비”
+              span.done.pill
+                “완료”
+            div.order-extra
+              “[원하는 결과물] 요약 노트”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="하나" #b48cff
+                “1. Orbit”
+                i
+                  “완료”
+              span.task-chip title="둘" #7fb2ff
+                “2. Quanty”
+                i
+                  “오류”
+            div.order-meta
+              “12월 26일 20:00 · Crew 2명 · 완료 1/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+
+════ 지금 출근을 누른 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오후 9:02 ·”
+        b
+          “특근 중 · 24:00까지”
+      button#shiftBtn.ghost.shift
+        “퇴근시키기”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#cmdPanel.dialog.panel aria-label="Nova 업무 지시" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “COMMAND”
+          i
+            “DECK”
+        span
+          “학습 총괄 매니저 Nova에게 업무 지시”
+      div.head-right
+        span#cmdState.muted
+          “Nova · 지시 대기”
+        button.ghost
+          “닫기”
+    div.cmd
+      form#cmdForm.cmd-form
+        div.cmd-group
+          span.cmd-label
+            “① 직원별 업무 지시”
+            small
+              “· 업무를 적은 직원에게 Nova가 그대로 전달해요”
+          div#cmdRows.crew-rows
+            div.crew-row #b48cff
+              label.crew-pick
+                input aria-label="Orbit 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Orbit”
+                  small
+                    “데이터기반예측”
+              textarea aria-label="Orbit에게 시킬 업무" placeholder="Orbit에게 시킬 업무" rows="1"
+            div.crew-row #7fb2ff
+              label.crew-pick
+                input aria-label="Quanty 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Quanty”
+                  small
+                    “통계와 데이터분석”
+              textarea aria-label="Quanty에게 시킬 업무" placeholder="Quanty에게 시킬 업무" rows="1"
+            div.crew-row #5fd3b0
+              label.crew-pick
+                input aria-label="Query 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Query”
+                  small
+                    “SQLD”
+              textarea aria-label="Query에게 시킬 업무" placeholder="Query에게 시킬 업무" rows="1"
+            div.crew-row #ff8a5c
+              label.crew-pick
+                input aria-label="Pyro 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Pyro”
+                  small
+                    “파이썬 실습”
+              textarea aria-label="Pyro에게 시킬 업무" placeholder="Pyro에게 시킬 업무" rows="1"
+            div.crew-row #ff8ab0
+              label.crew-pick
+                input aria-label="Scout 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Scout”
+                  small
+                    “논문 분석”
+              textarea aria-label="Scout에게 시킬 업무" placeholder="Scout에게 시킬 업무" rows="1"
+            div.crew-row #ffd27a
+              label.crew-pick
+                input aria-label="Finder 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Finder”
+                  small
+                    “AI 대회 일정”
+              textarea aria-label="Finder에게 시킬 업무" placeholder="Finder에게 시킬 업무" rows="1"
+        div.cmd-group
+          label.cmd-label for="cmdNova"
+            “② Nova에게 요청”
+            small
+              “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
+          div.nova-row
+            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
+            div.chips
+              button.pick
+                “결재 나면 크요롱에게 보내기”
+              button.pick
+                “크요롱에게 검토 받기”
+        div.cmd-batch
+          div.row-tools
+            span.cmd-label
+              “일괄 지시”
+            button#cmdAll.ghost.tiny
+              “전체 선택”
+            button#cmdNone.ghost.tiny
+              “선택 해제”
+            span#cmdPicked
+              “선택 없음 · Nova가 정해요”
+          label.field for="cmdText"
+            textarea#cmdText placeholder="체크한 직원 모두에게 함께 전달할 업무 (예: 다음 주 중간고사 대비로 맞춰 줘). 아무도 체크하지 않으면 Nova가 알맞은 직원을 정해요. Ctrl+Enter로 지시" rows="2"
+          div.cmd-group
+            span.cmd-label
+              “원하는 결과물 (여러 개 고를 수 있어요)”
+            div#cmdOut.chips
+              button.pick aria-pressed="false"
+                “요약 노트”
+              button.pick aria-pressed="false"
+                “학습 퀴즈”
+              button.pick aria-pressed="false"
+                “보조자료”
+              button.pick aria-pressed="false"
+                “SQL 실습 파일”
+              button.pick aria-pressed="false"
+                “파이썬 실습 파일”
+              button.pick aria-pressed="false"
+                “학습 계획”
+              button.pick aria-pressed="false"
+                “논문 정리”
+              button.pick aria-pressed="false"
+                “대회 일정”
+              button.pick aria-pressed="false"
+                “PDF 파일”
+              button.pick aria-pressed="false"
+                “Word 파일”
+              button.pick aria-pressed="false"
+                “Excel 파일”
+              button.pick aria-pressed="false"
+                “PPT 파일”
+              button.pick aria-pressed="false"
+                “시험지(문제지·해설지)”
+          div#cmdLibList.att-list
+          details#cmdMatBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#cmdMatCount
+            div.mat-body
+              textarea#cmdMat placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록 등을 붙여 넣으면 Nova가 Crew에게 함께 넘깁니다."
+              div.mat-tools
+                label.ghost for="cmdFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                button#cmdLibBtn.ghost
+                  “📚 교안 서재 열기”
+                span
+                  “교안을 고르고 '시험지'를 요청하면 주차별 문제지·해설지가 만들어져요.”
+          div.cmd-actions
+            label.toggle for="cmdUrgent"
+              input#cmdUrgent [ ]
+              “급한 업무 (휴게·퇴근 시간에도 바로 처리)”
+            button#cmdSend.send
+              “일괄 지시”
+        div#cmdNotice.notice
+      div.orders
+        div.cmd-label
+          “지시 현황”
+        div#orders.orders-list
+          div.order
+            div.order-top
+              div.order-goal
+                “내일 할 일 정리해 줘”
+              span.done.pill
+                “완료”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="표본 정리" #b48cff
+                “Orbit”
+                i
+                  “완료”
+              span.task-chip title="Crew별 결과물 결재 요청" #ffb547
+                “Nova”
+                i
+                  “완료”
+            div.order-meta
+              “12월 28일 21:00 · Crew 1명 · 완료 2/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+          div.order
+            div.order-top
+              div.order-goal
+                “두 과목 준비”
+              span.done.pill
+                “완료”
+            div.order-extra
+              “[원하는 결과물] 요약 노트”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="하나" #b48cff
+                “1. Orbit”
+                i
+                  “완료”
+              span.task-chip title="둘" #7fb2ff
+                “2. Quanty”
+                i
+                  “오류”
+            div.order-meta
+              “12월 26일 20:00 · Crew 2명 · 완료 1/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #ffb547
+          span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Nova”
+              span.th-sub
+                “학습 총괄 매니저”
+              span.done.pill
+                “완료”
+            div.th-task
+              “최근 임무: Crew별 결과물 결재 요청”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                “Orbit Star Lab 학습 총괄 매니저 Nova입니다. One Crew, Infinite Knowledge! 여러 과목에 걸친 일이나 학습 계획은 저에게 맡겨 주세요. 알맞은 Crew에게 나눠 맡기고 결과를 모아 보고드릴게요.”
+          div.me.msg
+            div
+              div.b
+                “이번 주 계획 세워 줘”
+              div.meta
+                “10:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                h4
+                  “이번 주”
+                p
+                  “네!”
+                  strong
+                    “계획”
+                  “을 세울게요”
+                ul
+                  li
+                    “하나”
+                  li
+                    “둘”
+                ol
+                  li
+                    “먼저”
+                  li
+                    “다음”
+                table
+                  tbody
+                    tr
+                      th
+                        “날”
+                      th
+                        “할 일”
+                    tr
+                      td
+                        “월”
+                      td
+                        “복습”
+                p
+                  code
+                    “mean()”
+                  “을 쓴 코드예요.”
+                pre
+                  code
+                    “print(1)”
+              div.caps
+                button.cap-chip #ffb547
+                  span
+                    “「주간 계획」”
+                  span.pending.stamp
+                    “결재 대기”
+              div.meta
+                “11:00”
+          div.me.msg
+            div
+              div.b
+                “내일 할 일 정리해 줘”
+              div.meta
+                “21:00”
+          div.msg.sys
+            div.b
+              “📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 "지금 바로 처리"를 눌러 주세요.”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[출근·퇴근 메일] Gmail에 연결되지 않아서 크요롱에게 알리지 못했어요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[특근] 우기 지시로 모두 지금 출근합니다. 24:00까지 근무하고, 예약된 업무가 있으면 순서대로 처리할게요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “Orbit이 정리해요.”
+                ul
+                  li
+                    strong
+                      “Orbit”
+                    “: 완료 · Nova 결재 통과 (결과물 제출)”
+                  li
+                    strong
+                      “Nova”
+                    “: 완료”
+                p
+                  “Crew마다 결과물을 제가 검토해서 각자 캡슐로 올렸어요(1개). StarCapsule에서 하나씩 승인하면 다운로드할 수 있어요.”
+              div.caps
+                button.cap-chip #b48cff
+                  span
+                    “「표본 정리 노트」”
+                  span.pending.stamp
+                    “결재 대기”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.”
+                ol
+                  li
+                    “Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.”
+                  li
+                    “크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.”
+                  li
+                    “못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 "[Nova] 작업 요청" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.”
+                p
+                  “우기님이 "교안 서재에 있는 파일 전부", "교안 서재 전부"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.”
+                ol
+                  li
+                    “Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.”
+                  li
+                    “제가 확인하고, 다르면 이유를 알려 돌려보낼게요.”
+                  li
+                    “크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.”
+                  li
+                    “크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.”
+                  li
+                    “담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.”
+                  li
+                    “우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.”
+                ol
+                  li
+                    “제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.”
+                  li
+                    “다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.”
+                  li
+                    “크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.”
+                  li
+                    “담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:00”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[보고] Orbit → Nova: 오늘은 우기가 데이터기반예측 퀴즈를 풀지 않아서 성적표로 보고드릴 게 없습니다. 내일도 2주차 「지수평활 이해」 퀴즈를 1회차부터 다시 내겠습니다.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[보고] Quanty → Nova: 오늘은 우기가 통계와 데이터분석 퀴즈를 풀지 않아서 성적표로 보고드릴 게 없습니다. 내일도 2주차 「가설검정 순서」 퀴즈를 1회차부터 다시 내겠습니다.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Mission Control] Orbit가 데이터기반예측 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:01”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “21:02”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
+              img#kyoBtnImg
+            textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"user","text":"내일 할 일 정리해 줘","attached":0,"reserved":true,"held":true,"released":false,"material":""}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"system","text":"📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 \"지금 바로 처리\"를 눌러 주세요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[출근·퇴근 메일] Gmail에 연결되지 않아서 크요롱에게 알리지 못했어요."}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[특근] 우기 지시로 모두 지금 출근합니다. 24:00까지 근무하고, 예약된 업무가 있으면 순서대로 처리할게요."}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"user","text":"내일 할 일 정리해 줘","attached":0,"reserved":true,"held":true,"released":true,"material":"","releasedAt":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"running","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"queued","steps":[],"scrollIds":[],"no":1,"uses":[]}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"running","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"running","steps":[{"t":"2026-12-28T12:00Z","text":"임무 접수"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T12:00Z","museAsked":false}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"running","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"done","steps":[{"t":"2026-12-28T12:00Z","text":"임무 접수"},{"t":"2026-12-28T12:00Z","text":"정리 끝"},{"t":"2026-12-28T12:00Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T12:00Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T12:00Z","museAsked":false,"parts":1,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"running","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"done","steps":[{"t":"2026-12-28T12:00Z","text":"임무 접수"},{"t":"2026-12-28T12:00Z","text":"정리 끝"},{"t":"2026-12-28T12:00Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T12:00Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T12:00Z","text":"Nova 검토 중"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T12:00Z","museAsked":false,"parts":1,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"running","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"done","steps":[{"t":"2026-12-28T12:00Z","text":"임무 접수"},{"t":"2026-12-28T12:00Z","text":"정리 끝"},{"t":"2026-12-28T12:00Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T12:00Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T12:00Z","text":"Nova 검토 중"},{"t":"2026-12-28T12:00Z","text":"Nova 결재 통과: 요청에 맞아요"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T12:00Z","museAsked":false,"parts":1,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과"}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/arcana/scrolls/#9 {"id":"#9","missionId":"#8","agent":"predict","title":"표본 정리 노트","kind":"요약 노트","content":"### 핵심\n- 첫째 내용\n- 둘째 내용\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n```python\nprint('안녕')\n```","ext":"md","isFile":false,"filename":"표본 정리 노트.md","parts":[{"agent":"predict","title":"표본 정리 노트","kind":"요약 노트"}],"createdAt":"2026-12-28T12:00Z","review":"pending","note":"Orbit이 정리해요.\nOrbit: 완료 · Nova 결재 통과","novaReview":{"ok":true,"reason":"요청에 맞아요"}}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"Orbit이 정리해요.\n\n- **Orbit**: 완료 · Nova 결재 통과 (결과물 제출)\n- **Nova**: 완료\n\nCrew마다 결과물을 제가 검토해서 각자 캡슐로 올렸어요(1개). StarCapsule에서 하나씩 승인하면 다운로드할 수 있어요.","capsuleIds":["#9"],"missionId":"#8"}
+저장 set data/users/tester/arcana/missions/#8 {"id":"#8","goal":"내일 할 일 정리해 줘","material":"","createdAt":"2026-12-28T12:00Z","chat":"manager","status":"done","summary":"Orbit이 정리해요.","tasks":[{"agent":"predict","task":"표본 정리","status":"done","steps":[{"t":"2026-12-28T12:00Z","text":"임무 접수"},{"t":"2026-12-28T12:00Z","text":"정리 끝"},{"t":"2026-12-28T12:00Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T12:00Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T12:00Z","text":"Nova 검토 중"},{"t":"2026-12-28T12:00Z","text":"Nova 결재 통과: 요청에 맞아요"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T12:00Z","museAsked":false,"parts":1,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과"},{"agent":"manager","task":"Crew별 결과물 결재 요청","status":"done","steps":[{"t":"2026-12-28T12:00Z","text":"Crew 결과물 수집 중"},{"t":"2026-12-28T12:00Z","text":"「표본 정리 노트」 (Orbit) 결재 요청"}],"scrollIds":[],"startedAt":"2026-12-28T12:00Z","report":"캡슐 1개 제출"}],"log":[{"t":"2026-12-28T12:00Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T12:00Z","text":"임무 배정: Orbit"},{"t":"2026-12-28T12:00Z","text":"임무 완료: Crew별 캡슐 결재 요청"}],"updatedAt":"2026-12-28T12:00Z","after":[]}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n1. Meeting Station은 Nova만 출입할 수 있어요. Crew는 들어올 수 없고 크요롱에게 직접 연락하지도 못해요.\n2. 크요롱(Muse)은 우기님의 개인 비서라서 우리가 센터 안에서 못 하는 모든 일(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 할 수 있어요.\n3. 못 하는 일이 있으면 '못 한다'로 끝내지 말고 Nova에게 말해 주세요. Nova가 크요롱에게 \"[Nova] 작업 요청\" 메일을 보내고, 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"}]}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew] 우기님 지시를 전달합니다.\n우기님이 \"교안 서재에 있는 파일 전부\", \"교안 서재 전부\"라고 하면 1주차부터 이어지는 모든 주차가 아니라 지금 교안 서재에 올라가 있는 파일 전부를 뜻해요. 주차가 띄엄띄엄이거나 일부 주차가 없어도 빠진 게 아니니, 올라온 파일만 모두 다루면 돼요. 없는 주차를 지어내지 않고, 주차가 이어지지 않는다는 이유로 반려하지 않아요. (지난번 제가 이 이유로 반려한 건 제 잘못이었어요.)"}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"}],"workRuleAt":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. Crew가 결과물을 만들면 저에게 확인을 요청해 주세요.\n2. 제가 확인하고, 다르면 이유를 알려 돌려보낼게요.\n3. 크요롱의 확인이 필요한 일만 제가 크요롱에게 파일을 보내 확인받을게요. 필요 없으면 건너뛰어요.\n4. 크요롱의 답이 오면 담당 Crew에게 전달할게요. 고칠 점은 한 번 고치고, 크요롱에게 다시 보내지 않아요.\n5. 담당 Crew가 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n6. 우기님이 반려하면 사유를 반영해 1번부터 다시 시작해요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[Nova 공지 · 전 Crew 추가 규칙] 우기님 지시를 전달합니다.\n1. 제가 한 번 반려하면 담당 Crew가 고쳐서 다시 결재를 요청해 주세요.\n2. 다시 봐도 맞지 않으면 제가 우기님 요청과 첨부파일, 결과물을 크요롱에게 보내 수정을 부탁할게요.\n3. 크요롱의 완성본이 오면 담당 Crew에게 전달해요. Crew는 고치지 않고 그대로 StarCapsule에 올려 우기님께 승인 검토를 요청해요.\n4. 담당 Crew는 크요롱이 어떻게 했는지 배워서, 다음에 비슷한 요청이 오면 크요롱이 한 것처럼 만들어요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#19 {"id":"#19","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#20 {"id":"#20","createdAt":"2026-12-28T12:00Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#21 {"id":"#21","createdAt":"2026-12-28T12:00Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#22 {"id":"#22","createdAt":"2026-12-28T12:00Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#23 {"id":"#23","createdAt":"2026-12-28T12:00Z","agent":"stats","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#24 {"id":"#24","createdAt":"2026-12-28T12:00Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#25 {"id":"#25","createdAt":"2026-12-28T12:00Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T12:00Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#27 {"id":"#27","createdAt":"2026-12-28T12:00Z","agent":"sqld","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#28 {"id":"#28","createdAt":"2026-12-28T12:00Z","agent":"python","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#29 {"id":"#29","createdAt":"2026-12-28T12:00Z","agent":"python","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#30 {"id":"#30","createdAt":"2026-12-28T12:00Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#31 {"id":"#31","createdAt":"2026-12-28T12:00Z","agent":"python","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#32 {"id":"#32","createdAt":"2026-12-28T12:00Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#33 {"id":"#33","createdAt":"2026-12-28T12:00Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#34 {"id":"#34","createdAt":"2026-12-28T12:00Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#35 {"id":"#35","createdAt":"2026-12-28T12:00Z","agent":"paper","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#36 {"id":"#36","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] Meeting Station은 Nova만 출입하는 걸 알았어요. 이미지 생성이나 제가 센터 안에서 못 하는 일은 Nova에게 말해서 크요롱에게 부탁할게요."}
+저장 set data/users/tester/arcana/talk/#37 {"id":"#37","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] \"교안 서재 전부\"는 서재에 올라간 파일 전부라는 뜻으로 알았어요. 주차가 이어지지 않아도 올라온 파일만 모두 다룰게요."}
+저장 set data/users/tester/arcana/talk/#38 {"id":"#38","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
+저장 set data/users/tester/arcana/talk/#39 {"id":"#39","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
+저장 set data/users/tester/arcana/talk/#40 {"id":"#40","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#41 {"id":"#41","createdAt":"2026-12-28T12:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","noQuiz":"predict|2026-12-28","text":"[보고] Orbit → Nova: 오늘은 우기가 데이터기반예측 퀴즈를 풀지 않아서 성적표로 보고드릴 게 없습니다. 내일도 2주차 「지수평활 이해」 퀴즈를 1회차부터 다시 내겠습니다."}
+저장 set data/users/tester/arcana/talk/#43 {"id":"#43","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","noQuiz":"stats|2026-12-28","text":"[보고] Quanty → Nova: 오늘은 우기가 통계와 데이터분석 퀴즈를 풀지 않아서 성적표로 보고드릴 게 없습니다. 내일도 2주차 「가설검정 순서」 퀴즈를 1회차부터 다시 내겠습니다."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-rv-2026-12-28 {"agent":"predict","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T12:01Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#44 {"id":"#44","createdAt":"2026-12-28T12:01Z","agent":"predict","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-rv-2026-12-28 {"agent":"stats","kind":"review","week":"복습","title":"12/26 오답 복습","srcDate":"2026-12-26","srcWeeks":[1],"round":1,"date":"2026-12-28","createdAt":"2026-12-28T12:01Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#45 {"id":"#45","createdAt":"2026-12-28T12:01Z","agent":"stats","role":"agent","text":"[Review DB] 오늘 첫 퀴즈는 12/26에 틀린 3문제 복습이에요. 이걸 풀고 제출하면 다음 주차 퀴즈를 낼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-exw-2026-12-27 {"agent":"predict","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T12:01Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#46 {"id":"#46","createdAt":"2026-12-28T12:01Z","agent":"predict","role":"agent","text":"[Review DB] 데이터기반예측 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-exw-2026-12-27 {"agent":"stats","kind":"exam","examType":"week","week":"기출","title":"12/21~12/27 일요일 복습","period":"2026-12-21~2026-12-26","round":1,"date":"2026-12-28","createdAt":"2026-12-28T12:01Z","type":"mixed","questions":[{"kind":"choice","level":"보통","q":"보기 1번 문제","options":["보기 1-1","보기 1-2","보기 1-3","보기 1-4"],"ans":1,"answer":"보기 1-2","point":"이유 1"},{"kind":"choice","level":"어려움","q":"보기 2번 문제","options":["보기 2-1","보기 2-2","보기 2-3","보기 2-4"],"ans":2,"answer":"보기 2-3","point":"이유 2"},{"kind":"choice","level":"쉬움","q":"보기 3번 문제","options":["보기 3-1","보기 3-2","보기 3-3","보기 3-4"],"ans":3,"answer":"보기 3-4","point":"이유 3"},{"kind":"choice","level":"보통","q":"보기 4번 문제","options":["보기 4-1","보기 4-2","보기 4-3","보기 4-4"],"ans":0,"answer":"보기 4-1","point":"이유 4"},{"kind":"choice","level":"어려움","q":"보기 5번 문제","options":["보기 5-1","보기 5-2","보기 5-3","보기 5-4"],"ans":1,"answer":"보기 5-2","point":"이유 5"},{"kind":"choice","level":"쉬움","q":"보기 6번 문제","options":["보기 6-1","보기 6-2","보기 6-3","보기 6-4"],"ans":2,"answer":"보기 6-3","point":"이유 6"},{"kind":"choice","level":"보통","q":"보기 7번 문제","options":["보기 7-1","보기 7-2","보기 7-3","보기 7-4"],"ans":3,"answer":"보기 7-4","point":"이유 7"},{"kind":"choice","level":"어려움","q":"보기 8번 문제","options":["보기 8-1","보기 8-2","보기 8-3","보기 8-4"],"ans":0,"answer":"보기 8-1","point":"이유 8"},{"kind":"choice","level":"쉬움","q":"보기 9번 문제","options":["보기 9-1","보기 9-2","보기 9-3","보기 9-4"],"ans":1,"answer":"보기 9-2","point":"이유 9"},{"kind":"choice","level":"보통","q":"보기 10번 문제","options":["보기 10-1","보기 10-2","보기 10-3","보기 10-4"],"ans":2,"answer":"보기 10-3","point":"이유 10"}],"answers":[],"results":[],"status":"open","basedOn":"cards"}
+저장 set data/users/tester/arcana/talk/#47 {"id":"#47","createdAt":"2026-12-28T12:01Z","agent":"stats","role":"agent","text":"[Review DB] 통계와 데이터분석 일요일 복습 퀴즈 10문제를 올렸어요. 이번 주 성적표(1~3회차 합산)의 틀린 개념으로(크요롱 분석이 아직 안 와서) 약한 개념 위주 변형 문제로 만들었어요."}
+저장 set data/users/tester/arcana/quizzes/qz-predict-2026-12-26-w1-3 {"agent":"predict","week":1,"title":"이동평균 기초","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/arcana/talk/#48 {"id":"#48","createdAt":"2026-12-28T12:01Z","agent":"predict","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#49 {"id":"#49","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[Mission Control] Orbit가 데이터기반예측 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/quizzes/qz-stats-2026-12-26-w1-3 {"agent":"stats","week":1,"title":"확률분포 소개","round":3,"date":"2026-12-26","plan":1,"createdAt":"2026-12-26T03:00Z","type":"note","status":"graded","gradedAt":"2026-12-26T04:00Z","questions":[],"note":{"summary":"오늘의 요약","concepts":[{"term":"표본","desc":"뽑은 것","ex":"예: 100명"}],"compare":[{"a":"표본","b":"모집단","diff":"크기"}],"wrong":[{"round":1,"q":"문제","answer":"답1","mine":"틀린 답","why":"까닭"}],"asks":["무엇을 배웠나요?"]},"answers":["배운 것을 적었어요"],"check":{"right":["좋아요"],"fix":[],"missing":[],"comment":"잘했어요"},"score":0,"report":{"summary":"세 회차를 잘 마쳤어요.","trend":"점점 올라가요.","often":[{"concept":"개념 3","count":"2/3","why":"헷갈려요","tip":"다시 읽기"}],"always":[{"concept":"개념 1","count":"3/3","note":"잘 알아요"}],"next":"다음 주차로","rounds":["1회차 8/10","2회차 9/10","3회차 정리 완료"],"at":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/arcana/talk/#50 {"id":"#50","createdAt":"2026-12-28T12:01Z","agent":"stats","role":"agent","text":"[Mission Control] 1주차 1~3회차를 모두 풀어서 분석 보고서를 올렸어요. 자주 틀린 개념 1개, 항상 맞힌 개념 1개를 정리했어요."}
+저장 set data/users/tester/arcana/talk/#51 {"id":"#51","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
+저장 set data/users/tester/arcana/talk/#52 {"id":"#52","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T12:01Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T12:01Z"}}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z"}}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/talk/#53 {"id":"#53","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#54 {"id":"#54","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z"}}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z"}}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z","finder":"2026-12-28T12:01Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z","finder":"2026-12-28T12:01Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T12:01Z","stats":"2026-12-28T12:01Z","python":"2026-12-28T12:01Z","paper":"2026-12-28T12:01Z","finder":"2026-12-28T12:01Z"}}],"museFrom":["friend@example.test"],"extraUntil":1798470000000,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T12:00Z","libAllAt":"2026-12-28T12:00Z","notices":[{"t":"2026-12-28T12:00Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T12:00Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T12:00Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"}],"workRuleAt":"2026-12-28T12:00Z","workRule2At":"2026-12-28T12:00Z"}
+저장 set data/users/tester/arcana/talk/#55 {"id":"#55","createdAt":"2026-12-28T12:01Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#56 {"id":"#56","createdAt":"2026-12-28T12:02Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+질문 {"cache":false,"modelTier":"quick"} 6215자 #efyh0j 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
+질문 {"cache":false} 4453자 #dh6itk 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
+질문 {"cache":false} 1405자 #1c5tksj 너는 우기의 학습 총괄 매니저 Nova다. Crew는 결과물을 우기에게 바로 올리지 않고 먼저 너에게 결재를 받는다. 우기의 승인·반려 기록으로 배운 기준에 따라, 이 결과물이 우기가 원하는 답변인지 결재한다. 방향
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 919자 #xruvyg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시
+질문 {"cache":false} 922자 #4etc2n 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장
+질문 {"cache":false} 1192자 #1b47w3b 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 데이터기반예측 퀴즈 성적표(주차별 1~3회차 합산)를 바탕으로 
+질문 {"cache":false} 1197자 #15g9iyy 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 담당)이다. 오늘은 일요일 복습 날이다. 우기가 이번 주(2026-12-21~12-27) 푼 통계와 데이터분석 퀴즈 성적표(주차별 1~3회차 합산)를 
+질문 {"cache":false} 2234자 #14ugw96 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 1주차 「이동평균 기초」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 정리 
+질문 {"cache":false} 2237자 #a1h1v5 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 전문가)다. 우기가 오늘 1주차 「확률분포 소개」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

@@ -8,6 +8,8 @@ import { postMessage } from "../../talk/service/talk.js";
 import { BREAKS, LEAVE_CANCEL, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "./hours.js";
 import { shiftNow } from "./shift-mail.js";
 
+const CLOCK = new Intl.DateTimeFormat("ko-KR", { hour: "numeric", minute: "2-digit", second: "2-digit" });
+
 export function clockIn() {
   const m = new Date();
   m.setHours(24, 0, 0, 0);
@@ -38,10 +40,7 @@ export function clockOut() {
 export function clockText(d = new Date()) {
   const rest = currentBreak(d);
   const working = store.live.size || reportState.busy.size;
-  const time =
-    `${d.getMonth() + 1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]}) ` +
-    d.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit", second: "2-digit" }) +
-    " · ";
+  const time = `${d.getMonth() + 1}/${d.getDate()}(${"일월화수목금토"[d.getDay()]}) ` + CLOCK.format(d) + " · ";
   if (extraOn(d) && regularOff(d)) return [time, "특근 중 · 24:00까지"];
   if (offDuty(d) && leaveDay(d)) return [time, working ? "특별휴가 · 남은 업무만 마무리" : "특별휴가 · 다음 출근일 10:00"];
   if (offDuty(d)) return [time, working ? "야근 중 · 업무를 마치면 퇴근" : "퇴근 · 업무 시작 10:00"];

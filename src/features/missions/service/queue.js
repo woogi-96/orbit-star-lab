@@ -39,9 +39,9 @@ export function releaseHeld(m, force = false) {
   });
   return true;
 }
-export const queuePick = { busy: false, key: "", pick: null, at: 0 };
+const queuePick = { busy: false, key: "", pick: null, at: 0 };
 
-export async function pickHeld(agent, cand, key) {
+async function pickHeld(agent, cand, key) {
   queuePick.busy = true;
   try {
     const res = await runtime.sample.json(

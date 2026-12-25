@@ -54,7 +54,7 @@ const dayPending = (day, manual) =>
       })
       .map((w) => ({ a, w })),
   );
-export const dayAllDone = (day) =>
+const dayAllDone = (day) =>
   QZ_AGENTS.every((a) =>
     quizList(a).some((q) => !isSide(q) && q.status === "graded" && q.date === day && dayChain(a, day, q.week).every(Boolean)),
   );
@@ -78,7 +78,7 @@ export const subjOfText = (t) => {
   return hit.length === 1 ? hit[0] : null;
 };
 
-export async function gradeMailDay(day, opts = {}) {
+async function gradeMailDay(day, opts = {}) {
   if (DAYREQ.has(day)) return false;
   const items = (opts.only || dayPending(day, !!opts.manual))
     .map((x) => ({ ...x, c: weekCard(x.a, day, x.w) }))

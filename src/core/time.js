@@ -1,10 +1,14 @@
+// 화면을 그릴 때마다 여러 번 부르므로 한 번만 만들어 둔다(만드는 데 시간이 걸린다).
+const HOUR_MINUTE = new Intl.DateTimeFormat("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+const MONTH_DAY = new Intl.DateTimeFormat("ko-KR", { month: "short", day: "numeric" });
+
 export const formatTime = (iso) => {
   const d = new Date(iso);
-  return isNaN(d) ? "" : d.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+  return isNaN(d) ? "" : HOUR_MINUTE.format(d);
 };
 export const formatDay = (iso) => {
   const d = new Date(iso);
-  return isNaN(d) ? "" : d.toLocaleDateString("ko-KR", { month: "short", day: "numeric" }) + " " + formatTime(iso);
+  return isNaN(d) ? "" : MONTH_DAY.format(d) + " " + formatTime(iso);
 };
 export const nowIso = () => new Date().toISOString();
 export const isDate = (v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""));

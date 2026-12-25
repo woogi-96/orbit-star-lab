@@ -1,0 +1,680 @@
+════ 취소를 한 번 누른 뒤 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오후 9:00 ·”
+        b
+          “퇴근 · 업무 시작 10:00”
+      button#shiftBtn.ghost.shift
+        “지금 출근”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+          img.resv-ico
+          “예약 1”
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#cmdPanel.dialog.panel aria-label="Nova 업무 지시" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “COMMAND”
+          i
+            “DECK”
+        span
+          “학습 총괄 매니저 Nova에게 업무 지시”
+      div.head-right
+        span#cmdState.muted
+          “Nova · 퇴근”
+        button.ghost
+          “닫기”
+    div.cmd
+      form#cmdForm.cmd-form
+        div.cmd-group
+          span.cmd-label
+            “① 직원별 업무 지시”
+            small
+              “· 업무를 적은 직원에게 Nova가 그대로 전달해요”
+          div#cmdRows.crew-rows
+            div.crew-row #b48cff
+              label.crew-pick
+                input aria-label="Orbit 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Orbit”
+                  small
+                    “데이터기반예측”
+              textarea aria-label="Orbit에게 시킬 업무" placeholder="Orbit에게 시킬 업무" rows="1"
+            div.crew-row #7fb2ff
+              label.crew-pick
+                input aria-label="Quanty 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Quanty”
+                  small
+                    “통계와 데이터분석”
+              textarea aria-label="Quanty에게 시킬 업무" placeholder="Quanty에게 시킬 업무" rows="1"
+            div.crew-row #5fd3b0
+              label.crew-pick
+                input aria-label="Query 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Query”
+                  small
+                    “SQLD”
+              textarea aria-label="Query에게 시킬 업무" placeholder="Query에게 시킬 업무" rows="1"
+            div.crew-row #ff8a5c
+              label.crew-pick
+                input aria-label="Pyro 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Pyro”
+                  small
+                    “파이썬 실습”
+              textarea aria-label="Pyro에게 시킬 업무" placeholder="Pyro에게 시킬 업무" rows="1"
+            div.crew-row #ff8ab0
+              label.crew-pick
+                input aria-label="Scout 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Scout”
+                  small
+                    “논문 분석”
+              textarea aria-label="Scout에게 시킬 업무" placeholder="Scout에게 시킬 업무" rows="1"
+            div.crew-row #ffd27a
+              label.crew-pick
+                input aria-label="Finder 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Finder”
+                  small
+                    “AI 대회 일정”
+              textarea aria-label="Finder에게 시킬 업무" placeholder="Finder에게 시킬 업무" rows="1"
+        div.cmd-group
+          label.cmd-label for="cmdNova"
+            “② Nova에게 요청”
+            small
+              “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
+          div.nova-row
+            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
+            div.chips
+              button.pick
+                “결재 나면 크요롱에게 보내기”
+              button.pick
+                “크요롱에게 검토 받기”
+        div.cmd-batch
+          div.row-tools
+            span.cmd-label
+              “일괄 지시”
+            button#cmdAll.ghost.tiny
+              “전체 선택”
+            button#cmdNone.ghost.tiny
+              “선택 해제”
+            span#cmdPicked
+              “선택 없음 · Nova가 정해요”
+          label.field for="cmdText"
+            textarea#cmdText placeholder="체크한 직원 모두에게 함께 전달할 업무 (예: 다음 주 중간고사 대비로 맞춰 줘). 아무도 체크하지 않으면 Nova가 알맞은 직원을 정해요. Ctrl+Enter로 지시" rows="2"
+          div.cmd-group
+            span.cmd-label
+              “원하는 결과물 (여러 개 고를 수 있어요)”
+            div#cmdOut.chips
+              button.pick aria-pressed="false"
+                “요약 노트”
+              button.pick aria-pressed="false"
+                “학습 퀴즈”
+              button.pick aria-pressed="false"
+                “보조자료”
+              button.pick aria-pressed="false"
+                “SQL 실습 파일”
+              button.pick aria-pressed="false"
+                “파이썬 실습 파일”
+              button.pick aria-pressed="false"
+                “학습 계획”
+              button.pick aria-pressed="false"
+                “논문 정리”
+              button.pick aria-pressed="false"
+                “대회 일정”
+              button.pick aria-pressed="false"
+                “PDF 파일”
+              button.pick aria-pressed="false"
+                “Word 파일”
+              button.pick aria-pressed="false"
+                “Excel 파일”
+              button.pick aria-pressed="false"
+                “PPT 파일”
+              button.pick aria-pressed="false"
+                “시험지(문제지·해설지)”
+          div#cmdLibList.att-list
+          details#cmdMatBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#cmdMatCount
+            div.mat-body
+              textarea#cmdMat placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록 등을 붙여 넣으면 Nova가 Crew에게 함께 넘깁니다."
+              div.mat-tools
+                label.ghost for="cmdFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                button#cmdLibBtn.ghost
+                  “📚 교안 서재 열기”
+                span
+                  “교안을 고르고 '시험지'를 요청하면 주차별 문제지·해설지가 만들어져요.”
+          div.cmd-actions
+            label.toggle for="cmdUrgent"
+              input#cmdUrgent [ ]
+              “급한 업무 (휴게·퇴근 시간에도 바로 처리)”
+            button#cmdSend.send
+              “일괄 지시”
+        div#cmdNotice.notice
+      div.orders
+        div.cmd-label
+          “지시 현황”
+        div#orders.orders-list
+          div.order
+            div.order-top
+              div.order-goal
+                “Orbit · 내일 표 만들어 줘”
+              span.pill.resv
+                img.resv-ico
+                “예약”
+            div.starter
+              button.tiny
+                “지금 바로 처리”
+              button.tiny
+                “한 번 더 누르면 취소”
+            div.order-meta
+              “12월 28일 21:00 지시 · 다음 출근 10:00에 처리”
+          div.order
+            div.order-top
+              div.order-goal
+                “두 과목 준비”
+              span.done.pill
+                “완료”
+            div.order-extra
+              “[원하는 결과물] 요약 노트”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="하나" #b48cff
+                “1. Orbit”
+                i
+                  “완료”
+              span.task-chip title="둘" #7fb2ff
+                “2. Quanty”
+                i
+                  “오류”
+            div.order-meta
+              “12월 26일 20:00 · Crew 2명 · 완료 1/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #b48cff
+          span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Orbit”
+              span.th-sub
+                “데이터기반예측”
+              span.done.pill
+                “완료”
+            div.th-task
+              “최근 임무: 표본 정리”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #b48cff
+            span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+              span.face
+            div
+              div.b
+                “Knowledge Base의 Orbit입니다. 데이터기반예측 자료를 주시면 정리 노트, 학습 퀴즈, 보조자료까지 만들어 드려요.”
+          div.me.msg
+            div
+              div.b
+                “표본 정리해 줘”
+              div.msg-files
+                span
+                  “📎 표본.pdf”
+              div.meta
+                “10:00 · 자료 1,200자 첨부”
+          div.msg.sys
+            div.b
+              “업무를 시작했어요”
+          div.me.msg
+            div
+              div.b
+                “내일 표 만들어 줘”
+              div.meta
+                “21:00”
+              div.held
+                img.resv-ico
+                “예약 · 다음 출근 10:00에 처리”
+                button.tiny
+                  “지금 바로 처리”
+          div.msg.sys
+            div.b
+              “📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 "지금 바로 처리"를 눌러 주세요.”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            textarea#msg placeholder="Orbit에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 취소한 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오후 9:00 ·”
+        b
+          “퇴근 · 업무 시작 10:00”
+      button#shiftBtn.ghost.shift
+        “지금 출근”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section#cmdPanel.dialog.panel aria-label="Nova 업무 지시" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “COMMAND”
+          i
+            “DECK”
+        span
+          “학습 총괄 매니저 Nova에게 업무 지시”
+      div.head-right
+        span#cmdState.muted
+          “Nova · 퇴근”
+        button.ghost
+          “닫기”
+    div.cmd
+      form#cmdForm.cmd-form
+        div.cmd-group
+          span.cmd-label
+            “① 직원별 업무 지시”
+            small
+              “· 업무를 적은 직원에게 Nova가 그대로 전달해요”
+          div#cmdRows.crew-rows
+            div.crew-row #b48cff
+              label.crew-pick
+                input aria-label="Orbit 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Orbit”
+                  small
+                    “데이터기반예측”
+              textarea aria-label="Orbit에게 시킬 업무" placeholder="Orbit에게 시킬 업무" rows="1"
+            div.crew-row #7fb2ff
+              label.crew-pick
+                input aria-label="Quanty 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Quanty”
+                  small
+                    “통계와 데이터분석”
+              textarea aria-label="Quanty에게 시킬 업무" placeholder="Quanty에게 시킬 업무" rows="1"
+            div.crew-row #5fd3b0
+              label.crew-pick
+                input aria-label="Query 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Query”
+                  small
+                    “SQLD”
+              textarea aria-label="Query에게 시킬 업무" placeholder="Query에게 시킬 업무" rows="1"
+            div.crew-row #ff8a5c
+              label.crew-pick
+                input aria-label="Pyro 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Pyro”
+                  small
+                    “파이썬 실습”
+              textarea aria-label="Pyro에게 시킬 업무" placeholder="Pyro에게 시킬 업무" rows="1"
+            div.crew-row #ff8ab0
+              label.crew-pick
+                input aria-label="Scout 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Scout”
+                  small
+                    “논문 분석”
+              textarea aria-label="Scout에게 시킬 업무" placeholder="Scout에게 시킬 업무" rows="1"
+            div.crew-row #ffd27a
+              label.crew-pick
+                input aria-label="Finder 선택" [ ]
+                span.crew-face
+                  img
+                span.nm
+                  b
+                    “Finder”
+                  small
+                    “AI 대회 일정”
+              textarea aria-label="Finder에게 시킬 업무" placeholder="Finder에게 시킬 업무" rows="1"
+        div.cmd-group
+          label.cmd-label for="cmdNova"
+            “② Nova에게 요청”
+            small
+              “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
+          div.nova-row
+            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
+            div.chips
+              button.pick
+                “결재 나면 크요롱에게 보내기”
+              button.pick
+                “크요롱에게 검토 받기”
+        div.cmd-batch
+          div.row-tools
+            span.cmd-label
+              “일괄 지시”
+            button#cmdAll.ghost.tiny
+              “전체 선택”
+            button#cmdNone.ghost.tiny
+              “선택 해제”
+            span#cmdPicked
+              “선택 없음 · Nova가 정해요”
+          label.field for="cmdText"
+            textarea#cmdText placeholder="체크한 직원 모두에게 함께 전달할 업무 (예: 다음 주 중간고사 대비로 맞춰 줘). 아무도 체크하지 않으면 Nova가 알맞은 직원을 정해요. Ctrl+Enter로 지시" rows="2"
+          div.cmd-group
+            span.cmd-label
+              “원하는 결과물 (여러 개 고를 수 있어요)”
+            div#cmdOut.chips
+              button.pick aria-pressed="false"
+                “요약 노트”
+              button.pick aria-pressed="false"
+                “학습 퀴즈”
+              button.pick aria-pressed="false"
+                “보조자료”
+              button.pick aria-pressed="false"
+                “SQL 실습 파일”
+              button.pick aria-pressed="false"
+                “파이썬 실습 파일”
+              button.pick aria-pressed="false"
+                “학습 계획”
+              button.pick aria-pressed="false"
+                “논문 정리”
+              button.pick aria-pressed="false"
+                “대회 일정”
+              button.pick aria-pressed="false"
+                “PDF 파일”
+              button.pick aria-pressed="false"
+                “Word 파일”
+              button.pick aria-pressed="false"
+                “Excel 파일”
+              button.pick aria-pressed="false"
+                “PPT 파일”
+              button.pick aria-pressed="false"
+                “시험지(문제지·해설지)”
+          div#cmdLibList.att-list
+          details#cmdMatBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#cmdMatCount
+            div.mat-body
+              textarea#cmdMat placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록 등을 붙여 넣으면 Nova가 Crew에게 함께 넘깁니다."
+              div.mat-tools
+                label.ghost for="cmdFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                button#cmdLibBtn.ghost
+                  “📚 교안 서재 열기”
+                span
+                  “교안을 고르고 '시험지'를 요청하면 주차별 문제지·해설지가 만들어져요.”
+          div.cmd-actions
+            label.toggle for="cmdUrgent"
+              input#cmdUrgent [ ]
+              “급한 업무 (휴게·퇴근 시간에도 바로 처리)”
+            button#cmdSend.send
+              “일괄 지시”
+        div#cmdNotice.notice
+      div.orders
+        div.cmd-label
+          “지시 현황”
+        div#orders.orders-list
+          div.order
+            div.order-top
+              div.order-goal
+                “두 과목 준비”
+              span.done.pill
+                “완료”
+            div.order-extra
+              “[원하는 결과물] 요약 노트”
+            div.progress
+              i width 100%
+            div.tasks
+              span.task-chip title="하나" #b48cff
+                “1. Orbit”
+                i
+                  “완료”
+              span.task-chip title="둘" #7fb2ff
+                “2. Quanty”
+                i
+                  “오류”
+            div.order-meta
+              “12월 26일 20:00 · Crew 2명 · 완료 1/2”
+            div.starter
+              button.tiny
+                “대화 보기”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #b48cff
+          span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Orbit”
+              span.th-sub
+                “데이터기반예측”
+              span.done.pill
+                “완료”
+            div.th-task
+              “최근 임무: 표본 정리”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #b48cff
+            span.avatar.mini title="Orbit · 데이터기반예측" #b48cff
+              span.face
+            div
+              div.b
+                “Knowledge Base의 Orbit입니다. 데이터기반예측 자료를 주시면 정리 노트, 학습 퀴즈, 보조자료까지 만들어 드려요.”
+          div.me.msg
+            div
+              div.b
+                “표본 정리해 줘”
+              div.msg-files
+                span
+                  “📎 표본.pdf”
+              div.meta
+                “10:00 · 자료 1,200자 첨부”
+          div.msg.sys
+            div.b
+              “업무를 시작했어요”
+          div.me.msg
+            div
+              div.b
+                “내일 표 만들어 줘”
+              div.meta
+                “21:00”
+          div.msg.sys
+            div.b
+              “📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 "지금 바로 처리"를 눌러 주세요.”
+          div.msg.sys
+            div.b
+              “예약한 업무를 취소했어요”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            textarea#msg placeholder="Orbit에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T12:00Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"user","text":"내일 표 만들어 줘","attached":0,"reserved":true,"held":true,"released":false,"material":""}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"system","text":"📌 퇴근 시간이라 예약해 두었어요 (업무 시간 10:00–19:00). 다음 출근 10:00에 Nova가 예약 목록을 보고 순서대로 처리해요. 급하면 메시지 아래 \"지금 바로 처리\"를 눌러 주세요."}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"user","text":"내일 표 만들어 줘","attached":0,"reserved":true,"held":true,"released":true,"material":"","cancelled":true}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T12:00Z","agent":"predict","role":"system","text":"예약한 업무를 취소했어요"}

@@ -80,7 +80,7 @@ async function museAttach(messageId, r) {
 }
 
 // 크요롱이 읽고 처리한 [Nova] 메일이 받은편지함에 남아 있으면 치운다. 안 읽은 메일과 답을 기다리는 부탁은 건드리지 않는다.
-export async function novaTidy() {
+async function novaTidy() {
   try {
     const l = mailPayload(
       await gmail.gm.callTool("Gmail", "search_threads", {

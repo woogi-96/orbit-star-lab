@@ -2,7 +2,7 @@ import { figureId } from "./ids.js";
 import { store } from "./store.js";
 import { escapeHtml } from "./text.js";
 
-export const FIG_RE = /```(svg|gemini)[^\n]*\n([\s\S]*?)```/gi;
+const FIG_RE = /```(svg|gemini)[^\n]*\n([\s\S]*?)```/gi;
 
 function cleanSvg(t) {
   let v = String(t).trim();

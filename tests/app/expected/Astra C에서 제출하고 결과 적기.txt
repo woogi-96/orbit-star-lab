@@ -1,0 +1,1362 @@
+════ 펼친 목록 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “12/28(월) 오전 10:30 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “3”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “5”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회, 결과 발표 · 지난 가을 공모전" aria-pressed="false" title="결과 발표 · 연말 경진대회\n결과 발표 · 지난 가을 공모전"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k9.my-contest (펼침)
+          summary
+            b
+              “지난 가을 공모전”
+            span.dd
+              “마감됨”
+            span.muted
+              “마감 2026.11.30”
+            span.done
+              “참가 완료”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.11.29 · 응모 이름 우기팀”
+            div.my-acts
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k3.my-contest (펼침)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (펼침)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-acts
+              input.entrant maxlength="40" placeholder="응모 이름·팀명 (선택, 결과 명단 확인용)"
+              button.my-done title="접수(제출)를 마쳤으면 누르세요. Finder가 결과 발표일과 결과를 확인해 알려 줘요."
+                “참가 완료 ✓”
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 결과를 적은 뒤 ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “5”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회, 결과 발표 · 지난 가을 공모전" aria-pressed="false" title="결과 발표 · 연말 경진대회\n결과 발표 · 지난 가을 공모전"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k9.my-contest (펼침)
+          summary
+            b
+              “지난 가을 공모전”
+            span.dd
+              “마감됨”
+            span.muted
+              “마감 2026.11.30”
+            span.done
+              “수상 🎉”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              p.muted
+                “참가 완료 2026.11.29 · 응모 이름 우기팀”
+            div.my-acts
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k3.my-contest (펼침)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (펼침)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-acts
+              input.entrant maxlength="40" placeholder="응모 이름·팀명 (선택, 결과 명단 확인용)"
+              button.my-done title="접수(제출)를 마쳤으면 누르세요. Finder가 결과 발표일과 결과를 확인해 알려 줘요."
+                “참가 완료 ✓”
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ 참가를 마쳤다고 한 뒤 ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “5”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회, 결과 발표 · 지난 가을 공모전" aria-pressed="false" title="결과 발표 · 연말 경진대회\n결과 발표 · 지난 가을 공모전"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k9.my-contest (펼침)
+          summary
+            b
+              “지난 가을 공모전”
+            span.dd
+              “마감됨”
+            span.muted
+              “마감 2026.11.30”
+            span.done
+              “수상 🎉”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              p.muted
+                “참가 완료 2026.11.29 · 응모 이름 우기팀”
+            div.my-acts
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k3.my-contest (펼침)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (펼침)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+            span.done
+              “참가 완료 · 결과 대기”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일: Finder가 공고에서 찾는 중이에요 (매일 10:30 확인).”
+              p.muted
+                “참가 완료 2026.12.28”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ 참가 완료를 취소한 뒤 ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “4”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전, 접수 시작 · 연말 경진대회" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전\n접수 시작 · 연말 경진대회"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day.has aria-label="12월 27일 · 결과 발표 · 연말 경진대회" aria-pressed="false" title="결과 발표 · 연말 경진대회"
+          span
+            “27”
+          span.dots
+            i #3ad29f
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i #ff6b7d
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-2”
+          span.t
+            “마감 · 연말 경진대회”
+          span.w
+            “12.30”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k3.my-contest (펼침)
+          summary
+            b
+              “연말 경진대회”
+            span.dd
+              “D-2”
+            span.muted
+              “마감 2026.12.30”
+            span.done
+              “결과 발표됨”
+          div.my-body
+            p.muted
+              “아직 준비 계획이 없어요.”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일 2026.12.27”
+              div.my-acts
+                button.ghost.tiny
+                  “수상했어요 🎉”
+                button.ghost.tiny
+                  “아쉽게 미수상”
+              p.muted
+                “참가 완료 2026.12.20 · 응모 이름 우기”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+        details#myc-k1.my-contest (펼침)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+            span.done
+              “참가 완료 · 결과 대기”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일: Finder가 공고에서 찾는 중이에요 (매일 10:30 확인).”
+              p.muted
+                “참가 완료 2026.12.28”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ 참여를 취소한 뒤 ════
+  section#myCalPanel.dialog.panel aria-label="Astra C 대회 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ASTRA”
+          i
+            “C”
+        span
+          “내가 참여하는 대회 일정”
+      div.head-right
+        button#myCalFind.ghost
+          “대회 찾기”
+        button.ghost
+          “닫기”
+    div#myCalMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “2026년 12월”
+        b
+          “1”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#myCalGrid.cal-grid
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 접수 시작 · 새해 데이터 공모전" aria-pressed="false" title="접수 시작 · 새해 데이터 공모전"
+          span
+            “1”
+          span.dots
+            i #6fd6e0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day aria-pressed="false"
+          span
+            “30”
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#myCalList.cal-list
+        div.my-sec
+          “다가오는 일정”
+        button.my-ev #ff6b7d
+          span.d
+            “D-18”
+          span.t
+            “마감 · 새해 데이터 공모전”
+          span.w
+            “1.15”
+        div.my-sec
+          “참여하는 대회”
+        details#myc-k1.my-contest (펼침)
+          summary
+            b
+              “새해 데이터 공모전”
+            span.dd
+              “D-18”
+            span.muted
+              “마감 2027.01.15”
+            span.done
+              “참가 완료 · 결과 대기”
+          div.my-body
+            p
+              “차근차근”
+            h4
+              “필요한 역량”
+            ul
+              li
+                “분석”
+            h4
+              “직원별 준비 (Nova가 물어본 내용)”
+            ul
+              li
+                b
+                  “Pyro”
+                “코드 → 연습”
+            h4
+              “준비 일정”
+            ul.my-tl
+              li
+                span.w
+                  “2027-01-05”
+                “초안 쓰기 (Orbit)”
+            h4
+              “공고에서 꼭 확인할 것”
+            ul
+              li
+                “마감 시각”
+            div.my-result
+              h4
+                “결과 (Finder 확인)”
+              p
+                “발표일: Finder가 공고에서 찾는 중이에요 (매일 10:30 확인).”
+              p.muted
+                “참가 완료 2026.12.28”
+            div.my-acts
+              a.ghost.tiny
+                “공고 열기 ↗”
+              button.ghost.tiny
+                “참여 취소”
+              button.ghost.tiny
+                “참가 완료 취소”
+    p.disclaimer
+      i.lg #6fd6e0
+      “접수 시작 ·”
+      i.lg #ff6b7d
+      “마감 ·”
+      i.lg #3ad29f
+      “결과 발표. Nova의 준비 할 일은 아래 대회 이름을 누르면 보여요. 알림은 마감 7일 전·2일 전·당일과 준비 할 일 날짜에 울려요(페이지가 열려 있을 때).”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27","rs:won"],"resultStatus":"won"}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 수상 축하해요! 🎉 Astra C에 기록했어요."}
+저장 set data/users/tester/arcana/joins/k1 {"name":"새해 데이터 공모전","end":"2027-01-15","host":"어느 재단","joinedAt":"2026-12-10T11:00Z","plan":{"summary":"차근차근","skills":["분석"],"crew":[{"agent":"python","needs":"코드","prep":["연습"]}],"timeline":[{"when":"2027-01-05","todo":"초안 쓰기","owner":"predict"}],"check":["마감 시각"]},"id":"k1","submittedAt":"2026-12-28T01:30Z","entrant":"","resultStatus":"waiting"}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[참가 완료] 「새해 데이터 공모전」 접수 완료 확인했어요! 이제 제가 매일 공고를 다시 읽어서 결과 발표일을 찾고, 발표일이 되면 결과가 올라왔는지 확인해서 알려 드릴게요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","work":"작품","workDesc":"설명","id":"k9","alerts":["rdate:2026-12-27","rs:won"]}
+저장 delete data/users/tester/arcana/joins/k9 
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"finder","role":"agent","text":"[일정 정리] 마감일이 지난 공모전 1개를 일정에서 지웠어요.\n- 지난 가을 공모전\n제출까지 마친 대회는 결과 발표를 기다리도록 Astra C에 남겨 두었어요."}
+저장 delete data/users/tester/arcana/joins/k3 

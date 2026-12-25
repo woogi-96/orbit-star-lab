@@ -112,7 +112,7 @@ export function crewNoticeLine(list) {
   );
 }
 
-export function updateBoard(fn) {
+function updateBoard(fn) {
   store.profile = { ...store.profile, board: keepBoard(fn(store.profile.board || [])) };
   saveProfile();
   notify();

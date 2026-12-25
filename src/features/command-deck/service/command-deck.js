@@ -31,7 +31,7 @@ export const OUTS = [
 ];
 
 /** 이 Crew에게 적어 둔 업무. on: 일괄 지시에 넣을지 */
-export const deckRow = (id) => (commandDeck.rows[id] ||= { on: false, text: "" });
+const deckRow = (id) => (commandDeck.rows[id] ||= { on: false, text: "" });
 export const pickedCrew = () => SUBJECT_CREW.filter((a) => commandDeck.rows[a.id]?.on);
 
 export function setDeckRow(id, change) {
