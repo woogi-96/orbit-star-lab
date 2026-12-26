@@ -10,7 +10,7 @@ import { capsuleList, fileNameOf, reviewOf } from "../../capsules/service/capsul
 import { buildFile } from "../../files/service/build.js";
 import { KYO_BACK_RULE } from "../../kyorong/prompts.js";
 import { kyoCheckOf, kyoRelease } from "../../kyorong/service/files.js";
-import { museAsk } from "../../kyorong/service/requests.js";
+import { KYO_ASK, museAsk } from "../../kyorong/service/requests.js";
 import { kyoSaid } from "../../kyorong/service/verify.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { novaOrderPrompt } from "../prompts.js";
@@ -28,7 +28,9 @@ export const recentCaps = () =>
     )
     .join("\n") || "(없음)";
 
-export function afterList(raw, m) {
+// 우기가 크요롱을 말하지 않았으면 결재 뒤에 크요롱에게 보내지 않는다.
+export function afterList(raw, m, said) {
+  if (!KYO_ASK.test(String(said || ""))) return [];
   const crew = m.tasks.filter((t) => t.agent !== "manager").map((t) => t.agent);
   return (Array.isArray(raw) ? raw : [])
     .slice(0, 6)
@@ -79,6 +81,7 @@ export async function readNovaOrder(run, text) {
   m.after = afterList(
     res?.after?.length ? res.after : kyo && !res ? [{ name: "결과물 전달", task: `우기의 요청: ${text}` }] : [],
     m,
+    text,
   );
   const self = String(res?.self || (!res && !kyo ? text : ""))
     .trim()

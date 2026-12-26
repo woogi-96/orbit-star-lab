@@ -115,7 +115,7 @@ const ANSWERS = [
     }),
   ],
   [/"after": \[\], "self": ""/, () => ({ after: [], self: "", say: "" })],
-  [/"can_fix"/, () => ({ ok: true, reason: "요청에 맞아요", fix: "", kyo_check: "", can_fix: true })],
+  [/"can_fix"/, () => ({ ok: true, reason: "요청에 맞아요", fix: "", can_fix: true })],
   [
     /"title": "결과물 제목"/,
     () => ({ title: "나눠 만든 노트", kind: "요약 노트", progress: "끝", reply: "다 만들었어요.", muse: [] }),

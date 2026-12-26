@@ -5,7 +5,7 @@ import { goalHead } from "../../../core/text.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { crewMuse, museBorn } from "../../kyorong/service/requests.js";
-import { kyoCheck } from "../../kyorong/service/verify.js";
+import { kyoCheck, kyoSaid } from "../../kyorong/service/verify.js";
 import { isLab, libBatches, libHead, libText, splitLib } from "../../library/service/library.js";
 import { PAPER_HINT, savePapers } from "../../papers/service/papers.js";
 import { scoutData, scoutDataAsk, scoutSearch } from "../../papers/service/scout-search.js";
@@ -122,6 +122,7 @@ export async function runTask(run, task, direct) {
   task.status = "running";
   task.startedAt = nowIso();
   task.museAsked = false;
+  task.kyoSelf = false;
   if (run.m.sos?.how && !task.help) task.help = run.m.sos.how;
   task.steps.push({ t: nowIso(), text: "임무 접수" });
   sync(run);
@@ -200,6 +201,7 @@ export async function runTask(run, task, direct) {
     if (wf.file && wf.name && !run.talkOnly && !partsOf(task).length && !task.museAsked && !museBorn(run.m)) {
       crewMuse(run, task, [
         {
+          must: true,
           name: wf.name.replace(/\.[^.]+$/, "").slice(0, 30),
           task: `우기의 부탁: ${String(run.m.goal).slice(0, 600)}\n${CREW[task.agent]?.name || "Crew"}가 이 파일을 센터 안에서 바로 만들지 못했어. 「${wf.name}」 파일로 만들어 첨부해 줘.`,
           format: wf.name,
@@ -209,6 +211,26 @@ export async function runTask(run, task, direct) {
       const note = `요청하신 「${wf.name}」 파일은 제가 바로 만들 수 없어서 Nova에게 크요롱에게 부탁해 달라고 했어요. 크요롱이 만들어 보내면 Nova가 StarCapsule에 「${wf.name}」 이름 그대로 올려 드릴게요.`;
       task.reply = task.reply ? `${task.reply}\n\n${note}` : note;
       task.report = task.reply.slice(0, 300);
+    }
+  }
+  // 크요롱에게 미루고 결과를 만들지 않았으면, 직접 하라고 한 번만 다시 시킨다. 그래도 못 하면 그때는 부탁할 수 있다.
+  if (
+    task.kyoSelf &&
+    !task.museAsked &&
+    !task.selfTry &&
+    !partsOf(task).length &&
+    !task.papers &&
+    (!direct || kyoSaid(task.reply) || wantFile(crewGoal(run.m), run.revisionOf).file)
+  ) {
+    task.selfTry = true;
+    const help = task.help;
+    task.help = [help, "크요롱에게 부탁하려던 일은 센터 안에서 할 수 있는 일이다. 부탁하지 말고 네가 직접 끝까지 만든다."]
+      .filter(Boolean)
+      .join("\n");
+    try {
+      return await runTask(run, task, direct);
+    } finally {
+      task.help = help;
     }
   }
   await kyoCheck(run, task);

@@ -28,10 +28,6 @@ export function numberTasks(list) {
   }));
 }
 export const crewNames = (l) => [...new Set(l.map((t) => CREW[t.agent].name))].join(" · ");
-export const titleShort = (t) =>
-  String(partsOf(t)[0]?.title || "결과물")
-    .replace(/\s+/g, " ")
-    .slice(0, 24);
 
 // Nova gathers every reviewed crew result into one capsule for 우기 (built here, no extra AI call).
 export const filedParts = new WeakMap(); // 결재가 나서 이미 올린 캡슐

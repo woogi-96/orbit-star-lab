@@ -8,6 +8,7 @@ import {
   libAllOrder,
   sqlLabNote,
   workRule2Order,
+  workRule3Order,
   workRuleOrder,
 } from "../features/crew/service/nova-notices.js";
 import { gradeDailyTick } from "../features/grades/service/daily-mail.js";
@@ -52,6 +53,7 @@ const JOBS = [
   [libAllOrder, 20 * SECOND],
   [workRuleOrder, 20 * SECOND],
   [workRule2Order, 20 * SECOND],
+  [workRule3Order, 20 * SECOND],
   [judgeTick, 15 * SECOND],
 
   // 대회와 학사일정

@@ -4,7 +4,7 @@ import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { partsOf } from "../../missions/service/parts.js";
 import { kyoVerifyPrompt } from "../prompts.js";
-import { KYO_HELD, crewMuse, museReqList } from "./requests.js";
+import { KYO_HELD, KYO_SELF, crewMuse, museReqList } from "./requests.js";
 
 // 우기 지시(2026-12-23): "크요롱에게 부탁했다"고 말만 하고 실제 요청이 없는 일을 막는다.
 // 답에 그런 말이 있는데 요청이 없으면 한 번 확인해서, 정말 필요한 일이면 요청을 보내고 아니면 답을 바로잡는다.
@@ -41,7 +41,15 @@ export async function kyoVerify({ who, crew, goal, said, reply, extra = "", sign
   return { muse: [], reply: fixed && !kyoSaid(fixed) ? fixed : `${reply}\n\n${KYO_NONE}` };
 }
 
+// 보내지 않은 부탁을 "부탁했다"고 쓴 답을 바로잡는다.
+function noteSelf(task) {
+  if (!kyoSaid(task.reply)) return;
+  task.reply = `${task.reply}\n\n${KYO_SELF}`;
+  task.report = task.reply.slice(0, 300);
+}
+
 export async function kyoCheck(run, task) {
+  if (task.kyoSelf && !task.museAsked) return noteSelf(task);
   if (task.kyoHeld && !task.museAsked) {
     if (kyoSaid(task.reply)) {
       task.reply = `${task.reply}\n\n${KYO_HELD}`;
@@ -68,6 +76,7 @@ export async function kyoCheck(run, task) {
   });
   if (v.muse.length) {
     if (crewMuse(run, task, v.muse)) task.steps.push({ t: nowIso(), text: "말로만 한 부탁을 확인해 크요롱 요청을 실제로 보냄" });
+    else if (task.kyoSelf) noteSelf(task);
   } else if (v.reply !== task.reply) {
     prog.forEach((x) => {
       x.text += " (확인: 실제 요청은 없었음)";

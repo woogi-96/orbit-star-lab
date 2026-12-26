@@ -5,6 +5,14 @@ import { fakeGmail } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
 
 const claude = { answer: answerLikeClaude };
+const CREW_WORK = /"capsule": \{"title"/;
+/** 스스로 만들지 않고 크요롱에게 부탁했다고만 답하는 Crew */
+const passOn = (name, task) => ({
+  progress: "부탁함",
+  capsule: null,
+  reply: "크요롱에게 부탁했어요.",
+  muse: [{ name, task, format: "파일" }],
+});
 
 export const office = {
   "공지와 업무일지 올리기": {
@@ -112,13 +120,16 @@ export const office = {
       seed: usedCenter(),
       gmail: fakeGmail,
       answer: answerDifferently([
-        /"can_fix"/,
-        { ok: true, reason: "좋아요", fix: "", kyo_check: "표에 적은 수치가 최신인지 확인해 주세요", can_fix: true },
+        CREW_WORK,
+        (p) => ({
+          ...answerLikeClaude(p),
+          muse: [{ name: "노트 확인", task: "표에 적은 수치를 확인해 주세요", format: "확인 결과" }],
+        }),
       ]),
     },
     run: async (lab, look) => {
       await openTalk(lab, "Quanty");
-      await say(lab, "가설검정 요약 노트 만들어 줘");
+      await say(lab, "가설검정 요약 노트를 md 파일로 만들고 크요롱에게 확인받아 줘");
       await lab.wait(3 * MINUTE);
       look("확인을 맡긴 뒤");
       await clickOffice(lab, 120, 120);
@@ -130,6 +141,56 @@ export const office = {
       await lab.wait(5000);
       await lab.click("#museCallBtn");
       look("메일을 다시 확인한 뒤");
+    },
+  },
+
+  "크루가 할 수 있는 일을 크요롱에게 미룰 때": {
+    opts: {
+      ...claude,
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      answer: answerDifferently([CREW_WORK, [passOn("노트 정리", "가설검정 내용을 표로 정리해 주세요"), answerLikeClaude]]),
+    },
+    run: async (lab, look) => {
+      await openTalk(lab, "Quanty");
+      await say(lab, "가설검정 요약 노트를 md 파일로 만들어 줘");
+      await lab.wait(4 * MINUTE);
+      look("Quanty 채팅");
+      await openTalk(lab, "Nova");
+      look("Nova 채팅");
+    },
+  },
+
+  "센터가 못 하는 일을 크요롱에게 부탁하기": {
+    opts: {
+      ...claude,
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      answer: answerDifferently([CREW_WORK, passOn("표지 이미지", "노트 표지 이미지를 그려 주세요")]),
+    },
+    run: async (lab, look) => {
+      await openTalk(lab, "Quanty");
+      await say(lab, "가설검정 노트 표지를 파일로 만들어 줘");
+      await lab.wait(4 * MINUTE);
+      look("Quanty 채팅");
+      await openTalk(lab, "Nova");
+      look("Nova 채팅");
+    },
+  },
+
+  "두 번 반려된 결과물을 크요롱에게 보내기": {
+    opts: {
+      ...claude,
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      answer: answerDifferently([/"can_fix"/, { ok: false, reason: "예시가 없어요", fix: "예시를 넣어 주세요", can_fix: true }]),
+    },
+    run: async (lab, look) => {
+      await openTalk(lab, "Quanty");
+      await say(lab, "가설검정 요약 노트를 md 파일로 만들어 줘");
+      await lab.wait(9 * MINUTE);
+      await openTalk(lab, "Nova");
+      look("Nova 채팅");
     },
   },
 };

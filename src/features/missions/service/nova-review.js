@@ -13,7 +13,7 @@ import { novaReviewPrompt, rejectedWorkMail } from "../prompts.js";
 import { crewGoal, wantFile } from "./formats.js";
 import { fileCapsule } from "./launch.js";
 import { sync } from "./missions.js";
-import { partsByTask, partsOf, titleShort } from "./parts.js";
+import { partsByTask, partsOf } from "./parts.js";
 import { runTask } from "./run-task.js";
 
 // Crew나 Nova가 결과물 확인을 원하면 바로 메일을 보내지 않고, Nova 결재가 난 파일을 붙여 한 번만 보낸다.
@@ -61,12 +61,6 @@ async function novaReview(run, t) {
       ok: r?.ok !== false,
       reason: String(r?.reason || "요청과 맞습니다").slice(0, 200),
       fix: String(r?.fix || r?.reason || "").slice(0, 400),
-      kyo:
-        r?.ok !== false
-          ? String(r?.kyo_check || "")
-              .trim()
-              .slice(0, 600)
-          : "",
       canFix: r?.can_fix !== false && r?.can_fix !== "false",
     };
   } catch (e) {
@@ -158,6 +152,7 @@ function rejectHold(run, t, r, ps, why) {
     .slice(0, 5000);
   const n = crewMuse(run, t, [
     {
+      must: true,
       name: `${title.slice(0, 24)} 수정`,
       format: want.ext || ps[0]?.ext || "",
       ...(want.name ? { file_name: want.name } : {}),
@@ -234,8 +229,6 @@ export async function reviewLoop(run, t, direct) {
     if (r.ok) {
       t.novaReview = { ok: true, reason: r.reason };
       if (run.orderRead) await run.orderRead;
-      if (r.kyo && r.kyo.length > 8 && !/^(없음|필요\s*없)/.test(r.kyo))
-        kyoLater(run, t, { name: `${titleShort(t)} 확인`, task: r.kyo, format: "확인 결과(이상 없음 또는 고칠 점)" });
       t.reviewNote = attempt ? `Nova 결재 통과 (수정 ${attempt}회 후)` : "Nova 결재 통과";
       t.steps.push({ t: nowIso(), text: `${t.reviewNote}: ${r.reason}` });
       scene.say("manager", "결재 통과! 캡슐로", "ok");

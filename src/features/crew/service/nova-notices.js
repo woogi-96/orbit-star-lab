@@ -226,3 +226,30 @@ export function workRule2Order() {
     setTimeout(() => postMessage({ agent: a.id, role: "agent", text: ack }), 900 * (i + 1)),
   );
 }
+
+// 우기 지시(2026-12-24): 할 수 있는 일은 스스로 하고, 꼭 필요한 일만 크요롱에게 부탁한다.
+export function workRule3Order() {
+  if (!store.profileLoaded || !store.profile.workRule2At || store.profile.workRule3At || offDuty()) return;
+  store.profile = {
+    ...store.profile,
+    workRule3At: nowIso(),
+    notices: [
+      ...(store.profile.notices || []),
+      {
+        t: nowIso(),
+        text: "센터에서 할 수 있는 일은 스스로 하고, 해결 못 한 오류·두 번째 반려·센터에서 할 수 없는 일만 크요롱에게 부탁",
+      },
+    ].slice(-30),
+  };
+  saveProfile();
+  scene.announce("할 수 있는 일은 우리가 직접! 꼭 필요한 일만 크요롱에게");
+  postMessage({
+    agent: "manager",
+    role: "agent",
+    text: "[Nova 공지 · 전 Crew 업무 규칙] 우기님 지시를 전달합니다.\n1. 저와 Crew가 할 수 있는 일은 크요롱에게 부탁하지 않고 스스로 해요.\n2. 해결하지 못한 오류, 제가 두 번째로 반려한 결과물, 이미지·영상·인터넷 자료처럼 센터에서 할 수 없는 일만 제가 크요롱에게 부탁할게요. 우기님이 크요롱에게 맡기라고 하신 일도 보내요.\n3. 크요롱은 첨부파일 종류를 보고 알아서 해요. PDF·Word는 디자인하고 내용을 확인해서 다시 보내 주고, 엑셀은 분석할 수 있게 데이터를 모아 줘요.",
+  });
+  const ack = "[Nova 공지 접수] 할 수 있는 일은 제가 직접 끝까지 할게요. 꼭 필요한 일만 Nova에게 말할게요.";
+  CREW_LIST.filter((a) => a.id !== "manager").forEach((a, i) =>
+    setTimeout(() => postMessage({ agent: a.id, role: "agent", text: ack }), 900 * (i + 1)),
+  );
+}

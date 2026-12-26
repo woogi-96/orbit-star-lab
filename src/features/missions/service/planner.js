@@ -3,7 +3,7 @@ import { scene } from "../../../core/scene.js";
 import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
-import { museAsk, museReqList } from "../../kyorong/service/requests.js";
+import { kyoOnly, museAsk, museReqList } from "../../kyorong/service/requests.js";
 import { kyoSaid, kyoVerify } from "../../kyorong/service/verify.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { assignPrompt, taskOrderPrompt } from "../prompts.js";
@@ -106,7 +106,14 @@ async function plan(run) {
     if (v.muse.length) res.muse = v.muse;
     else res.reply = v.reply;
   }
-  const museReqs = museReqList(res?.muse);
+  const museAll = museReqList(res?.muse),
+    museReqs = museAll.filter((q) => kyoOnly(q, m)),
+    selfDo = museAll.filter((q) => !museReqs.includes(q));
+  // 센터가 할 수 있는 일은 크요롱 대신 담당 Crew에게
+  if (selfDo.length && !(Array.isArray(res.tasks) && res.tasks.length)) {
+    res.mode = "work";
+    res.tasks = selfDo.map((q) => ({ agent: q.crew, task: q.task }));
+  }
   if (museReqs.length) museAsk(museReqs, m);
   const seen = new Set();
   const tasks = numberTasks(
@@ -134,7 +141,7 @@ async function plan(run) {
       res.reply ||
       `크요롱에게 작업을 부탁했어요: ${museReqs.map((x) => x.name).join(", ")}. 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요.`;
   }
-  m.after = res?.mode === "announce" ? [] : afterList(res?.after, { tasks });
+  m.after = res?.mode === "announce" ? [] : afterList(res?.after, { tasks }, m.goal);
   if (m.after.length && !tasks.length) {
     res.mode = "reply";
     res.reply = `${m.after.map(afterWho).join(", ")} 파일을 크요롱에게 보낼게요. 보내고 나면 여기에 알려 드릴게요.`;

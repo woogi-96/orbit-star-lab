@@ -177,7 +177,7 @@ export function toolsFor(run, task) {
   tools.push({
     name: "ask_nova_muse",
     description:
-      "센터 안에서 할 수 없는 작업(이미지 생성, 영상 자료, 데이터 정리, 논문·자료 조사, 외부 사이트·앱 등)을 Nova에게 말해 크요롱(Muse, 우기의 비서)에게 메일로 요청하게 한다. 결과가 오면 Nova가 너에게 전달한다. 'ok'를 돌려준다.",
+      "센터 안에서 절대 할 수 없는 작업(이미지·영상 만들기, 인터넷에서 실제 자료·데이터 찾기, 외부 사이트·앱 등)만 Nova에게 말해 크요롱(Muse, 우기의 비서)에게 메일로 요청하게 한다. 결과가 오면 Nova가 너에게 전달한다. 'ok'를 돌려준다.",
     inputSchema: {
       type: "object",
       properties: {
@@ -191,7 +191,10 @@ export function toolsFor(run, task) {
     execute: (i) => {
       const n = crewMuse(run, task, [i]);
       step(n ? "Nova에게 크요롱 요청 부탁" : "크요롱 요청을 보내지 못함");
-      return n ? "ok: Nova가 크요롱에게 메일로 요청합니다" : "요청 내용이 비어 있습니다";
+      if (n) return "ok: Nova가 크요롱에게 메일로 요청합니다";
+      return task.kyoSelf
+        ? "보내지 않음: 센터 안에서 할 수 있는 일이라 크요롱에게 부탁하지 않는다. 네가 직접 끝까지 하고, 크요롱에게 부탁했다고 쓰지 않는다."
+        : "요청 내용이 비어 있습니다";
     },
   });
   return tools;

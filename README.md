@@ -247,6 +247,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v172 | Nova and the crew do what the center can do themselves · Kyorong gets only errors Nova could not fix, second rejections, work the center cannot do and what Woogi sends · Nova no longer asks Kyorong to check approved results |
 | v171 | Contest alerts no longer arrive twice when two contests have news at the same time |
 
 ### December 25, 2026

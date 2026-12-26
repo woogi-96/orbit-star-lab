@@ -1,4 +1,5 @@
 import { CREW, SUBJECT_CREW } from "../../../core/crew.js";
+import { OUR_EXTS } from "../../../core/files.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
@@ -207,6 +208,7 @@ export function kyoRequest(text, material, files) {
 // 우기 지시(2026-12-23): 크요롱의 답장 → Crew → 크요롱 메일 → 답장…으로 끝없이 도는 일을 막는다.
 export const museBorn = (m) => !!m?.sos || /^\s*(\[대기\]\s*)?\[(Muse 전달|크요롱 확인 반영)\]/.test(String(m?.goal || ""));
 export const KYO_HOUR = 3; // Crew 한 명이 스스로 한 시간에 부탁할 수 있는 횟수
+export const KYO_SELF = "※ Nova 확인: 센터 안에서 할 수 있는 일이라 크요롱에게는 보내지 않았어요.";
 export const KYO_HELD =
   "※ 같은 일이 되풀이되지 않게 크요롱에게 다시 메일을 보내지 않았어요. 더 부탁할 일이 있으면 우기가 말해 주세요.";
 export const kyoRecent = (a) =>
@@ -215,6 +217,21 @@ export const kyoRecent = (a) =>
     [...store.museReq.values()].filter((q) => q.crew === a && q.by !== "claude" && Date.parse(q.at) > Date.now() - 36e5).length,
   );
 export const sentMails = []; // 메일은 조금 뒤에 나가므로 부탁한 순간에 센다
+
+// 우기 지시(2026-12-24): Nova와 Crew가 할 수 있는 일은 크요롱에게 보내지 않는다. 우기가 크요롱을 말했거나, 센터가 만들 수 없는 파일이거나,
+// 이미지·영상·인터넷 자료처럼 센터에서 할 수 없는 일, 두 번 반려·만들기 실패로 넘어온 일(must)만 보낸다.
+export const KYO_ASK = /크요롱|뮤즈|muse|meeting\s*station/i;
+const KYO_CANT =
+  /이미지|그림|사진|일러스트|로고|포스터|표지|영상|유튜브|음악|음성|녹음|인터넷|웹|사이트|홈페이지|링크|url|검색|크롤링|최신|실시간|실제\s*(데이터|자료|통계|수치)|공공\s*데이터|통계청|kosis|수집|다운로드|(논문|자료|데이터|통계|강좌|공고)\S*\s*(찾|조사|구해)|설문|로그인|예약|신청|접수/i;
+export function kyoOnly(q, m) {
+  const ext = (String(q.file_name || q.filename || "").match(/\.([a-z0-9]{2,5})$/i) || [])[1]?.toLowerCase();
+  return !!(
+    q.must ||
+    KYO_ASK.test(String(m?.goal || "")) ||
+    (ext && !OUR_EXTS.includes(ext)) ||
+    KYO_CANT.test(`${q.name} ${q.task} ${q.format || ""}`)
+  );
+}
 
 export function crewMuse(run, task, arr) {
   const lately = kyoRecent(task.agent);
@@ -225,6 +242,16 @@ export function crewMuse(run, task, arr) {
       sync(run);
     }
     return 0;
+  }
+  if (Array.isArray(arr) && arr.length && task.agent !== "manager" && !task.selfTry) {
+    const need = arr.filter((q) => q && kyoOnly(q, run.m));
+    if (need.length < arr.length) {
+      task.kyoSelf = true;
+      task.steps.push({ t: nowIso(), text: "센터 안에서 할 수 있는 일이라 크요롱에게 부탁하지 않고 직접 하기" });
+      sync(run);
+    }
+    arr = need;
+    if (!arr.length) return 0;
   }
   // 반려된 일을 Crew가 못 고친다고 하면, 짧은 부탁 대신 우기 요청·첨부파일·결과물을 한 번에 보낸다(reviewLoop)
   if (Array.isArray(arr) && arr.length && rejectNotes.has(task) && !partsOf(task).length) {
