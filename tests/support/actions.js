@@ -5,11 +5,13 @@ export const button = (lab, root, text) => {
   if (!found) throw new Error(`'${text}' 버튼이 없어요: ${root}`);
   return found;
 };
-// 사무실 그림은 960×560을 1400×760에 맞춰 그리고, 남는 폭은 오른쪽 구역(x > 764) 앞 복도에 넣는다.
-const SCALE = 760 / 560;
+// 사무실 그림은 1400×760 안에서, 가운데 두 판 자리(222)까지 들어가게 960×560을 줄여 그린다.
+// 남는 폭은 오른쪽 구역(x > 764) 앞 복도에, 남는 높이는 위아래에 똑같이 넣는다.
+const SCALE = 1400 / (960 + 222);
 const CORRIDOR = 1400 - 960 * SCALE - 1;
+const TOP = (760 - 560 * SCALE) / 2;
 export const clickOffice = async (lab, x, y) => {
-  lab.fire(lab.$("office"), "click", { clientX: x * SCALE + (x > 764 ? CORRIDOR : 0), clientY: y * SCALE });
+  lab.fire(lab.$("office"), "click", { clientX: x * SCALE + (x > 764 ? CORRIDOR : 0), clientY: TOP + y * SCALE });
   await lab.wait(800);
 };
 export const openTalk = async (lab, name) => {

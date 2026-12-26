@@ -20,6 +20,14 @@ import { alien, bubbleFor, captainBack, captainFront, plates } from "./people.js
 import { room } from "./room.js";
 import { bubble, rr } from "./shapes.js";
 
+// 우기 지시(2026-12-26): 가운데 두 판(MISSION CONTROL·D-DAY)이 쪼그라들지 않게, 복도가 좁으면 사무실을 조금 줄여(최대 15%) 판 자리를 만든다.
+const BOARD_ROOM = 222;
+function sceneScale(w, h) {
+  const full = Math.min(w / W, h / H),
+    roomy = w / (W + BOARD_ROOM);
+  return roomy < full && roomy >= full * 0.85 ? roomy : full;
+}
+
 function draw(t) {
   const w = cv.clientWidth,
     h = cv.clientHeight;
@@ -30,7 +38,7 @@ function draw(t) {
     cv.height = Math.round(h * d);
   }
   // Same scale on both axes (nothing stretched). Extra width goes into the corridor in front of the right block.
-  const sc = Math.min(w / W, h / H),
+  const sc = sceneScale(w, h),
     sy = sc,
     slack = Math.max(0, w - W * sc - 1),
     ox = slack ? 0 : (w - W * sc) / 2,

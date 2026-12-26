@@ -504,42 +504,44 @@ export function room(t) {
     cx.fillStyle = "#c9d2ea";
     cx.fillText("본부", lx + w1 + 6, ly);
     const nq = QZ_AGENTS.length,
-      rh = nq > 2 ? 27 : 38,
-      gap = nq > 2 ? 30 : 44,
-      top = nq > 2 ? 6 : 10;
+      rh = nq > 2 ? 30 : 38,
+      gap = nq > 2 ? 32.5 : 44,
+      top = nq > 2 ? 5 : 10,
+      x = R.x - 4,
+      w = R.w + 8;
     QZ_AGENTS.forEach((a, i) => {
       const dy = R.y + top + i * gap,
         qs = quizList(a),
         open = qs.filter((q) => q.status === "open").length,
         busy = quizState.busy.has(a) || [...quizState.busy].some((k) => k.startsWith("grade:qz-" + a));
       cx.fillStyle = "#1a2242";
-      rr(R.x, dy, R.w, rh, 7);
+      rr(x, dy, w, rh, 7);
       cx.fill();
       cx.strokeStyle = "rgba(200,168,255,.25)";
       cx.lineWidth = 1;
-      rr(R.x, dy, R.w, rh, 7);
+      rr(x, dy, w, rh, 7);
       cx.stroke();
       cx.fillStyle = CREW[a].tone;
-      rr(R.x, dy, 5, rh, 2);
+      rr(x, dy, 5, rh, 2);
       cx.fill();
       cx.textAlign = "left";
-      cx.font = `12px ${FONT}`;
-      cx.fillStyle = "#c9d2ea";
-      cx.fillText(CREW[a].name, R.x + 11, dy + (nq > 2 ? 9 : 12));
-      cx.font = `${nq > 2 ? 9.5 : 10.5}px ${FONT}`;
-      cx.fillStyle = "#8f9bbb";
-      cx.fillText(fitText(CREW[a].subj, R.w - 16), R.x + 11, dy + (nq > 2 ? 20 : 27));
+      cx.font = `13px ${FONT}`;
+      cx.fillStyle = "#e3e9fa";
+      cx.fillText(CREW[a].name, x + 11, dy + (nq > 2 ? 10 : 12));
+      cx.font = `10.5px ${FONT}`;
+      cx.fillStyle = "#a3aeca";
+      cx.fillText(fitText(CREW[a].subj, w - 16), x + 11, dy + (nq > 2 ? 22.5 : 27));
       cx.textAlign = "right";
       cx.font = `11px ${FONT}`;
       cx.fillStyle = busy ? "#6fd6e0" : open ? "#ffb547" : "#9aa6c4";
       cx.fillText(
         busy ? "작업 중" : open ? `풀기 ${open}` : !quizStarted(a) ? "월 시작" : `${qs.length}개`,
-        R.x + R.w - 7,
-        dy + (nq > 2 ? 9 : 12),
+        x + w - 7,
+        dy + (nq > 2 ? 10 : 12),
       );
       if (open && Math.floor(performance.now() / 600) % 2) {
         cx.fillStyle = "#ffb547";
-        ell(R.x + R.w - 2, dy + 2, 4, 4);
+        ell(x + w - 2, dy + 2, 4, 4);
         cx.fill();
       }
     });
