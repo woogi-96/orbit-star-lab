@@ -19,6 +19,10 @@ export function dedupeQs(list, get = (x) => x, seen = new Set()) {
     return true;
   });
 }
+/** 빈칸 표시를 ____로 맞춘다. 밑줄이 있으면 그것만 빈칸이고, ttest_rel()처럼 함수 이름에 붙은 괄호는 빈칸이 아니다. */
+const blankOf = (text) =>
+  /_{2,}/.test(text) ? text.replace(/_{2,}/, "____") : text.replace(/(?<![\w\]])\(\s*\)|\[\s*빈칸\s*\]/, "____");
+
 export const parseQuizQs = (res) =>
   dedupeQs(
     (Array.isArray(res?.questions) ? res.questions : [])
@@ -61,7 +65,7 @@ export const parseQuizQs = (res) =>
                 point: String(q.point || ""),
               })
             : null;
-        const t = String(q.q).replace(/_{2,}|\(\s*\)|\[\s*빈칸\s*\]/, "____");
+        const t = blankOf(String(q.q));
         return q.answer && t.split("____").length === 2
           ? withCode({ kind: "blank", q: t, answer: String(q.answer).trim(), point: String(q.point || "") })
           : null;
