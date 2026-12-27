@@ -1,75 +1,41 @@
-import { useRef } from "react";
-import { notify } from "../../../core/store.js";
 import { isSafeUrl } from "../../../core/text.js";
 import { Button, OutLink } from "../../../design-system/components/Button.jsx";
 import { Empty, Pill } from "../../../design-system/components/Labels.jsx";
 import { capsuleList, fileNameOf, openCapsule } from "../../capsules/service/capsules.js";
+import { cancelClaude } from "../service/claude-code.js";
 import { REQUEST_STATUS, krLine, kyoReqs, requestView } from "../service/requests.js";
 
-const NOTHING = {
-  go: "지금 기다리는 작업이 없어요.",
-  done: "아직 끝난 작업이 없어요.",
-  all: "아직 크요롱에게 부탁한 작업이 없어요.",
-};
+const BAD = ["draft", "failed", "ccfail", "ccask"];
+const OVER = ["done", "again", "cancelled"];
 
-/** 크요롱에게 부탁한 작업 현황판 */
+/**
+ * 크요롱과 클로드 코드에게 부탁한 작업 현황판.
+ * 우기 지시(2026-12-27): 끝난 작업은 목록에서 빼고 진행 중인 것만 보인다(기록은 남는다). 보내지 못했거나 우기의 확인이 필요한 일은 놓치지 않게 맨 위에 둔다.
+ */
 export function RequestBoard({ open }) {
-  const listRef = useRef(null);
+  const list = open ? openRequests() : [];
   return (
-    <section className="ms-board" aria-label="크요롱에게 부탁한 작업">
+    <section className="ms-board" aria-label="진행 중인 작업">
       <div className="ms-bhead">
         <div>
-          <b>크요롱에게 부탁한 작업</b>
-          <div className="kr-meta">진행 중·완료는 Nova가 답장을 읽고 표시해요</div>
-        </div>
-        <div className="ms-tabs" id="kyoTabs">
-          {open && <Tabs onChange={() => (listRef.current.scrollTop = 0)} />}
+          <b>진행 중인 작업 {open && list.length}</b>
+          <div className="kr-meta">끝난 작업은 여기서 사라져요. 결과는 Nova 채팅과 StarCapsule에 있어요</div>
         </div>
       </div>
-      <div className="ms-reqs" id="kyoReqs" tabIndex={0} ref={listRef}>
-        {open && <RequestList />}
+      <div className="ms-reqs" id="kyoReqs" tabIndex={0}>
+        {list.map((x) => (
+          <Request key={x.id} request={x} />
+        ))}
+        {open && !list.length && <Empty>지금 기다리는 작업이 없어요.</Empty>}
       </div>
     </section>
   );
 }
 
-function sortedRequests() {
-  const all = kyoReqs();
-  const bad = all.filter((x) => x.st === "draft" || x.st === "failed");
-  const done = all.filter((x) => x.st === "done");
-  const go = all.filter((x) => x.st !== "done" && x.st !== "again" && !bad.includes(x));
-  return { all, go, done, bad };
-}
-
-function Tabs({ onChange }) {
-  const { all, go, done, bad } = sortedRequests();
-  if (requestView.tab === "bad" && !bad.length) requestView.tab = "all";
-  const tabs = [
-    ["all", "전체", all],
-    ["go", "진행 중", go],
-    ["done", "완료", done],
-    ...(bad.length ? [["bad", "확인 필요", bad]] : []),
-  ];
-  return tabs.map(([key, name, list]) => (
-    <button
-      key={key}
-      type="button"
-      aria-pressed={requestView.tab === key}
-      onClick={() => {
-        requestView.tab = key;
-        onChange();
-        notify();
-      }}
-    >
-      {name} {list.length}
-    </button>
-  ));
-}
-
-function RequestList() {
-  const list = sortedRequests()[requestView.tab].slice(0, 60);
-  if (!list.length) return <Empty>{NOTHING[requestView.tab] || NOTHING.all}</Empty>;
-  return list.map((x) => <Request key={x.id} request={x} />);
+function openRequests() {
+  const all = kyoReqs().filter((x) => !OVER.includes(x.st));
+  const bad = (x) => BAD.includes(x.st);
+  return [...all.filter(bad), ...all.filter((x) => !bad(x))].slice(0, 60);
 }
 
 const shorten = (text, max) => (text.length > max ? text.slice(0, max) + "…" : text);
@@ -84,7 +50,7 @@ function Request({ request: x }) {
   const remember = (e) => (e.currentTarget.open ? requestView.open.add(x.id) : requestView.open.delete(x.id));
   return (
     <details
-      className={`kr${x.st === "done" ? " done" : pill === "error" ? " bad" : ""}`}
+      className={`kr${x.who === "claude" ? " cc" : ""}${pill === "error" ? " bad" : ""}`}
       open={requestView.open.has(x.id)}
       onToggle={remember}
     >
@@ -104,6 +70,14 @@ function Request({ request: x }) {
         <Detail title="받고 싶은 형식">{x.format}</Detail>
         <Detail title="함께 보낸 파일">{x.files}</Detail>
         {x.mail && <Detail title="크요롱의 답장">{shorten(String(x.mail.body || "").trim(), 500)}</Detail>}
+        <Detail title="클로드 코드의 답">{x.reply && shorten(x.reply, 1500)}</Detail>
+        {x.st === "ccwait" && (
+          <div className="kr-acts">
+            <Button className="tiny" onClick={() => cancelClaude(x.id)}>
+              부탁 취소
+            </Button>
+          </div>
+        )}
         {(results.length > 0 || hasLink) && (
           <div className="kr-acts">
             {results.map((c) => (

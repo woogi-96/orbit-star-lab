@@ -23,8 +23,11 @@ import { RAW_TEXT } from "./news.js";
 import { KYO_DOC_RE, kyoFinal, museAsk, museReqOf } from "./requests.js";
 
 // 확인을 받는 부탁인지(그냥 보내기만 하는 부탁은 우기 승인을 막지 않는다)
+// 클로드에게 보내는 일은 캡슐을 붙잡아 두지 않는다(답은 요청함으로 온다).
 export const kyoCheckOf = (x) =>
-  /확인|검토|점검|검수|피드백|스타일|렌더링|맞는지|수정|고쳐/.test(`${x.name} ${x.task}`) && !/따로 할 작업은 없/.test(x.task);
+  x.to !== "claude" &&
+  /확인|검토|점검|검수|피드백|스타일|렌더링|맞는지|수정|고쳐/.test(`${x.name} ${x.task}`) &&
+  !/따로 할 작업은 없/.test(x.task);
 
 export async function kyoFileUp(m) {
   const q = museReqOf(m);

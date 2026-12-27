@@ -561,8 +561,9 @@ div#alertToast role="alert"
             label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
               svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
                 path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
-            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
-              img#kyoBtnImg
+            span.kyo-pick
+              button#kyoBtn.attach.kyo-btn aria-expanded="false" aria-label="작업을 요청할 크요롱 고르기" title="초록은 크요롱, 주황은 클로드에게 요청해요"
+                img#kyoBtnImg
             textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
             button#sendBtn.send
               “보내기”
@@ -682,7 +683,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#65 {"id":"#65","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#66 {"id":"#66","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-질문 {"cache":false} 6540자 #1pby5po 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
+질문 {"cache":false} 6779자 #1ntk87m 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 919자 #xruvyg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시

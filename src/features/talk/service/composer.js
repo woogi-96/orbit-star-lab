@@ -32,8 +32,9 @@ export function sendFromTalk({ text: typed, material: pasted }) {
   ]);
   const names = files.map((f) => f.name);
   if (ui.kyoMode && ui.agent === "manager") {
-    kyoRequest(text, material, names);
-    ui.kyoMode = false;
+    kyoRequest(text, material, names, ui.kyoMode);
+    ui.kyoMode = "";
+    ui.kyoMenu = false;
   } else {
     const error = sendTask(ui.agent, text, material, false, names, null, exam ? lectures : null);
     if (error) return refuse(error);
@@ -64,8 +65,17 @@ export function startHeldFromTalk(message) {
     );
 }
 
-export function toggleKyoMode() {
-  ui.kyoMode = !ui.kyoMode;
+/** 회색 크요롱을 누르면 초록·주황을 고르는 칸을 열고 닫는다. */
+export function openKyoMenu(open) {
+  if (ui.kyoMenu === open) return;
+  ui.kyoMenu = open;
+  notify();
+}
+
+/** 부탁할 크요롱을 고른다. 고른 것을 다시 누르면 취소한다. */
+export function pickKyorong(who) {
+  ui.kyoMode = ui.kyoMode === who ? "" : who;
+  ui.kyoMenu = false;
   requestFocus("msg");
   notify();
 }

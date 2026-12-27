@@ -2,5 +2,6 @@
 export const runtime = {
   sample: null, // Claude에게 묻기
   downloads: null, // 파일 내려받기
+  comments: null, // 댓글로 Claude Code 부르기
   toolsOK: false,
 };

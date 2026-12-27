@@ -9,10 +9,15 @@ import { saveProfile } from "../../profile/repository.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readNews, saveNews } from "../repository.js";
+import { claudeMailKnown } from "./claude-code.js";
+import { claudeNovaGo, lineUpClaude } from "./claude-mail.js";
 import { museNovaGo } from "./news.js";
+import { TO_CLAUDE, TO_MUSE, fromNova, isClaudeMail, isMuseMail } from "./subjects.js";
 
 export const inbox = { busy: false, walking: false, slot: "", me: "", labelId: "" };
-const MUSE_Q = 'subject:"[Muse]" newer_than:2d';
+// 클로드 코드는 1시간마다 확인하므로 답장을 넉넉하게 7일 동안 기다린다.
+const MUSE_Q =
+  '{(subject:"[Muse]" newer_than:2d) (subject:"[Nova_Claude] 작업 결과" newer_than:7d) (subject:"[Claude]" newer_than:7d)}';
 export const museList = () =>
   [...store.muse.values()].filter((m) => m.by !== "claude").sort((a, b) => String(b.date).localeCompare(String(a.date)));
 export const museLit = () => museList().some((m) => m.status === "new");
@@ -23,7 +28,7 @@ const museAllowed = (from) => {
 
 // 첨부 파일: get_message 결과에서 파일 이름을 찾아 download_gmail_attachment로 받아 readAny로 읽는다.
 // (예전에는 본문만 읽어서, 크요롱이 csv·엑셀을 첨부해 보내도 Crew에게 내용이 전달되지 않았다 — 2026-12-19 Scout 반려 원인)
-function mailAttNames(r) {
+export function mailAttNames(r) {
   const out = [],
     seen = new Set();
   (function walk(o, d) {
@@ -79,12 +84,15 @@ async function museAttach(messageId, r) {
   return { files, attText: texts.join("\n\n").slice(0, 40000) };
 }
 
-// 크요롱이 읽고 처리한 [Nova] 메일이 받은편지함에 남아 있으면 치운다. 안 읽은 메일과 답을 기다리는 부탁은 건드리지 않는다.
+const CLAUDE_SHIFT = /^\[Nova_Claude\] (출근|퇴근)$/;
+
+// 처리가 끝난 Nova의 메일이 받은편지함에 남아 있으면 치운다. 답을 기다리는 부탁과, 크요롱이 아직 안 읽은 메일은 건드리지 않는다.
+// 클로드 코드는 요청함에서 일을 가져가 메일을 읽지 않으므로, 끝난 부탁의 메일은 안 읽었어도 치운다.
 async function novaTidy() {
   try {
     const l = mailPayload(
       await gmail.gm.callTool("Gmail", "search_threads", {
-        query: 'subject:"[Nova]" in:inbox is:read newer_than:14d',
+        query: `{subject:"[Nova]" subject:"${TO_MUSE}" subject:"${TO_CLAUDE}" subject:"[Claude]"} in:inbox newer_than:14d`,
         pageSize: 20,
         view: "THREAD_VIEW_MINIMAL",
       }),
@@ -92,6 +100,7 @@ async function novaTidy() {
     const open = new Set(
       [...store.museReq.values()]
         .filter((x) => x.status !== "done")
+        .concat([...store.ccreq.values()].filter((x) => !["done", "failed", "cancelled"].includes(x.status)))
         .concat([...store.grades.values()].filter((g) => g.type === "req" && !g.doneAt))
         .map((x) => String(x.subject || "").trim()),
     );
@@ -101,10 +110,13 @@ async function novaTidy() {
         const lb = m.labelIds || [],
           sj = String(m.subject || "").trim();
         return (
-          /^(?:📞)?\s*\[Nova\]/.test(sj) &&
+          (fromNova(sj) || claudeMailKnown(m.id)) &&
           String(m.sender || "").toLowerCase() === CENTER.museTo &&
           lb.includes("INBOX") &&
-          !lb.includes("UNREAD") &&
+          (!lb.includes("UNREAD") ||
+            claudeMailKnown(m.id) ||
+            CLAUDE_SHIFT.test(sj) ||
+            (sj.startsWith(TO_CLAUDE) && store.ccreq.size > 0)) &&
           !open.has(sj)
         );
       })
@@ -119,7 +131,7 @@ async function novaTidy() {
         await gmail.gm.callTool("Gmail", "update_message_labels", {
           messageId: m.id,
           ...(lid ? { addLabelIds: [lid] } : {}),
-          removeLabelIds: ["INBOX"],
+          removeLabelIds: ["INBOX", ...(m.labelIds.includes("UNREAD") ? ["UNREAD"] : [])],
         });
       } catch {}
     }
@@ -162,14 +174,17 @@ export async function museCheck(manual) {
     const list = mailPayload(
       await gmail.gm.callTool("Gmail", "search_threads", { query: MUSE_Q, pageSize: 20, view: "THREAD_VIEW_MINIMAL" }),
     );
-    const msgs = [];
+    const msgs = [],
+      fromClaude = [];
     (Array.isArray(list.threads) ? list.threads : []).forEach((t) => {
       const au = String(t.viewUrl || "").match(/authuser=([^&#]+)/);
       if (au && !inbox.me) inbox.me = decodeURIComponent(au[1]).toLowerCase();
       (t.messages || []).forEach((m) => {
-        if (m?.id && /^\s*\[Muse\]/i.test(String(m.subject || "")) && !store.muse.has(m.id)) msgs.push(m);
+        if (m?.id && isMuseMail(m.subject) && !store.muse.has(m.id)) msgs.push(m);
+        if (m?.id && isClaudeMail(m.subject) && !claudeMailKnown(m.id)) fromClaude.push(m);
       });
     });
+    const claudeGot = lineUpClaude(fromClaude.slice(0, 10));
     let got = 0,
       held = 0;
     for (const m of msgs.slice(0, 10)) {
@@ -246,6 +261,12 @@ export async function museCheck(manual) {
         role: "agent",
         text: `[Meeting Station] 처음 보는 주소에서 [Muse] 메일 ${held}통이 와서 열지 않고 보류했어요. Meeting Station을 눌러 Muse가 보낸 게 맞으면 그 주소를 허용해 주세요.`,
       });
+    if (claudeGot && manual)
+      postMessage({
+        agent: "manager",
+        role: "agent",
+        text: `[클로드 메일] 클로드가 보낸 새 메일 ${claudeGot}통을 받았어요.${offDuty() ? " 출근하면 읽을게요." : ""}`,
+      });
     if (got) {
       if (manual)
         postMessage({
@@ -253,7 +274,7 @@ export async function museCheck(manual) {
           role: "agent",
           text: `[크요롱 메일] 크요롱이 보낸 새 메일 ${got}통을 받았어요.${offDuty() ? " 지금은 근무 시간이 아니라서, 출근하면 읽고 정리할게요." : " 바로 읽고 정리할게요."}`,
         }); /* 크요롱이 Nova 옆에 나타나 알린다(museNovaGo) */
-    } else if (manual)
+    } else if (manual && !claudeGot)
       postMessage({
         agent: "manager",
         role: "agent",
@@ -272,7 +293,8 @@ export async function museCheck(manual) {
   } finally {
     inbox.busy = false;
     notify();
-    museNovaGo();
+    museNovaGo(); // 순서: 뮤즈 먼저, 그다음 클로드
+    claudeNovaGo();
   }
 }
 

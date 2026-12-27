@@ -6,6 +6,7 @@ import { gmail, mailPayload } from "../../../platform/gmail.js";
 import { pumpMuseTalk } from "../../kyorong/service/chat.js";
 import { inbox, museCheck } from "../../kyorong/service/inbox.js";
 import { museMail } from "../../kyorong/service/requests.js";
+import { TO_CLAUDE } from "../../kyorong/service/subjects.js";
 import { CENTER, centerReady } from "../../library/service/center.js";
 import { deskWork } from "../../missions/service/missions.js";
 import { readProfile } from "../../profile/repository.js";
@@ -105,6 +106,11 @@ export async function shiftNow(saved) {
   for (let i = 0; i < 60 && shiftState.busy; i++) await new Promise((ok) => setTimeout(ok, 500));
   if (g === shiftState.gen) shiftTick();
 }
+// 우기 지시(2026-12-27): 출근·퇴근은 크요롱과 클로드 코드에게 각각 한 통씩 알린다.
+const CLAUDE_MAIL = {
+  in: { subject: `${TO_CLAUDE} 출근`, body: "Nova 출근했어. 지금부터 1시간마다 부탁을 확인해 줘." },
+  out: { subject: `${TO_CLAUDE} 퇴근`, body: "Nova 퇴근했어. 오늘은 그만 확인해도 돼." },
+};
 const SHIFT_MAIL = {
   in: { subject: "[Nova] 출근", body: "Nova 출근했어. 지금부터 메일 확인해줘." },
   out: { subject: "[Nova] 퇴근", body: "Nova 퇴근했어. 메일 확인 멈춰도 돼." },
@@ -129,6 +135,10 @@ const shiftMail = (kind, days) =>
         subject: `[Nova] 특별 휴일 안내 (${mdOf(days[0])}${days.length > 1 ? `~${mdOf(days[days.length - 1])}` : ""})`,
         body: `내일은 센터 특별 휴일이야.${days.length > 1 ? ` ${mdOf(days[0])}부터 ${mdOf(days[days.length - 1])}까지 쉬어.` : ""}`,
       };
+const toWhom = (claude) =>
+  claude === "sent"
+    ? "크요롱과 클로드에게 각각"
+    : `클로드에게는 메일을 ${claude === "draft" ? "임시보관함에 초안으로 두었고" : "보내지 못했고"}, 크요롱에게는`;
 const SHIFT_NAME = { in: "출근", out: "퇴근", hol: "특별 휴일" };
 const SHIFT_MAX = 8,
   SHIFT_PRESS_MAX = 20; // 하루에 보내는 출근·퇴근 메일의 한도(반복 발송 방지): 자동 / 우기가 직접 누를 때
@@ -268,13 +278,26 @@ export async function shiftTick() {
         return;
       }
     }
+    // 크요롱 메일이 나간 뒤에 보낸다. 실패해도 크요롱에게 다시 보내지 않게 여기서 끝낸다.
+    const forClaude = CLAUDE_MAIL[kind];
+    let claude = "";
+    if (forClaude)
+      try {
+        claude =
+          sent && (await shiftSent(forClaude, Date.parse(at))) ? "sent" : await museMail({ to: CENTER.museTo, ...forClaude });
+      } catch {
+        claude = "failed";
+      }
     const done = {
       ...(st || {}),
       ...(kind === "hol" ? { told: [...(st?.told || []), ...days].slice(-60) } : { kind, day, at }),
       count: n + 1,
       countDay: day,
       pending: null,
-      log: [...(st?.log || []), { kind, at, status, subject: mail.subject, body: mail.body }].slice(-40),
+      log: [
+        ...(st?.log || []),
+        { kind, at, status, subject: mail.subject, body: mail.body, ...(claude ? { claude } : {}) },
+      ].slice(-40),
     };
     store.shift = done;
     await saveShift(toPlain(done));
@@ -289,8 +312,8 @@ export async function shiftTick() {
           : kind === "hol"
             ? `[특별 휴일 메일] 크요롱에게 내일(${days.map(mdOf).join(", ")})이 센터 특별 휴일이라고 알렸어요.`
             : kind === "in"
-              ? "[출근 메일] 크요롱에게 출근했다고 알렸어요."
-              : "[퇴근 메일] 크요롱에게 퇴근했다고 알렸어요.",
+              ? `[출근 메일] ${toWhom(claude)} 출근했다고 알렸어요.`
+              : `[퇴근 메일] ${toWhom(claude)} 퇴근했다고 알렸어요.`,
     });
   } catch {
   } finally {

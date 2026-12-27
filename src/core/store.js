@@ -26,6 +26,7 @@ export const store = {
   shift: null,
   muse: new Map(), // 크요롱이 보낸 소식 메일
   museReq: new Map(), // 크요롱에게 부탁한 일
+  ccreq: new Map(), // 클로드 코드에게 부탁한 일
   klearn: new Map(), // 크요롱에게 배운 점
   imgs: new Map(),
   lib: new Map(), // 교안 서재
@@ -48,7 +49,8 @@ export const ui = {
   capMonths: null,
   files: [], // 채팅에 붙인 파일
   threadToBottom: false, // 다음에 그릴 때 대화를 맨 아래로 내린다
-  kyoMode: false,
+  kyoMode: "", // Nova 채팅에서 고른 크요롱: "muse"(초록) · "claude"(주황)
+  kyoMenu: false, // 크요롱 고르기 칸을 열었는지
   boardTab: "log",
   notice: "", // 채팅 입력칸 아래 안내
   commandNotice: "",

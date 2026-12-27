@@ -119,10 +119,10 @@ Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistan
 
 - When a request concerns something the crew made, Nova attaches the file to the mail.
 - Only Nova may enter the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
-- Work the crew cannot do is sent as a `[Nova]` work request. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
+- Work the crew cannot do is sent as a `[NOVA_Muse]` work request, and Kyorong answers with `[Muse]`. Requests that name Claude ("클로드 요청", "클로드에게") go to Claude Code instead, through a request box and a `[Nova_Claude]` mail, and Claude Code answers with `[Nova_Claude] 작업 결과: …`. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
 - Each crew member can ask Kyorong for help up to 3 times an hour, which keeps mail from going back and forth without end.
 - Mail from Kyorong that has been handled is moved to the Gmail trash. School mail is never deleted.
-- Nova tells Kyorong when the lab opens, when it closes, and the day before a special day off.
+- Nova tells Kyorong and Claude Code when the lab opens and closes, and tells Kyorong the day before a special day off.
 
 ## Places in the office
 
@@ -135,7 +135,7 @@ Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistan
 | Calendar | Every contest Finder has found, grouped by deadline month, plus the academic calendar |
 | Command Deck | Give tasks to Nova or several crew members at once, attach files, mark work as urgent, and see progress |
 | Notice Board | Notices and work logs |
-| Meeting Station | Mail and work requests between Nova and Kyorong |
+| Meeting Station | Mail and work requests between Nova and Kyorong, and the request box for Claude Code |
 | Review DB | Quizzes by subject |
 | Orbit Mission Control | Progress and grade analysis by subject |
 | D-Day | The next four academic events |
@@ -242,6 +242,15 @@ You need [Node.js](https://nodejs.org) 22.22 or later.
 Edit only `src/`. `dist/` is made from it by the build and is not committed. To update the artifact, publish everything inside `dist/`: `index.html` and the `assets/` folder next to it. Leave the other files already in the artifact, such as `kmooc.json`, where they are.
 
 ## Changelog
+
+### December 27, 2026
+
+| Version | Changes |
+|---|---|
+| v177 | The Meeting Station lists only the work still in progress. Finished requests leave the list, and their results stay in Nova's chat and the StarCapsule |
+| v176 | Mail to and from Claude Code now starts with `[Nova_Claude]`, with the crew, task, format, request number and files · Nova tells Kyorong and Claude Code separately when the lab opens and closes · Nova tells their replies apart, thanks each by name, and clears read mail from the inbox · An orange Kyorong stands for Claude in the Meeting Station, next to the green one for Muse. Only the two Kyorongs appear inside, always at the same size. When both arrive, Nova reads Muse first, then Claude · Requests go to Muse by default, and to Claude only when the user names Claude · The Kyorong button in Nova's chat is grey until the user picks green (Muse) or orange (Claude) |
+| v175 | Requests to Kyorong start with `[NOVA_Muse]` and are answered with `[Muse]` · Requests to Claude Code also go out as `[NOVA_Claude]` mail and are answered with `[Claude]` |
+| v174 | Claude Code joins Kyorong in the Meeting Station · Nova puts web research and Mac file work in a request box for Claude Code · One list and one chat for both, with a button to call Claude Code right away |
 
 ### December 26, 2026
 

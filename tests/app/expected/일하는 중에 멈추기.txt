@@ -483,8 +483,8 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#61 {"id":"#61","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#62 {"id":"#62","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#63 {"id":"#63","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false} 4889자 #9u8y6m 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
-질문 {"cache":false} 4923자 #k68nto 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
+질문 {"cache":false} 5128자 #dowvqk 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
+질문 {"cache":false} 5162자 #1grfa9m 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

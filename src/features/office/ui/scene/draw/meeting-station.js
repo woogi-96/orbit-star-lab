@@ -1,10 +1,34 @@
+import { museWaiting } from "../../../../kyorong/service/chat.js";
+import { claudeDoing, claudeWaiting } from "../../../../kyorong/service/claude-code.js";
 import { inbox, museLit } from "../../../../kyorong/service/inbox.js";
 import { kyoWaitN } from "../../../../kyorong/service/requests.js";
 import { FONT } from "../art.js";
 import { cx } from "../canvas.js";
 import { MEETB } from "../map.js";
-import { KYO, MEET, mgr, reduce } from "../state.js";
+import { CLD, KYO, MEET, mgr, reduce } from "../state.js";
 import { ell, rr } from "./shapes.js";
+
+/** 탁자 위 홀로그램 자리 하나. 일을 맡고 있으면 밝게 빛난다. */
+function seat(x, y, name, busy, [r, g, b], glow) {
+  cx.save();
+  if (busy) {
+    cx.shadowColor = `rgba(${r},${g},${b},${0.8 * glow})`;
+    cx.shadowBlur = 10;
+  }
+  cx.fillStyle = `rgba(${r},${g},${b},${busy ? 0.25 + 0.25 * glow : 0.12})`;
+  rr(x - 18, y, 36, 18, 3);
+  cx.fill();
+  cx.strokeStyle = `rgba(${r},${g},${b},${busy ? 1 : 0.5})`;
+  cx.lineWidth = 1;
+  rr(x - 18, y, 36, 18, 3);
+  cx.stroke();
+  cx.restore();
+  cx.textAlign = "center";
+  cx.textBaseline = "middle";
+  cx.font = `6.5px "Orbitron", sans-serif`;
+  cx.fillStyle = busy ? "#ffffff" : `rgb(${r},${g},${b})`;
+  cx.fillText(name, x, y + 9);
+}
 
 export function meetingStation(t) {
   const B = MEETB,
@@ -70,31 +94,15 @@ export function meetingStation(t) {
     cx.fill();
     cx.restore();
   }
-  // round table with a holo screen
+  // round table: 크요롱(Muse)과 클로드 코드의 자리가 나란히 있다(우기 지시 2026-12-27). 맡은 일이 있는 쪽에 불이 켜진다.
   cx.fillStyle = "#2b3658";
-  ell(lx, B.y + 74, 30, 8);
+  ell(lx, B.y + 74, 42, 8);
   cx.fill();
   cx.fillStyle = "#3a4874";
-  ell(lx, B.y + 71, 30, 8);
+  ell(lx, B.y + 71, 42, 8);
   cx.fill();
-  if (!KYO.on) {
-    // 크요롱이 있을 땐 MUSE 화면 대신 크요롱이 선다
-    cx.fillStyle = lit ? `rgba(255,181,71,${0.25 + 0.3 * glow})` : "rgba(111,214,224,.18)";
-    rr(lx - 16, B.y + 50, 32, 18, 3);
-    cx.fill();
-    cx.strokeStyle = lit ? "#ffb547" : "rgba(111,214,224,.5)";
-    cx.lineWidth = 1;
-    rr(lx - 16, B.y + 50, 32, 18, 3);
-    cx.stroke();
-    cx.textAlign = "center";
-    cx.textBaseline = "middle";
-    cx.font = `7px "Orbitron", sans-serif`;
-    cx.fillStyle = lit ? "#2a1a00" : "#9fdfe6";
-    if (lit) {
-      cx.fillStyle = "#fff4dc";
-    }
-    cx.fillText("MUSE", lx, B.y + 59);
-  }
+  if (!KYO.on) seat(lx - 20, B.y + 50, "MUSE", museWaiting().length > 0, [158, 214, 126], glow); // 크요롱이 오면 화면 대신 그 자리에 선다
+  if (!CLD.on) seat(lx + 20, B.y + 50, "CLAUDE", claudeDoing().length + claudeWaiting().length > 0, [240, 153, 95], glow);
   cx.textBaseline = "middle";
   // title & door sign
   cx.font = `10px "Orbitron", sans-serif`;
@@ -105,7 +113,7 @@ export function meetingStation(t) {
   cx.fillStyle = "#9aa6c4";
   cx.textAlign = "right";
   cx.fillText(
-    inbox.busy ? "확인 중…" : museLit() ? "🦖 새 소식" : kyoWaitN() ? `진행 중 ${kyoWaitN()}` : "Muse",
+    inbox.busy ? "확인 중…" : museLit() ? "🦖 새 소식" : kyoWaitN() ? `진행 중 ${kyoWaitN()}` : "",
     B.x + B.w - 10,
     B.y + 13,
   );

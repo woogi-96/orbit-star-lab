@@ -5,8 +5,10 @@ import { copyText } from "../../../platform/clipboard.js";
 import { gmail } from "../../../platform/gmail.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
+import { claudeTalk } from "./claude-code.js";
 import { inbox, museCheck } from "./inbox.js";
 import { museAsk } from "./requests.js";
+import { TO_MUSE, plainSubject } from "./subjects.js";
 
 // 우기 지시(2026-12-22): Meeting Station을 누르면 Nova와 크요롱의 대화가 보인다.
 // 대화는 실제 메일 기록(S.museReq·S.grades 요청·S.muse)에서만 만든다. 크요롱이 읽었는지 모를 때 읽었다고 쓰지 않는다. Claude 사용량 없음.
@@ -56,21 +58,28 @@ export function museTalk() {
           : `「${q.name}」 아직 진행 중으로 표시해 둘게.${q.nova.note ? ` (${q.nova.note})` : ""}`,
       );
   });
-  (store.shift?.log || []).forEach((x) =>
+  (store.shift?.log || []).forEach((x) => {
     add(
       `shift:${x.at}`,
       x.at,
       x.status === "draft" ? "sys" : "nova",
       x.status === "draft" ? `「${x.subject}」 메일이 임시보관함에 있어요. Gmail에서 보내기를 눌러 주세요.` : x.body,
-    ),
-  );
+    );
+    if (x.claude === "sent")
+      add(
+        `shift:${x.at}:cc`,
+        x.at,
+        "nova",
+        x.kind === "in" ? "클로드야, 나 출근했어! 부탁은 1시간마다 확인해 줘." : "클로드야, 나 퇴근할게. 오늘도 고마워!",
+      );
+  });
   const seen = new Set();
   store.grades.forEach((g, id) => {
     if (g.type !== "req" && g.type !== "mcdone") return;
     const k = `${g.type}|${g.subject}|${String(g.at).slice(0, 16)}`;
     if (seen.has(k)) return;
     seen.add(k);
-    const name = String(g.subject || "").replace(/^\s*(?:📞)?\s*\[Nova\]\s*/, "");
+    const name = plainSubject(g.subject);
     mailLine(
       g.type + (g.group || id) + g.at,
       g,
@@ -99,7 +108,7 @@ export function museTalk() {
         ? `Nova, 부탁한 메일 확인했어! 「${m.subject}」 메일로 보냈으니 확인해 줘.`
         : `Nova, 새 소식이야! 「${m.subject}」 메일 보냈어. 확인해 줘.`,
     );
-    add(id + ":got", m.receivedAt, "nova", "메일 왔다! 바로 확인할게.");
+    add(id + ":got", m.receivedAt, "nova", "뮤즈가 보낸 메일 왔다! 바로 확인할게.");
     if (m.status === "read") {
       const to = [...new Set((m.tasks || []).map((x) => CREW[x.agent]?.name || x.agent))].join(", ");
       add(
@@ -109,14 +118,15 @@ export function museTalk() {
         m.failed
           ? `「${m.subject}」 메일을 처리하지 못했어요. 받은편지함에 그대로 두었어요.`
           : (m.gradeSaved || []).length
-            ? `「${m.subject}」 다 읽고 Mission Control에 올렸어. 고마워, 크요롱!`
+            ? `「${m.subject}」 다 읽고 Mission Control에 올렸어. 뮤즈야 고마워!`
             : to
-              ? `다 읽었어. ${to}에게 전달했어. 고마워, 크요롱!`
-              : "다 읽었어. 고마워, 크요롱!",
+              ? `다 읽었어. ${to}에게 전달했어. 뮤즈야 고마워!`
+              : "다 읽었어. 뮤즈야 고마워!",
       );
     }
   });
-  const ord = { sys: 0, nova: 1, kyo: 0 };
+  claudeTalk(add);
+  const ord = { sys: 0, nova: 1, kyo: 0, cc: 0 };
   return ev.sort((a, b) => a.t - b.t || ord[a.who] - ord[b.who]).slice(-60);
 }
 
@@ -133,7 +143,7 @@ export function museCallMsg() {
   ].slice(-3);
   return names.length
     ? `방금 내 Gmail로 ${names.map((n) => `"${n}"`).join(", ")} 메일을 보냈어. 지금 바로 확인하고, 결과를 제목이 [Muse]로 시작하는 메일로 보내 줘.`
-    : "내 Gmail에서 제목이 [Nova]로 시작하는 새 메일을 지금 바로 확인하고, 결과를 제목이 [Muse]로 시작하는 메일로 보내 줘.";
+    : `내 Gmail에서 제목이 ${TO_MUSE}로 시작하는 새 메일을 지금 바로 확인하고, 결과를 제목이 [Muse]로 시작하는 메일로 보내 줘.`;
 }
 
 // 새 말풍선은 하나씩 차례로 나타난다(입력 중 "…" → 말풍선).

@@ -326,7 +326,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[크요롱에게 요청] "[Nova] 표지 이미지" 메일을 friend@example.test로 보냈어요. 담당: Quanty · 결과 형식: 파일. 결과가 [Muse] 메일로 오면 Quanty에게 전달할게요.”
+                  “[크요롱에게 요청] "[NOVA_Muse] 표지 이미지" 메일을 friend@example.test로 보냈어요. 담당: Quanty · 결과 형식: 파일. 결과가 [Muse] 메일로 오면 Quanty에게 전달할게요.”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -638,8 +638,9 @@ div#alertToast role="alert"
             label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
               svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
                 path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
-            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
-              img#kyoBtnImg
+            span.kyo-pick
+              button#kyoBtn.attach.kyo-btn aria-expanded="false" aria-label="작업을 요청할 크요롱 고르기" title="초록은 크요롱, 주황은 클로드에게 요청해요"
+                img#kyoBtnImg
             textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
             button#sendBtn.send
               “보내기”
@@ -672,9 +673,9 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[Quanty → Nova] 센터 안에서 못 하는 작업이라 크요롱에게 부탁해 달래요: 표지 이미지. 크요롱에게 메일로 요청할게요."}
 저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T01:30Z","agent":"stats","role":"agent","text":"크요롱에게 부탁했어요.","capsuleIds":[],"missionId":"#6"}
 저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"가설검정 노트 표지를 파일로 만들어 줘","material":"[굿노트 교안 · 통계와 데이터분석 2주차 · 가설검정 순서]\n가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. 가설검정 순서 설명입니다. \n\n[실습노트북 · 통계 실습 2주차 · 가설검정 실습]\nimport pandas as pd\n\ndf.mean()","createdAt":"2026-12-28T01:30Z","chat":"stats","status":"done","summary":"","tasks":[{"agent":"stats","task":"가설검정 노트 표지를 파일로 만들어 줘","status":"done","steps":[{"t":"2026-12-28T01:30Z","text":"임무 접수"},{"t":"2026-12-28T01:30Z","text":"부탁함"},{"t":"2026-12-28T01:30Z","text":"답변 완료"}],"scrollIds":[],"startedAt":"2026-12-28T01:30Z","museAsked":true,"kyoSelf":false,"reply":"크요롱에게 부탁했어요.","report":"크요롱에게 부탁했어요."}],"log":[],"updatedAt":"2026-12-28T01:30Z"}
-저장 set data/users/tester/arcana/museReq/nr-#9 {"name":"표지 이미지","crew":"stats","task":"노트 표지 이미지를 그려 주세요","format":"파일","subject":"[Nova] 표지 이미지","to":"friend@example.test","status":"sending","at":"2026-12-28T01:30Z","missionId":"#6"}
-저장 set data/users/tester/arcana/museReq/nr-#9 {"name":"표지 이미지","crew":"stats","task":"노트 표지 이미지를 그려 주세요","format":"파일","subject":"[Nova] 표지 이미지","to":"friend@example.test","status":"sent","at":"2026-12-28T01:30Z","missionId":"#6","err":""}
-저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[크요롱에게 요청] \"[Nova] 표지 이미지\" 메일을 friend@example.test로 보냈어요. 담당: Quanty · 결과 형식: 파일. 결과가 [Muse] 메일로 오면 Quanty에게 전달할게요."}
+저장 set data/users/tester/arcana/museReq/nr-#9 {"name":"표지 이미지","crew":"stats","task":"노트 표지 이미지를 그려 주세요","format":"파일","subject":"[NOVA_Muse] 표지 이미지","to":"friend@example.test","status":"sending","at":"2026-12-28T01:30Z","missionId":"#6"}
+저장 set data/users/tester/arcana/museReq/nr-#9 {"name":"표지 이미지","crew":"stats","task":"노트 표지 이미지를 그려 주세요","format":"파일","subject":"[NOVA_Muse] 표지 이미지","to":"friend@example.test","status":"sent","at":"2026-12-28T01:30Z","missionId":"#6","err":""}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[크요롱에게 요청] \"[NOVA_Muse] 표지 이미지\" 메일을 friend@example.test로 보냈어요. 담당: Quanty · 결과 형식: 파일. 결과가 [Muse] 메일로 오면 Quanty에게 전달할게요."}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"new","receivedAt":"2026-12-28T01:30Z","attChecked":true,"files":[],"attText":""}
 저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -774,7 +775,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#72 {"id":"#72","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#73 {"id":"#73","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#74 {"id":"#74","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false} 5742자 #1kd49ky 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
+질문 {"cache":false} 5981자 #96m814 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -789,7 +790,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 2291자 #cei63l 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 우기의 개인 AI 비서 Muse가 공모전·학교 메일 같은 새 소식을 정리해 보냈다. Meeting Station에서 읽고, 해야 할 일을 담당 Crew
-질문 {"cache":false} 7351자 #1wyd6ai 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
+질문 {"cache":false} 7590자 #145armk 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -799,17 +800,17 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-메일 send_message {"to":["friend@example.test"],"subject":"[Nova] 표지 이미지","body":"Quanty 담당이야."}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 send_message {"to":["friend@example.test"],"subject":"[NOVA_Muse] 표지 이미지","body":"Quanty 담당이야."}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
 메일 search_threads {"query":"in:anywhere","pageSize":1,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"mail1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"mail1"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}

@@ -235,15 +235,74 @@
   display: block;
 }
 
+/* 고르기 전에는 회색, 고르면 그 크요롱의 색 */
+.kyo-btn:not(.on) img {
+  filter: grayscale(1);
+}
+
+.kyo-pick {
+  position: relative;
+  flex: none;
+}
+
+.kyo-btn.muse,
+.kyo-menu .muse,
+#composer.muse {
+  --kyo: var(--leaf);
+}
+
+.kyo-btn.claude,
+.kyo-menu .claude,
+#composer.claude {
+  --kyo: var(--claude);
+}
+
 .kyo-btn.on {
-  background: color-mix(in srgb, var(--leaf) 22%, transparent);
-  border-color: var(--leaf);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--leaf) 45%, transparent);
+  background: color-mix(in srgb, var(--kyo) 22%, transparent);
+  border-color: var(--kyo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--kyo) 45%, transparent);
+}
+
+.kyo-menu {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--hull);
+}
+
+.kyo-menu button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 68px;
+  padding: 8px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--r-lg);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-note);
+}
+
+.kyo-menu button:hover,
+.kyo-menu button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--kyo) 22%, transparent);
+  border-color: var(--kyo);
+}
+
+.kyo-menu img {
+  height: 44px;
+  width: auto;
 }
 
 #composer.kyo-mode #msg {
-  border-color: var(--leaf);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--leaf) 25%, transparent);
+  border-color: var(--kyo);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--kyo) 25%, transparent);
 }
 
 .rp-bar .meta {

@@ -30,5 +30,6 @@ export const PLACES = {
   door: () => ({ x: CORR, y: 548, lane: "corr" }),
   strip: () => ({ x: 300 + Math.random() * 160, y: AISLE_MID, lane: AISLE_MID }),
   board: (sp, i) => ({ x: 530 + (i || 0) * 30, y: AISLE_TOP, lane: AISLE_TOP }),
-  meeting: () => ({ x: 227, y: 160, lane: AISLE_TOP }),
+  // 우기 지시(2026-12-27): Meeting Station 안에는 초록·주황 크요롱만 나온다. Nova는 문 옆 출입증 기계 앞에 선다.
+  meeting: () => ({ x: 290, y: AISLE_TOP, lane: AISLE_TOP }),
 };

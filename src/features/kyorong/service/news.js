@@ -15,6 +15,7 @@ import { postMessage } from "../../talk/service/talk.js";
 import { readNewsPrompt, requestStatusPrompt } from "../prompts.js";
 import { claimNews, saveKyoRequest, saveNews } from "../repository.js";
 import { kyoAnswers, kyoCaps, kyoFileUp } from "./files.js";
+import { claudeNovaGo, claudeTurn } from "./claude-mail.js";
 import { inbox, mailAttDownload, museFile, museFresh, museList, museLit } from "./inbox.js";
 import { kyoFinal, mailFits, museAsk, museOpenReqs, museReqOf } from "./requests.js";
 import { sosAnswers } from "./sos.js";
@@ -37,19 +38,22 @@ async function museReadOnce() {
 
 export function museNovaGo() {
   if (inbox.walking || !museLit() || offDuty() || !runtime.sample) return;
-  inbox.walking = true;
+  inbox.walking = "muse";
   // 크요롱이 Nova 옆에 나타나 "새 소식 가져왔어!" → Nova가 고맙다고 하고 Meeting Station에서 읽은 뒤 Crew에게 나눠 준다 → 끝나면 크요롱은 사라진다.
   scene.kyoIn("새 소식 가져왔어!");
   setTimeout(
     () =>
       scene.meeting(() =>
-        museReadOnce().finally(() => {
-          inbox.walking = false;
-          notify();
-          setTimeout(() => {
-            if (!inbox.walking) scene.kyoOut();
-          }, 2200);
-        }),
+        museReadOnce()
+          .finally(claudeTurn)
+          .finally(() => {
+            inbox.walking = false;
+            notify();
+            setTimeout(() => {
+              if (inbox.walking !== "muse") scene.kyoOut();
+            }, 2200);
+            claudeNovaGo();
+          }),
       ),
     4200,
   );

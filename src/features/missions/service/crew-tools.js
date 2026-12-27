@@ -190,8 +190,8 @@ export function toolsFor(run, task) {
     },
     execute: (i) => {
       const n = crewMuse(run, task, [i]);
-      step(n ? "Nova에게 크요롱 요청 부탁" : "크요롱 요청을 보내지 못함");
-      if (n) return "ok: Nova가 크요롱에게 메일로 요청합니다";
+      step(n ? "Nova에게 외부 요청 부탁" : "크요롱 요청을 보내지 못함");
+      if (n) return "ok: Nova가 크요롱이나 클로드 코드에게 요청합니다";
       return task.kyoSelf
         ? "보내지 않음: 센터 안에서 할 수 있는 일이라 크요롱에게 부탁하지 않는다. 네가 직접 끝까지 하고, 크요롱에게 부탁했다고 쓰지 않는다."
         : "요청 내용이 비어 있습니다";

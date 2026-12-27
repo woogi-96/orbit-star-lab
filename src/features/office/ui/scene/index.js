@@ -2,11 +2,11 @@ import { CREW_LIST } from "../../../../core/crew.js";
 import { connectScene } from "../../../../core/scene.js";
 import { subscribe, ui } from "../../../../core/store.js";
 import { selectAgent } from "../../../talk/service/talk.js";
-import { announce, atDesk, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
+import { announce, atDesk, greet, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
 import { attachCanvas } from "./canvas.js";
 import { loop } from "./draw/frame.js";
 import { pick } from "./input.js";
-import { kyoIn, kyoOut } from "./kyorong.js";
+import { claudeIn, claudeOut, kyoIn, kyoOut } from "./kyorong.js";
 import { MEET, mgr } from "./state.js";
 import { boardRound, syncCrew } from "./workday.js";
 
@@ -23,10 +23,13 @@ export function startOffice(canvas) {
     say,
     announce,
     meeting,
+    greet,
     visitNova,
     reviewEnd,
     kyoIn,
     kyoOut,
+    claudeIn,
+    claudeOut,
     atDesk,
     visitCrew,
     novaTo,

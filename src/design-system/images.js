@@ -7,6 +7,7 @@ import pyro from "./images/crew-pyro.webp";
 import scout from "./images/crew-scout.webp";
 import finder from "./images/crew-finder.webp";
 import kyorong from "./images/kyorong.webp";
+import kyorongClaude from "./images/kyorong-claude.webp";
 import wallPaper from "./images/wall-paper.webp";
 import wallLectures from "./images/wall-lec.webp";
 import wallAstra from "./images/wall-astra.webp";
@@ -27,5 +28,16 @@ export const MINI = {
   finder: { w: 199, h: 178, cx: 100.9, fit: "#d8401f", src: finder },
 };
 
-/** 우기가 준 그림들. kyorong: Muse 소식을 배달하는 초록 공룡 */
-export const IMAGES = { kyorong, wallPaper, wallLectures, wallAstra, capsuleArt, capsuleName, train, titleLogo, crestLogo };
+/** 우기가 준 그림들. kyorong: Muse 소식을 배달하는 초록 공룡, kyorongClaude: 클로드의 메일을 배달하는 주황 공룡 */
+export const IMAGES = {
+  kyorong,
+  kyorongClaude,
+  wallPaper,
+  wallLectures,
+  wallAstra,
+  capsuleArt,
+  capsuleName,
+  train,
+  titleLogo,
+  crestLogo,
+};

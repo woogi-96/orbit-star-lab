@@ -10,6 +10,7 @@ import { capsuleList, fileNameOf, reviewOf } from "../../capsules/service/capsul
 import { buildFile } from "../../files/service/build.js";
 import { KYO_BACK_RULE } from "../../kyorong/prompts.js";
 import { kyoCheckOf, kyoRelease } from "../../kyorong/service/files.js";
+import { CC_ASK } from "../../kyorong/service/claude-code.js";
 import { KYO_ASK, museAsk } from "../../kyorong/service/requests.js";
 import { kyoSaid } from "../../kyorong/service/verify.js";
 import { postMessage } from "../../talk/service/talk.js";
@@ -28,9 +29,12 @@ export const recentCaps = () =>
     )
     .join("\n") || "(없음)";
 
-// 우기가 크요롱을 말하지 않았으면 결재 뒤에 크요롱에게 보내지 않는다.
+// 우기가 크요롱이나 클로드를 말하지 않았으면 결재 뒤에 밖으로 보내지 않는다. 클로드만 말했으면 클로드에게 보낸다.
+const toWhom = (x) => (x.to === "claude" ? "클로드 코드" : "크요롱");
 export function afterList(raw, m, said) {
-  if (!KYO_ASK.test(String(said || ""))) return [];
+  const kyo = KYO_ASK.test(String(said || "")),
+    claude = CC_ASK.test(String(said || ""));
+  if (!kyo && !claude) return [];
   const crew = m.tasks.filter((t) => t.agent !== "manager").map((t) => t.agent);
   return (Array.isArray(raw) ? raw : [])
     .slice(0, 6)
@@ -52,6 +56,7 @@ export function afterList(raw, m, said) {
         task: String(x.task || "첨부한 파일을 받아 줘. 따로 할 작업은 없어.").slice(0, 1500),
         format: String(x.format || "메일 답장").slice(0, 200),
         as: DOCS.includes(x.as) ? x.as : "",
+        ...(claude && (!kyo || x.to === "claude") ? { to: "claude" } : {}),
         state: "wait",
       };
     })
@@ -66,7 +71,7 @@ export const afterWho = (x) =>
       .map((c) => `「${fileNameOf(c)}」`),
   ].join(" · ");
 export const afterLine = (x) =>
-  `${afterWho(x)} → 크요롱에게 "${x.name}" · ${{ wait: x.from.length ? "Nova 결재를 기다리는 중" : "보낼 준비 중", sending: "메일 보내는 중", sent: "메일 보냄 ✓", draft: "Gmail 임시보관함에 초안으로 있음", failed: "메일을 보내지 못함", skipped: "결재가 나지 않아 보내지 않음", stopped: "중단돼서 보내지 않음" }[x.state] || x.state}`;
+  `${afterWho(x)} → ${toWhom(x)}에게 "${x.name}" · ${{ wait: x.from.length ? "Nova 결재를 기다리는 중" : "보낼 준비 중", sending: "메일 보내는 중", sent: "메일 보냄 ✓", draft: "Gmail 임시보관함에 초안으로 있음", failed: "메일을 보내지 못함", skipped: "결재가 나지 않아 보내지 않음", stopped: "중단돼서 보내지 않음" }[x.state] || x.state}`;
 
 // Command Deck의 "Nova에게 요청"을 읽고, 크요롱에게 보낼 일과 Nova가 직접 할 일로 나눈다(첫 차례 Crew는 기다리지 않고 바로 시작).
 export async function readNovaOrder(run, text) {
@@ -225,11 +230,11 @@ async function novaSend(run, x, ts) {
       agent: "manager",
       role: "agent",
       missionId: m.id,
-      text: `[크요롱에게 보내기] "${x.name}"은(는) 보내지 않았어요. 결재가 난 결과물이 없어요: ${missed}.`,
+      text: `[${toWhom(x)}에게 보내기] "${x.name}"은(는) 보내지 않았어요. 결재가 난 결과물이 없어요: ${missed}.`,
     });
     return;
   }
-  scene.say("manager", "결재 끝! 크요롱에게 바로 보낼게", "ok");
+  scene.say("manager", `결재 끝! ${toWhom(x)}에게 바로 보낼게`, "ok");
   sync(run);
   const files = await capFiles(caps, x.as);
   if (!files.length) {
@@ -239,7 +244,7 @@ async function novaSend(run, x, ts) {
       agent: "manager",
       role: "agent",
       missionId: m.id,
-      text: `[크요롱에게 보내기] "${x.name}"에 붙일 파일을 만들지 못해서 보내지 않았어요. 다시 말해 주시면 한 번 더 해 볼게요.`,
+      text: `[${toWhom(x)}에게 보내기] "${x.name}"에 붙일 파일을 만들지 못해서 보내지 않았어요. 다시 말해 주시면 한 번 더 해 볼게요.`,
     });
     return;
   }
@@ -252,7 +257,15 @@ async function novaSend(run, x, ts) {
   });
   const wait = caps.filter((c) => c.id && c.review === "draft" && c.kyo);
   const [st] = await museAsk(
-    [{ name: x.name, crew: CREW[to] ? to : "manager", task: chk ? `${x.task}\n${KYO_BACK_RULE}` : x.task, format: x.format }],
+    [
+      {
+        name: x.name,
+        crew: CREW[to] ? to : "manager",
+        task: chk ? `${x.task}\n${KYO_BACK_RULE}` : x.task,
+        format: x.format,
+        ...(x.to ? { to: x.to } : {}),
+      },
+    ],
     m,
     { files, missed, ...(wait.length ? { caps: wait.map((c) => c.id) } : {}) },
   );

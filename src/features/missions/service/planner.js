@@ -3,6 +3,7 @@ import { scene } from "../../../core/scene.js";
 import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
+import { forClaude } from "../../kyorong/service/claude-code.js";
 import { kyoOnly, museAsk, museReqList } from "../../kyorong/service/requests.js";
 import { kyoSaid, kyoVerify } from "../../kyorong/service/verify.js";
 import { postMessage } from "../../talk/service/talk.js";
@@ -114,6 +115,7 @@ async function plan(run) {
     res.mode = "work";
     res.tasks = selfDo.map((q) => ({ agent: q.crew, task: q.task }));
   }
+  const toClaude = museReqs.filter((q) => forClaude(q, m));
   if (museReqs.length) museAsk(museReqs, m);
   const seen = new Set();
   const tasks = numberTasks(
@@ -137,6 +139,9 @@ async function plan(run) {
 
   if (museReqs.length && !tasks.length && res?.mode !== "announce") {
     res.mode = "reply";
+    // 클로드 코드에게만 부탁했는데 크요롱에게 부탁했다고 말하지 않게 한다
+    if (toClaude.length === museReqs.length)
+      res.reply = `클로드 코드에게 작업을 부탁했어요: ${toClaude.map((x) => x.name).join(", ")}. 결과가 오면 여기에 알려 드릴게요.`;
     res.reply =
       res.reply ||
       `크요롱에게 작업을 부탁했어요: ${museReqs.map((x) => x.name).join(", ")}. 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요.`;

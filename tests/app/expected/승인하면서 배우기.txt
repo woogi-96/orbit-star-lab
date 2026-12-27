@@ -378,8 +378,9 @@ div.wrap
             label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
               svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
                 path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
-            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
-              img#kyoBtnImg
+            span.kyo-pick
+              button#kyoBtn.attach.kyo-btn aria-expanded="false" aria-label="작업을 요청할 크요롱 고르기" title="초록은 크요롱, 주황은 클로드에게 요청해요"
+                img#kyoBtnImg
             textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
             button#sendBtn.send
               “보내기”

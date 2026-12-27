@@ -1,7 +1,8 @@
 // 공지, 업무일지, 크요롱 메일, 출근과 퇴근
 import { MINUTE, clickOffice, openTalk, say, tap } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude, claudeError } from "../support/fake-claude.js";
-import { fakeGmail } from "../support/fake-gmail.js";
+import { BASE } from "../support/lab.js";
+import { gmailWithBoth, gmailWithClaude, fakeGmail } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
 
 const claude = { answer: answerLikeClaude };
@@ -38,6 +39,50 @@ export const office = {
     },
   },
 
+  "클로드 코드에게 부탁하기": {
+    opts: {
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      answer: answerDifferently([
+        /"mode": "reply\|announce\|work"/,
+        {
+          mode: "reply",
+          reply: "크요롱에게 부탁했어요.",
+          tasks: [],
+          muse: [{ name: "통계 자료 찾기", crew: "stats", task: "인터넷에서 인구 통계 자료를 찾아 줘", format: "표" }],
+          after: [],
+        },
+      ]),
+    },
+    run: async (lab, look) => {
+      const requests = () => Object.entries(lab.db.dump()).filter(([path]) => path.startsWith(`${BASE}/ccreq/`));
+      await openTalk(lab, "Nova");
+      await say(lab, "클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘");
+      await lab.wait(MINUTE);
+      look("Nova가 요청함에 넣은 뒤");
+      const [path, asked] = requests()[0];
+      await clickOffice(lab, 120, 120);
+      await lab.wait(8000);
+      look("Meeting Station");
+      await lab.click("#claudeCallBtn");
+      look("여기서 부를 수 없을 때");
+      lab.db.put(path, { ...asked, status: "doing", startedAt: "2026-12-28T01:40:00Z" });
+      await lab.wait(5000);
+      look("클로드 코드가 시작한 뒤");
+      lab.db.put(path, {
+        ...asked,
+        status: "done",
+        startedAt: "2026-12-28T01:40:00Z",
+        doneAt: "2026-12-28T01:42:00Z",
+        reply: "자료 두 개를 찾았어요.",
+      });
+      await lab.wait(3 * MINUTE);
+      look("끝난 뒤");
+      await openTalk(lab, "Nova");
+      look("Nova의 보고");
+    },
+  },
+
   "크요롱과 메일": {
     opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
     run: async (lab, look) => {
@@ -49,6 +94,8 @@ export const office = {
       look("테스트 메일을 보낸 뒤");
       await openTalk(lab, "Nova");
       await lab.click("#kyoBtn");
+      look("크요롱 고르기");
+      await lab.click("#kyoMenu .muse");
       look("크요롱 요청 모드");
       await say(lab, "봄 느낌 그림 하나 부탁해");
       await lab.wait(MINUTE);
@@ -68,6 +115,47 @@ export const office = {
       await lab.wait(12 * MINUTE);
       await openTalk(lab, "Nova");
       look("퇴근한 뒤");
+    },
+  },
+
+  "출근과 퇴근을 뮤즈와 클로드에게 각각 알리기": {
+    opts: { ...claude, seed: usedCenter(), gmail: gmailWithClaude, now: "2026-12-28T18:40:00+09:00" },
+    run: async (lab, look) => {
+      await lab.wait(8 * MINUTE);
+      await openTalk(lab, "Nova");
+      look("출근을 알리고 클로드의 답장을 읽은 뒤");
+      await lab.wait(25 * MINUTE);
+      look("퇴근한 뒤");
+    },
+  },
+
+  "주황 크요롱을 골라 클로드에게 부탁하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
+    run: async (lab, look) => {
+      await openTalk(lab, "Nova");
+      await lab.click("#kyoBtn");
+      await lab.click("#kyoMenu .claude");
+      look("주황 크요롱을 고른 뒤");
+      await say(lab, "다운로드 폴더 정리 부탁해");
+      await lab.wait(MINUTE);
+      look("부탁한 뒤");
+      const asked = Object.entries(lab.db.dump()).filter(([path]) => path.startsWith(`${BASE}/ccreq/`));
+      if (asked.length !== 1) throw new Error("클로드 요청함에 한 건이 들어가야 한다");
+    },
+  },
+
+  "뮤즈와 클로드의 메일이 같이 왔을 때": {
+    opts: { ...claude, seed: usedCenter(), gmail: gmailWithBoth },
+    run: async (lab, look) => {
+      await lab.wait(12 * MINUTE);
+      const read = lab.trace.mails.filter((x) => x.tool === "get_message").map((x) => x.args.messageId);
+      if (read.indexOf("muse1") < 0 || read.indexOf("claude1") < read.indexOf("muse1"))
+        throw new Error(`뮤즈의 메일을 먼저 읽어야 한다: ${read}`);
+      await openTalk(lab, "Nova");
+      look("뮤즈, 클로드 순서로 읽은 뒤");
+      await clickOffice(lab, 120, 120);
+      await lab.wait(8000);
+      look("Meeting Station");
     },
   },
 

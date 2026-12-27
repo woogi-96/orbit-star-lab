@@ -451,15 +451,6 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
-              div.meta
-                “17:49”
-          div.agent.msg #ffb547
-            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
-              span.face
-            div
-              div.b
-                p
                   “[Meeting Station] Muse 소식 1건을 확인했어요.”
                 ul
                   li
@@ -481,6 +472,15 @@ div#alertToast role="alert"
                   “📎 📨 Muse”
               div.meta
                 “17:49 · 자료 40자 첨부”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
+              div.meta
+                “17:49”
           div.agent.msg #ffb547
             span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
               span.face
@@ -544,15 +544,6 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
-              div.meta
-                “17:51”
-          div.agent.msg #ffb547
-            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
-              span.face
-            div
-              div.b
-                p
                   “우기의 지시대로 Scout에게 업무를 전달합니다.”
                 ul
                   li
@@ -565,6 +556,15 @@ div#alertToast role="alert"
                     “: 완료”
                 p
                   “📚 Scout가 정리한 논문은 Lunaria(시계 옆 달)에 담아 두었어요.”
+              div.meta
+                “17:50”
+          div.agent.msg #ffb547
+            span.avatar.mini title="Nova · 학습 총괄 매니저" #ffb547
+              span.face
+            div
+              div.b
+                p
+                  “[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요.”
               div.meta
                 “17:51”
           div.agent.msg #ffb547
@@ -1023,8 +1023,9 @@ div#alertToast role="alert"
             label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
               svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
                 path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
-            button#kyoBtn.attach.kyo-btn aria-label="크요롱에게 작업 요청하기" aria-pressed="false" title="누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"
-              img#kyoBtnImg
+            span.kyo-pick
+              button#kyoBtn.attach.kyo-btn aria-expanded="false" aria-label="작업을 요청할 크요롱 고르기" title="초록은 크요롱, 주황은 클로드에게 요청해요"
+                img#kyoBtnImg
             textarea#msg placeholder="Nova에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
             button#sendBtn.send
               “보내기”
@@ -1135,38 +1136,37 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#62 {"id":"#62","createdAt":"2026-12-28T08:48Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#63 {"id":"#63","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"new","receivedAt":"2026-12-28T08:45Z","attChecked":true,"files":[],"attText":"","claim":{"tab":"이 창","at":"2026-12-28T08:49Z"}}
-저장 set data/users/tester/arcana/talk/#64 {"id":"#64","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"read","receivedAt":"2026-12-28T08:45Z","attChecked":true,"files":[],"attText":"","claim":{"tab":"이 창","at":"2026-12-28T08:49Z"},"readAt":"2026-12-28T08:49Z","tasks":[{"agent":"paper","task":"소식 정리"}]}
-저장 set data/users/tester/arcana/talk/#65 {"id":"#65","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[Meeting Station] Muse 소식 1건을 확인했어요.\n- 새 소식이 왔어요\n\n**Crew에게 전달**\n- Scout: 소식 정리"}
-저장 set data/users/tester/arcana/talk/#66 {"id":"#66","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"user","text":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","attached":40,"files":["📨 Muse"]}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T08:49Z"}
+저장 set data/users/tester/arcana/talk/#64 {"id":"#64","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[Meeting Station] Muse 소식 1건을 확인했어요.\n- 새 소식이 왔어요\n\n**Crew에게 전달**\n- Scout: 소식 정리"}
+저장 set data/users/tester/arcana/talk/#65 {"id":"#65","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"user","text":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","attached":40,"files":["📨 Muse"]}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T08:49Z"}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"read","receivedAt":"2026-12-28T08:45Z","attChecked":true,"files":[],"attText":"","claim":{"tab":"이 창","at":"2026-12-28T08:49Z"},"readAt":"2026-12-28T08:49Z","tasks":[{"agent":"paper","task":"소식 정리"}],"judged":true}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"running","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"running","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
+저장 set data/users/tester/arcana/talk/#67 {"id":"#67","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"read","receivedAt":"2026-12-28T08:45Z","attChecked":true,"files":[],"attText":"","claim":{"tab":"이 창","at":"2026-12-28T08:49Z"},"readAt":"2026-12-28T08:49Z","tasks":[{"agent":"paper","task":"소식 정리"}],"judged":true,"filed":true,"filedAt":"2026-12-28T08:49Z"}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"read","receivedAt":"2026-12-28T08:45Z","attChecked":true,"files":[],"attText":"","claim":{"tab":"이 창","at":"2026-12-28T08:49Z"},"readAt":"2026-12-28T08:49Z","tasks":[{"agent":"paper","task":"소식 정리"}],"judged":true,"filed":true,"filedAt":"2026-12-28T08:49Z","trashed":true,"trashedAt":"2026-12-28T08:49Z"}
 저장 set data/users/tester/arcana/talk/#68 {"id":"#68","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#69 {"id":"#69","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:49Z"}
 저장 set data/users/tester/arcana/talk/#70 {"id":"#70","createdAt":"2026-12-28T08:49Z","agent":"manager","role":"system","text":"📄 Scout가 책상에 결재 서류를 올려 두었어요: 「표본 정리 노트」"}
-저장 set data/users/tester/arcana/beats/#67 {"at":1798447800000,"by":"#71"}
+저장 set data/users/tester/arcana/beats/#66 {"at":1798447800000,"by":"#71"}
 저장 set data/users/tester/arcana/muse/u1 {"subject":"[Muse] 작업 결과: 그림","from":"friend@example.test","date":"2026-12-27T03:00Z","receivedAt":"2026-12-27T03:00Z","body":"그림을 보냈어","status":"read","tasks":[{"agent":"paper","task":"정리"}],"url":"https://mail.example/1","filed":true,"filedAt":"2026-12-28T08:50Z"}
 저장 set data/users/tester/arcana/talk/#72 {"id":"#72","createdAt":"2026-12-28T08:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/u1 {"subject":"[Muse] 작업 결과: 그림","from":"friend@example.test","date":"2026-12-27T03:00Z","receivedAt":"2026-12-27T03:00Z","body":"그림을 보냈어","status":"read","tasks":[{"agent":"paper","task":"정리"}],"url":"https://mail.example/1","filed":true,"filedAt":"2026-12-28T08:50Z","trashed":true,"trashedAt":"2026-12-28T08:50Z"}
 저장 set data/users/tester/arcana/talk/#73 {"id":"#73","createdAt":"2026-12-28T08:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#74 {"id":"#74","createdAt":"2026-12-28T08:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#75 {"id":"#75","createdAt":"2026-12-28T08:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/beats/#67 {"at":1798447860000,"by":"#71"}
-저장 set data/users/tester/arcana/talk/#76 {"id":"#76","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:51Z","text":"Nova가 책상의 결재 서류를 확인하는 중"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:51Z"}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:51Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:51Z","text":"Nova 검토 중"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:51Z"}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:51Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:51Z","text":"Nova 검토 중"},{"t":"2026-12-28T08:51Z","text":"Nova 결재 통과: 요청에 맞아요"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과"}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:51Z"}
-저장 set data/users/tester/arcana/papers/#77 {"kind":"memo","title":"표본 정리 노트","content":"### 핵심\n- 첫째 내용\n- 둘째 내용\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n```python\nprint('안녕')\n```","status":0,"by":"paper","missionId":"#67","createdAt":"2026-12-28T08:51Z"}
-저장 set data/users/tester/arcana/talk/#78 {"id":"#78","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"우기의 지시대로 Scout에게 업무를 전달합니다.\n\n- **Scout**: 완료 · Nova 결재 통과 (결과물 제출)\n- **Nova**: 완료\n\n📚 Scout가 정리한 논문은 Lunaria(시계 옆 달)에 담아 두었어요.","capsuleIds":[],"missionId":"#67"}
-저장 set data/users/tester/arcana/missions/#67 {"id":"#67","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"done","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:51Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:51Z","text":"Nova 검토 중"},{"t":"2026-12-28T08:51Z","text":"Nova 결재 통과: 요청에 맞아요"},{"t":"2026-12-28T08:51Z","text":"🌙 Scout 메모를 Lunaria에 저장"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과","memo":true},{"agent":"manager","task":"Crew별 결과물 결재 요청","status":"done","steps":[{"t":"2026-12-28T08:51Z","text":"Crew 결과물 수집 중"},{"t":"2026-12-28T08:51Z","text":"🌙 결과는 Lunaria에 정리됨 (캡슐 없음)"}],"scrollIds":[],"startedAt":"2026-12-28T08:51Z","report":"Lunaria에 정리"}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"},{"t":"2026-12-28T08:51Z","text":"임무 완료: Crew별 캡슐 결재 요청"}],"updatedAt":"2026-12-28T08:51Z"}
-저장 set data/users/tester/arcana/talk/#79 {"id":"#79","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:50Z","text":"Nova가 책상의 결재 서류를 확인하는 중"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:50Z"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:50Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:50Z","text":"Nova 검토 중"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요."}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:50Z"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"running","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:50Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:50Z","text":"Nova 검토 중"},{"t":"2026-12-28T08:50Z","text":"Nova 결재 통과: 요청에 맞아요"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과"}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"}],"updatedAt":"2026-12-28T08:50Z"}
+저장 set data/users/tester/arcana/papers/#76 {"kind":"memo","title":"표본 정리 노트","content":"### 핵심\n- 첫째 내용\n- 둘째 내용\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n```python\nprint('안녕')\n```","status":0,"by":"paper","missionId":"#66","createdAt":"2026-12-28T08:50Z"}
+저장 set data/users/tester/arcana/talk/#77 {"id":"#77","createdAt":"2026-12-28T08:50Z","agent":"manager","role":"agent","text":"우기의 지시대로 Scout에게 업무를 전달합니다.\n\n- **Scout**: 완료 · Nova 결재 통과 (결과물 제출)\n- **Nova**: 완료\n\n📚 Scout가 정리한 논문은 Lunaria(시계 옆 달)에 담아 두었어요.","capsuleIds":[],"missionId":"#66"}
+저장 set data/users/tester/arcana/missions/#66 {"id":"#66","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T08:49Z","chat":"manager","status":"done","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T08:49Z","text":"임무 접수"},{"t":"2026-12-28T08:49Z","text":"정리 끝"},{"t":"2026-12-28T08:49Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T08:49Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T08:49Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T08:50Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T08:50Z","text":"Nova 검토 중"},{"t":"2026-12-28T08:50Z","text":"Nova 결재 통과: 요청에 맞아요"},{"t":"2026-12-28T08:50Z","text":"🌙 Scout 메모를 Lunaria에 저장"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T08:49Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과","memo":true},{"agent":"manager","task":"Crew별 결과물 결재 요청","status":"done","steps":[{"t":"2026-12-28T08:50Z","text":"Crew 결과물 수집 중"},{"t":"2026-12-28T08:50Z","text":"🌙 결과는 Lunaria에 정리됨 (캡슐 없음)"}],"scrollIds":[],"startedAt":"2026-12-28T08:50Z","report":"Lunaria에 정리"}],"log":[{"t":"2026-12-28T08:49Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T08:49Z","text":"업무 전달: Scout"},{"t":"2026-12-28T08:50Z","text":"임무 완료: Crew별 캡슐 결재 요청"}],"updatedAt":"2026-12-28T08:50Z"}
+저장 set data/users/tester/arcana/talk/#78 {"id":"#78","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T08:45Z","stats":"2026-12-28T08:45Z","predict":"2026-12-28T08:45Z","paper":"2026-12-28T08:45Z","finder":"2026-12-28T08:45Z","python":"2026-12-28T08:46Z","manager":"2026-12-28T08:51Z"}}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T08:45Z","stats":"2026-12-28T08:45Z","predict":"2026-12-28T08:45Z","paper":"2026-12-28T08:45Z","finder":"2026-12-28T08:45Z","python":"2026-12-28T08:46Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T08:45Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T08:45Z","stats":"2026-12-28T08:45Z","predict":"2026-12-28T08:45Z","paper":"2026-12-28T08:45Z","finder":"2026-12-28T08:45Z","python":"2026-12-28T08:46Z","manager":"2026-12-28T08:51Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"crewMuseAt":"2026-12-28T08:45Z","libAllAt":"2026-12-28T08:45Z","notices":[{"t":"2026-12-28T08:45Z","text":"\"교안 서재 전부\"는 교안 서재에 올라간 파일 전부라는 뜻(주차가 이어지지 않아도 빠진 것이 아님)"},{"t":"2026-12-28T08:45Z","text":"업무 순서: Crew → Nova 확인 → (필요하면) 크요롱 확인 → Nova가 Crew에게 전달 → Crew가 StarCapsule에서 우기 승인 요청. 반려하면 처음부터 다시"},{"t":"2026-12-28T08:45Z","text":"Nova가 두 번 반려한 결과물은 우기 요청·첨부파일과 함께 크요롱에게 보내 고침. 크요롱의 완성본은 Crew가 고치지 않고 그대로 올리고, 방식을 배워 다음 비슷한 요청에 적용"},{"t":"2026-12-28T08:45Z","text":"센터에서 할 수 있는 일은 스스로 하고, 해결 못 한 오류·두 번째 반려·센터에서 할 수 없는 일만 크요롱에게 부탁"}],"workRuleAt":"2026-12-28T08:45Z","workRule2At":"2026-12-28T08:45Z","workRule3At":"2026-12-28T08:45Z"}
+저장 set data/users/tester/arcana/talk/#79 {"id":"#79","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#80 {"id":"#80","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#81 {"id":"#81","createdAt":"2026-12-28T08:51Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#82 {"id":"#82","createdAt":"2026-12-28T08:52Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -1240,10 +1240,9 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 2236자 #17frrm1 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 우기의 개인 AI 비서 Muse가 공모전·학교 메일 같은 새 소식을 정리해 보냈다. Meeting Station에서 읽고, 해야 할 일을 담당 Crew
-질문 {"cache":false} 7351자 #1wyd6ai 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 7590자 #145armk 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -1299,21 +1298,22 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 메일 search_threads {"query":"in:anywhere","pageSize":1,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"mail1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"mail1"}
 메일 list_labels {}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"u1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"u1"}
-메일 search_threads {"query":"subject:\"[Nova]\" in:inbox is:read newer_than:14d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{subject:\"[Nova]\" subject:\"[NOVA_Muse]\" subject:\"[Nova_Claude]\" subject:\"[Claude]\"} in:inbox newer_than:14d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 search_threads {"query":"in:anywhere","pageSize":1,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"subject:\"[Muse]\" newer_than:2d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}

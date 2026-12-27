@@ -4,7 +4,7 @@ import { ell, rr } from "./draw/shapes.js";
 import { MGR } from "./map.js";
 import { atHome, flashOn, homeStep, job, leaveSeat, route } from "./movement.js";
 import { PLACES } from "./places.js";
-import { DESKDOC, KYO, MEET, byId, flow, mgr, reduce, sprites } from "./state.js";
+import { CLD, DESKDOC, KYO, MEET, byId, flow, mgr, reduce, sprites } from "./state.js";
 
 export const say = (id, text, kind) => {
   const who = id === "manager" ? mgr : byId[id];
@@ -305,9 +305,23 @@ export const visitNova = (id, text, reply, then, stay, hook = {}) => {
   setTimeout(fallback, 30000);
 };
 
-// Nova walks into the Meeting Station, reads Muse's news there, then walks back.
-// Nova stops at the door, taps the badge on the reader (green light, door opens), goes in, reads, then walks back.
-export const meeting = (read) => {
+/** 문 앞의 Nova가 온 크요롱에게 고맙다고 하고 메일을 읽는다. from: "muse"(초록) · "claude"(주황) */
+export const greet = (from) => {
+  const visitor = from === "claude" ? CLD : KYO,
+    who = from === "claude" ? "클로드" : "뮤즈";
+  flashOn(mgr, `${who}야 고마워! 바로 읽어 볼게`, "ok", 2600);
+  setTimeout(() => {
+    if (visitor.on && !visitor.off) {
+      visitor.say = "천만에! 여기 있어";
+      visitor.sayUntil = performance.now() + 2200;
+    }
+  }, 1300);
+  setTimeout(() => flashOn(mgr, `📨 ${who} 메일 읽는 중`, "ok", 4200), 2800);
+};
+
+// Nova walks to the Meeting Station door, taps the badge on the reader (green light, door opens), reads the news there, then walks back.
+// Only the two Kyorongs appear inside. from: "muse" (green) or "claude" (orange).
+export const meeting = (read, from = "muse") => {
   const note = (k) => {
     MEET.log.push({ k, t: performance.now() });
     if (MEET.log.length > 20) MEET.log.shift();
@@ -377,14 +391,7 @@ export const meeting = (read) => {
                   MEET.open = false;
                   note("enter");
                   note("thanks");
-                  flashOn(mgr, "고마워, 크요롱! 바로 읽어 볼게", "ok", 2600);
-                  setTimeout(() => {
-                    if (KYO.on && !KYO.off) {
-                      KYO.say = "천만에! 여기 있어";
-                      KYO.sayUntil = performance.now() + 2200;
-                    }
-                  }, 1300);
-                  setTimeout(() => flashOn(mgr, "📨 Muse 소식 읽는 중", "ok", 4200), 2800);
+                  greet(from);
                   if (!done) {
                     done = true;
                     t0.v = performance.now();

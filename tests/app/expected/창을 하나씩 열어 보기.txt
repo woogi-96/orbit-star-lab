@@ -2734,31 +2734,49 @@ div#alertToast role="alert"
           i
             “STATION”
         span
-          “크요롱에게 부탁한 일의 진행 상황과 Nova·크요롱의 대화예요”
+          “크요롱과 클로드 코드에게 부탁한 일의 진행 상황과 Nova와의 대화예요”
       div.head-right
         span#museState.muted
           “새 소식 없음”
-        button#museAskTest.ghost title="크요롱에게 [Nova] 연결 테스트 메일을 보내요"
+        button#museAskTest.ghost title="크요롱에게 [NOVA_Muse] 연결 테스트 메일을 보내요"
           “🦖 크요롱에게 테스트 요청”
         button#museCheck.ghost
           “메일 확인”
         button.ghost
           “닫기”
+    div#msSeats.ms-seats
+      div.ms-seat.nova.on
+        span.ms-av
+          “N”
+        div
+          b
+            “Nova”
+          span
+            “회의 진행”
+      div.kyo.ms-seat.on
+        span.ms-av
+          img
+        div
+          b
+            “크요롱”
+          span
+            “메일 답장 기다리는 중 1”
+      div.cc.ms-seat
+        span.ms-av
+          img
+        div
+          b
+            “클로드 코드”
+          span
+            “맡은 일 없음”
     div.ms-main
-      section.ms-board aria-label="크요롱에게 부탁한 작업"
+      section.ms-board aria-label="진행 중인 작업"
         div.ms-bhead
           div
             b
-              “크요롱에게 부탁한 작업”
+              “진행 중인 작업 1”
             div.kr-meta
-              “진행 중·완료는 Nova가 답장을 읽고 표시해요”
-          div#kyoTabs.ms-tabs
-            button aria-pressed="true"
-              “전체 2”
-            button aria-pressed="false"
-              “진행 중 1”
-            button aria-pressed="false"
-              “완료 1”
+              “끝난 작업은 여기서 사라져요. 결과는 Nova 채팅과 StarCapsule에 있어요”
         div#kyoReqs.ms-reqs tabindex="0"
           details.kr (접힘)
             summary
@@ -2768,7 +2786,7 @@ div#alertToast role="alert"
                 span.pill.running
                   “진행 중”
               div.kr-meta
-                “담당 Scout · 오늘 09:00 보냄 · 답장 기다린 지 3시간 5분”
+                “크요롱 · 담당 Scout · 오늘 09:00 보냄 · 답장 기다린 지 3시간 5분”
             div.kr-more
               p
                 b
@@ -2778,25 +2796,7 @@ div#alertToast role="alert"
                 b
                   “받고 싶은 형식”
                 “표”
-          details.done.kr (접힘)
-            summary
-              div.kr-top
-                b
-                  “그림 그리기”
-                span.done.pill
-                  “완료”
-              div.kr-meta
-                “담당 Nova · 12/27 10:00 보냄 → 12/27 12:00 완료 (2시간 걸림)”
-            div.kr-more
-              p
-                b
-                  “부탁한 내용”
-                “포스터 그림 한 장”
-              p
-                b
-                  “받고 싶은 형식”
-                “png”
-      div#museChat.ms-chat aria-label="Nova와 크요롱의 대화" role="log" tabindex="0"
+      div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
         div.ms-day
           “12월 27일”
         div.ms-row.nova
@@ -2820,7 +2820,7 @@ div#alertToast role="alert"
             “N”
           div
             div.ms-b
-              “메일 왔다! 바로 확인할게.”
+              “뮤즈가 보낸 메일 왔다! 바로 확인할게.”
             div.ms-t
               “Nova · 12:00”
         div.ms-row.sys
@@ -2884,9 +2884,13 @@ div#alertToast role="alert"
               “→ Scout”
     details.ms-more (접힘)
       summary
-        “메일은 언제 확인하나요?”
+        “메일과 요청함은 언제 확인하나요?”
       p.disclaimer
-        “대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그 밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때와 특별 휴일 전날에 크요롱에게 메일로 한 번씩 알려요. 처리를 마친 크요롱 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.”
+        “기본 부탁은 크요롱(뮤즈)에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요. 둘의 메일이 같이 오면 Nova는 뮤즈, 클로드 순서로 확인해요.”
+        br
+        “클로드 코드는 맥과 Claude 앱이 켜져 있을 때 근무 시간에 1시간마다 요청함을 확인해요. 그래서 답이 오기까지 1~2시간 걸릴 수 있어요. 바로 부르면 그 뒤 10분 동안은 2분마다 확인해요(확인하고 일할 때 Claude 사용량이 들어요). 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+        br
+        “대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그 밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때 크요롱과 클로드에게 각각 메일로 알리고, 특별 휴일 전날에는 크요롱에게 알려요. 다 읽은 크요롱과 클로드의 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.”
 
 ════ StarCapsule ════
   section#capPanel.open.panel.slide aria-hidden="false" aria-label="StarCapsule 결재 파일함"

@@ -3,6 +3,7 @@ import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { gmail } from "../../../platform/gmail.js";
 import { museMail } from "../../kyorong/service/requests.js";
+import { TO_MUSE } from "../../kyorong/service/subjects.js";
 import { CENTER } from "../../library/service/center.js";
 import { deskWork } from "../../missions/service/missions.js";
 import { QZ_AGENTS, QZ_DAY_MAX, isSide, quizList, quizState } from "../../quizzes/service/quizzes.js";
@@ -99,7 +100,7 @@ async function gradeMailDay(day, opts = {}) {
     const gp = dayPeriod(day, items),
       label = `${gp} ${subjCount(items)}과목`,
       urgent = !!opts.urgent,
-      subject = `${urgent ? "📞 " : ""}[Nova] 성적 분석 요청: ${label}`;
+      subject = `${urgent ? "📞 " : ""}${TO_MUSE} 성적 분석 요청: ${label}`;
     const body = gradeMailBody({ urgent, day, items, gp });
     const docs = items.map((x) => {
       const rid = `req-${dayKey(x.a, day, x.w)}`,

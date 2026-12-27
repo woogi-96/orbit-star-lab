@@ -68,6 +68,7 @@ export const TRAIN_IMG = pic(IMAGES.train);
 
 // 크요롱: Muse 소식을 배달하는 초록 공룡(우기가 준 그림, 배경 제거). Meeting Station 탁자의 MUSE 화면 자리에 나타났다가 메일 처리가 끝나면 사라진다.
 export const KYO_IMG = pic(IMAGES.kyorong);
+export const CLD_IMG = pic(IMAGES.kyorongClaude);
 export const MINI_IMG = Object.fromEntries(
   Object.entries(MINI).map(([id, m]) => [id, { head: pic(m.src), back: m.back ? pic(m.back.src) : null }]),
 );

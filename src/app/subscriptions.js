@@ -5,6 +5,7 @@ import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded, purgeState } from "../features/contests/service/deadlines.js";
 import { checkResults } from "../features/contests/service/joins.js";
 import { pumpMuseTalk } from "../features/kyorong/service/chat.js";
+import { claudeTick } from "../features/kyorong/service/claude-code.js";
 import { museNovaGo } from "../features/kyorong/service/news.js";
 import { cutCollect } from "../features/missions/service/resume.js";
 import { dropStaleQuizzes } from "../features/quizzes/service/make.js";
@@ -31,6 +32,7 @@ const PLAIN = [
   ["docs", { limit: 200 }, "docs", () => (activityState.docsLoaded = true)],
   ["kyolearn", { limit: 100 }, "klearn"],
   ["museReq", { limit: 200 }, "museReq", pumpMuseTalk],
+  ["ccreq", { limit: 200 }, "ccreq", claudeChanged],
   ["crewreqs", { limit: 300 }, "creqs"],
   ["grades", { limit: 500 }, "grades", pumpMuseTalk],
   ["muse", { limit: 300 }, "muse", newsChanged],
@@ -42,6 +44,11 @@ function contestsChanged(which) {
   checkDeadlines();
   checkResults();
   announceNewContests();
+}
+
+function claudeChanged() {
+  pumpMuseTalk();
+  claudeTick();
 }
 
 function newsChanged() {

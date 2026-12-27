@@ -39,3 +39,45 @@ export function gmailWithGrades(day) {
     return fakeGmail(tool, args);
   };
 }
+
+/** 센터 주인의 메일함. 클로드의 답장 한 통과, 할 일이 없는 클로드 출근 메일이 와 있다. */
+export function gmailWithClaude(tool, args) {
+  const mail = (id, subject, plaintextBody) => ({
+    id,
+    subject,
+    sender: "friend@example.test",
+    date: "2026-12-28T17:40:00+09:00",
+    labelIds: ["INBOX", "UNREAD"],
+    plaintextBody,
+  });
+  const answer = mail("claude1", "[Nova_Claude] 작업 결과: 강좌 찾기", "강좌 두 개를 찾았어요.");
+  const asked = mail("claude2", "[Nova_Claude] 출근", "Nova 출근했어.");
+  if (tool === "search_threads")
+    return {
+      threads: [answer, asked].map((m) => ({
+        id: `t-${m.id}`,
+        viewUrl: "https://mail.example.test/?authuser=friend@example.test",
+        messages: [m],
+      })),
+    };
+  if (tool === "get_message") return args.messageId === "claude1" ? answer : asked;
+  return fakeGmail(tool);
+}
+
+/** 클로드의 답장과 뮤즈의 메일이 같이 온 메일함. 목록에는 클로드가 먼저 나온다. */
+export function gmailWithBoth(tool, args) {
+  const muse = {
+    id: "muse1",
+    subject: "[Muse] 표지 그림 소식",
+    sender: "friend@example.test",
+    date: "2026-12-28T10:20:00+09:00",
+    labelIds: ["INBOX", "UNREAD"],
+    plaintextBody: "표지 그림은 내일 보낼게.",
+  };
+  if (tool === "search_threads") {
+    const { threads } = gmailWithClaude(tool, args);
+    return { threads: [...threads, { ...threads[0], id: "t-muse1", messages: [muse] }] };
+  }
+  if (tool === "get_message" && args.messageId === "muse1") return muse;
+  return gmailWithClaude(tool, args);
+}

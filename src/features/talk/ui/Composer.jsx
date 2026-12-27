@@ -11,15 +11,21 @@ import {
   READABLE_FILES,
 } from "../../../design-system/components/fields.jsx";
 import { IMAGES } from "../../../design-system/images.js";
-import { dropFile, liveIn, sendFromTalk, stopTalkMission, toggleKyoMode } from "../service/composer.js";
+import { dropFile, liveIn, sendFromTalk, openKyoMenu, pickKyorong, stopTalkMission } from "../service/composer.js";
 import { addFiles } from "../service/talk.js";
+
+/** 부탁할 수 있는 두 크요롱 */
+const KYORONGS = {
+  muse: { name: "크요롱", color: "초록", img: IMAGES.kyorong },
+  claude: { name: "클로드", color: "주황", img: IMAGES.kyorongClaude },
+};
 
 /** 채팅 입력칸과 첨부 */
 export function Composer({ text, setText }) {
   const [material, setMaterial] = useState("");
   const [materialOpen, setMaterialOpen] = useState(false);
   const isNova = ui.agent === "manager";
-  const kyoMode = ui.kyoMode && isNova;
+  const kyorong = isNova ? KYORONGS[ui.kyoMode] : null;
   const live = liveIn(ui.agent);
 
   const submit = (e) => {
@@ -39,24 +45,13 @@ export function Composer({ text, setText }) {
     e.currentTarget.form.requestSubmit();
   };
   return (
-    <form className={`composer${kyoMode ? " kyo-mode" : ""}`} id="composer" onSubmit={submit}>
+    <form className={`composer${kyorong ? ` kyo-mode ${ui.kyoMode}` : ""}`} id="composer" onSubmit={submit}>
       <Attachments />
       <div className="compose-row">
         <label className="attach" htmlFor="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)" aria-label="파일 첨부">
           <ClipIcon />
         </label>
-        <button
-          type="button"
-          className={`attach kyo-btn${kyoMode ? " on" : ""}`}
-          id="kyoBtn"
-          hidden={!isNova}
-          aria-pressed={kyoMode}
-          aria-label={kyoMode ? "크요롱 요청 모드 끄기" : "크요롱에게 작업 요청하기"}
-          title={kyoMode ? "크요롱 요청 모드 끄기" : "누르고 채팅을 쓰면 Nova가 크요롱에게 작업을 요청해요"}
-          onClick={toggleKyoMode}
-        >
-          <img id="kyoBtnImg" alt="" src={IMAGES.kyorong} />
-        </button>
+        {isNova && <KyorongPicker />}
         <FileInput
           id="chatFile"
           multiple
@@ -71,7 +66,7 @@ export function Composer({ text, setText }) {
           max={160}
           rows={1}
           placeholder={
-            kyoMode ? "크요롱에게 부탁할 작업" : `${CREW[ui.agent].name}에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)`
+            kyorong ? `${kyorong.name}에게 부탁할 작업` : `${CREW[ui.agent].name}에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)`
           }
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -100,6 +95,49 @@ export function Composer({ text, setText }) {
         {ui.notice}
       </div>
     </form>
+  );
+}
+
+/** 우기 지시(2026-12-27): 회색 크요롱을 누르면 초록(크요롱)과 주황(클로드)을 골라 부탁한다. */
+function KyorongPicker() {
+  const picked = KYORONGS[ui.kyoMode];
+  return (
+    <span
+      className="kyo-pick"
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && openKyoMenu(false)}
+      onKeyDown={(e) => e.key === "Escape" && ui.kyoMenu && (e.stopPropagation(), openKyoMenu(false))}
+    >
+      <button
+        type="button"
+        className={`attach kyo-btn${picked ? ` on ${ui.kyoMode}` : ""}`}
+        id="kyoBtn"
+        aria-expanded={ui.kyoMenu}
+        aria-label={picked ? `${picked.name}에게 요청하는 중. 바꾸거나 취소하기` : "작업을 요청할 크요롱 고르기"}
+        title={
+          picked ? `${picked.name}에게 요청해요. 누르면 바꾸거나 취소할 수 있어요` : "초록은 크요롱, 주황은 클로드에게 요청해요"
+        }
+        onClick={() => openKyoMenu(!ui.kyoMenu)}
+      >
+        <img id="kyoBtnImg" alt="" src={(picked || KYORONGS.muse).img} />
+      </button>
+      {ui.kyoMenu && (
+        <span className="kyo-menu" id="kyoMenu" role="group" aria-label="누구에게 요청할까요?">
+          {Object.entries(KYORONGS).map(([who, k]) => (
+            <button
+              key={who}
+              type="button"
+              className={who}
+              aria-pressed={ui.kyoMode === who}
+              aria-label={`${k.color} ${k.name}에게 요청하기`}
+              onClick={() => pickKyorong(who)}
+            >
+              <img alt="" src={k.img} />
+              {k.name}
+            </button>
+          ))}
+        </span>
+      )}
+    </span>
   );
 }
 

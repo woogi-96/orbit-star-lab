@@ -3,9 +3,10 @@ import { useStickToBottom } from "../../../design-system/components/useStickToBo
 import { IMAGES } from "../../../design-system/images.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { chatView, museTalk, museWaiting } from "../service/chat.js";
+import { claudeDoing, claudeWaiting } from "../service/claude-code.js";
 import { inbox, museLit } from "../service/inbox.js";
 
-/** Nova와 크요롱의 대화. 실제로 주고받은 메일에서만 만든다. */
+/** Nova·크요롱·클로드 코드의 대화. 실제로 주고받은 메일과 요청함 기록에서만 만든다. */
 export function KyorongChat({ open }) {
   const all = open ? museTalk() : [];
   const shown = all.filter((e) => chatView.shown.has(e.id));
@@ -21,12 +22,12 @@ export function KyorongChat({ open }) {
       className="ms-chat"
       id="museChat"
       role="log"
-      aria-label="Nova와 크요롱의 대화"
+      aria-label="Nova, 크요롱, 클로드 코드의 대화"
       tabIndex={0}
       ref={ref}
       onScroll={onScroll}
     >
-      {open && !all.length && <Line who="sys">아직 주고받은 메일이 없어요</Line>}
+      {open && !all.length && <Line who="sys">아직 나눈 이야기가 없어요</Line>}
       {shown.map((e, i) => (
         <Fragment key={e.id}>
           {dayOf(e) !== (shown[i - 1] && dayOf(shown[i - 1])) && <div className="ms-day">{dayOf(e)}</div>}
@@ -51,7 +52,14 @@ const clockOf = (e) => {
 };
 
 /** 대화 맨 아래에 지금 상황을 적는다. */
-function waitingLine() {
+const waitingLine = () => [mailLine(), claudeLine()].filter(Boolean).join(" · ");
+
+function claudeLine() {
+  if (claudeDoing().length) return "클로드 코드가 일하고 있어요";
+  return claudeWaiting().length ? "클로드 코드가 요청함을 확인하기를 기다리는 중" : "";
+}
+
+function mailLine() {
   if (inbox.busy) return "Nova가 메일함을 확인하고 있어요…";
   if (museLit()) return offDuty() ? "받은 메일은 Nova가 출근하면 읽어요" : "Nova가 크요롱의 메일을 읽고 있어요…";
   const last = museWaiting().at(-1);
@@ -61,15 +69,25 @@ function waitingLine() {
   return `크요롱의 답장을 기다리는 중 · ${since}`;
 }
 
-/** 말 한 줄. who: nova · kyo · sys(안내) */
+const NAMES = { nova: "Nova", kyo: "크요롱", cc: "클로드 코드" };
+const faceOf = (who) =>
+  who === "kyo" ? (
+    <img src={IMAGES.kyorong} alt="크요롱" />
+  ) : who === "cc" ? (
+    <img src={IMAGES.kyorongClaude} alt="클로드 코드" />
+  ) : (
+    "N"
+  );
+
+/** 말 한 줄. who: nova · kyo · cc(클로드 코드) · sys(안내) */
 const Line = ({ who, time, children }) => (
   <div className={`ms-row ${who}`}>
-    {who !== "sys" && <span className="ms-av">{who === "nova" ? "N" : <img src={IMAGES.kyorong} alt="크요롱" />}</span>}
+    {who !== "sys" && <span className="ms-av">{faceOf(who)}</span>}
     <div>
       <div className="ms-b">{children}</div>
       {time && (
         <div className="ms-t">
-          {who === "nova" ? "Nova" : "크요롱"} · {time}
+          {NAMES[who]} · {time}
         </div>
       )}
     </div>

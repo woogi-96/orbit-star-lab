@@ -50,6 +50,9 @@ function connectClaude() {
     runtime.downloads = downloads;
     notify();
   });
+  use("comments").then((comments) => {
+    runtime.comments = comments;
+  });
   use("sample").then((sample) => {
     runtime.sample = sample ? gateSample(sample) : null;
     if (!sample) say(NOT_IN_CLAUDE);

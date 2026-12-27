@@ -64,6 +64,7 @@ export const flow = {
 };
 export const view = { sc: 1, sy: 1, ox: 0, oy: 0, slack: 0, xb: 764 };
 export const rail = { x: -200, v: 0, state: "away", wait: [], inbound: [], hold: 0, tick: 0, riders: 0 };
+export const CLD = { on: false, t0: 0, off: 0, say: "", sayUntil: 0, log: [] }; // 주황 크요롱(클로드)
 export const KYO = { on: false, t0: 0, off: 0, say: "", sayUntil: 0, log: [] };
 
 // Morning: once everyone is in, Nova says "좋은 아침!", the crew answer, and everyone checks the notice board.
