@@ -1,8 +1,8 @@
 import { handsUp } from "../../../../talk/service/talk.js";
 import { DISPLAY, FONT } from "../art.js";
 import { cx } from "../canvas.js";
-import { DESKS, LAMP, LTABLE, MGR, SEATS } from "../map.js";
-import { reduce, sprites } from "../state.js";
+import { LAMP, LTABLE, SEATS } from "../map.js";
+import { MONITORS, reduce } from "../state.js";
 import { eaters, holo, plate, prop } from "./people.js";
 import { ell, rr } from "./shapes.js";
 
@@ -134,14 +134,7 @@ function monitorCall(x, y, id, t) {
 }
 
 export function monitorCalls(t) {
-  handsUp.forEach((id) => {
-    if (id === "manager") {
-      monitorCall(MGR.x - 47, MGR.y + 1, id, t);
-      return;
-    }
-    const i = sprites.findIndex((sp) => sp.id === id);
-    if (i >= 0) monitorCall(DESKS[i][0] - 32, DESKS[i][1] + 1, id, t);
-  });
+  MONITORS.filter((m) => handsUp.has(m.id)).forEach((m) => monitorCall(m.x, m.y, m.id, t));
 }
 
 export function console_(x, y, a, lit) {

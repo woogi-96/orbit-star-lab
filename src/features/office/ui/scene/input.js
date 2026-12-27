@@ -12,7 +12,7 @@ import { selectAgent } from "../../../talk/service/talk.js";
 import { cv } from "./canvas.js";
 import { ARCHIVE, ASTRABTN, BOARDS, CMDBTN, LECBTN, MEETB, MGR, NOTICEB, PAPERBTN, REVIEWBTN, SIT } from "./map.js";
 import { shiftW } from "./movement.js";
-import { mgr, people, view } from "./state.js";
+import { MONITORS, mgr, people, view } from "./state.js";
 
 export function pick(ev) {
   const r = cv.getBoundingClientRect(),
@@ -38,6 +38,12 @@ export function pick(ev) {
   const MB = MEETB;
   if (x >= MB.x && x <= MB.x + MB.w && y >= MB.y && y <= MB.y + MB.h && !(Math.hypot(mgr.x - x, mgr.y + SIT(mgr) - 4 - y) < 26)) {
     openMuse();
+    return;
+  }
+  // 우기 지시(2026-12-27): 모니터를 누르면 그 크루의 채팅이 열린다. 자리를 비웠거나 퇴근했어도 열린다.
+  const screen = MONITORS.find((m) => x >= m.x - 12 && x <= m.x + 24 && y >= m.y - 42 && y <= m.y + 4);
+  if (screen) {
+    selectAgent(screen.id, true);
     return;
   }
   let best = null,

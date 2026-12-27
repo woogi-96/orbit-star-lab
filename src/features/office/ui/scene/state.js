@@ -39,6 +39,11 @@ export const sprites = SUBJECT_CREW.map((a, i) =>
 export const byId = Object.fromEntries(sprites.map((s) => [s.id, s]));
 export const mgr = person(CREW.manager, { x: MGR.x - 68, y: MGR.y - 44 }, AISLE_TOP, 0);
 export const people = [mgr, ...sprites];
+/** 책상마다 모니터가 놓인 자리. 그릴 때와 누를 때 같이 쓴다. */
+export const MONITORS = [
+  { id: "manager", x: MGR.x - 47, y: MGR.y + 1 },
+  ...sprites.map((sp, i) => ({ id: sp.id, x: DESKS[i][0] - 32, y: DESKS[i][1] + 1 })),
+];
 export const prev = {},
   seen = new Set(),
   delivered = new Set(),

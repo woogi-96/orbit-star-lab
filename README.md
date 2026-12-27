@@ -94,7 +94,7 @@ Good to know:
 
 ## Chat, notices and work logs
 
-**Orbit Talk.** Answers come back in the same chat. A capsule is made only when a file is requested. When a crew member replies, their monitor sparkles until the chat is opened.
+**Orbit Talk.** Answers come back in the same chat. A capsule is made only when a file is requested. When a crew member replies, their monitor sparkles until the chat is opened. Click any monitor to open that chat.
 
 **Work log.** Woogi can write tasks for each crew member in advance by date. The crew reads the log at the notice board in the morning, and the log shows who has confirmed it. Work log tasks are added to the normal daily work and do not replace it.
 
@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v182 | Clicking a crew member's monitor opens their chat, even when they are away from the desk or have left for the day |
 | v181 | When Woogi approves a paper analysis, Scout turns it into a PowerPoint and submits it to the StarCapsule · The calendar can show everything together, only the academic calendar, or only contests · In the Command Deck, the green and orange Kyorong buttons choose who Nova sends a request to |
 | v180 | When Woogi marks a paper as read, Scout studies it too: it gathers the abstract, asks Kyorong for the original, and checks Woogi's analysis against what it read, with page numbers. Finished work logs are cleared after closing, and last month's notices are cleared when a new month starts (pinned ones stay) |
 | v179 | Mind maps and other drawings are no longer replaced by a table note: the crew writes the content and requirements and Nova asks for the drawing; requests to Claude carry concrete requirements; attached picture-only files are kept and PDFs made by the center can be read again; the StarCapsule number counts only capsules waiting for approval |

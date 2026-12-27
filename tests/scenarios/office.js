@@ -107,6 +107,20 @@ export const office = {
     },
   },
 
+  "퇴근한 크루의 모니터를 눌러 채팅 열기": {
+    opts: { ...claude, seed: usedCenter(), now: "2026-12-28T21:00:00+09:00" },
+    run: async (lab, look) => {
+      for (const [name, x, y] of [
+        ["Nova", 338, 105],
+        ["첫째 줄 왼쪽 크루", 113, 250],
+        ["둘째 줄 오른쪽 크루", 633, 432],
+      ]) {
+        await clickOffice(lab, x, y);
+        look(`${name}의 모니터`);
+      }
+    },
+  },
+
   "출근과 퇴근 메일": {
     opts: { ...claude, seed: usedCenter(), gmail: fakeGmail, now: "2026-12-28T17:45:00+09:00" },
     run: async (lab, look) => {
