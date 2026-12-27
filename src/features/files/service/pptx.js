@@ -1,5 +1,5 @@
 import { PPTXJS, loadScript } from "../../../platform/cdn.js";
-import { mdBlocks, plainText } from "./blocks.js";
+import { plainText, slidesOf } from "./blocks.js";
 
 export async function toPptx(s) {
   await loadScript(PPTXJS);
@@ -23,22 +23,7 @@ export async function toPptx(s) {
     fontFace: FONT,
   });
   cover.addText("Orbit Star Lab", { x: 0.7, y: 3.9, w: 12, h: 0.5, fontSize: 16, color: "8FD3E0", fontFace: FONT });
-  const slides = [];
-  let cur = null;
-  mdBlocks(s.content).forEach((b) => {
-    if (b.t === "h" && b.level <= 3) {
-      cur = { title: plainText(b.text), items: [] };
-      slides.push(cur);
-      return;
-    }
-    if (b.t === "hr") return;
-    if (!cur) {
-      cur = { title: plainText(s.title), items: [] };
-      slides.push(cur);
-    }
-    cur.items.push(b);
-  });
-  for (const sd of slides) {
+  for (const sd of slidesOf(s)) {
     const texts = sd.items.filter((b) => b.t !== "table"),
       tables = sd.items.filter((b) => b.t === "table");
     for (let i = 0; i < texts.length || (i === 0 && !tables.length); i += 7) {

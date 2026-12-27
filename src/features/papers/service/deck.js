@@ -5,6 +5,7 @@ import { safeName } from "../../../core/text.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { saveCapsuleRecord } from "../../capsules/service/capsules.js";
+import { PAPER_DECK } from "../../files/service/paper-pptx.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { paperDeckPrompt } from "../prompts.js";
 import { ANALYSIS_FIELDS } from "./analysis.js";
@@ -55,13 +56,18 @@ export function deckMarkdown(p, slides) {
       const table =
         rows.length > 1 ? rows.map((r) => `| ${Array.from({ length: width }, (_, i) => cell(r[i])).join(" | ")} |`) : [];
       if (table.length) table.splice(1, 0, `|${" --- |".repeat(width)}`);
-      return { title: line(s?.title, 40), body: [...points.map((x) => `- ${x}`), ...(table.length ? ["", ...table] : [])] };
+      const message = line(s?.message, 60).replace(/^[-*•#|]+\s*/, "");
+      return {
+        title: line(s?.title, 40),
+        lead: message,
+        body: [...points.map((x) => `- ${x}`), ...(table.length ? ["", ...table] : [])],
+      };
     })
     .filter((s) => s.title && s.body.length);
   if (pages.length < 3) throw new Error("슬라이드 내용이 모자라요");
   return [
     `## 논문 소개\n${about.map(([name, value]) => `- ${name}: ${line(value, 200)}`).join("\n")}`,
-    ...pages.map((s) => `## ${s.title}\n${s.body.join("\n")}`),
+    ...pages.map((s) => `## ${s.title}\n${s.lead ? `${s.lead}\n` : ""}${s.body.join("\n")}`),
   ].join("\n\n");
 }
 
@@ -89,7 +95,7 @@ export async function makeDeck(id) {
       id: newId(),
       agent: "paper",
       title,
-      kind: "논문 PPT",
+      kind: PAPER_DECK,
       ext: "pptx",
       isFile: true,
       filename: `${safeName(title)}.pptx`,

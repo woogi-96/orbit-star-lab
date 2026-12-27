@@ -52,6 +52,18 @@ export function mdBlocks(src) {
   return out;
 }
 
+/** 제목마다 슬라이드 한 장: [{ title, items }] */
+export function slidesOf(s) {
+  const slides = [];
+  mdBlocks(s.content).forEach((b) => {
+    if (b.t === "hr") return;
+    const isTitle = b.t === "h" && b.level <= 3;
+    if (isTitle || !slides.length) slides.push({ title: plainText(isTitle ? b.text : s.title), items: [] });
+    if (!isTitle) slides.at(-1).items.push(b);
+  });
+  return slides;
+}
+
 export function csvLine(l) {
   const out = [];
   let cur = "",

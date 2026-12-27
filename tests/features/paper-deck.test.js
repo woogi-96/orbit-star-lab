@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { store } from "../../src/core/store.js";
-import { mdBlocks } from "../../src/features/files/service/blocks.js";
+import { mdBlocks, slidesOf } from "../../src/features/files/service/blocks.js";
 import { approvePaper } from "../../src/features/papers/service/analysis.js";
 import { approvedFields, deckMarkdown, deckState, deckTick, makeDeck } from "../../src/features/papers/service/deck.js";
 import { runtime } from "../../src/platform/runtime.js";
@@ -116,4 +116,20 @@ it("표는 칸 수를 맞추고 세로줄 기호가 표를 깨지 않는다", ()
     ["a/b", "100"],
     ["빈 칸", "-"],
   ]);
+});
+
+it("장마다 기억할 한 문장을 제목 바로 아래에 둔다", () => {
+  const md = deckMarkdown(paper(), [{ ...SLIDES[0], message: "# 표본이 작다" }, ...SLIDES.slice(1)]);
+  expect(slidesOf({ title: "논문", content: md })[1]).toMatchObject({
+    title: "한눈에 보기",
+    items: [
+      { t: "p", text: "표본이 작다" },
+      { t: "li", text: "한눈에 보기 내용 (1쪽)" },
+    ],
+  });
+});
+
+it("Scout에게 심플하고 깔끔한 디자인을 지키게 한다", async () => {
+  await makeDeck("w1");
+  expect(prompts[0]).toContain("디자인은 심플하고 깔끔하게");
 });

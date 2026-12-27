@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v185 | Scout's paper PowerPoints have their own simple, clean design: white slides, one accent color, thin rules and page numbers in a quiet column. Decks approved earlier get it too when downloaded again |
 | v184 | Python quiz questions that mention a function such as `mean()` before the blank are no longer dropped |
 | v183 | Word, Excel, PowerPoint and PDF files attached to Claude's replies go straight to the StarCapsule for approval, once per file |
 | v182 | Clicking a crew member's monitor opens their chat, even when they are away from the desk or have left for the day |
