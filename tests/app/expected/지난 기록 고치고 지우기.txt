@@ -76,7 +76,7 @@ div.wrap
         textarea#nbText aria-label="공지 내용" maxlength="1500" placeholder="내용 (선택) · 모든 Crew에게 전할 자세한 내용"
         div.nb-row
           span#nbNote.muted aria-live="polite"
-            “올린 공지는 Nova와 모든 Crew가 30일 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요.”
+            “올린 공지는 Nova와 모든 Crew가 그달 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요. 달이 바뀌면 지난달 공지는 지워지고, 상단 고정한 공지는 남아요.”
           label
             input#nbPin [ ]
             “상단 고정”
@@ -101,7 +101,7 @@ div.wrap
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
-            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 30일 동안 업무·퀴즈를 할 때 읽고 지켜요.”
+            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 그달 동안 업무·퀴즈를 할 때 읽고 지켜요.”
           li
             “날짜 쓰는 법: 12월 16일, 12/16, 16일, 12/24~12/26, 오늘·내일·모레, 토요일. 한 공지에 여러 줄로 여러 지시를 함께 써도 돼요.”
       div#nbList.pl-list
@@ -306,7 +306,7 @@ div#alertToast role="alert"
         textarea#nbText aria-label="공지 내용" maxlength="1500" placeholder="내용 (선택) · 모든 Crew에게 전할 자세한 내용"
         div.nb-row
           span#nbNote.muted aria-live="polite"
-            “올린 공지는 Nova와 모든 Crew가 30일 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요.”
+            “올린 공지는 Nova와 모든 Crew가 그달 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요. 달이 바뀌면 지난달 공지는 지워지고, 상단 고정한 공지는 남아요.”
           label
             input#nbPin [ ]
             “상단 고정”
@@ -331,7 +331,7 @@ div#alertToast role="alert"
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
-            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 30일 동안 업무·퀴즈를 할 때 읽고 지켜요.”
+            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 그달 동안 업무·퀴즈를 할 때 읽고 지켜요.”
           li
             “날짜 쓰는 법: 12월 16일, 12/16, 16일, 12/24~12/26, 오늘·내일·모레, 토요일. 한 공지에 여러 줄로 여러 지시를 함께 써도 돼요.”
       div#nbList.pl-list

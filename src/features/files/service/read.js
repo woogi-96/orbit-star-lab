@@ -1,18 +1,20 @@
 import { MAMMOTH, PDFJS, PDFJS_WORKER, XLSXJS, loadScript } from "../../../platform/cdn.js";
 import { MAT_LIMIT } from "../../missions/service/context.js";
+import { unpackSource } from "./pdf-source.js";
 
 const TEXT_EXT = /\.(txt|md|markdown|csv|tsv|py|sql|r|json|js|ts|html?|xml|ya?ml|log|tex)$/i;
 
-export async function readAny(f) {
+export async function readAny(f, limit = MAT_LIMIT) {
   const n = f.name.toLowerCase();
-  if (/\.(pdf|docx)$/.test(n) ? f.size > 20e6 : f.size > 2e6) throw { msg: "파일이 너무 커요" };
+  const image = /^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|heic|bmp)$/.test(n);
+  if (/\.(pdf|docx)$/.test(n) ? f.size > 20e6 : f.size > (image ? 9e6 : 2e6)) throw { msg: "파일이 너무 커요" };
   if (n.endsWith(".pdf")) {
     await loadScript(PDFJS);
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
     const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await f.arrayBuffer()) }).promise;
     const out = [];
     let len = 0;
-    for (let p = 1; p <= doc.numPages && len < MAT_LIMIT; p++) {
+    for (let p = 1; p <= doc.numPages && len < limit; p++) {
       const tc = await (await doc.getPage(p)).getTextContent();
       // Rebuild lines from glyph positions: a space only where there is a real gap.
       const lines = [];
@@ -49,7 +51,12 @@ export async function readAny(f) {
         len += t.length;
       }
     }
-    if (!out.length) throw { msg: "글자를 읽을 수 없는 PDF예요(스캔 이미지)" };
+    if (!out.length) {
+      const meta = await doc.getMetadata?.().catch(() => null);
+      const source = unpackSource(meta?.info?.Keywords);
+      if (source) return source;
+      throw { msg: "글자가 없는 PDF예요(그림으로 된 파일)", picture: true };
+    }
     return out.join("\n\n");
   }
   if (n.endsWith(".docx")) {
@@ -85,5 +92,5 @@ export async function readAny(f) {
     }
   }
   if (/\.(hwp|hwpx|pptx?|doc)$/.test(n)) throw { msg: "이 형식은 못 읽어요. PDF로 저장해서 올려 주세요" };
-  throw { msg: /^image\//.test(f.type) ? "사진은 아직 못 읽어요" : "읽을 수 없는 형식이에요" };
+  throw image ? { msg: "사진은 아직 못 읽어요", picture: true } : { msg: "읽을 수 없는 형식이에요" };
 }

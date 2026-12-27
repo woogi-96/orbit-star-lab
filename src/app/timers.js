@@ -26,9 +26,10 @@ import { startWaitingTasks } from "../features/missions/service/queue.js";
 import { beatTick, cutTick } from "../features/missions/service/resume.js";
 import { dailyQuizTick, dropStaleQuizzes } from "../features/quizzes/service/make.js";
 import { examTick } from "../features/quizzes/service/review.js";
+import { clearLastMonthNotices } from "../features/notices/service/board.js";
 import { leaveCancelNotice } from "../features/shift/service/clock.js";
 import { endMailTick, shiftTick } from "../features/shift/service/shift-mail.js";
-import { worklogTick } from "../features/worklog/service/worklog.js";
+import { clearDoneWorklogs, worklogTick } from "../features/worklog/service/worklog.js";
 import { syncWake } from "../platform/wake-lock.js";
 
 // 페이지가 열려 있는 동안 스스로 돌아가는 일 전부. 무엇이 얼마나 자주 도는지 여기서 한눈에 본다.
@@ -44,6 +45,7 @@ const JOBS = [
   [startWaitingTasks, 5 * SECOND],
   [crewReqTick, 4 * SECOND],
   [worklogTick, 5 * SECOND],
+  [clearDoneWorklogs, MINUTE],
   [beatTick, MINUTE],
   [cutTick, 20 * SECOND],
 
@@ -56,6 +58,9 @@ const JOBS = [
   [workRule2Order, 20 * SECOND],
   [workRule3Order, 20 * SECOND],
   [judgeTick, 15 * SECOND],
+
+  // 공지
+  [clearLastMonthNotices, 10 * MINUTE],
 
   // 대회와 학사일정
   [checkDeadlines, MINUTE],

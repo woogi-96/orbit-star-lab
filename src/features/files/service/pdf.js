@@ -2,6 +2,7 @@ import { markdownToHtml } from "../../../core/markdown.js";
 import { escapeHtml } from "../../../core/text.js";
 import { HTML2PDF, loadScript } from "../../../platform/cdn.js";
 import "../pdf-paper.css";
+import { packSource } from "./pdf-source.js";
 
 // Lay a capsule out exactly as the PDF export does (A4 content width 703px) and report anything wider than the page.
 export function pdfCheck(s) {
@@ -99,7 +100,7 @@ function pdfParts(doc) {
   return out;
 }
 
-export async function pdfFrom(doc, opt) {
+export async function pdfFrom(doc, opt, source = "") {
   const parts = pdfParts(doc);
   opt = { ...opt, image: { type: "jpeg", quality: parts.length > 1 ? 0.72 : 0.92 } };
   let w = window.html2pdf().set(opt).from(parts[0]).toPdf();
@@ -113,6 +114,10 @@ export async function pdfFrom(doc, opt) {
       .toContainer()
       .toCanvas()
       .toPdf();
+  if (source)
+    w = w.get("pdf").then((pdf) => {
+      pdf.setProperties({ keywords: packSource(source) });
+    });
   return await w.outputPdf("blob");
 }
 
@@ -126,12 +131,16 @@ export async function toPdf(s) {
   holder.appendChild(doc);
   document.body.appendChild(holder);
   try {
-    return await pdfFrom(doc, {
-      margin: [12, 12, 14, 12],
-      html2canvas: { scale: 2, backgroundColor: "#ffffff" },
-      jsPDF: { unit: "mm", format: "a4" },
-      pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "pre", "li", "h3", "h4"] },
-    });
+    return await pdfFrom(
+      doc,
+      {
+        margin: [12, 12, 14, 12],
+        html2canvas: { scale: 2, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "mm", format: "a4" },
+        pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "pre", "li", "h3", "h4"] },
+      },
+      `# ${s.title}\n\n${s.content}`,
+    );
   } finally {
     holder.remove();
   }

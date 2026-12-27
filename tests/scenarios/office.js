@@ -1,8 +1,8 @@
 // 공지, 업무일지, 크요롱 메일, 출근과 퇴근
-import { MINUTE, clickOffice, openTalk, say, tap } from "../support/actions.js";
+import { MINUTE, attach, clickOffice, openTalk, say, tap } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude, claudeError } from "../support/fake-claude.js";
 import { BASE } from "../support/lab.js";
-import { gmailWithBoth, gmailWithClaude, fakeGmail } from "../support/fake-gmail.js";
+import { gmailWithAnswered, gmailWithBoth, gmailWithClaude, fakeGmail } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
 
 const claude = { answer: answerLikeClaude };
@@ -129,6 +129,53 @@ export const office = {
     },
   },
 
+  "마인드맵은 표로 대신하지 않고 부탁하기": {
+    opts: {
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      answer: answerDifferently([
+        /너는 그림을 그릴 수 없다/,
+        {
+          name: "통계 개념 마인드맵",
+          work: "통계 개념을 마인드맵 한 장으로 그려 줘.",
+          needs: ["가운데 주제는 통계", "큰 가지는 자료·분포·추정 세 개", "A4 가로 한 장(제안)"],
+          format: "PDF 한 장 (A4 가로)",
+          content: "- 통계\n  - 자료\n  - 분포\n  - 추정",
+          say: "큰 가지 세 개로 정리했어요.",
+        },
+      ]),
+    },
+    run: async (lab, look) => {
+      const count = (kind) => Object.keys(lab.db.dump()).filter((path) => path.startsWith(`${BASE}/${kind}/`)).length;
+      const [capsules, asked] = [count("scrolls"), count("museReq")];
+      await openTalk(lab, "Quanty");
+      await say(lab, "마인드맵으로 개념 pdf한장으로 가로버전으로 만들어줘");
+      await lab.wait(3 * MINUTE);
+      look("뮤즈에게 부탁한 뒤");
+      if (count("museReq") !== asked + 1) throw new Error("크요롱에게 한 번 부탁해야 한다");
+      await say(lab, "클로드한테 부탁해서 마인드맵으로 그려줘");
+      for (let i = 0; i < 10 && !count("ccreq"); i++) await lab.wait(MINUTE); // Nova가 자리에 돌아온 뒤에 보낸다
+      await lab.wait(MINUTE);
+      look("클로드에게 부탁한 뒤");
+      if (count("ccreq") !== 1) throw new Error("클로드 요청함에 한 건이 들어가야 한다");
+      if (count("scrolls") !== capsules) throw new Error("표로 만든 캡슐을 올리면 안 된다");
+    },
+  },
+
+  "그림 파일을 붙여 클로드에게 부탁하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
+    run: async (lab, look) => {
+      await openTalk(lab, "Nova");
+      await attach(lab, "#chatFile", ["필기.png", "그림"]);
+      look("그림 파일을 붙인 뒤");
+      await lab.click("#kyoBtn");
+      await lab.click("#kyoMenu .claude");
+      await say(lab, "이 필기를 글로 옮겨 줘");
+      await lab.wait(MINUTE);
+      look("부탁한 뒤");
+    },
+  },
+
   "주황 크요롱을 골라 클로드에게 부탁하기": {
     opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
     run: async (lab, look) => {
@@ -141,6 +188,18 @@ export const office = {
       look("부탁한 뒤");
       const asked = Object.entries(lab.db.dump()).filter(([path]) => path.startsWith(`${BASE}/ccreq/`));
       if (asked.length !== 1) throw new Error("클로드 요청함에 한 건이 들어가야 한다");
+    },
+  },
+
+  "클로드의 답을 읽고 부탁 메일 치우기": {
+    opts: { ...claude, seed: usedCenter(), gmail: gmailWithAnswered },
+    run: async (lab, look) => {
+      const moved = () => lab.trace.mails.filter((x) => x.tool === "update_message_labels").map((x) => x.args.messageId);
+      for (let i = 0; i < 48 && !moved().includes("claude1"); i++) await lab.wait(15_000);
+      await lab.wait(15_000);
+      if (!moved().includes("asked1")) throw new Error(`답을 읽자마자 부탁 메일도 치워야 한다: ${moved()}`);
+      await openTalk(lab, "Nova");
+      look("답을 읽은 뒤");
     },
   },
 

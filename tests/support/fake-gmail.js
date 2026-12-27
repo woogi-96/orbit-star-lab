@@ -64,6 +64,15 @@ export function gmailWithClaude(tool, args) {
   return fakeGmail(tool);
 }
 
+/** 클로드의 답장과, 그 답장을 부른 Nova의 부탁 메일이 함께 남아 있는 메일함 */
+export function gmailWithAnswered(tool, args) {
+  const answer = gmailWithClaude(tool, args);
+  if (tool !== "search_threads") return answer;
+  const [first] = answer.threads;
+  const asked = { ...first.messages[0], id: "asked1", subject: "[Nova_Claude] 강좌 찾기", plaintextBody: "담당 Crew: Nova" };
+  return { threads: [first, { ...first, id: "t-asked1", messages: [asked] }] };
+}
+
 /** 클로드의 답장과 뮤즈의 메일이 같이 온 메일함. 목록에는 클로드가 먼저 나온다. */
 export function gmailWithBoth(tool, args) {
   const muse = {

@@ -683,7 +683,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#65 {"id":"#65","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#66 {"id":"#66","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-질문 {"cache":false} 6779자 #1ntk87m 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
+질문 {"cache":false} 6928자 #a2uq4g 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 919자 #xruvyg 너는 Orbit Star Lab의 Orbit(데이터기반예측 담당)이다. 오늘 첫 퀴즈로 우기가 2026-12-26에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시

@@ -5,15 +5,17 @@ import { notify, store } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { gmail, gmailArgs, mailPayload } from "../../../platform/gmail.js";
+import { PICTURE_MARK } from "../../files/service/attach.js";
 import { CENTER, centerReady } from "../../library/service/center.js";
 import { capFiles, kyoMade } from "../../missions/service/after-approval.js";
 import { sync } from "../../missions/service/missions.js";
 import { kyoLater, rejectNotes } from "../../missions/service/nova-review.js";
 import { partsOf } from "../../missions/service/parts.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { postMessage } from "../../talk/service/talk.js";
+import { originalFilesFor, postMessage } from "../../talk/service/talk.js";
 import { saveKyoRequest } from "../repository.js";
-import { CC_ASK, MAC_WORK, askClaude, claudeDoing, claudeRequests, claudeWaiting, forClaude } from "./claude-code.js";
+import { claudeTask } from "./brief.js";
+import { CC_ASK, MAC_WORK, askClaude, claudeDoing, claudeHas, claudeRequests, claudeWaiting, forClaude } from "./claude-code.js";
 import { claudeMailWaiting } from "./claude-mail.js";
 import { inbox, museList } from "./inbox.js";
 import { TO_MUSE, plainSubject } from "./subjects.js";
@@ -28,7 +30,7 @@ export const museReqList = (arr) =>
         .trim()
         .slice(0, 40),
       crew: CREW[x.crew] ? x.crew : "manager",
-      task: String(x.task).slice(0, 1500),
+      task: String(x.task).slice(0, 4000),
       format: String(x.format || "마크다운 정리").slice(0, 200),
       filename: x.file_name || x.filename ? safeName(x.file_name || x.filename) : "",
       ...(x.to === "claude" ? { to: "claude" } : {}),
@@ -96,6 +98,9 @@ const MIME = {
   ipynb: "application/x-ipynb+json",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
   pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 };
 const b64 = (b) =>
@@ -127,8 +132,7 @@ const withText = (body, files) =>
     : body;
 
 /** 클로드 코드에게 보내는 메일. 필요한 파일이 있으면 붙인다. */
-async function mailClaude(q, m, { subject, body }, given) {
-  const files = given || (await capFiles(q.made || kyoMade(q, m)).catch(() => []));
+async function mailClaude({ subject, body }, files) {
   const attachments = await attach(files),
     plain = withText(body, files);
   const status = await museMail({
@@ -140,23 +144,36 @@ async function mailClaude(q, m, { subject, body }, given) {
   return { status, files: files.map((x) => x.filename) };
 }
 
+// 부탁에 붙일 파일: Crew가 만든 것과 우기가 이 일에 붙인 원본
+async function requestFiles(q, m, given) {
+  if (given) return given;
+  return [...(await capFiles(q.made || kyoMade(q, m)).catch(() => [])), ...(q.originals || [])];
+}
+
 export async function museAsk(reqs, m, opts = {}) {
   const base = opts,
     sent = [];
   // 기본은 크요롱(뮤즈), 우기가 클로드를 콕 집은 일만 클로드 코드에게 부탁한다(우기 지시 2026-12-27)
-  reqs = reqs.filter((q) => {
-    if (!forClaude(q, m, opts)) return true;
-    sent.push(askClaude(q, m, (mail) => mailClaude(q, m, mail, opts.files)));
+  const toClaude = reqs.filter((q) => forClaude(q, m, opts));
+  reqs = reqs.filter((q) => !toClaude.includes(q));
+  for (const q of toClaude) {
+    if (claudeHas(q.task)) {
+      sent.push("sent");
+      continue;
+    }
+    scene.say("manager", "클로드에게 보낼 요구사항 쓰는 중", null);
+    const files = await requestFiles(q, m, opts.files);
+    const task = await claudeTask(q, m, files);
+    sent.push(askClaude({ ...q, ask: q.task, task }, m, (mail) => mailClaude(mail, files)));
     if (!inbox.walking) {
       scene.claudeIn("부탁 받았어! 다녀올게");
       setTimeout(() => {
         if (inbox.walking !== "claude" && !claudeMailWaiting()) scene.claudeOut("금방 올게!");
       }, 3200);
     }
-    return false;
-  });
+  }
   for (const q of reqs) {
-    const files = base.files || (await capFiles(q.made || kyoMade(q, m)).catch(() => []));
+    const files = await requestFiles(q, m, base.files);
     const attachments = await attach(files);
     opts = { ...base, urgent: !!(base.urgent || q.urgent || m?.urgent) };
     const id = "nr-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -173,6 +190,7 @@ export async function museAsk(reqs, m, opts = {}) {
       format: q.format,
       ...(names ? { files: names.slice(0, 400) } : {}),
       ...(q.filename ? { filename: q.filename } : {}),
+      ...(q.paper ? { paper: q.paper } : {}),
       ...(base.caps ? { caps: base.caps } : {}),
       ...(base.sos ? { sos: base.sos } : {}),
       subject,
@@ -223,7 +241,7 @@ export async function museAsk(reqs, m, opts = {}) {
 }
 
 // 우기가 Nova 채팅에서 크요롱을 고르고 쓴 부탁 → Nova가 그대로 작업 요청을 보낸다. to: "muse"(초록 크요롱) · "claude"(주황 크요롱)
-export function kyoRequest(text, material, files, to) {
+export function kyoRequest(text, material, files, to, originals = []) {
   const who = to === "claude" ? "클로드" : "크요롱";
   const one = String(text).replace(/\s+/g, " ").trim();
   const name = (one.length > 30 ? one.slice(0, 30) + "…" : one) || "우기의 부탁";
@@ -245,6 +263,7 @@ export function kyoRequest(text, material, files, to) {
       goal: text,
       id: "",
     },
+    originals.length ? { files: originals } : {},
   ).catch((e) =>
     postMessage({
       agent: "manager",
@@ -280,6 +299,7 @@ export function kyoOnly(q, m) {
     KYO_ASK.test(String(m?.goal || "")) ||
     CC_ASK.test(String(m?.goal || "")) ||
     MAC_WORK.test(`${q.name} ${q.task}`) ||
+    String(m?.material || "").includes(PICTURE_MARK) || // 읽지 못한 그림 파일은 크요롱이 봐야 한다
     (ext && !OUR_EXTS.includes(ext)) ||
     KYO_CANT.test(`${q.name} ${q.task} ${q.format || ""}`)
   );
@@ -359,6 +379,7 @@ export function kyoFlush(run, task) {
 function crewMail(run, task, reqs) {
   reqs.forEach((q) => {
     q.made = kyoMade(q, run.m, task);
+    q.originals = originalFilesFor(run).files;
   });
   const made = partsOf(task)
     .map((p) => `「${p.title}」\n${String(p.content).slice(0, 6000)}`)

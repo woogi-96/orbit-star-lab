@@ -3,7 +3,7 @@ import { newId } from "../../../core/ids.js";
 import { closeDialogs, isTouch, requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
-import { readAny } from "../../files/service/read.js";
+import { readAttached } from "../../files/service/attach.js";
 import { MAT_LIMIT } from "../../missions/service/context.js";
 import { saveMessage } from "../repository.js";
 
@@ -65,11 +65,12 @@ export function addFiles(list) {
     ui.files.push(f);
     notify();
     keepOriginal(file);
-    readAny(file)
+    readAttached(file)
       .then(
-        (t) => {
-          f.text = String(t).slice(0, MAT_LIMIT);
-          f.cut = String(t).length > MAT_LIMIT;
+        ({ text, picture }) => {
+          f.text = text.slice(0, MAT_LIMIT);
+          f.cut = text.length > MAT_LIMIT;
+          f.picture = !!picture;
         },
         (e) => {
           f.err = e?.msg || "읽지 못했어요";
@@ -81,6 +82,12 @@ export function addFiles(list) {
       });
   });
 }
+
+/** 이름으로 찾은 원본 파일 */
+export const originalsOf = (list) =>
+  list
+    .filter((f) => originalFiles.has(f.name))
+    .map((f) => ({ filename: f.name, blob: originalFiles.get(f.name), text: f.picture ? "" : f.text, title: f.name }));
 
 // 우기가 이 일에 붙인 원본 파일(반려 뒤 다시 하는 일이면 처음 요청의 파일도)
 export function originalFilesFor(run) {

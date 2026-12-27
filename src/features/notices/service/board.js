@@ -1,10 +1,12 @@
+import { CREW_LIST } from "../../../core/crew.js";
 import { toPlain } from "../../../core/files.js";
 import { newId } from "../../../core/ids.js";
 import { isTouch, openDialog, requestFocus } from "../../../core/navigation.js";
 import { scene } from "../../../core/scene.js";
 import { notify, store, ui } from "../../../core/store.js";
-import { nowIso } from "../../../core/time.js";
+import { nowIso, ymd } from "../../../core/time.js";
 import { saveProfile } from "../../profile/repository.js";
+import { postMessage } from "../../talk/service/talk.js";
 import { resetWorklogForm, worklogState } from "../../worklog/service/worklog.js";
 import { removeBoardPost, saveBoardPost } from "../repository.js";
 import { flushNotices, planNotice } from "./rules.js";
@@ -44,7 +46,7 @@ function keepBoard(list) {
 }
 
 export function noticeText() {
-  const cut = Date.now() - 30 * 864e5;
+  const cut = Date.now() - 31 * 864e5;
   const ns = boardList()
     .filter((n) => n.pinned || Date.parse(n.t) > cut)
     .slice(0, 8);
@@ -164,6 +166,33 @@ function announceNotice(notice, plan) {
 export function togglePin(notice) {
   if (notice.fromCC) saveBoardPost(notice.id, { ...toPlain(store.cc.get(notice.id)), pinned: !notice.pinned });
   else updateBoard((list) => list.map((x) => (x.id === notice.id ? { ...x, pinned: !x.pinned } : x)));
+}
+
+// 우기 지시(2026-12-27): 공지는 달이 바뀌면 지난달 것을 지운다. 상단 고정은 남긴다.
+// 월말에 올려 아직 다 읽지 않았거나 반영되지 않은 공지는 읽고 난 뒤에 지운다(늦어도 이레 뒤).
+export function isLastMonthNotice(n, now = new Date()) {
+  if (n.pinned || !(ymd(new Date(n.t)).slice(0, 7) < ymd(now).slice(0, 7))) return false;
+  const settled = (n.fromCC || n.acts) && CREW_LIST.every((a) => readsOf(n)[a.id]);
+  return settled || now - Date.parse(n.t) > 7 * 864e5;
+}
+
+export function clearLastMonthNotices() {
+  if (!store.db || !store.loaded || !store.profileLoaded) return;
+  const old = boardList().filter((n) => isLastMonthNotice(n));
+  if (!old.length) return;
+  const ids = new Set(old.map((n) => n.id));
+  updateBoard((list) => list.filter((n) => !ids.has(n.id)));
+  ids.forEach((id) => {
+    if (store.cc.delete(id)) removeBoardPost(id);
+  });
+  postMessage({
+    agent: "manager",
+    role: "agent",
+    text: `[공지 정리] 달이 바뀌어 지난 공지 ${old.length}개를 게시판에서 지웠어요. 상단 고정한 공지와 정해 둔 휴무·야근은 그대로예요.\n${old
+      .slice(0, 15)
+      .map((n) => `- ${n.title}`)
+      .join("\n")}`,
+  });
 }
 
 export function deleteNotice(notice) {

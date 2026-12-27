@@ -96,6 +96,8 @@ test("클로드의 답장은 그 부탁에 적고 클로드에게 고맙다고 �
   expect(claudeMailKnown("m1")).toBe(true);
   takeClaudeMail({ ...mail, subject: "[Nova_Claude] 작업 결과: 다른 일", mailId: "m2" });
   expect(store.ccreq.get("other")).toMatchObject({ status: "done", reply: "두 건 찾았어요." });
+  takeClaudeMail({ ...mail, mailId: "m1" }); // 다른 탭이 이미 읽은 메일
+  expect(store.ccreq.size).toBe(2);
   takeClaudeMail({ ...mail, subject: "[Claude] 새 소식", mailId: "m3" });
   expect(store.ccreq.get("cm-m3")).toMatchObject({ name: "새 소식", fromMail: true });
   expect(claudeRequests()).toHaveLength(2);

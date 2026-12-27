@@ -11,7 +11,7 @@ const FMT_KEYS = {
 function docFormat(g) {
   for (const [ext, k] of Object.entries(FMT_KEYS)) {
     const re = new RegExp(
-      `(?:${k})(?:\\s*(?:파일|문서))?\\s*(?:로|으로|형식|형태|버전)|(?:${k})\\s*(?:파일|문서)\\s*(?:을|를|하나|로)?\\s*(?:만들|작성|생성|줘|주|부탁|원해)|\\[원하는 결과물\\][^\\n]*(?:${k})`,
+      `(?:${k})(?:\\s*(?:파일|문서|한\\s*장|\\d+\\s*(?:장|쪽|페이지)))?\\s*(?:로|으로|형식|형태|버전)|(?:${k})\\s*(?:파일|문서)\\s*(?:을|를|하나|로)?\\s*(?:만들|작성|생성|줘|주|부탁|원해)|\\[원하는 결과물\\][^\\n]*(?:${k})`,
       "gi",
     );
     let m;
@@ -46,6 +46,13 @@ function wantName(goal) {
   const e = ((name.match(new RegExp(`\\.(${ANY_EXT})$`, "i")) || [])[1] || "").toLowerCase().replace("jpeg", "jpg");
   return { name, ext: e };
 }
+// 마인드맵처럼 그려야 하는 것. "마인드맵이 뭐야", "만든 마인드맵 확인해 줘", "마인드맵 말고 표로"는 그려 달라는 말이 아니다.
+const DRAW_RE =
+  /(?:마인드\s*맵|mind\s*map|인포그래픽|infographic|포스터|일러스트|삽화)(?:\s*(?:pdf|이미지|그림|파일|형식|형태|버전|한\s*장|하나|한\s*개))*(?:\s*(?:으로|로|을|를|좀)[^\n.!?]{0,60}?|\s*)(?:만들|그려|그리|제작|정리|작성|뽑아|바꿔|부탁|해\s*(?:줘|주))/i;
+const NOT_DRAW_RE =
+  /(?:만든|그린|정리한|받은|올린|첨부한)\s*(?:마인드\s*맵|인포그래픽|포스터)|(?:마인드\s*맵|인포그래픽|포스터)\s*(?:말고|대신|없이)|(?:그리는|만드는)\s*(?:법|방법)|왜\s[^\n.?!]*[?？]?\s*$/;
+export const drawingAsk = (text) => DRAW_RE.test(String(text || "")) && !NOT_DRAW_RE.test(String(text));
+
 export const NOVA_LINE = "\n- Nova(결재 후): ";
 export const crewGoal = (m) =>
   m.novaOrder

@@ -10,6 +10,7 @@ import { selectAgent } from "../../talk/service/talk.js";
 import { analysisView } from "../service/analysis.js";
 import { PAPER_STEPS, addPaper, deletePaper, paperUrl, paperView, setPaperLink, setPaperStatus } from "../service/papers.js";
 import { PaperAnalysis } from "./PaperAnalysis.jsx";
+import { PaperStudy } from "./PaperStudy.jsx";
 import "./papers.css";
 
 /** LUNARIA: Scout가 정리한 논문 서재 */
@@ -50,8 +51,8 @@ export function Lunaria() {
         {isDialogOpen("paperPanel") && <PaperList />}
       </div>
       <Disclaimer>
-        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면
-        정리 완료. 서지 정보는 원문에서 꼭 확인하세요.
+        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸
+        작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.
       </Disclaimer>
     </Dialog>
   );
@@ -214,6 +215,7 @@ function PaperDetail({ paper: p }) {
         </div>
       )}
       <LinkForm paper={p} />
+      {((p.status || 0) >= 1 || p.study) && <PaperStudy paper={p} />}
       {((p.status || 0) >= 2 || p.review) && <PaperAnalysis paper={p} />}
       {analysisView.hint[p.id] && <p className="pl-an-hint">{analysisView.hint[p.id]}</p>}
       {analysisView.err[p.id] && <p className="pl-an-err">{analysisView.err[p.id]}</p>}

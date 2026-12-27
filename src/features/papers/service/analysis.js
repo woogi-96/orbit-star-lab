@@ -5,7 +5,9 @@ import { runtime } from "../../../platform/runtime.js";
 import { CENTER } from "../../library/service/center.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { analysisReviewPrompt } from "../prompts.js";
+import { readPaperText } from "../repository.js";
 import { approveMsg, updatePaper } from "./papers.js";
+import { studyPaper } from "./study.js";
 
 // Scout's paper-analysis method, taken from the owner's private notes (CENTER.scout).
 export const scoutMethod = () => `
@@ -45,6 +47,12 @@ export function commitAnalysis(id) {
   return p;
 }
 
+// 무엇과 대조했는지는 Claude의 말이 아니라 실제로 쌓은 자료로 적는다.
+const checkedBy = (study) =>
+  study.level === "full"
+    ? `원문 (${study.from})${study.cut ? " · 글이 길어 앞부분만 읽음" : ""}`
+    : `초록과 상세 페이지만 확인, 원문은 아직 못 봄${study.sources?.length ? ` (${study.sources.map((s) => s.title).join(", ")})` : ""}`;
+
 async function reviewAnalysis(id) {
   let p = commitAnalysis(id) || store.papers.get(id);
   if (!p || !runtime.sample || analysisView.busy.has(id)) return;
@@ -53,10 +61,15 @@ async function reviewAnalysis(id) {
   notify();
   scene.say("paper", "우기 논문 분석 읽는 중…", null);
   try {
+    // 원문 자료를 먼저 갖춘다(읽는 중이면 끝나기를 기다린다). 자료가 없을 때만 검토하면서 검색한다.
+    await studyPaper(id);
+    p = store.papers.get(id) || p;
+    const study = p.study?.facts && Object.keys(p.study.facts).length ? p.study : null;
+    const original = study?.level === "full" ? await readPaperText(id).catch(() => null) : null;
     const lim = await runtime.sample.limits?.().catch(() => null),
-      web = !!lim?.webSearch;
+      web = !study && !!lim?.webSearch;
     const mine = Object.fromEntries(ANALYSIS_FIELDS.map(([k]) => [k, String(p.analysis?.[k] || "").trim()]));
-    const prompt = analysisReviewPrompt({ p, web, mine });
+    const prompt = analysisReviewPrompt({ p, web, mine, study, original: original?.text });
     const res = await runtime.sample.json(prompt, { cache: false, ...(web ? { webSearch: true } : {}) });
     const fields = ANALYSIS_FIELDS.map(([k]) => {
       const f = (Array.isArray(res?.fields) ? res.fields : []).find((x) => x?.key === k) || {};
@@ -66,12 +79,13 @@ async function reviewAnalysis(id) {
         verdict: v,
         feedback: String(f.feedback || "").slice(0, 1500),
         better: String(f.better || "").slice(0, 3000),
+        ...(f.evidence ? { evidence: String(f.evidence).slice(0, 400) } : {}),
       };
     });
     p = store.papers.get(id) || p;
     p.review = {
       overall: String(res?.overall || "").slice(0, 1500),
-      checked: String(res?.checked || "").slice(0, 300),
+      checked: study ? checkedBy(study) : String(res?.checked || "").slice(0, 300),
       fields,
       mine,
       at: nowIso(),

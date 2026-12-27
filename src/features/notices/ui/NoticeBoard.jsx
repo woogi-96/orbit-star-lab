@@ -68,7 +68,7 @@ export function NoticeBoard() {
 }
 
 const FIRST_NOTE =
-  "올린 공지는 Nova와 모든 Crew가 30일 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요.";
+  "올린 공지는 Nova와 모든 Crew가 그달 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요. 달이 바뀌면 지난달 공지는 지워지고, 상단 고정한 공지는 남아요.";
 const BLANK = { title: "", text: "", pinned: false };
 
 function NoticeForm() {

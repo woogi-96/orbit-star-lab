@@ -2,6 +2,7 @@ import { CREW, KINDS, STATE_LABEL } from "../../../core/crew.js";
 import { FILE_EXTS } from "../../../core/files.js";
 
 export const partsByTask = new WeakMap();
+export const briefParts = new WeakMap(); // 그림을 부탁하며 함께 보낼 내용과 요구사항(캡슐로 올리지 않는다)
 export const partsOf = (t) => partsByTask.get(t) || [];
 
 export function addPart(task, { title, kind, content, file_type }) {

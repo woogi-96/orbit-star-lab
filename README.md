@@ -216,7 +216,7 @@ assets/             cover animation and video for this page
 | `quizzes`, `grades` | Review DB and Mission Control |
 | `exams` | Practice exam papers |
 | `contests`, `activities` | Calendar, Astra C and résumé activities |
-| `papers`, `library` | Lunaria and the Lecture Library |
+| `papers`, `papertext`, `library` | Lunaria, the originals Scout has read, and the Lecture Library |
 | `kyorong` | Meeting Station and mail with Kyorong |
 | `shift` | Working hours, clocking in and out |
 | `files` | Reading uploads and making PDF, Word, Excel, PowerPoint and ipynb files |
@@ -247,6 +247,9 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v180 | When Woogi marks a paper as read, Scout studies it too: it gathers the abstract, asks Kyorong for the original, and checks Woogi's analysis against what it read, with page numbers. Finished work logs are cleared after closing, and last month's notices are cleared when a new month starts (pinned ones stay) |
+| v179 | Mind maps and other drawings are no longer replaced by a table note: the crew writes the content and requirements and Nova asks for the drawing; requests to Claude carry concrete requirements; attached picture-only files are kept and PDFs made by the center can be read again; the StarCapsule number counts only capsules waiting for approval |
 | v177 | The Meeting Station lists only the work still in progress. Finished requests leave the list, and their results stay in Nova's chat and the StarCapsule |
 | v176 | Mail to and from Claude Code now starts with `[Nova_Claude]`, with the crew, task, format, request number and files · Nova tells Kyorong and Claude Code separately when the lab opens and closes · Nova tells their replies apart, thanks each by name, and clears read mail from the inbox · An orange Kyorong stands for Claude in the Meeting Station, next to the green one for Muse. Only the two Kyorongs appear inside, always at the same size. When both arrive, Nova reads Muse first, then Claude · Requests go to Muse by default, and to Claude only when the user names Claude · The Kyorong button in Nova's chat is grey until the user picks green (Muse) or orange (Claude) |
 | v175 | Requests to Kyorong start with `[NOVA_Muse]` and are answered with `[Muse]` · Requests to Claude Code also go out as `[NOVA_Claude]` mail and are answered with `[Claude]` |

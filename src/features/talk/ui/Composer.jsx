@@ -150,7 +150,7 @@ const Attachments = () => (
         className={f.busy ? "busy" : f.err ? "bad" : ""}
         title={f.err || f.name}
         name={f.name}
-        size={f.busy ? "읽는 중…" : f.err || `${f.text.length.toLocaleString()}자`}
+        size={f.busy ? "읽는 중…" : f.err || (f.picture ? "그림 파일 · 원본으로 보내요" : `${f.text.length.toLocaleString()}자`)}
         removeLabel={`${f.name} 첨부 취소`}
         onRemove={() => dropFile(f)}
       />

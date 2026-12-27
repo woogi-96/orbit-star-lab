@@ -1,6 +1,7 @@
 import { CREW, DIVISIONS } from "../../../../../core/crew.js";
 import { store, ui } from "../../../../../core/store.js";
 import { ymd } from "../../../../../core/time.js";
+import { reviewOf } from "../../../../capsules/service/capsules.js";
 import { myEvents } from "../../../../contests/service/joins.js";
 import { missionList } from "../../../../missions/service/missions.js";
 import { paperView } from "../../../../papers/service/papers.js";
@@ -928,8 +929,10 @@ export function room(t) {
       ell(A.x + 114 + ((k % 15) - (c - 1) / 2) * 5.8, A.y + 46 + row * 5.6, 1.7, 1.7);
       cx.fill();
     }
-    if (store.scrolls.size) {
-      const t = String(store.scrolls.size),
+    // 우기 지시(2026-12-27): 숫자는 결재를 기다리는 캡슐만 센다. 없으면 숫자를 띄우지 않는다.
+    const waiting = shelf.filter((s) => reviewOf(s) === "pending").length;
+    if (waiting) {
+      const t = String(waiting),
         w = Math.max(15, 8 + t.length * 5.6);
       cx.fillStyle = "#6ea8ff";
       rr(A.x + A.w - w - 6, A.y + 5, w, 13, 6.5);

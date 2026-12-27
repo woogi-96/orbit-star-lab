@@ -1,5 +1,5 @@
 // 퀴즈, 성적, 대회, 논문
-import { MINUTE, button, clickOffice, openTalk, say, tap } from "../support/actions.js";
+import { MINUTE, attach, button, clickOffice, openTalk, say, tap } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude } from "../support/fake-claude.js";
 import { fakeGmail, gmailWithGrades } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
@@ -71,6 +71,29 @@ export const study = {
       look("Scout가 검토한 뒤");
       await lab.click(button(lab, "#paperList .pl-an-acts", "승인"));
       look("승인한 뒤");
+    },
+  },
+
+  "읽은 논문을 Scout도 읽고 분석을 대조하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
+    run: async (lab, look) => {
+      await clickOffice(lab, 110, 40);
+      await lab.click(lab.all("#paperList .pl-more")[0]);
+      await lab.click(lab.all("#paperList .pl-item")[0].querySelectorAll(".pl-step")[0]);
+      await lab.wait(MINUTE);
+      look("원문을 부탁한 뒤");
+      await attach(lab, "#paperList .pl-study input[type=file]", [
+        "원문.txt",
+        "표본에 관한 연구. 표본 100명을 조사했다. ".repeat(20),
+      ]);
+      await lab.wait(MINUTE);
+      look("원문을 넣은 뒤");
+      await lab.click(lab.all("#paperList .pl-item")[0].querySelectorAll(".pl-step")[1]);
+      const fields = lab.all("#paperList .pl-an-form textarea");
+      await lab.type(fields[1], "표본 200명");
+      await lab.submit("#paperList .pl-an-form");
+      await lab.wait(MINUTE);
+      look("원문과 대조한 뒤");
     },
   },
 

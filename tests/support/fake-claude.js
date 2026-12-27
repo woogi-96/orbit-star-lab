@@ -133,6 +133,15 @@ const ANSWERS = [
     }),
   ],
   [
+    /"same":true,"why"/,
+    () => ({
+      same: true,
+      facts: { data: { text: "표본 100명", from: "1쪽" }, method: { text: "설문 조사", from: "2쪽" } },
+      numbers: [{ what: "표본 수", value: "100명", from: "1쪽" }],
+      missing: [],
+    }),
+  ],
+  [
     /"overall":"총평/,
     () => ({
       overall: "좋아요",

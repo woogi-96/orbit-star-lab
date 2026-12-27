@@ -3,7 +3,7 @@ import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
 import { examAsk } from "../../exams/service/exams.js";
-import { readAny } from "../../files/service/read.js";
+import { readAttached } from "../../files/service/attach.js";
 import { libName } from "../../library/service/library.js";
 import { MAT_LIMIT, fairJoin } from "../../missions/service/context.js";
 import { NOVA_LINE } from "../../missions/service/formats.js";
@@ -62,9 +62,9 @@ export async function readDeckFiles(files, onText) {
   for (const file of files) {
     note(`${file.name} 읽는 중…`);
     try {
-      const text = await readAny(file);
+      const { text } = await readAttached(file);
       keepOriginal(file);
-      onText(`[${file.name}]\n${String(text).slice(0, MAT_LIMIT)}`);
+      onText(`[${file.name}]\n${text.slice(0, MAT_LIMIT)}`);
       note("");
     } catch (error) {
       note(`${file.name}: ${error?.msg || "읽지 못했어요"}`);

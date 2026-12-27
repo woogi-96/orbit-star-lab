@@ -13,6 +13,7 @@ import { agentPrompt, resultInstruction, splitBatchPrompt, splitFinishPrompt, ta
 import { fairJoin } from "./context.js";
 import { CREQ_FROM_RE, crewAsk } from "./crew-requests.js";
 import { addContestTool, toolsFor } from "./crew-tools.js";
+import { askDrawing, drawingOf } from "./drawing.js";
 import { NB_HINT, crewGoal, wantFile } from "./formats.js";
 import { sync } from "./missions.js";
 import { addPart, partsByTask, partsOf } from "./parts.js";
@@ -127,7 +128,9 @@ export async function runTask(run, task, direct) {
   task.steps.push({ t: nowIso(), text: "임무 접수" });
   sync(run);
   const scoutAsk = task.agent === "paper" && !run.revisionOf ? (direct ? run.m.goal : task.task) : "";
-  if (scoutAsk && scoutDataAsk(scoutAsk) && (await runtime.sample.limits?.().catch(() => null))?.webSearch)
+  const drawing = drawingOf(run, task, direct);
+  if (drawing) await askDrawing(run, task, direct, drawing);
+  else if (scoutAsk && scoutDataAsk(scoutAsk) && (await runtime.sample.limits?.().catch(() => null))?.webSearch)
     await scoutData(run, task, scoutAsk);
   else if (run.paperSearch && (await runtime.sample.limits?.().catch(() => null))?.webSearch) await scoutSearch(run, task);
   else if (splitLib(run, task)) await runSplit(run, task, direct, splitLib(run, task));

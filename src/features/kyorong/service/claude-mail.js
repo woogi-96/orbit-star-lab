@@ -5,7 +5,7 @@ import { gmail, mailPayload } from "../../../platform/gmail.js";
 import { CENTER } from "../../library/service/center.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { claudeMailKnown, takeClaudeMail } from "./claude-code.js";
-import { inbox, mailAttNames } from "./inbox.js";
+import { inbox, mailAttNames, novaTidyTick } from "./inbox.js";
 import { museNovaGo } from "./news.js";
 
 // 우기 지시(2026-12-27): 뮤즈와 클로드가 같이 오면 Nova는 뮤즈의 메일을 먼저, 클로드의 메일을 그다음에 확인한다.
@@ -40,6 +40,7 @@ async function readClaudeMails() {
       await gmail.gm.callTool("Gmail", "update_message_labels", { messageId: m.id, removeLabelIds: ["INBOX", "UNREAD"] });
     } catch {} // 다음 확인 때 다시 읽는다
   }
+  novaTidyTick(); // 답을 받은 부탁 메일도 10분을 기다리지 않고 바로 치운다
 }
 
 const leave = () =>

@@ -42,6 +42,7 @@ function Review({ paper: p }) {
             </p>
             <div className="qz-mine">{mine?.[key] || "(빈칸)"}</div>
             {field.feedback && <div className="qz-fb">{field.feedback}</div>}
+            {field.evidence && <div className="pl-an-evidence">근거 · {field.evidence}</div>}
             {field.better && field.verdict !== "ok" && (
               <>
                 <div className="pl-an-blabel">Scout 수정·보충본</div>

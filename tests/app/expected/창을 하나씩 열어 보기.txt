@@ -285,7 +285,7 @@ div#alertToast role="alert"
         textarea#nbText aria-label="공지 내용" maxlength="1500" placeholder="내용 (선택) · 모든 Crew에게 전할 자세한 내용"
         div.nb-row
           span#nbNote.muted aria-live="polite"
-            “올린 공지는 Nova와 모든 Crew가 30일 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요.”
+            “올린 공지는 Nova와 모든 Crew가 그달 동안(상단 고정하면 계속) 업무·퀴즈를 할 때 함께 읽어요. Crew가 게시판에 와서 읽으면 공지마다 자기 칸에 체크해요. 전 Crew가 확인하면 공지 내용(야근·휴무·퀴즈 쉼·업무 지시)이 자동으로 반영돼요. 달이 바뀌면 지난달 공지는 지워지고, 상단 고정한 공지는 남아요.”
           label
             input#nbPin [ ]
             “상단 고정”
@@ -310,7 +310,7 @@ div#alertToast role="alert"
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
-            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 30일 동안 업무·퀴즈를 할 때 읽고 지켜요.”
+            “ℹ️ 안내: 위에 해당하지 않는 공지는 Nova와 Crew가 그달 동안 업무·퀴즈를 할 때 읽고 지켜요.”
           li
             “날짜 쓰는 법: 12월 16일, 12/16, 16일, 12/24~12/26, 오늘·내일·모레, 토요일. 한 공지에 여러 줄로 여러 지시를 함께 써도 돼요.”
       div#nbList.pl-list
@@ -519,7 +519,7 @@ div#alertToast role="alert"
         input#wlCommon aria-label="공통 지시" maxlength="180" placeholder="공통 지시 (선택) · 업무를 적은 Crew 모두에게 함께 전해요"
         div.nb-row
           span#wlNote.muted aria-live="polite"
-            “퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요).”
+            “퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요). 다 끝낸 업무일지는 퇴근하면 목록에서 지워져요.”
           button#wlSave.send
             “업무일지 저장”
       div#wlList.pl-list
@@ -1600,7 +1600,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ Lunaria · 논문 펼침 ════
   section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
@@ -1721,7 +1721,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 교안 서재 ════
   section#lecPanel.dialog.panel aria-label="교안 서재" role="dialog"

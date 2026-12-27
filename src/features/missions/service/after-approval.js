@@ -17,7 +17,7 @@ import { postMessage } from "../../talk/service/talk.js";
 import { novaOrderPrompt } from "../prompts.js";
 import { CREW_WORD } from "./context.js";
 import { sync } from "./missions.js";
-import { crewNames, filedParts, partsOf } from "./parts.js";
+import { briefParts, crewNames, filedParts, partsOf } from "./parts.js";
 
 export const recentCaps = () =>
   capsuleList()
@@ -168,6 +168,7 @@ const MADE_RE = /만든|만들어\s*둔|완성(한|된|본)|작성(한|된)|정�
   FIXASK_RE = /수정|고쳐|고칠|고친|확인|검토|점검|검수|변환|바꿔|바꾸|반영|보완|다듬|피드백/;
 
 export function kyoMade(q, m, task) {
+  if (briefParts.has(task)) return briefParts.get(task);
   const own = (a) => q.crew === "manager" || a === q.crew,
     has = (c) => c && (c.content || c.b64 || c.raw || c.exam),
     pick = (l) => l.filter(has).slice(0, 5);

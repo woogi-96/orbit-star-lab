@@ -22,7 +22,7 @@ export const MAC_WORK = /맥북|(내|우기)\s*맥|바탕\s*화면|(다운로드
 
 /** 클로드 코드가 맡을 일인가. 둘 다 말했으면 Nova가 "to"로 나눈 대로 간다. */
 export function forClaude(q, m, opts = {}) {
-  const goal = String(m?.goal || "");
+  const goal = [m?.goal, m?.before].filter(Boolean).join("\n");
   if (q.own) return q.to === "claude"; // 우기가 Nova 채팅에서 고른 크요롱(초록 뮤즈, 주황 클로드)에게 그대로 간다
   if (opts.sos || opts.caps || !CC_ASK.test(goal)) return false;
   // 붙일 파일이 정해진 일은 결재 뒤에 클로드에게 보내기로 한 것만(afterList)
@@ -45,8 +45,11 @@ function save(id, change) {
 const askBody = (id, q, crew) =>
   `담당 Crew: ${crew}\n할 일: ${q.task}\n결과 형식: ${q.format || "마크다운 정리"}\n요청 번호: ${id}`;
 
+/** 같은 부탁이 아직 남아 있나. ask = 요구사항을 붙이기 전의 부탁 */
+export const claudeHas = (ask) => [...claudeWaiting(), ...claudeDoing()].some((x) => (x.ask || x.task) === ask);
+
 export function askClaude(q, m, sendMail) {
-  if ([...claudeWaiting(), ...claudeDoing()].some((x) => x.task === q.task)) return "sent"; // 같은 부탁이 아직 남아 있다
+  if (claudeHas(q.ask || q.task)) return "sent";
   const id = "cc-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const crew = CREW[q.crew]?.name || "Nova",
     name = q.name.replace(/^작업\s*결과\s*[:：]\s*/, ""), // 답장 제목과 헷갈리지 않게
@@ -55,6 +58,7 @@ export function askClaude(q, m, sendMail) {
     name,
     crew: q.crew,
     task: q.task,
+    ...(q.ask && q.ask !== q.task ? { ask: q.ask } : {}),
     format: q.format || "",
     status: "waiting",
     at: nowIso(),
@@ -105,6 +109,7 @@ export const claudeMailKnown = (mailId) => list().some((q) => q.mailId === mailI
 
 /** 클로드의 답장 메일 한 통을 그 부탁에 적는다. 요청함에 결과가 없으면 메일 글이 결과가 된다(Claude 사용량 없음). */
 export function takeClaudeMail({ mailId, subject, date, body, files }) {
+  if (claudeMailKnown(mailId)) return; // 센터를 두 탭에 열어 두면 같은 메일을 둘 다 읽는다. 답은 한 번만 적는다
   const name = claudeMailName(subject),
     read = { mailId, mailAt: date, mailReadAt: nowIso(), ...(files.length ? { mailFiles: files } : {}) },
     reply = String(body || "").trim();

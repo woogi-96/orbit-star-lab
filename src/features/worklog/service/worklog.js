@@ -10,6 +10,7 @@ import { NOVA_LINE } from "../../missions/service/formats.js";
 import { sendTask } from "../../missions/service/send-task.js";
 import { WORK_HOURS, currentPause, leaveDays, minuteOf, offDuty } from "../../shift/service/hours.js";
 import { shiftState } from "../../shift/service/shift-mail.js";
+import { postMessage } from "../../talk/service/talk.js";
 import {
   dropSentMark,
   isWorklogSaving,
@@ -235,6 +236,26 @@ export function submitWorklog({ date, rows: written, common }) {
   if (!store.db) return { note: "저장했어요. 로그인하지 않은 화면이라 새로고침하면 사라져요." };
   if (date === today && !offDuty()) return { note: "저장했어요. Crew가 지금 게시판으로 확인하러 가요." };
   return { note: `저장했어요. ${worklogDate(date)} 아침에 출근하면 Crew가 확인하고 업무를 시작해요.` };
+}
+
+// 우기 지시(2026-12-27): 퇴근하면 다 끝낸 업무일지를 목록에서 지운다. 못 한 일이 있거나 실행 안 된 것은 우기가 보도록 남긴다.
+export function isWorklogDone(l) {
+  if (l.status !== "sent") return false;
+  const m = worklogMission(l);
+  if (m) return m.status === "done" && (m.tasks || []).every((t) => t.status === "done");
+  return l.date < ymd(new Date()); // 오래되어 업무 기록이 목록에서 빠진 것
+}
+
+export function clearDoneWorklogs() {
+  if (!store.db || !store.loaded || !store.profileLoaded || !worklogState.loaded || worklogState.busy || !offDuty()) return;
+  const done = [...store.wlog.values()].filter(isWorklogDone);
+  if (!done.length) return;
+  done.forEach(deleteWorklog);
+  postMessage({
+    agent: "manager",
+    role: "agent",
+    text: `[업무일지 정리] 퇴근하면서 다 끝낸 업무일지 ${done.length}개를 목록에서 지웠어요 (${done.map((l) => worklogDate(l.date)).join(", ")}). 결과물은 StarCapsule에 그대로 있어요.`,
+  });
 }
 
 /** 아직 전달하지 않은, 오늘부터의 업무일지 */

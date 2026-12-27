@@ -11,6 +11,7 @@ import { GA_RES_RE } from "../../grades/service/periods.js";
 import { sendTask } from "../../missions/service/send-task.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { shiftState } from "../../shift/service/shift-mail.js";
+import { paperMails } from "../../papers/service/study.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readNewsPrompt, requestStatusPrompt } from "../prompts.js";
 import { claimNews, saveKyoRequest, saveNews } from "../repository.js";
@@ -191,6 +192,7 @@ export async function museJudge() {
     const done = novaMark(res?.reqs, mine);
     await kyoAnswers(mine, res?.reqs);
     await sosAnswers(mine, res?.reqs);
+    await paperMails(mine, res?.reqs);
     try {
       await museToCapsules(mine, done);
     } catch {}
@@ -219,9 +221,11 @@ async function museReadNews(mine) {
     const ends = items.map((m) => ({ m, q: museReqOf(m) })),
       closed = new Set(
         ends
-          .filter((x) => kyoFinal(x.m, x.q) || x.q?.sos || kyoCaps(x.q).length)
+          .filter((x) => kyoFinal(x.m, x.q) || x.q?.sos || x.q?.paper || kyoCaps(x.q).length)
           .map((x) => x.q.crew)
-          .filter((a) => !ends.some((y) => y.q?.crew === a && !kyoFinal(y.m, y.q) && !y.q?.sos && !kyoCaps(y.q).length)),
+          .filter(
+            (a) => !ends.some((y) => y.q?.crew === a && !kyoFinal(y.m, y.q) && !y.q?.sos && !y.q?.paper && !kyoCaps(y.q).length),
+          ),
       );
     const tasks = (Array.isArray(res?.tasks) ? res.tasks : [])
       .filter((t) => CREW[t?.agent] && t.agent !== "manager" && String(t.task || "").trim())
@@ -236,6 +240,7 @@ async function museReadNews(mine) {
     const doneReqs = novaMark(res?.reqs, items, res?.done);
     await kyoAnswers(items, res?.reqs);
     await sosAnswers(items, res?.reqs);
+    await paperMails(items, res?.reqs);
     items.forEach((m) => {
       m.judged = true;
       const { id, ...d } = m;

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { store } from "../../src/core/store.js";
-import { boardList, noticeText, readsOf, unreadBy } from "../../src/features/notices/service/board.js";
+import { boardList, isLastMonthNotice, noticeText, readsOf, unreadBy } from "../../src/features/notices/service/board.js";
 import { noticeDates } from "../../src/features/notices/service/rules.js";
 
 const NOW = new Date("2026-12-28T10:30:00+09:00");
@@ -32,4 +32,19 @@ describe("게시판", () => {
     expect(unreadBy("stats")).toHaveLength(1);
     expect(readsOf({})).toEqual({});
   });
+});
+
+describe("달이 바뀌면 지난달 공지를 지운다", () => {
+  const all = Object.fromEntries(
+    ["manager", "predict", "stats", "sqld", "python", "paper", "finder"].map((id) => [id, "2026-12-30T01:00:00Z"]),
+  );
+  const notice = (more) => ({ t: "2026-12-30T01:00:00Z", title: "공지", acts: [], reads: all, ...more });
+  const day = (d) => new Date(`${d}T10:30:00+09:00`);
+  it.each([
+    ["같은 달", notice(), "2026-12-31", false],
+    ["다 읽은 지난달 공지", notice(), "2027-01-01", true],
+    ["상단 고정", notice({ pinned: true }), "2027-01-20", false],
+    ["아직 안 읽은 월말 공지", notice({ reads: {} }), "2027-01-02", false],
+    ["이레가 지난 공지", notice({ reads: {} }), "2027-01-08", true],
+  ])("%s", (_, n, now, gone) => expect(isLastMonthNotice(n, day(now))).toBe(gone));
 });

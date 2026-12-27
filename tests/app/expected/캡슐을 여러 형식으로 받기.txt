@@ -362,6 +362,5 @@ aside#scrollDrawer.drawer.wide aria-label="캡슐 결재"
 파일 {"call":"html2pdf().set","args":"[{\"margin\":[12,12,14,12],\"html2canvas\":{\"scale\":2,\"backgroundColor\":\"#ffffff\"},\"jsPDF\":{\"unit\":\"mm\",\"format\":\"a4\"},\"pagebreak\":{\"mode\":[\"css\",\"legacy\"],\"avoid\":[\"tr\",\"pre\",\"li\",\"h3\",\"h4\"]},\"image\":{\"type\":\"jpeg\",\"quality\":0.92}}]"}
 파일 {"call":"html2pdf().set().from","args":"[\"<div class=\\\"pdfdoc\\\"><h1>가설검정 정리</h1><h4>가설검정 정리</h4><p>본문 <strong>내용</strong>과 <code>코드</code></p><h4>작은 제목</h4><ul><li>하나</li></ul><ol><li>첫째</li></ol><table><tbody><tr><th>말</th><th>뜻</th></tr><tr><td>평균</td><td>가운데</td></tr></tbody></table><hr><pre><code>SELECT 1;\\n</code></pre></div>\"]"}
 파일 {"call":"html2pdf().set().from().toPdf","args":"[]"}
-파일 {"call":"html2pdf().set().from().toPdf().outputPdf","args":"[\"blob\"]"}
-파일 {"filename":"가설검정 정리.pdf","size":13}
+파일 {"call":"html2pdf().set().from().toPdf().get","args":"[\"pdf\"]"}
 파일 {"filename":"가설검정 정리.md","size":124,"text":"# 가설검정 정리\n\n### 가설검정 정리\n본문 **내용**과 `코드`\n\n#### 작은 제목\n- 하나\n\n1. 첫째\n\n| 말 | 뜻 |\n|---|---|\n| 평균 | 가운데 |\n\n---\n\n```sql\nSELECT 1;\n```\n"}

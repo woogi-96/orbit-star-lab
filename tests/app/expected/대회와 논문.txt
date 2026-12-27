@@ -679,6 +679,17 @@ div#alertToast role="alert"
             input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
             button.ghost.tiny
               “링크 저장”
+          div.pl-study
+            div.pl-study-head
+              b
+                “📚 Scout가 쌓은 원문 자료”
+              span.pl-study-level
+                “아직 읽지 않음”
+            div.pl-an-acts
+              button.ghost.tiny
+                “원문 파일 넣기”
+              button.ghost.tiny
+                “Scout에게 찾아 읽게 하기”
           div.pl-an
             div.pl-an-title
               “🔬 내 논문 분석 (9주차 논문 해부도)”
@@ -733,7 +744,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ Scout가 검토한 뒤 ════
   header.bar
@@ -863,6 +874,19 @@ div#alertToast role="alert"
             input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
             button.ghost.tiny
               “링크 저장”
+          div.pl-study
+            div.pl-study-head
+              b
+                “📚 Scout가 쌓은 원문 자료”
+              span.pl-study-level
+                “아직 내용을 확인하지 못함”
+            p.muted
+              “가지고 있는 PDF를 넣으면 Scout가 바로 원문을 읽어요.”
+            div.pl-an-acts
+              button.ghost.tiny
+                “원문 파일 넣기”
+              button.ghost.tiny
+                “Scout에게 찾아 읽게 하기”
           div.pl-an
             div.pl-an-title
               “🔬 내 논문 분석 (9주차 논문 해부도)”
@@ -978,7 +1002,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 승인한 뒤 ════
   section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
@@ -1076,6 +1100,19 @@ div#alertToast role="alert"
             input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
             button.ghost.tiny
               “링크 저장”
+          div.pl-study
+            div.pl-study-head
+              b
+                “📚 Scout가 쌓은 원문 자료”
+              span.pl-study-level
+                “아직 내용을 확인하지 못함”
+            p.muted
+              “가지고 있는 PDF를 넣으면 Scout가 바로 원문을 읽어요.”
+            div.pl-an-acts
+              button.ghost.tiny
+                “원문 파일 넣기”
+              button.ghost.tiny
+                “Scout에게 찾아 읽게 하기”
           div.pl-an
             div.pl-an-title
               “🔬 내 논문 분석 (9주차 논문 해부도)”
@@ -1191,7 +1228,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료 → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 남긴 기록 ════
 저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
@@ -1280,13 +1317,14 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z"}
 저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
 저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
 저장 set data/users/tester/arcana/talk/#54 {"id":"#54","createdAt":"2026-12-28T01:31Z","agent":"paper","role":"agent","text":"[Lunaria 분석 검토] 「읽은 논문」 분석을 읽었어요. 고칠 칸 2개, 보충할 칸 2개가 있어요. Lunaria에서 칸마다 제 수정본을 보고, 괜찮으면 「승인」을 눌러 주세요."}
 저장 set data/users/tester/arcana/talk/#55 {"id":"#55","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#56 {"id":"#56","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#57 {"id":"#57","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#58 {"id":"#58","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","approved":true,"updatedAt":"2026-12-28T01:32Z","analysis":{"q":"연구 질문을 적었다"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","approved":true,"updatedAt":"2026-12-28T01:32Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
 저장 set data/users/tester/arcana/talk/#59 {"id":"#59","createdAt":"2026-12-28T01:32Z","agent":"paper","role":"agent","text":"[Lunaria] 「읽은 논문」 분석을 승인하셨어요. 정리 완료! 🌙 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요."}
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -1298,6 +1336,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 2234자 #14ugw96 너는 Orbit Star Lab의 Orbit(데이터기반예측 전문가)다. 우기가 오늘 1주차 「이동평균 기초」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 정리 
 질문 {"cache":false} 2237자 #a1h1v5 너는 Orbit Star Lab의 Quanty(통계와 데이터분석 전문가)다. 우기가 오늘 1주차 「확률분포 소개」 퀴즈를 1회차부터 3회차까지 모두 풀었다. 회차별 점수: 1회차 8/10, 2회차 9/10, 3회차 
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false,"webSearch":true} 937자 #1gfs0ju 너는 Orbit Star Lab의 Scout(논문 분석 전문가)다. 우기가 아래 논문을 다 읽었다. 우기의 분석을 정확히 검토할 수 있도록 너도 이 논문의 자료를 모은다. [논문] 「읽은 논문」 웹 검색으로 이 논문
 질문 {"cache":false,"webSearch":true} 2226자 #11ezz8b 너는 Orbit Star Lab의 Scout(논문 분석 전문가)다. 우기가 Lunaria의 논문을 읽고 9주차 「논문 해부도」 여섯 칸으로 분석을 써서 제출했다. 퀴즈 오답 정리처럼 칸마다 검토한다. [Scout의 
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

@@ -7,7 +7,7 @@ import { kyoRequest } from "../../kyorong/service/requests.js";
 import { fairJoin } from "../../missions/service/context.js";
 import { releaseHeld } from "../../missions/service/queue.js";
 import { sendTask } from "../../missions/service/send-task.js";
-import { postMessage } from "./talk.js";
+import { originalsOf, postMessage } from "./talk.js";
 
 // 채팅 입력칸에 쓴 것을 업무로 보낸다.
 export const liveIn = (agent) => [...store.live.values()].find((run) => run.m.chat === agent);
@@ -23,16 +23,18 @@ export function sendFromTalk({ text: typed, material: pasted }) {
   if (!text) return false;
   const lectures = files.filter((f) => f.lib).map((f) => f.libId);
   const exam = lectures.length > 0 && examAsk(text);
-  const material = fairJoin([
-    ...(exam ? files.filter((f) => !f.lib) : files).map((f) => ({
-      head: `[${f.name}]${f.cut ? " (앞부분만)" : ""}`,
-      text: f.text,
-    })),
-    { head: "", text: pasted.trim() },
-  ]);
+  const materialOf = (list) =>
+    fairJoin([
+      ...list.map((f) => ({ head: `[${f.name}]${f.cut ? " (앞부분만)" : ""}`, text: f.text })),
+      { head: "", text: pasted.trim() },
+    ]);
+  const material = materialOf(exam ? files.filter((f) => !f.lib) : files);
   const names = files.map((f) => f.name);
   if (ui.kyoMode && ui.agent === "manager") {
-    kyoRequest(text, material, names, ui.kyoMode);
+    // 우기가 올린 파일은 원본 그대로 메일에 붙인다. 원본이 없는 자료(교안 서재, 붙여 넣은 글)만 글로 보낸다.
+    const originals = originalsOf(files),
+      attached = new Set(originals.map((x) => x.filename));
+    kyoRequest(text, materialOf(files.filter((f) => !attached.has(f.name))), names, ui.kyoMode, originals);
     ui.kyoMode = "";
     ui.kyoMenu = false;
   } else {

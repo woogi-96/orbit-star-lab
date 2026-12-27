@@ -16,7 +16,7 @@ import {
 } from "../service/worklog.js";
 import "./worklog.css";
 
-/** 적어 둔 업무일지: 다가오는 날부터, 지난 것은 최근 것부터 40개까지 */
+/** 적어 둔 업무일지: 다가오는 날부터, 지난 것은 최근 것부터 40개까지. 다 끝낸 것은 퇴근할 때 지워진다. */
 export function WorklogList() {
   const all = [...store.wlog.values()];
   if (!all.length) return <Empty>적어 둔 업무일지가 없어요. 안 적어도 퀴즈와 평소 업무는 그대로 해요.</Empty>;

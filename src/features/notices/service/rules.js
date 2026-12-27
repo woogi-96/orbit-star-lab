@@ -61,7 +61,7 @@ export const NOTICE_INFO = {
   type: "info",
   icon: "ℹ️",
   name: "안내",
-  desc: "위에 해당하지 않는 공지는 Nova와 Crew가 30일 동안 업무·퀴즈를 할 때 읽고 지켜요.",
+  desc: "위에 해당하지 않는 공지는 Nova와 Crew가 그달 동안 업무·퀴즈를 할 때 읽고 지켜요.",
 };
 export const shortDate = (k) => `${+k.slice(5, 7)}/${+k.slice(8, 10)}`;
 

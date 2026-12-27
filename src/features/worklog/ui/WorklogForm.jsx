@@ -9,7 +9,7 @@ import { resetWorklogForm, submitWorklog, worklogDateHint, worklogState } from "
 import "./worklog.css";
 
 const FIRST_NOTE =
-  "퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요).";
+  "퀴즈와 평소 업무는 그대로 하고, 여기 적은 일을 그날 더 해요. 아침에 Crew가 읽으면 Nova가 전달해요(이 페이지가 열려 있어야 해요). 다 끝낸 업무일지는 퇴근하면 목록에서 지워져요.";
 const ROWS = [...SUBJECT_CREW, CREW.manager];
 
 /** 업무일지 쓰는 칸. 비우거나 고칠 때는 새로 만들어서(key) worklogState.draft로 채운다. */
