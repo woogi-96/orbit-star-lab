@@ -10,15 +10,9 @@ import {
   MaterialBox,
   READABLE_FILES,
 } from "../../../design-system/components/fields.jsx";
-import { IMAGES } from "../../../design-system/images.js";
+import { KYORONGS } from "../../kyorong/ui/kyorongs.js";
 import { dropFile, liveIn, sendFromTalk, openKyoMenu, pickKyorong, stopTalkMission } from "../service/composer.js";
 import { addFiles } from "../service/talk.js";
-
-/** 부탁할 수 있는 두 크요롱 */
-const KYORONGS = {
-  muse: { name: "크요롱", color: "초록", img: IMAGES.kyorong },
-  claude: { name: "클로드", color: "주황", img: IMAGES.kyorongClaude },
-};
 
 /** 채팅 입력칸과 첨부 */
 export function Composer({ text, setText }) {

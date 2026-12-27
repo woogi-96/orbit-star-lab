@@ -176,6 +176,27 @@ export const office = {
     },
   },
 
+  "Command Deck에서 크요롱을 골라 부탁하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
+    run: async (lab, look) => {
+      await lab.click("#toCmd");
+      await lab.click(".deck-kyo.claude");
+      await lab.submit("#cmdForm");
+      look("부탁할 일을 적지 않았을 때");
+      await lab.type("#cmdNova", "새해 카드 그림을 그려 줘");
+      await lab.submit("#cmdForm");
+      await lab.wait(MINUTE);
+      look("주황 크요롱에게 바로 부탁한 뒤");
+      await lab.type(lab.all("#cmdRows textarea")[0], "이동평균 정리");
+      await lab.click(".deck-kyo.muse");
+      await lab.type("#cmdNova", "맞는지 봐 줘");
+      await lab.submit("#cmdForm");
+      look("Crew에게 시키고 초록 크요롱을 고른 뒤");
+      await lab.wait(6 * MINUTE);
+      look("결재가 끝난 뒤");
+    },
+  },
+
   "주황 크요롱을 골라 클로드에게 부탁하기": {
     opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
     run: async (lab, look) => {

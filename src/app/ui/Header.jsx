@@ -1,10 +1,10 @@
 import { CREW_LIST } from "../../core/crew.js";
-import { openCommand, openDialog, openDrawer } from "../../core/navigation.js";
+import { openCommand, openDrawer } from "../../core/navigation.js";
 import { ReservedIcon } from "../../design-system/components/Avatar.jsx";
 import { Button } from "../../design-system/components/Button.jsx";
 import { Count } from "../../design-system/components/Labels.jsx";
 import { IMAGES } from "../../design-system/images.js";
-import { activeContests } from "../../features/contests/service/contests.js";
+import { activeContests, openCalendar } from "../../features/contests/service/contests.js";
 import { agentState } from "../../features/missions/service/missions.js";
 import { heldMessages } from "../../features/missions/service/queue.js";
 import { boardList, openNotices } from "../../features/notices/service/board.js";
@@ -45,7 +45,7 @@ export function Header() {
           공지
           <Count id="noticeCount" n={boardList().length} />
         </Button>
-        <Button id="openCal" onClick={() => openDialog("calPanel")}>
+        <Button id="openCal" onClick={() => openCalendar("all")}>
           일정
           <Count id="calCount" n={activeContests().length} />
         </Button>

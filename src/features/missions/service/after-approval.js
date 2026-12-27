@@ -73,6 +73,9 @@ export const afterWho = (x) =>
 export const afterLine = (x) =>
   `${afterWho(x)} → ${toWhom(x)}에게 "${x.name}" · ${{ wait: x.from.length ? "Nova 결재를 기다리는 중" : "보낼 준비 중", sending: "메일 보내는 중", sent: "메일 보냄 ✓", draft: "Gmail 임시보관함에 초안으로 있음", failed: "메일을 보내지 못함", skipped: "결재가 나지 않아 보내지 않음", stopped: "중단돼서 보내지 않음" }[x.state] || x.state}`;
 
+/** Command Deck에서 크요롱 버튼을 고르면 요청이 이 말로 시작한다. */
+export const DECK_SEND = "결재가 나면 결과물 파일을 바로 ";
+
 // Command Deck의 "Nova에게 요청"을 읽고, 크요롱에게 보낼 일과 Nova가 직접 할 일로 나눈다(첫 차례 Crew는 기다리지 않고 바로 시작).
 export async function readNovaOrder(run, text) {
   const m = run.m;
@@ -82,9 +85,11 @@ export async function readNovaOrder(run, text) {
   } catch (e) {
     if (e?.code === "cancelled" || run.ctl.signal.aborted) return;
   }
-  const kyo = /크요롱|뮤즈|muse/i.test(text);
+  const kyo = KYO_ASK.test(text) || CC_ASK.test(text);
+  const picked = text.startsWith(DECK_SEND); // 우기가 크요롱 버튼을 골랐으면 Nova의 답과 상관없이 꼭 보낸다
+  const asked = picked ? text.split("부탁해 줘: ").slice(1).join("부탁해 줘: ") : `우기의 요청: ${text}`;
   m.after = afterList(
-    res?.after?.length ? res.after : kyo && !res ? [{ name: "결과물 전달", task: `우기의 요청: ${text}` }] : [],
+    res?.after?.length ? res.after : kyo && (!res || picked) ? [{ name: "결과물 전달", task: asked }] : [],
     m,
     text,
   );
@@ -107,7 +112,7 @@ export function tellAfter(run, say, self) {
       "Nova: 결과물 결재",
     );
   (m.after || []).forEach((x) =>
-    L.push(`${x.from.length ? "결재가 나면 바로 " : ""}크요롱에게 메일: ${afterWho(x)} 첨부 · "${x.name}"`),
+    L.push(`${x.from.length ? "결재가 나면 바로 " : ""}${toWhom(x)}에게 메일: ${afterWho(x)} 첨부 · "${x.name}"`),
   );
   if (self) L.push(`Nova: ${self}`);
   postMessage({

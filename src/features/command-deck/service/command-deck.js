@@ -4,16 +4,19 @@ import { notify, store, ui } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
 import { examAsk } from "../../exams/service/exams.js";
 import { readAttached } from "../../files/service/attach.js";
+import { kyoRequest } from "../../kyorong/service/requests.js";
 import { libName } from "../../library/service/library.js";
 import { MAT_LIMIT, fairJoin } from "../../missions/service/context.js";
+import { DECK_SEND } from "../../missions/service/after-approval.js";
 import { NOVA_LINE } from "../../missions/service/formats.js";
 import { releaseHeld } from "../../missions/service/queue.js";
 import { sendTask } from "../../missions/service/send-task.js";
 import { currentPause } from "../../shift/service/hours.js";
-import { keepOriginal } from "../../talk/service/talk.js";
+import { keepOriginal, originalsOf } from "../../talk/service/talk.js";
 
-// Command Deck에서 고른 것. rows: Crew별 업무, out: 원하는 결과물, lib: 붙인 교안
-export const commandDeck = { rows: {}, out: new Set(), lib: [] };
+// Command Deck에서 고른 것. rows: Crew별 업무, out: 원하는 결과물, lib: 붙인 교안, to: 부탁할 크요롱("muse" 초록 · "claude" 주황)
+export const commandDeck = { rows: {}, out: new Set(), lib: [], to: "", files: [] };
+const KYORONG_NAME = { muse: "크요롱", claude: "클로드" };
 export const OUTS = [
   "요약 노트",
   "학습 퀴즈",
@@ -52,6 +55,19 @@ export function toggleOutput(name) {
   notify();
 }
 
+/** 우기 지시(2026-12-27): 초록·주황 크요롱 버튼. 고른 것을 다시 누르면 취소한다. */
+export function pickDeckKyorong(who) {
+  commandDeck.to = commandDeck.to === who ? "" : who;
+  notify();
+}
+
+/** 고른 크요롱에게 보내 달라는 말. Crew 결과물이 결재된 뒤에 Nova가 읽는다. */
+function novaAsk(typed) {
+  const who = { muse: "크요롱에게", claude: "클로드 코드에게" }[commandDeck.to];
+  if (!who) return typed;
+  return typed ? `${DECK_SEND}${who} 보내고 이렇게 부탁해 줘: ${typed}` : `${DECK_SEND}${who} 보내 줘.`;
+}
+
 export function dropDeckLecture(lecture) {
   commandDeck.lib = commandDeck.lib.filter((x) => x !== lecture);
   notify();
@@ -64,6 +80,7 @@ export async function readDeckFiles(files, onText) {
     try {
       const { text } = await readAttached(file);
       keepOriginal(file);
+      commandDeck.files.push({ name: file.name, text });
       onText(`[${file.name}]\n${text.slice(0, MAT_LIMIT)}`);
       note("");
     } catch (error) {
@@ -80,7 +97,8 @@ export function note(text) {
 /** 지시를 Nova에게 보낸다. 보냈으면 true */
 export function sendOrder({ common: typedCommon, nova: typedNova, material, urgent }) {
   const common = typedCommon.trim();
-  const nova = typedNova.trim().slice(0, 1000);
+  const typed = typedNova.trim().slice(0, 1000);
+  const nova = novaAsk(typed);
   const outputs = OUTS.filter((o) => commandDeck.out.has(o));
   const lectures = commandDeck.lib;
   const picked = pickedCrew();
@@ -89,6 +107,7 @@ export function sendOrder({ common: typedCommon, nova: typedNova, material, urge
     .map((a) => ({ agent: a.id, task: [own(a.id), common].filter(Boolean).join("\n공통 지시: ").slice(0, 600) }))
     .filter((t) => t.task);
   const skipped = picked.filter((a) => !tasks.some((t) => t.agent === a.id));
+  if (commandDeck.to && !picked.length && !common && !lectures.length) return askKyorong(typed, material.trim(), outputs);
   if (!tasks.length && !common && !lectures.length && !nova) {
     requestFocus("cmdText");
     note("직원별 업무나 일괄 지시를 적어 주세요.");
@@ -117,10 +136,34 @@ export function sendOrder({ common: typedCommon, nova: typedNova, material, urge
     return false;
   }
   note(sentNote({ tasks, common, nova, urgent }));
-  commandDeck.rows = {};
+  clearDeck();
+  return true;
+}
+
+function clearDeck() {
+  Object.assign(commandDeck, { rows: {}, lib: [], to: "", files: [] });
   commandDeck.out.clear();
-  commandDeck.lib = [];
   notify();
+}
+
+/** Crew에게 줄 일이 없으면 Nova 채팅의 크요롱 버튼처럼 적은 말을 그대로 메일로 보낸다. */
+function askKyorong(text, material, outputs) {
+  const who = KYORONG_NAME[commandDeck.to];
+  if (!text) {
+    requestFocus("cmdNova");
+    note(`${who}에게 부탁할 일을 적거나, 먼저 일할 직원을 골라 주세요.`);
+    return false;
+  }
+  const originals = originalsOf(commandDeck.files.filter((f) => material.includes(`[${f.name}]`)));
+  kyoRequest(
+    outputs.length ? `${text}\n[원하는 결과물] ${outputs.join(", ")}` : text,
+    material,
+    originals.map((x) => x.filename),
+    commandDeck.to,
+    originals,
+  );
+  note(`Nova가 ${who}에게 부탁 메일을 보내요. 결과는 Nova 채팅에서 알려 드려요.`);
+  clearDeck();
   return true;
 }
 

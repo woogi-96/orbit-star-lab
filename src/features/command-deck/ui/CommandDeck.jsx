@@ -14,6 +14,7 @@ import {
 import { tone } from "../../../design-system/components/tone.js";
 import { MINI } from "../../../design-system/images.js";
 import { useFileDrop } from "../../files/ui/useFileDrop.js";
+import { KYORONGS } from "../../kyorong/ui/kyorongs.js";
 import { libName, openLectures } from "../../library/service/library.js";
 import { agentState, busy } from "../../missions/service/missions.js";
 import { currentPause, offDuty } from "../../shift/service/hours.js";
@@ -22,6 +23,7 @@ import {
   commandDeck,
   dropDeckLecture,
   pickAllCrew,
+  pickDeckKyorong,
   pickedCrew,
   readDeckFiles,
   sendOrder,
@@ -31,10 +33,6 @@ import {
 import { Orders } from "./Orders.jsx";
 import "./command-deck.css";
 
-const NOVA_REQUESTS = [
-  ["결재 나면 크요롱에게 보내기", "결재가 나면 결과물 파일을 바로 크요롱에게 보내 줘."],
-  ["크요롱에게 검토 받기", "결재가 나면 결과물 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘."],
-];
 const BLANK = { common: "", nova: "", material: "", urgent: false };
 
 /** COMMAND DECK: Nova에게 큰 업무를 지시하고 진행 상황을 본다. */
@@ -104,30 +102,36 @@ function OrderForm() {
         <label className="cmd-label" htmlFor="cmdNova">
           ② Nova에게 요청 <small>· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요</small>
         </label>
-        <div className="nova-row">
+        <div className={`nova-row ${commandDeck.to}`.trim()}>
           <textarea
             id="cmdNova"
             ref={novaRef}
             rows={2}
-            placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘"
+            placeholder={
+              commandDeck.to
+                ? `${KYORONGS[commandDeck.to].name}에게 부탁할 일. 비워 두면 결재한 결과물만 보내요`
+                : "예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요"
+            }
             value={form.nova}
             onChange={(e) => change({ nova: e.target.value })}
             onKeyDown={submitOnModEnter}
           />
-          <div className="chips">
-            {NOVA_REQUESTS.map(([label, text]) => (
-              <Button
-                key={label}
-                kind="pick"
-                onClick={() => {
-                  change({ nova: text });
-                  novaRef.current.focus();
-                }}
-              >
-                {label}
-              </Button>
-            ))}
-          </div>
+          {Object.entries(KYORONGS).map(([who, k]) => (
+            <button
+              key={who}
+              type="button"
+              className={`deck-kyo ${who}`}
+              aria-pressed={commandDeck.to === who}
+              aria-label={`${k.color} ${k.name}에게 부탁하기`}
+              title={`${k.name}에게 부탁하기`}
+              onClick={() => {
+                pickDeckKyorong(who);
+                novaRef.current.focus();
+              }}
+            >
+              <img alt="" src={k.img} />
+            </button>
+          ))}
         </div>
       </div>
       <div className="cmd-batch">

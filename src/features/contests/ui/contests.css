@@ -1,10 +1,56 @@
 /* 대회 달력, Astra C, 대회 알림 */
 
+.cal-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 16px 0;
+  flex: none;
+}
+
+/* 통합 · 학사일정 · 공모전 일정 */
+.cal-scopes {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--void);
+}
+
+.cal-scopes button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--dim);
+  font-size: var(--fs-sub);
+  cursor: pointer;
+}
+
+.cal-scopes button b {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: var(--fs-tag);
+  color: var(--amber);
+}
+
+.cal-scopes button[aria-pressed="true"] {
+  background: var(--hull);
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
 .cal-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  padding: 0 4px 8px;
   font-size: var(--fs-note);
   color: var(--dim);
 }
@@ -389,6 +435,9 @@ a.event:hover {
 }
 
 @media (max-width: 760px) {
+  .cal-scopes button {
+    padding: 6px 10px;
+  }
   .cal-body {
     grid-template-columns: minmax(0, 1fr);
     overflow-y: auto;

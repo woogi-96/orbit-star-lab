@@ -1,6 +1,8 @@
 import { Button } from "../../../design-system/components/Button.jsx";
 import { DraftField } from "../../../design-system/components/fields.jsx";
+import { store } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
+import { openCapsule } from "../../capsules/service/capsules.js";
 import {
   ANALYSIS_FIELDS,
   ANALYSIS_MARK,
@@ -12,6 +14,7 @@ import {
   rewriteAnalysis,
   submitAnalysis,
 } from "../service/analysis.js";
+import { deckOf, deckState, makeDeck } from "../service/deck.js";
 
 const VERDICT_CLASS = { ok: "ok", fix: "ng" };
 
@@ -63,8 +66,28 @@ function Review({ paper: p }) {
         <Button className="tiny" onClick={() => rewriteAnalysis(p.id)}>
           고쳐서 다시 제출
         </Button>
+        {approved && <DeckStatus paper={p} />}
       </div>
     </>
+  );
+}
+
+/** 정리한 논문으로 만든 PPT */
+function DeckStatus({ paper: p }) {
+  const state = deckState(p);
+  const { capsuleId } = deckOf(p) || {};
+  if (state === "making") return <span className="muted">📊 Scout가 PPT를 만드는 중…</span>;
+  if (state === "done" && !store.scrolls.has(capsuleId)) return <span className="muted">📊 PPT를 만들었어요</span>;
+  if (state === "done")
+    return (
+      <Button className="tiny" onClick={() => openCapsule(capsuleId)}>
+        📊 PPT 보기
+      </Button>
+    );
+  return (
+    <Button className="tiny" disabled={!runtime.sample} onClick={() => makeDeck(p.id)}>
+      📊 PPT {state === "failed" ? "다시 " : ""}만들기
+    </Button>
   );
 }
 

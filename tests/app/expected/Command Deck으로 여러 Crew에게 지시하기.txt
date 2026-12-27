@@ -143,12 +143,11 @@ div.wrap
             small
               “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
           div.nova-row
-            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
-            div.chips
-              button.pick
-                “결재 나면 크요롱에게 보내기”
-              button.pick
-                “크요롱에게 검토 받기”
+            textarea#cmdNova placeholder="예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요" rows="2"
+            button.deck-kyo.muse aria-label="초록 크요롱에게 부탁하기" aria-pressed="false" title="크요롱에게 부탁하기"
+              img
+            button.claude.deck-kyo aria-label="주황 클로드에게 부탁하기" aria-pressed="false" title="클로드에게 부탁하기"
+              img
         div.cmd-batch
           div.row-tools
             span.cmd-label
@@ -349,12 +348,11 @@ div#alertToast role="alert"
             small
               “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
           div.nova-row
-            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2" = "둘을 모아 짧게 보고해 줘"
-            div.chips
-              button.pick
-                “결재 나면 크요롱에게 보내기”
-              button.pick
-                “크요롱에게 검토 받기”
+            textarea#cmdNova placeholder="예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요" rows="2" = "둘을 모아 짧게 보고해 줘"
+            button.deck-kyo.muse aria-label="초록 크요롱에게 부탁하기" aria-pressed="false" title="크요롱에게 부탁하기"
+              img
+            button.claude.deck-kyo aria-label="주황 클로드에게 부탁하기" aria-pressed="false" title="클로드에게 부탁하기"
+              img
         div.cmd-batch
           div.row-tools
             span.cmd-label
@@ -578,12 +576,11 @@ div#alertToast role="alert"
             small
               “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
           div.nova-row
-            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
-            div.chips
-              button.pick
-                “결재 나면 크요롱에게 보내기”
-              button.pick
-                “크요롱에게 검토 받기”
+            textarea#cmdNova placeholder="예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요" rows="2"
+            button.deck-kyo.muse aria-label="초록 크요롱에게 부탁하기" aria-pressed="false" title="크요롱에게 부탁하기"
+              img
+            button.claude.deck-kyo aria-label="주황 클로드에게 부탁하기" aria-pressed="false" title="클로드에게 부탁하기"
+              img
         div.cmd-batch
           div.row-tools
             span.cmd-label
@@ -830,12 +827,11 @@ div#alertToast role="alert"
             small
               “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
           div.nova-row
-            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
-            div.chips
-              button.pick
-                “결재 나면 크요롱에게 보내기”
-              button.pick
-                “크요롱에게 검토 받기”
+            textarea#cmdNova placeholder="예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요" rows="2"
+            button.deck-kyo.muse aria-label="초록 크요롱에게 부탁하기" aria-pressed="false" title="크요롱에게 부탁하기"
+              img
+            button.claude.deck-kyo aria-label="주황 클로드에게 부탁하기" aria-pressed="false" title="클로드에게 부탁하기"
+              img
         div.cmd-batch
           div.row-tools
             span.cmd-label

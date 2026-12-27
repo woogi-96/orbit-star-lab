@@ -133,6 +133,24 @@ const ANSWERS = [
     }),
   ],
   [
+    /"slides":\[\{"title"/,
+    () => ({
+      slides: [
+        { title: "한눈에 보기", points: ["표본 100명을 조사함 (1쪽)", "설문으로 자료를 모음 (2쪽)"], table: [] },
+        { title: "연구 질문", points: ["표본이 결과에 주는 영향"], table: [] },
+        {
+          title: "주요 숫자",
+          points: [],
+          table: [
+            ["항목", "값"],
+            ["표본 수", "100명"],
+          ],
+        },
+        { title: "정리", points: ["더 큰 표본이 필요함"], table: [] },
+      ],
+    }),
+  ],
+  [
     /"same":true,"why"/,
     () => ({
       same: true,

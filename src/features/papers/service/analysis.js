@@ -6,6 +6,7 @@ import { CENTER } from "../../library/service/center.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { analysisReviewPrompt } from "../prompts.js";
 import { readPaperText } from "../repository.js";
+import { deckTick } from "./deck.js";
 import { approveMsg, updatePaper } from "./papers.js";
 import { studyPaper } from "./study.js";
 
@@ -132,6 +133,7 @@ export function approvePaper(id) {
   Object.assign(paper, { status: 3, approved: true, updatedAt: nowIso() });
   updatePaper(paper);
   approveMsg(paper);
+  deckTick();
   notify();
 }
 

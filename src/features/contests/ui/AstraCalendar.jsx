@@ -1,6 +1,5 @@
 import { Fragment, useRef, useState } from "react";
 import { CREW } from "../../../core/crew.js";
-import { openDialog } from "../../../core/navigation.js";
 import { notify, store } from "../../../core/store.js";
 import { isSafeUrl } from "../../../core/text.js";
 import { isDate, ymd } from "../../../core/time.js";
@@ -20,6 +19,7 @@ import {
   toggleJoin,
   unmarkSubmitted,
 } from "../service/joins.js";
+import { openCalendar } from "../service/contests.js";
 import { PLANNING } from "../service/plan.js";
 import "./contests.css";
 
@@ -39,7 +39,7 @@ export function AstraCalendar() {
       accent="C"
       sub="내가 참여하는 대회 일정"
       actions={
-        <Button id="myCalFind" onClick={() => openDialog("calPanel")}>
+        <Button id="myCalFind" onClick={() => openCalendar("contest")}>
           대회 찾기
         </Button>
       }

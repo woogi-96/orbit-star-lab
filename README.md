@@ -132,7 +132,7 @@ Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistan
 | Lunaria | Paper library. Each paper goes from read to analyzed to organized, with Scout's review |
 | Lecture Library | Lecture notes and practice notebooks as book cards, colored by subject, with search |
 | Astra C | Dates for the contests Woogi has joined: opening, deadline and results |
-| Calendar | Every contest Finder has found, grouped by deadline month, plus the academic calendar |
+| Calendar | The academic calendar and every contest Finder has found, together or one at a time, grouped by month |
 | Command Deck | Give tasks to Nova or several crew members at once, attach files, mark work as urgent, and see progress |
 | Notice Board | Notices and work logs |
 | Meeting Station | Mail and work requests between Nova and Kyorong, and the request box for Claude Code |
@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v181 | When Woogi approves a paper analysis, Scout turns it into a PowerPoint and submits it to the StarCapsule · The calendar can show everything together, only the academic calendar, or only contests · In the Command Deck, the green and orange Kyorong buttons choose who Nova sends a request to |
 | v180 | When Woogi marks a paper as read, Scout studies it too: it gathers the abstract, asks Kyorong for the original, and checks Woogi's analysis against what it read, with page numbers. Finished work logs are cleared after closing, and last month's notices are cleared when a new month starts (pinned ones stay) |
 | v179 | Mind maps and other drawings are no longer replaced by a table note: the crew writes the content and requirements and Nova asks for the drawing; requests to Claude carry concrete requirements; attached picture-only files are kept and PDFs made by the center can be read again; the StarCapsule number counts only capsules waiting for approval |
 | v177 | The Meeting Station lists only the work still in progress. Finished requests leave the list, and their results stay in Nova's chat and the StarCapsule |

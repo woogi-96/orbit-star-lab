@@ -1,8 +1,18 @@
-import { store } from "../../../core/store.js";
+import { openDialog } from "../../../core/navigation.js";
+import { notify, store } from "../../../core/store.js";
 import { isDate, ymd } from "../../../core/time.js";
 
 export const KIND_TONE = { 학사일정: "#8be36b", 공모전: "#ff8ab0", 해커톤: "#6fd6e0", 경진대회: "#b48cff", Kaggle: "#7fb2ff" };
-export const calendarView = { month: "all", day: null }; // "all" = 찾아온 대회 전체
+// 우기 지시(2026-12-27): 일정을 통합("all"), 학사일정("academic"), 공모전 일정("contest")으로 나눠 본다. month "all" = 모든 달
+export const calendarView = { scope: "all", month: "all", day: null };
+export function showCalendar(change) {
+  Object.assign(calendarView, change);
+  notify();
+}
+export function openCalendar(scope) {
+  openDialog("calPanel");
+  showCalendar({ scope, month: "all", day: null });
+}
 export const contestList = () =>
   [...store.contests.values()].filter((c) => isDate(c.end)).sort((a, b) => String(a.end).localeCompare(String(b.end)));
 

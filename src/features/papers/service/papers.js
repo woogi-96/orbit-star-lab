@@ -160,7 +160,7 @@ export function approveMsg(p) {
   postMessage({
     agent: "paper",
     role: "agent",
-    text: `[Lunaria] 「${p.title}」 분석을 승인하셨어요. 정리 완료! 🌙 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요.`,
+    text: `[Lunaria] 「${p.title}」 분석을 승인하셨어요. 정리 완료! 🌙 정리한 내용은 PPT로 만들어 StarCapsule에 올릴게요. 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요.`,
   });
   scene.say("paper", "정리 완료 🌙", "ok");
 }

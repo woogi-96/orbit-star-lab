@@ -1,6 +1,6 @@
-import { openCommand, openDialog } from "../../../../core/navigation.js";
-import { notify } from "../../../../core/store.js";
+import { openCommand } from "../../../../core/navigation.js";
 import { showCapsules } from "../../../capsules/service/capsules.js";
+import { openCalendar } from "../../../contests/service/contests.js";
 import { openMyCal } from "../../../contests/service/joins.js";
 import { openMC } from "../../../grades/service/mission-control.js";
 import { openMuse } from "../../../kyorong/service/chat.js";
@@ -27,8 +27,7 @@ export function pick(ev) {
     return;
   }
   if (inB(BOARDS.low)) {
-    openDialog("calPanel");
-    notify();
+    openCalendar("academic"); // 학사일정 판
     return;
   }
   const NB = NOTICEB;

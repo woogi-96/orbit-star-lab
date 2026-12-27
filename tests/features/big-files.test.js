@@ -5,7 +5,13 @@ import { createFakeDb } from "../support/fake-db.js";
 
 const base = "data/users/tester/arcana";
 const b64 = "가나다라마바사아자차".repeat(25_000); // 25만 자: 조각 두 개
-const settle = () => new Promise((done) => setTimeout(done, 20));
+/** 저장이 끝날 때까지: 새로 쓰는 것이 한동안 없으면 끝난 것으로 본다(컴퓨터가 바빠도 맞게). */
+const settle = async () => {
+  for (let quiet = 0, seen = writes.length; quiet < 6; quiet++) {
+    await new Promise((done) => setTimeout(done, 20));
+    if (writes.length !== seen) [quiet, seen] = [0, writes.length];
+  }
+};
 let writes;
 
 beforeEach(() => {

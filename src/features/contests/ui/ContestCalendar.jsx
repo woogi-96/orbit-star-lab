@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { notify, store } from "../../../core/store.js";
+import { store } from "../../../core/store.js";
 import { hostOf, isSafeUrl } from "../../../core/text.js";
 import { isDate, ymd } from "../../../core/time.js";
 import { Button, OutLink } from "../../../design-system/components/Button.jsx";
@@ -10,40 +10,39 @@ import { tone } from "../../../design-system/components/tone.js";
 import { CENTER } from "../../library/service/center.js";
 import { selectAgent } from "../../talk/service/talk.js";
 import { academicList } from "../service/academic.js";
-import { KIND_TONE, activeContests, calendarView, monthsOf } from "../service/contests.js";
+import { KIND_TONE, activeContests, calendarView, monthsOf, showCalendar } from "../service/contests.js";
 import { daysLeft, toggleJoin } from "../service/joins.js";
 import "./contests.css";
 
-const LEGEND = [
-  ["학사일정 (Nova)", "#8be36b"],
-  ["공모전", "#ff8ab0"],
-  ["해커톤", "#6fd6e0"],
-  ["경진대회", "#b48cff"],
-  ["Kaggle", "#7fb2ff"],
+const SCOPES = [
+  ["all", "통합 일정"],
+  ["academic", "학사일정"],
+  ["contest", "공모전 일정"],
 ];
+/** 이 보기에 이 일정이 들어가는가 */
+const inScope = (scope, isAcademic) => scope === "all" || (scope === "academic") === isAcademic;
+/** 목록에서 놓일 날: 대회는 마감일, 학사일정은 시작일(이미 시작했으면 오늘) */
+const listDay = (event) => {
+  if (!event.academic) return event.end;
+  const today = ymd(new Date());
+  return isDate(event.start) && event.start > today ? event.start : isDate(event.start) ? today : event.end;
+};
 
-/** ORBIT CALENDAR: Finder가 찾아온 대회 전체와 학교 학사일정 */
+/** ORBIT CALENDAR: 학교 학사일정과 Finder가 찾아온 대회. 함께 보거나 따로 본다. */
 export function ContestCalendar() {
   return (
     <Dialog
       id="calPanel"
-      label="AI 대회 일정"
+      label="학사일정과 공모전 일정"
       title="ORBIT "
       accent="CALENDAR"
-      sub="Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로"
+      sub="학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로"
       actions={
         <Button id="calAsk" onClick={() => selectAgent("finder", true)}>
           Finder에게 묻기
         </Button>
       }
     >
-      <div className="cal-legend">
-        {LEGEND.map(([name, color]) => (
-          <span key={name} style={tone(color)}>
-            {name}
-          </span>
-        ))}
-      </div>
       {isDialogOpen("calPanel") && <CalendarBody />}
       <Disclaimer>
         일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서
@@ -54,9 +53,11 @@ export function ContestCalendar() {
 }
 
 function CalendarBody() {
-  const contests = activeContests();
+  const { scope } = calendarView;
+  const everything = [...activeContests(), ...academicList()].sort((a, b) => listDay(a).localeCompare(listDay(b)));
+  const events = everything.filter((e) => inScope(scope, !!e.academic));
   const thisMonth = ymd(new Date()).slice(0, 7);
-  const byMonth = groupByMonth([...contests, ...academicList()], thisMonth);
+  const byMonth = groupByMonth(events, thisMonth);
   if (calendarView.month !== "all" && !byMonth.has(calendarView.month)) Object.assign(calendarView, { month: "all", day: null });
   const { month, day } = calendarView;
   const isAll = month === "all";
@@ -64,18 +65,38 @@ function CalendarBody() {
   const inMonth = byMonth.get(shownMonth) || [];
   const onDay = (key) => inMonth.filter((c) => c.end === key || c.start === key);
   const months = [...byMonth.keys()].sort();
-  const change = (part) => {
-    Object.assign(calendarView, part);
-    notify();
-  };
   return (
     <>
+      <div className="cal-top">
+        <div className="cal-scopes" id="calScope" role="group" aria-label="일정 종류">
+          {SCOPES.map(([key, label]) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={scope === key}
+              onClick={() => showCalendar({ scope: key, month: "all", day: null })}
+            >
+              {label}
+              <b>{everything.filter((e) => inScope(key, !!e.academic)).length}</b>
+            </button>
+          ))}
+        </div>
+        <div className="cal-legend">
+          {Object.entries(KIND_TONE)
+            .filter(([kind]) => inScope(scope, kind === "학사일정"))
+            .map(([kind, color]) => (
+              <span key={kind} style={tone(color)}>
+                {kind}
+              </span>
+            ))}
+        </div>
+      </div>
       <MonthTabs
         id="calMonths"
         selected={month}
-        onSelect={(key) => change({ month: key, day: null })}
+        onSelect={(key) => showCalendar({ month: key, day: null })}
         months={[
-          { key: "all", label: "전체 대회", count: contests.length },
+          { key: "all", label: "전체", count: events.length },
           ...(months.length ? months : [thisMonth]).map((key) => ({
             key,
             label: monthLabel(key),
@@ -89,11 +110,11 @@ function CalendarBody() {
           month={shownMonth}
           caption={isAll && monthLabel(shownMonth)}
           selected={day}
-          onSelect={(key) => change({ day: key })}
+          onSelect={(key) => showCalendar({ day: key })}
           dayInfo={(key) => describeDay(onDay(key), key)}
         />
         <div className="cal-list" id="calList">
-          <EventList events={day ? onDay(day) : isAll ? contests : inMonth} grouped={isAll && !day} />
+          <EventList events={day ? onDay(day) : isAll ? events : inMonth} grouped={isAll && !day} scope={scope} />
         </div>
       </div>
     </>
@@ -125,23 +146,24 @@ function describeDay(events, key) {
   };
 }
 
-function EventList({ events, grouped }) {
-  if (!events.length)
-    return (
-      <Empty>
-        {!store.loaded && store.db
-          ? "일정을 불러오는 중입니다."
-          : "이 달에 등록된 대회가 없습니다. Finder에게 대회 공고를 붙여 주거나, Claude Code에 'Finder 일정 업데이트'를 요청하세요."}
-      </Empty>
-    );
+const EMPTY = {
+  all: "이 달에 등록된 일정이 없습니다. Finder에게 대회 공고를 붙여 주면 일정에 올려요.",
+  academic: "다가오는 학사일정이 없습니다. Nova가 매주 학교 홈페이지에서 새 일정을 확인해요.",
+  contest:
+    "이 달에 등록된 대회가 없습니다. Finder에게 대회 공고를 붙여 주거나, Claude Code에 'Finder 일정 업데이트'를 요청하세요.",
+};
+
+function EventList({ events, grouped, scope }) {
+  if (!events.length) return <Empty>{!store.loaded && store.db ? "일정을 불러오는 중입니다." : EMPTY[scope]}</Empty>;
   return events.map((event, i) => {
-    const month = event.end.slice(0, 7);
-    const isFirst = grouped && events[i - 1]?.end.slice(0, 7) !== month;
+    const month = listDay(event).slice(0, 7);
+    const isFirst = grouped && (!i || !listDay(events[i - 1]).startsWith(month));
     return (
       <Fragment key={event.id}>
         {isFirst && (
           <div className="my-sec">
-            {monthLabel(month)} 마감 · {events.filter((x) => x.end.startsWith(month)).length}개
+            {monthLabel(month)}
+            {scope === "contest" ? " 마감" : ""} · {events.filter((x) => listDay(x).startsWith(month)).length}개
           </div>
         )}
         {event.academic ? <AcademicEvent event={event} /> : <ContestRow contest={event} />}

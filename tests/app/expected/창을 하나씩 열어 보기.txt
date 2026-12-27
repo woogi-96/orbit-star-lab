@@ -159,12 +159,11 @@ div#alertToast role="alert"
             small
               “· Crew 결과를 결재한 뒤 Nova가 이어서 해요. ①과 함께 한 번에 보내세요”
           div.nova-row
-            textarea#cmdNova placeholder="예: 결재 나면 그 파일을 바로 크요롱에게 보내서 검토해 달라고 해 줘" rows="2"
-            div.chips
-              button.pick
-                “결재 나면 크요롱에게 보내기”
-              button.pick
-                “크요롱에게 검토 받기”
+            textarea#cmdNova placeholder="예: 결과를 모아 짧게 보고해 줘. 크요롱을 누르면 그 크요롱에게 부탁해요" rows="2"
+            button.deck-kyo.muse aria-label="초록 크요롱에게 부탁하기" aria-pressed="false" title="크요롱에게 부탁하기"
+              img
+            button.claude.deck-kyo aria-label="주황 클로드에게 부탁하기" aria-pressed="false" title="클로드에게 부탁하기"
+              img
         div.cmd-batch
           div.row-tools
             span.cmd-label
@@ -591,7 +590,7 @@ div#alertToast role="alert"
               “삭제”
 
 ════ 일정 ════
-  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+  section#calPanel.dialog.panel aria-label="학사일정과 공모전 일정" role="dialog"
     div.panel-head
       div.brand
         h2
@@ -599,26 +598,496 @@ div#alertToast role="alert"
           i
             “CALENDAR”
         span
-          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+          “학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로”
       div.head-right
         button#calAsk.ghost
           “Finder에게 묻기”
         button.ghost
           “닫기”
-    div.cal-legend
-      span #8be36b
-        “학사일정 (Nova)”
-      span #ff8ab0
-        “공모전”
-      span #6fd6e0
-        “해커톤”
-      span #b48cff
-        “경진대회”
-      span #7fb2ff
-        “Kaggle”
+    div.cal-top
+      div#calScope.cal-scopes aria-label="일정 종류" role="group"
+        button aria-pressed="true"
+          “통합 일정”
+          b
+            “4”
+        button aria-pressed="false"
+          “학사일정”
+          b
+            “1”
+        button aria-pressed="false"
+          “공모전 일정”
+          b
+            “3”
+      div.cal-legend
+        span #8be36b
+          “학사일정”
+        span #ff8ab0
+          “공모전”
+        span #6fd6e0
+          “해커톤”
+        span #b48cff
+          “경진대회”
+        span #7fb2ff
+          “Kaggle”
     div#calMonths.cal-months aria-label="월 선택" role="tablist"
       button.cal-month aria-selected="true" role="tab"
-        “전체 대회”
+        “전체”
+        b
+          “4”
+      button.cal-month aria-selected="false" role="tab"
+        “2026년 12월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “2”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 2월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-cap
+          “2026년 12월”
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day.has aria-label="12월 1일 · 시작 · 연말 경진대회, 시작 · 새해 데이터 공모전" aria-pressed="false" title="시작 · 연말 경진대회\n시작 · 새해 데이터 공모전"
+          span
+            “1”
+          span.dots
+            i.done.join #b48cff
+            i.join #ff8ab0
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day.has aria-label="12월 30일 · 마감 · 연말 경진대회" aria-pressed="false" title="마감 · 연말 경진대회"
+          span
+            “30”
+          span.dots
+            i.done.join #b48cff
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.my-sec
+          “2026년 12월 · 1개”
+        div.ev-row
+          a.event #b48cff
+            div.ev-date
+              span
+                “12월 마감”
+              b
+                “30”
+              em
+                “D-2”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “경진대회”
+                span.ev-name
+                  “연말 경진대회”
+                span.done.ev-joined
+                  “제출 완료”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2026.12.30 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.done.ev-join aria-disabled="true" aria-pressed="true" title="접수(제출)를 마친 대회예요. 참가 완료를 취소하려면 Astra C에서 '참가 완료 취소'를 누르세요."
+            “제출 완료 ✓”
+            small
+              “결과는 Finder가 확인”
+        div.my-sec
+          “2027년 1월 · 2개”
+        div.acad.event #8be36b
+          div.ev-date
+            span
+              “1월”
+            b
+              “4”
+            em
+              “D-7”
+          div.ev-body
+            div.ev-top
+              span.ev-kind
+                “학사일정”
+              span.ev-name
+                “겨울 계절학기”
+            div.ev-meta
+              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
+            div.ev-link
+              “학교 학사일정 열기 ↗”
+        div.ev-row
+          a.event #ff8ab0
+            div.ev-date
+              span
+                “1월 마감”
+              b
+                “15”
+              em
+                “D-18”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “공모전”
+                span.ev-name
+                  “새해 데이터 공모전”
+                span.ev-joined
+                  “참여 중”
+              div.ev-meta
+                “어느 재단 · 2026.12.01 ~ 2027.01.15 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-link
+                “contest.example 공고 열기 ↗”
+          button.ev-join aria-pressed="true" title="참여를 취소합니다"
+            “참여 중 ✓”
+            small
+              “누르면 취소”
+        div.my-sec
+          “2027년 2월 · 1개”
+        div.ev-row
+          div.event #6fd6e0
+            div.ev-date
+              span
+                “2월 마감”
+              b
+                “10”
+              em
+                “D-44”
+            div.ev-body
+              div.ev-top
+                span.ev-kind
+                  “해커톤”
+                span.ev-name
+                  “겨울 해커톤”
+              div.ev-meta
+                “어느 재단 · 마감 2027.02.10 · 온라인 · 개인 참가 가능 · 상금”
+              div.ev-meta
+                “팀 가능”
+              div.ev-warn
+                “공고마다 일정이 다르게 나와 있어요. 공식 페이지에서 꼭 확인하세요.”
+              div.ev-link
+                “공고 주소 없음”
+          button.ev-join aria-pressed="false" title="✦ Astra C(벽의 별자리 책)에 추가돼요. Nova가 직원들에게 물어 준비 일정을 세우고 마감 7일·2일 전·당일에 알려 줘요 (Claude 사용량 1회)"
+            “참여하기”
+            small
+              “Astra C에 추가”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+
+════ 일정 · 학사일정만 ════
+  section#calPanel.dialog.panel aria-label="학사일정과 공모전 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-top
+      div#calScope.cal-scopes aria-label="일정 종류" role="group"
+        button aria-pressed="false"
+          “통합 일정”
+          b
+            “4”
+        button aria-pressed="true"
+          “학사일정”
+          b
+            “1”
+        button aria-pressed="false"
+          “공모전 일정”
+          b
+            “3”
+      div.cal-legend
+        span #8be36b
+          “학사일정”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “전체”
+        b
+          “1”
+      button.cal-month aria-selected="false" role="tab"
+        “2027년 1월”
+        b
+          “1”
+    div.cal-body
+      div#calGrid.cal-grid
+        div.cal-cap
+          “2026년 12월”
+        div.cal-dow
+          “일”
+        div.cal-dow
+          “월”
+        div.cal-dow
+          “화”
+        div.cal-dow
+          “수”
+        div.cal-dow
+          “목”
+        div.cal-dow
+          “금”
+        div.cal-dow
+          “토”
+        div
+        div
+        button.cal-day aria-pressed="false"
+          span
+            “1”
+        button.cal-day aria-pressed="false"
+          span
+            “2”
+        button.cal-day aria-pressed="false"
+          span
+            “3”
+        button.cal-day aria-pressed="false"
+          span
+            “4”
+        button.cal-day aria-pressed="false"
+          span
+            “5”
+        button.cal-day aria-pressed="false"
+          span
+            “6”
+        button.cal-day aria-pressed="false"
+          span
+            “7”
+        button.cal-day aria-pressed="false"
+          span
+            “8”
+        button.cal-day aria-pressed="false"
+          span
+            “9”
+        button.cal-day aria-pressed="false"
+          span
+            “10”
+        button.cal-day aria-pressed="false"
+          span
+            “11”
+        button.cal-day aria-pressed="false"
+          span
+            “12”
+        button.cal-day aria-pressed="false"
+          span
+            “13”
+        button.cal-day aria-pressed="false"
+          span
+            “14”
+        button.cal-day aria-pressed="false"
+          span
+            “15”
+        button.cal-day aria-pressed="false"
+          span
+            “16”
+        button.cal-day aria-pressed="false"
+          span
+            “17”
+        button.cal-day aria-pressed="false"
+          span
+            “18”
+        button.cal-day aria-pressed="false"
+          span
+            “19”
+        button.cal-day aria-pressed="false"
+          span
+            “20”
+        button.cal-day aria-pressed="false"
+          span
+            “21”
+        button.cal-day aria-pressed="false"
+          span
+            “22”
+        button.cal-day aria-pressed="false"
+          span
+            “23”
+        button.cal-day aria-pressed="false"
+          span
+            “24”
+        button.cal-day aria-pressed="false"
+          span
+            “25”
+        button.cal-day aria-pressed="false"
+          span
+            “26”
+        button.cal-day aria-pressed="false"
+          span
+            “27”
+        button.cal-day.today aria-pressed="false"
+          span
+            “28”
+        button.cal-day aria-pressed="false"
+          span
+            “29”
+        button.cal-day aria-pressed="false"
+          span
+            “30”
+        button.cal-day aria-pressed="false"
+          span
+            “31”
+      div#calList.cal-list
+        div.my-sec
+          “2027년 1월 · 1개”
+        div.acad.event #8be36b
+          div.ev-date
+            span
+              “1월”
+            b
+              “4”
+            em
+              “D-7”
+          div.ev-body
+            div.ev-top
+              span.ev-kind
+                “학사일정”
+              span.ev-name
+                “겨울 계절학기”
+            div.ev-meta
+              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
+            div.ev-link
+              “학교 학사일정 열기 ↗”
+    p.disclaimer
+      “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
+
+════ 일정 · 공모전만 ════
+  section#calPanel.dialog.panel aria-label="학사일정과 공모전 일정" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “ORBIT”
+          i
+            “CALENDAR”
+        span
+          “학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로”
+      div.head-right
+        button#calAsk.ghost
+          “Finder에게 묻기”
+        button.ghost
+          “닫기”
+    div.cal-top
+      div#calScope.cal-scopes aria-label="일정 종류" role="group"
+        button aria-pressed="false"
+          “통합 일정”
+          b
+            “4”
+        button aria-pressed="false"
+          “학사일정”
+          b
+            “1”
+        button aria-pressed="true"
+          “공모전 일정”
+          b
+            “3”
+      div.cal-legend
+        span #ff8ab0
+          “공모전”
+        span #6fd6e0
+          “해커톤”
+        span #b48cff
+          “경진대회”
+        span #7fb2ff
+          “Kaggle”
+    div#calMonths.cal-months aria-label="월 선택" role="tablist"
+      button.cal-month aria-selected="true" role="tab"
+        “전체”
         b
           “3”
       button.cal-month aria-selected="false" role="tab"
@@ -628,7 +1097,7 @@ div#alertToast role="alert"
       button.cal-month aria-selected="false" role="tab"
         “2027년 1월”
         b
-          “2”
+          “1”
       button.cal-month aria-selected="false" role="tab"
         “2027년 2월”
         b
@@ -839,7 +1308,7 @@ div#alertToast role="alert"
       “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
 
 ════ 일정 · 다음 달 ════
-  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+  section#calPanel.dialog.panel aria-label="학사일정과 공모전 일정" role="dialog"
     div.panel-head
       div.brand
         h2
@@ -847,28 +1316,42 @@ div#alertToast role="alert"
           i
             “CALENDAR”
         span
-          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+          “학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로”
       div.head-right
         button#calAsk.ghost
           “Finder에게 묻기”
         button.ghost
           “닫기”
-    div.cal-legend
-      span #8be36b
-        “학사일정 (Nova)”
-      span #ff8ab0
-        “공모전”
-      span #6fd6e0
-        “해커톤”
-      span #b48cff
-        “경진대회”
-      span #7fb2ff
-        “Kaggle”
+    div.cal-top
+      div#calScope.cal-scopes aria-label="일정 종류" role="group"
+        button aria-pressed="true"
+          “통합 일정”
+          b
+            “4”
+        button aria-pressed="false"
+          “학사일정”
+          b
+            “1”
+        button aria-pressed="false"
+          “공모전 일정”
+          b
+            “3”
+      div.cal-legend
+        span #8be36b
+          “학사일정”
+        span #ff8ab0
+          “공모전”
+        span #6fd6e0
+          “해커톤”
+        span #b48cff
+          “경진대회”
+        span #7fb2ff
+          “Kaggle”
     div#calMonths.cal-months aria-label="월 선택" role="tablist"
       button.cal-month aria-selected="false" role="tab"
-        “전체 대회”
+        “전체”
         b
-          “3”
+          “4”
       button.cal-month aria-selected="false" role="tab"
         “2026년 12월”
         b
@@ -1002,6 +1485,24 @@ div#alertToast role="alert"
           span
             “31”
       div#calList.cal-list
+        div.acad.event #8be36b
+          div.ev-date
+            span
+              “1월”
+            b
+              “4”
+            em
+              “D-7”
+          div.ev-body
+            div.ev-top
+              span.ev-kind
+                “학사일정”
+              span.ev-name
+                “겨울 계절학기”
+            div.ev-meta
+              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
+            div.ev-link
+              “학교 학사일정 열기 ↗”
         div.ev-row
           a.event #ff8ab0
             div.ev-date
@@ -1027,29 +1528,11 @@ div#alertToast role="alert"
             “참여 중 ✓”
             small
               “누르면 취소”
-        div.acad.event #8be36b
-          div.ev-date
-            span
-              “1월”
-            b
-              “4”
-            em
-              “D-7”
-          div.ev-body
-            div.ev-top
-              span.ev-kind
-                “학사일정”
-              span.ev-name
-                “겨울 계절학기”
-            div.ev-meta
-              “표본대학교 대학원 · 2027.01.04 ~ 2027.01.20”
-            div.ev-link
-              “학교 학사일정 열기 ↗”
     p.disclaimer
       “일정은 Finder가 공개된 공고에서 모은 것입니다. 대회를 누르면 공고 사이트가 새 탭으로 열려요. 지원 전에 공식 페이지에서 날짜와 참가 자격을 꼭 확인하세요.”
 
 ════ 일정 · 하루 ════
-  section#calPanel.dialog.panel aria-label="AI 대회 일정" role="dialog"
+  section#calPanel.dialog.panel aria-label="학사일정과 공모전 일정" role="dialog"
     div.panel-head
       div.brand
         h2
@@ -1057,28 +1540,42 @@ div#alertToast role="alert"
           i
             “CALENDAR”
         span
-          “Finder가 찾아온 대회 전체와 학교 학사일정 · 참여하기를 누르면 ASTRA C로”
+          “학교 학사일정과 Finder가 찾아온 대회 · 참여하기를 누르면 ASTRA C로”
       div.head-right
         button#calAsk.ghost
           “Finder에게 묻기”
         button.ghost
           “닫기”
-    div.cal-legend
-      span #8be36b
-        “학사일정 (Nova)”
-      span #ff8ab0
-        “공모전”
-      span #6fd6e0
-        “해커톤”
-      span #b48cff
-        “경진대회”
-      span #7fb2ff
-        “Kaggle”
+    div.cal-top
+      div#calScope.cal-scopes aria-label="일정 종류" role="group"
+        button aria-pressed="true"
+          “통합 일정”
+          b
+            “4”
+        button aria-pressed="false"
+          “학사일정”
+          b
+            “1”
+        button aria-pressed="false"
+          “공모전 일정”
+          b
+            “3”
+      div.cal-legend
+        span #8be36b
+          “학사일정”
+        span #ff8ab0
+          “공모전”
+        span #6fd6e0
+          “해커톤”
+        span #b48cff
+          “경진대회”
+        span #7fb2ff
+          “Kaggle”
     div#calMonths.cal-months aria-label="월 선택" role="tablist"
       button.cal-month aria-selected="false" role="tab"
-        “전체 대회”
+        “전체”
         b
-          “3”
+          “4”
       button.cal-month aria-selected="false" role="tab"
         “2026년 12월”
         b
@@ -3618,4 +4115,5 @@ aside#orgDrawer.drawer.orgmap.wide aria-label="조직도"
 저장 set data/users/tester/arcana/talk/#38 {"id":"#38","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 업무 규칙 확인했어요. Nova 확인을 받고, 필요하면 크요롱 확인까지 거친 뒤 StarCapsule에서 우기님께 승인 검토를 요청할게요. 반려하시면 처음부터 다시 할게요."}
 저장 set data/users/tester/arcana/talk/#39 {"id":"#39","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 추가 규칙 확인했어요. 반려되면 고쳐서 다시 결재를 요청할게요. 크요롱의 완성본은 고치지 않고 그대로 올리고, 방식을 배워서 다음 비슷한 요청에 쓸게요."}
 저장 set data/users/tester/arcana/talk/#40 {"id":"#40","createdAt":"2026-12-28T03:05Z","agent":"finder","role":"agent","text":"[Nova 공지 접수] 할 수 있는 일은 제가 직접 끝까지 할게요. 꼭 필요한 일만 Nova에게 말할게요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

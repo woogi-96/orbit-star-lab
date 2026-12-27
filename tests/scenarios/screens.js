@@ -40,6 +40,11 @@ export const screens = {
       look("업무일지");
       await lab.click("#openCal");
       look("일정");
+      await lab.click(button(lab, "#calScope", "학사일정"));
+      look("일정 · 학사일정만");
+      await lab.click(button(lab, "#calScope", "공모전 일정"));
+      look("일정 · 공모전만");
+      await lab.click(button(lab, "#calScope", "통합 일정"));
       await lab.click(lab.all("#calMonths button")[2]);
       look("일정 · 다음 달");
       await lab.click(lab.all("#calGrid .has")[0]);

@@ -355,7 +355,7 @@ aside#scrollDrawer.drawer.wide aria-label="캡슐 결재"
 파일 {"call":"PptxGenJS().addSlide","args":"[]"}
 파일 {"call":"PptxGenJS().addSlide().addShape","args":"[\"(도구)\",{\"x\":0,\"y\":0,\"w\":13.33,\"h\":0.12,\"fill\":{\"color\":\"6FD6E0\"}}]"}
 파일 {"call":"PptxGenJS().addSlide().addText","args":"[\"가설검정 정리\",{\"x\":0.6,\"y\":0.35,\"w\":12.1,\"h\":0.8,\"fontSize\":26,\"bold\":true,\"color\":\"1B1F3B\",\"fontFace\":\"Malgun Gothic\"}]"}
-파일 {"call":"PptxGenJS().addSlide().addTable","args":"[[[{\"text\":\"말\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}},{\"text\":\"뜻\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}}],[{\"text\":\"평균\",\"options\":{}},{\"text\":\"가운데\",\"options\":{}}]],{\"x\":0.6,\"y\":1.35,\"w\":12.1,\"fontFace\":\"Malgun Gothic\",\"fontSize\":13,\"border\":{\"type\":\"solid\",\"pt\":0.5,\"color\":\"999999\"},\"autoPage\":true}]"}
+파일 {"call":"PptxGenJS().addSlide().addTable","args":"[[[{\"text\":\"말\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}},{\"text\":\"뜻\",\"options\":{\"bold\":true,\"fill\":{\"color\":\"DCE6F2\"}}}],[{\"text\":\"평균\",\"options\":{}},{\"text\":\"가운데\",\"options\":{}}]],{\"x\":0.6,\"y\":1.35,\"w\":12.1,\"fontFace\":\"Malgun Gothic\",\"fontSize\":16,\"border\":{\"type\":\"solid\",\"pt\":0.5,\"color\":\"999999\"},\"autoPage\":true}]"}
 파일 {"call":"PptxGenJS().write","args":"[{\"outputType\":\"blob\"}]"}
 파일 {"filename":"가설검정 정리.pptx","size":13}
 파일 {"call":"html2pdf","args":"[]"}
