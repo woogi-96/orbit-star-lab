@@ -135,7 +135,8 @@ export function kyoForget(s) {
     }
   });
 }
-const kyoText = async (b64, name) => {
+/** 받은 파일을 글로 읽는다. 못 읽으면 빈 글 */
+export const kyoText = async (b64, name) => {
   try {
     return b64 ? String(await readAny(new File([base64ToBytes(b64)], name))) : "";
   } catch {

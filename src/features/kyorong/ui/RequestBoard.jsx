@@ -42,7 +42,7 @@ const shorten = (text, max) => (text.length > max ? text.slice(0, max) + "…" :
 
 function Request({ request: x }) {
   const [pill, label] = REQUEST_STATUS[x.st] || ["", x.st];
-  const results = capsuleList().filter((s) => s.fromMuse === x.id);
+  const results = capsuleList().filter((s) => (s.fromMuse || s.fromClaude) === x.id);
   const asked = String(x.task || "")
     .split(/\n+\[(?:확인할 결과물|반려된 결과물|함께 보낸 자료)/)[0]
     .trim();

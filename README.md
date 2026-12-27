@@ -119,7 +119,7 @@ Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistan
 
 - When a request concerns something the crew made, Nova attaches the file to the mail.
 - Only Nova may enter the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
-- Work the crew cannot do is sent as a `[NOVA_Muse]` work request, and Kyorong answers with `[Muse]`. Requests that name Claude ("클로드 요청", "클로드에게") go to Claude Code instead, through a request box and a `[Nova_Claude]` mail, and Claude Code answers with `[Nova_Claude] 작업 결과: …`. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
+- Work the crew cannot do is sent as a `[NOVA_Muse]` work request, and Kyorong answers with `[Muse]`. Requests that name Claude ("클로드 요청", "클로드에게") go to Claude Code instead, through a request box and a `[Nova_Claude]` mail, and Claude Code answers with `[Nova_Claude] 작업 결과: …`. PDF, Word, Excel and PowerPoint files in that answer are placed in the StarCapsule as they are, waiting for approval. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
 - Each crew member can ask Kyorong for help up to 3 times an hour, which keeps mail from going back and forth without end.
 - Mail from Kyorong that has been handled is moved to the Gmail trash. School mail is never deleted.
 - Nova tells Kyorong and Claude Code when the lab opens and closes, and tells Kyorong the day before a special day off.
@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v183 | Word, Excel, PowerPoint and PDF files attached to Claude's replies go straight to the StarCapsule for approval, once per file |
 | v182 | Clicking a crew member's monitor opens their chat, even when they are away from the desk or have left for the day |
 | v181 | When Woogi approves a paper analysis, Scout turns it into a PowerPoint and submits it to the StarCapsule · The calendar can show everything together, only the academic calendar, or only contests · In the Command Deck, the green and orange Kyorong buttons choose who Nova sends a request to |
 | v180 | When Woogi marks a paper as read, Scout studies it too: it gathers the abstract, asks Kyorong for the original, and checks Woogi's analysis against what it read, with page numbers. Finished work logs are cleared after closing, and last month's notices are cleared when a new month starts (pinned ones stay) |

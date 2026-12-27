@@ -5,6 +5,7 @@ import { gmail, mailPayload } from "../../../platform/gmail.js";
 import { CENTER } from "../../library/service/center.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { claudeMailKnown, takeClaudeMail } from "./claude-code.js";
+import { claudeFilesTick } from "./claude-files.js";
 import { inbox, mailAttNames, novaTidyTick } from "./inbox.js";
 import { museNovaGo } from "./news.js";
 
@@ -40,6 +41,7 @@ async function readClaudeMails() {
       await gmail.gm.callTool("Gmail", "update_message_labels", { messageId: m.id, removeLabelIds: ["INBOX", "UNREAD"] });
     } catch {} // 다음 확인 때 다시 읽는다
   }
+  claudeFilesTick(); // 붙어 온 파일은 StarCapsule로
   novaTidyTick(); // 답을 받은 부탁 메일도 10분을 기다리지 않고 바로 치운다
 }
 

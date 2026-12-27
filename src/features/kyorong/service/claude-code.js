@@ -7,6 +7,7 @@ import { runtime } from "../../../platform/runtime.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { saveClaudeRequest } from "../repository.js";
+import { KYO_DOC_RE } from "./requests.js";
 import { TO_CLAUDE, claudeMailName } from "./subjects.js";
 
 // 우기 지시(2026-12-27): Meeting Station 하나에 크요롱과 클로드 코드(맥에서 일하는 Claude)가 함께 온다. 둘은 서로 대신 답하지 않는다.
@@ -33,7 +34,7 @@ const list = () => [...store.ccreq.entries()].map(([id, q]) => ({ ...q, id }));
 export const claudeWaiting = () => list().filter((q) => q.status === "waiting");
 export const claudeDoing = () => list().filter((q) => q.status === "doing");
 
-function save(id, change) {
+export function saveClaude(id, change) {
   const next = { ...store.ccreq.get(id), ...change };
   delete next.id;
   store.ccreq.set(id, { ...next, id });
@@ -54,7 +55,7 @@ export function askClaude(q, m, sendMail) {
   const crew = CREW[q.crew]?.name || "Nova",
     name = q.name.replace(/^작업\s*결과\s*[:：]\s*/, ""), // 답장 제목과 헷갈리지 않게
     subject = `${TO_CLAUDE} ${name}`;
-  save(id, {
+  saveClaude(id, {
     name,
     crew: q.crew,
     task: q.task,
@@ -83,7 +84,7 @@ async function tellAsked(id, crew, sendMail) {
   try {
     ({ status: mail, files } = await sendMail());
   } catch {}
-  save(id, { mail, ...(files.length ? { files } : {}) });
+  saveClaude(id, { mail, ...(files.length ? { files } : {}) });
   const { subject } = store.ccreq.get(id);
   postMessage({
     agent: "manager",
@@ -93,7 +94,7 @@ async function tellAsked(id, crew, sendMail) {
 }
 
 export const cancelClaude = (id) => {
-  if (store.ccreq.get(id)?.status === "waiting") save(id, { status: "cancelled", doneAt: nowIso() });
+  if (store.ccreq.get(id)?.status === "waiting") saveClaude(id, { status: "cancelled", doneAt: nowIso() });
 };
 
 const TOLD = {
@@ -111,7 +112,13 @@ export const claudeMailKnown = (mailId) => list().some((q) => q.mailId === mailI
 export function takeClaudeMail({ mailId, subject, date, body, files }) {
   if (claudeMailKnown(mailId)) return; // 센터를 두 탭에 열어 두면 같은 메일을 둘 다 읽는다. 답은 한 번만 적는다
   const name = claudeMailName(subject),
-    read = { mailId, mailAt: date, mailReadAt: nowIso(), ...(files.length ? { mailFiles: files } : {}) },
+    read = {
+      mailId,
+      mailAt: date,
+      mailReadAt: nowIso(),
+      ...(files.length ? { mailFiles: files } : {}),
+      ...(files.some((f) => KYO_DOC_RE.test(f)) ? { filesUp: "wait" } : {}),
+    },
     reply = String(body || "").trim();
   const asked = list()
     .filter(
@@ -124,9 +131,9 @@ export function takeClaudeMail({ mailId, subject, date, body, files }) {
     .sort((a, b) => String(b.at).localeCompare(String(a.at)))[0];
   if (asked) {
     const open = asked.status === "waiting" || asked.status === "doing";
-    save(asked.id, { ...read, ...(open ? { status: "done", doneAt: date, reply } : {}) });
+    saveClaude(asked.id, { ...read, ...(open ? { status: "done", doneAt: date, reply } : {}) });
   } else {
-    save(`cm-${mailId}`, {
+    saveClaude(`cm-${mailId}`, {
       ...read,
       name: name || "클로드 메일",
       crew: "manager",
@@ -145,7 +152,7 @@ export function claudeTick() {
   if (!store.base || offDuty()) return;
   list().forEach((q) => {
     if (!TOLD[q.status] || q.told === q.status) return;
-    save(q.id, { told: q.status, toldAt: nowIso() });
+    saveClaude(q.id, { told: q.status, toldAt: nowIso() });
     scene.say("manager", "클로드야 고마워!", "ok");
     // 탭이 둘 열려 있어도 같은 글이 되게 id를 정해 둔다
     postMessage({ id: `told-${q.id}-${q.status}`, agent: "manager", role: "agent", text: TOLD[q.status](q).slice(0, 6000) });
@@ -177,7 +184,7 @@ export async function callClaude(button) {
     const comments = runtime.comments;
     if (comments && (await comments.canSendToClaude()) === "available") {
       await comments.sendToClaude({ anchor: await comments.anchorFor(button), text: CLAUDE_CALL });
-      claudeWaiting().forEach((q) => save(q.id, { calledAt: nowIso() }));
+      claudeWaiting().forEach((q) => saveClaude(q.id, { calledAt: nowIso() }));
       callNote("불렀어요 ✓ 클로드 코드가 곧 요청함을 확인해요.");
       return;
     }

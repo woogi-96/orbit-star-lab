@@ -16,6 +16,7 @@ import { reportTick } from "../features/grades/service/report-card.js";
 import { roundReportTick } from "../features/grades/service/round-report.js";
 import { replyTick } from "../features/kyorong/service/chat.js";
 import { claudeTick } from "../features/kyorong/service/claude-code.js";
+import { claudeFilesTick } from "../features/kyorong/service/claude-files.js";
 import { kyoLate, kyoTick } from "../features/kyorong/service/files.js";
 import { inboxTick, museTrashTick, novaTidyTick } from "../features/kyorong/service/inbox.js";
 import { museJudge } from "../features/kyorong/service/news.js";
@@ -91,6 +92,7 @@ const JOBS = [
   [museJudge, MINUTE],
   [kyoLate, MINUTE],
   [claudeTick, MINUTE],
+  [claudeFilesTick, MINUTE],
   [inboxTick, MINUTE],
   [museTrashTick, 5 * MINUTE],
   [novaTidyTick, 10 * MINUTE],

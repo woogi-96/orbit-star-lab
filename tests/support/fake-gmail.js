@@ -64,6 +64,15 @@ export function gmailWithClaude(tool, args) {
   return fakeGmail(tool);
 }
 
+/** 클로드의 답장에 PDF 하나와 그림 하나가 붙어 있는 메일함 */
+export function gmailWithClaudeFiles(tool, args) {
+  if (tool === "download_gmail_attachment") return { content: btoa(`${args.filename.length}번 파일`.replace(/[^ -~]/g, "x")) };
+  const answer = gmailWithClaude(tool, args);
+  if (tool !== "get_message" || args.messageId !== "claude1") return answer;
+  const attachments = ["강좌 정리.pdf", "그림.png"].map((filename) => ({ filename, mimeType: "" }));
+  return { ...answer, viewUrl: "https://mail.example.test/claude1", attachments };
+}
+
 /** 클로드의 답장과, 그 답장을 부른 Nova의 부탁 메일이 함께 남아 있는 메일함 */
 export function gmailWithAnswered(tool, args) {
   const answer = gmailWithClaude(tool, args);

@@ -2,7 +2,7 @@
 import { MINUTE, attach, clickOffice, openTalk, say, tap } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude, claudeError } from "../support/fake-claude.js";
 import { BASE } from "../support/lab.js";
-import { gmailWithAnswered, gmailWithBoth, gmailWithClaude, fakeGmail } from "../support/fake-gmail.js";
+import { gmailWithAnswered, gmailWithBoth, gmailWithClaude, gmailWithClaudeFiles, fakeGmail } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
 
 const claude = { answer: answerLikeClaude };
@@ -140,6 +140,18 @@ export const office = {
       look("출근을 알리고 클로드의 답장을 읽은 뒤");
       await lab.wait(25 * MINUTE);
       look("퇴근한 뒤");
+    },
+  },
+
+  "클로드가 보낸 파일을 캡슐에서 승인하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: gmailWithClaudeFiles, now: "2026-12-28T17:40:00+09:00" },
+    run: async (lab, look) => {
+      await lab.wait(8 * MINUTE);
+      await openTalk(lab, "Nova");
+      look("클로드의 답장을 읽은 뒤");
+      await clickOffice(lab, 850, 130);
+      await lab.click(lab.all("button, [role=button]").find((b) => b.textContent.includes("강좌 정리")));
+      look("올라온 캡슐");
     },
   },
 
