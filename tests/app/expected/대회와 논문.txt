@@ -624,7 +624,7 @@ div#alertToast role="alert"
           i
             “RIA”
         span
-          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+          “Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리”
       div.head-right
         button#paperAsk.ghost
           “Scout에게 맡기기”
@@ -641,13 +641,17 @@ div#alertToast role="alert"
           b
             “2”
         button.pick aria-pressed="false"
-          “읽음 완료”
+          “읽는 중”
           b
             “0”
         button.pick aria-pressed="false"
-          “분석 완료”
+          “분석 중”
           b
             “1”
+        button.pick aria-pressed="false"
+          “분석 완료”
+          b
+            “0”
         button.pick aria-pressed="false"
           “정리 완료”
           b
@@ -667,13 +671,11 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
       div.pl-item
         div.pl-head
           a.pl-title title="PDF 열기"
@@ -682,13 +684,11 @@ div#alertToast role="alert"
               “PDF ↗”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
         div.pl-meta
           “홍길동 · 2024 · 표본학회”
       div.pl-item
@@ -699,13 +699,9 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="true"
             “접기 ▴”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="true" title="분석 완료 취소"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="Scout 검토 후 「승인」을 누르면 켜져요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s2
+              “분석 중”
         div.pl-body
           form.pl-link
             input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
@@ -726,7 +722,7 @@ div#alertToast role="alert"
             div.pl-an-title
               “🔬 내 논문 분석 (9주차 논문 해부도)”
             p.muted.pl-an-help
-              “논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을 보여 줘요. 확인 후 「승인」을 누르면 정리 완료가 초록색으로 켜져요.”
+              “논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을 보여 줘요. 제출하면 분석 완료, 확인 후 「승인」을 누르면 정리 완료로 넘어가요.”
             form.pl-an-form
               label.pl-an-f
                 span
@@ -759,6 +755,8 @@ div#alertToast role="alert"
             span.muted
               “직접 추가 · 12월 19일 20:00”
             button.ghost.tiny
+              “읽는 중으로 돌아가기”
+            button.ghost.tiny
               “삭제”
       div.my-sec
         “Scout 메모 (검색 전략·비교)”
@@ -776,7 +774,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석 중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ Scout가 검토한 뒤 ════
   header.bar
@@ -819,7 +817,7 @@ div#alertToast role="alert"
           i
             “RIA”
         span
-          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+          “Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리”
       div.head-right
         button#paperAsk.ghost
           “Scout에게 맡기기”
@@ -836,7 +834,11 @@ div#alertToast role="alert"
           b
             “2”
         button.pick aria-pressed="false"
-          “읽음 완료”
+          “읽는 중”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 중”
           b
             “0”
         button.pick aria-pressed="false"
@@ -862,13 +864,11 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
       div.pl-item
         div.pl-head
           a.pl-title title="PDF 열기"
@@ -877,13 +877,11 @@ div#alertToast role="alert"
               “PDF ↗”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
         div.pl-meta
           “홍길동 · 2024 · 표본학회”
       div.pl-item
@@ -894,13 +892,9 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="true"
             “접기 ▴”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="true" title="분석 완료 취소"
+          div.pl-steps
+            span.pl-stage.s3
               “분석 완료”
-            button.pl-step aria-pressed="false" title="정리 완료로 표시"
-              “정리 완료”
         div.pl-body
           form.pl-link
             input aria-label="논문 링크" placeholder="PDF 또는 논문 사이트 주소 (https://…)"
@@ -1034,7 +1028,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석 중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 승인한 뒤 ════
   section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
@@ -1045,7 +1039,7 @@ div#alertToast role="alert"
           i
             “RIA”
         span
-          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+          “Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리”
       div.head-right
         button#paperAsk.ghost
           “Scout에게 맡기기”
@@ -1062,7 +1056,11 @@ div#alertToast role="alert"
           b
             “2”
         button.pick aria-pressed="false"
-          “읽음 완료”
+          “읽는 중”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 중”
           b
             “0”
         button.pick aria-pressed="false"
@@ -1088,13 +1086,11 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
       div.pl-item
         div.pl-head
           a.pl-title title="PDF 열기"
@@ -1103,13 +1099,11 @@ div#alertToast role="alert"
               “PDF ↗”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
         div.pl-meta
           “홍길동 · 2024 · 표본학회”
       div.done.pl-item
@@ -1120,12 +1114,8 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="true"
             “접기 ▴”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="true" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="true" title="분석 완료로 표시"
-              “분석 완료”
-            button.pl-step aria-pressed="true" title="정리 완료 취소"
+          div.pl-steps
+            span.pl-stage.s4
               “정리 완료”
         div.pl-body
           form.pl-link
@@ -1245,6 +1235,8 @@ div#alertToast role="alert"
             span.muted
               “직접 추가 · 12월 19일 20:00”
             button.ghost.tiny
+              “승인 취소”
+            button.ghost.tiny
               “삭제”
       div.my-sec
         “Scout 메모 (검색 전략·비교)”
@@ -1262,7 +1254,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석 중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 남긴 기록 ════
 저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
@@ -1348,19 +1340,18 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#51 {"id":"#51","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
 저장 set data/users/tester/arcana/talk/#52 {"id":"#52","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/papers/#53 {"kind":"paper","title":"직접 넣은 논문","authors":"","year":"","venue":"","link":"","summary":"","method":"","findings":"","keywords":[],"status":0,"by":"me","createdAt":"2026-12-28T01:31Z"}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z"}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"}}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"}}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","approved":false,"updatedAt":"2026-12-28T01:31Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":1,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:31Z"}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":1,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:31Z"}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":1,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:31Z","study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"}}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":2,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:31Z","study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false,"approved":false}
 저장 set data/users/tester/arcana/talk/#54 {"id":"#54","createdAt":"2026-12-28T01:31Z","agent":"paper","role":"agent","text":"[Lunaria 분석 검토] 「읽은 논문」 분석을 읽었어요. 고칠 칸 2개, 보충할 칸 2개가 있어요. Lunaria에서 칸마다 제 수정본을 보고, 괜찮으면 「승인」을 눌러 주세요."}
 저장 set data/users/tester/arcana/talk/#55 {"id":"#55","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#56 {"id":"#56","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#57 {"id":"#57","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#58 {"id":"#58","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","approved":true,"updatedAt":"2026-12-28T01:32Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false}
-저장 set data/users/tester/arcana/talk/#59 {"id":"#59","createdAt":"2026-12-28T01:32Z","agent":"paper","role":"agent","text":"[Lunaria] 「읽은 논문」 분석을 승인하셨어요. 정리 완료! 🌙 정리한 내용은 PPT로 만들어 StarCapsule에 올릴게요. 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요."}
-저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","approved":true,"updatedAt":"2026-12-28T01:32Z","analysis":{"q":"연구 질문을 적었다"},"study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false,"deck":{"for":"2026-12-28T01:31Z","state":"making","at":"2026-12-28T01:32Z"}}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:32Z","study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false,"approved":true}
+저장 set data/users/tester/arcana/talk/#59 {"id":"#59","createdAt":"2026-12-28T01:32Z","agent":"paper","role":"agent","text":"[Lunaria] 「읽은 논문」 분석을 승인하셨어요. 정리 완료! 🌙 정리한 내용은 PPT로 만들어 StarCapsule에 올릴게요. 다음 논문은 「읽기」를 눌러 시작해 주세요."}
+저장 set data/users/tester/arcana/papers/w2 {"kind":"paper","title":"읽은 논문","authors":"","year":"","venue":"","link":"","status":3,"by":"me","createdAt":"2026-12-19T11:00Z","analysis":{"q":"연구 질문을 적었다"},"updatedAt":"2026-12-28T01:32Z","study":{"facts":{},"numbers":[],"missing":[],"level":"none","sources":[],"at":"2026-12-28T01:31Z"},"review":{"overall":"좋아요","checked":"초록 확인","fields":[{"key":"q","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"data","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"vars","verdict":"fix","feedback":"의견","better":"고친 글"},{"key":"method","verdict":"ok","feedback":"의견","better":"고친 글"},{"key":"result","verdict":"add","feedback":"의견","better":"고친 글"},{"key":"limit","verdict":"fix","feedback":"의견","better":"고친 글"}],"mine":{"q":"연구 질문을 적었다","data":"","vars":"","method":"","result":"","limit":""},"at":"2026-12-28T01:31Z"},"editing":false,"approved":true,"deck":{"for":"2026-12-28T01:31Z","state":"making","at":"2026-12-28T01:32Z"}}
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

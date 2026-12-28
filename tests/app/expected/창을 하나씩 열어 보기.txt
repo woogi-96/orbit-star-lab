@@ -2014,7 +2014,7 @@ div#alertToast role="alert"
           i
             “RIA”
         span
-          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+          “Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리”
       div.head-right
         button#paperAsk.ghost
           “Scout에게 맡기기”
@@ -2031,7 +2031,11 @@ div#alertToast role="alert"
           b
             “1”
         button.pick aria-pressed="false"
-          “읽음 완료”
+          “읽는 중”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 중”
           b
             “1”
         button.pick aria-pressed="false"
@@ -2057,13 +2061,11 @@ div#alertToast role="alert"
               “PDF ↗”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
         div.pl-meta
           “홍길동 · 2024 · 표본학회”
       div.pl-item
@@ -2074,13 +2076,11 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="true" title="읽음 완료 취소"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="분석 완료로 표시"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s2
+              “분석 중”
+            button.pl-step
+              “✏️ 분석 쓰기”
       div.my-sec
         “Scout 메모 (검색 전략·비교)”
       details.pl-memo (접힘)
@@ -2097,7 +2097,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석 중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ Lunaria · 논문 펼침 ════
   section#paperPanel.dialog.panel aria-label="Lunaria 논문 서재" role="dialog"
@@ -2108,7 +2108,7 @@ div#alertToast role="alert"
           i
             “RIA”
         span
-          “Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리”
+          “Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리”
       div.head-right
         button#paperAsk.ghost
           “Scout에게 맡기기”
@@ -2125,7 +2125,11 @@ div#alertToast role="alert"
           b
             “1”
         button.pick aria-pressed="false"
-          “읽음 완료”
+          “읽는 중”
+          b
+            “0”
+        button.pick aria-pressed="false"
+          “분석 중”
           b
             “1”
         button.pick aria-pressed="false"
@@ -2151,13 +2155,11 @@ div#alertToast role="alert"
               “PDF ↗”
           button.pl-more aria-expanded="true"
             “접기 ▴”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="false" title="읽음 완료로 표시"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="읽음 완료부터 눌러 주세요"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s0
+              “안 읽음”
+            a.pl-step title="논문을 열고 읽는 중으로 바꿔요"
+              “📖 읽기”
         div.pl-meta
           “홍길동 · 2024 · 표본학회”
         div.pl-body
@@ -2195,13 +2197,11 @@ div#alertToast role="alert"
               “🔎”
           button.pl-more aria-expanded="false"
             “자세히 ▾”
-          div.pl-steps aria-label="진행 단계" role="group"
-            button.pl-step aria-pressed="true" title="읽음 완료 취소"
-              “읽음 완료”
-            button.pl-step aria-pressed="false" title="분석 완료로 표시"
-              “분석 완료”
-            button.pl-step aria-pressed="false" title="분석 완료부터 눌러 주세요"
-              “정리 완료”
+          div.pl-steps
+            span.pl-stage.s2
+              “분석 중”
+            button.pl-step
+              “✏️ 분석 쓰기”
       div.my-sec
         “Scout 메모 (검색 전략·비교)”
       details.pl-memo (접힘)
@@ -2218,7 +2218,7 @@ div#alertToast role="alert"
           button.ghost.tiny
             “삭제”
     p.disclaimer
-      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸 작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.”
+      “Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석 중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭 확인하세요.”
 
 ════ 교안 서재 ════
   section#lecPanel.dialog.panel aria-label="교안 서재" role="dialog"

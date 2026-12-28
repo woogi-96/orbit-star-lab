@@ -10,7 +10,7 @@ import { setAppIcon } from "../platform/app-icon.js";
 import { gmail } from "../platform/gmail.js";
 import { runtime } from "../platform/runtime.js";
 import { gateSample } from "../platform/sample-gate.js";
-import { restoreWake, syncWake } from "../platform/wake-lock.js";
+import { restoreWake, syncWake, wake } from "../platform/wake-lock.js";
 import appIcon from "../design-system/images/app-icon.png";
 import { watchAll } from "./subscriptions.js";
 import { startTimers } from "./timers.js";
@@ -57,7 +57,11 @@ function connectClaude() {
   });
   // 우기 지시(2026-12-28): 맥에 설치한 앱의 아이콘도 OSL 로고로 나오게 한다.
   use("desktop")
-    .then((desktop) => setAppIcon(desktop, appIcon))
+    .then((desktop) => {
+      wake.app = !!desktop?.window; // 설치한 앱 안인지
+      notify();
+      return setAppIcon(desktop, appIcon);
+    })
     .catch((e) => console.warn("앱 아이콘", e));
   use("sample").then((sample) => {
     runtime.sample = sample ? gateSample(sample) : null;

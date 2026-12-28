@@ -8,7 +8,17 @@ import { removePaper, writePaperDoc } from "../repository.js";
 import { analysisView } from "./analysis.js";
 import { STUDY_LEVEL, studyPaper } from "./study.js";
 
-export const PAPER_STEPS = ["읽음 완료", "분석 완료", "정리 완료"];
+// 우기 지시(2026-12-28): 읽기 → 읽는 중 → (읽음 완료) 분석 중 → (Scout에게 제출) 분석 완료 → (승인) 정리 완료
+export const PAPER_STAGES = ["안 읽음", "읽는 중", "분석 중", "분석 완료", "정리 완료"];
+export const STAGE = { unread: 0, reading: 1, writing: 2, submitted: 3, settled: 4 };
+/** 지금 단계. 저장된 값은 status(0 읽기 전 · 1 읽음 · 2 검토받음 · 3 승인)와 reading, review다. */
+export function stageOf(p) {
+  const status = p.status || 0;
+  if (status >= 3) return STAGE.settled;
+  if (analysisView.busy.has(p.id) || (status && p.review && !p.editing)) return STAGE.submitted;
+  if (status) return STAGE.writing;
+  return p.reading ? STAGE.reading : STAGE.unread;
+}
 export const PAPER_HINT = `\n논문 서재(Lunaria): 우기의 자료(<학습자료>)나 메시지에 실제로 나온 논문만 "papers" 배열에 넣는다. 인터넷에 접속할 수 없으니 자료에 없는 논문을 지어내지 않는다(없으면 빈 배열). 형식: "papers":[{"title":"","authors":"","year":"","venue":"","link":"자료에 PDF 주소·논문 페이지 주소·DOI가 있을 때만 https 주소(DOI는 https://doi.org/ 뒤에 붙임)","summary":"3문장 요약","method":"연구방법","findings":"주요 결과","keywords":["",""]}]. 논문 정리는 서재에 들어가므로 capsule에는 검색 전략이나 비교 메모만 쓰고, 쓸 것이 없으면 capsule은 null로 둔다. 데이터를 정리한 엑셀 표·CSV·파이썬 코드처럼 논문이 아닌 파일은 capsule의 file_type을 xlsx(마크다운 표, '### 시트이름' 아래 표)·csv·py로 정해 만든다. 이런 파일은 Lunaria가 아니라 StarCapsule에 올라가 우기가 내려받는다. 출처(기관·URL·기준 시점)를 꼭 적는다.`;
 // justFiled: 방금 논문을 꽂아 벽의 서재가 잠깐 빛난다
 export const paperView = { filter: "all", q: "", open: new Set(), justFiled: false };
@@ -121,46 +131,48 @@ export function lunariaText() {
     ps
       .map(
         (p, i) =>
-          `${i + 1}. 「${p.title}」 ${[p.authors, p.year, p.venue].filter(Boolean).join(" · ")}${p.link ? ` · ${p.link}` : ""} · 진행: ${["안 읽음", ...PAPER_STEPS][p.status || 0]}${p.summary ? `\n   요약: ${String(p.summary).slice(0, 500)}` : ""}${p.method ? `\n   방법: ${String(p.method).slice(0, 300)}` : ""}${p.findings ? `\n   결과: ${String(p.findings).slice(0, 300)}` : ""}${studyText(p)}${p.review ? `\n   우기의 해부도 분석: Scout 검토 ${p.approved ? "후 승인(정리 완료)" : "완료, 승인 전"}` : p.analysis && Object.values(p.analysis).some((v) => String(v).trim()) ? "\n   우기의 해부도 분석: 작성 중" : ""}`,
+          `${i + 1}. 「${p.title}」 ${[p.authors, p.year, p.venue].filter(Boolean).join(" · ")}${p.link ? ` · ${p.link}` : ""} · 진행: ${PAPER_STAGES[stageOf(p)]}${p.summary ? `\n   요약: ${String(p.summary).slice(0, 500)}` : ""}${p.method ? `\n   방법: ${String(p.method).slice(0, 300)}` : ""}${p.findings ? `\n   결과: ${String(p.findings).slice(0, 300)}` : ""}${studyText(p)}${p.review ? `\n   우기의 해부도 분석: Scout 검토 ${p.approved ? "후 승인(정리 완료)" : "완료, 승인 전"}` : p.analysis && Object.values(p.analysis).some((v) => String(v).trim()) ? "\n   우기의 해부도 분석: 작성 중" : ""}`,
       )
       .join("\n")
   );
 }
 
-export function setPaperStatus(p, k) {
-  const cur = p.status || 0;
-  delete analysisView.hint[p.id];
-  if (k > cur + 1) return; // 순서대로: 읽음 완료 → 분석 완료 → 정리 완료
-  if (k === 3 && cur < 3 && !p.review) {
-    paperView.open.add(p.id);
-    analysisView.hint[p.id] = "분석을 Scout에게 제출하고 검토를 받은 뒤 「승인」을 누르면 정리 완료가 켜져요.";
-    notify();
-    return;
-  }
-  p.status = cur === k ? k - 1 : k;
-  p.approved = p.status >= 3;
-  p.updatedAt = nowIso();
+const savePaper = (p, part) => {
+  Object.assign(p, part, { updatedAt: nowIso() });
   updatePaper(p);
-  if (cur === 0 && p.status === 1) {
-    postMessage({
-      agent: "paper",
-      role: "agent",
-      text: `[Lunaria] 「${p.title}」 다 읽으셨군요! 이제 논문 분석 내용을 올려 주세요. Lunaria에서 이 논문의 「분석 완료」를 누르면 1. 연구 질문 · 2. 자료 · 3. 변수와 척도 · 4. 분석 방법 · 5. 결과 · 6. 해석과 한계 칸이 열려요. 저도 이 논문을 찾아 읽고 자료를 쌓아 둘게요. 다 적어서 제출하면 그 자료와 대조해서 틀린 곳과 보충할 곳을 고쳐 드릴게요.`,
-    });
-    setHandUp("paper", true);
-    scene.say("paper", "분석 내용 기다릴게요!", "ok");
-    studyPaper(p.id);
-  }
-  if (p.status === 2) paperView.open.add(p.id);
-  if (cur < 3 && p.status === 3) approveMsg(p);
   notify();
+};
+
+/** 「읽기」: 논문을 열고 읽는 중이 된다. */
+export const startReading = (p) => savePaper(p, { reading: true });
+
+/** 「읽음 완료」: 분석 중으로 넘어가 여섯 칸이 열리고, Scout도 이 논문을 찾아 읽는다. */
+export function finishReading(p) {
+  paperView.open.add(p.id);
+  savePaper(p, { reading: false, status: 1 });
+  postMessage({
+    agent: "paper",
+    role: "agent",
+    text: `[Lunaria] 「${p.title}」 다 읽으셨군요! 이제 분석할 차례예요. Lunaria에서 이 논문 아래에 1. 연구 질문 · 2. 자료 · 3. 변수와 척도 · 4. 분석 방법 · 5. 결과 · 6. 해석과 한계 칸을 열어 두었어요. 저도 이 논문을 찾아 읽고 자료를 쌓아 둘게요. 다 적어서 제출하면 그 자료와 대조해서 틀린 곳과 보충할 곳을 고쳐 드릴게요.`,
+  });
+  setHandUp("paper", true);
+  scene.say("paper", "분석 내용 기다릴게요!", "ok");
+  studyPaper(p.id);
+}
+
+/** 잘못 눌렀을 때 한 단계 앞으로 돌아간다. 적어 둔 분석과 검토는 지우지 않는다. */
+export function stepBack(p) {
+  const stage = stageOf(p);
+  if (stage === STAGE.reading) savePaper(p, { reading: false });
+  if (stage === STAGE.writing) savePaper(p, { reading: true, status: 0 });
+  if (stage === STAGE.settled) savePaper(p, { status: 2, approved: false });
 }
 
 export function approveMsg(p) {
   postMessage({
     agent: "paper",
     role: "agent",
-    text: `[Lunaria] 「${p.title}」 분석을 승인하셨어요. 정리 완료! 🌙 정리한 내용은 PPT로 만들어 StarCapsule에 올릴게요. 다음 논문도 읽고 나면 「읽음 완료」를 눌러 주세요.`,
+    text: `[Lunaria] 「${p.title}」 분석을 승인하셨어요. 정리 완료! 🌙 정리한 내용은 PPT로 만들어 StarCapsule에 올릴게요. 다음 논문은 「읽기」를 눌러 시작해 주세요.`,
   });
   scene.say("paper", "정리 완료 🌙", "ok");
 }

@@ -25,7 +25,7 @@ ${CENTER.scout}
 [그림 규칙 — Scout만 그린다]
 논문 분석에는 그림을 넣고, 우기가 그림을 부탁하면 그린다. 그림은 \`\`\`svg 코드 블록 하나에 <svg> 하나로 쓴다. viewBox="0 0 960 540", 배경 흰색, 글꼴 font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif", 글자 크기 16~22. 색은 교안처럼 남색 #1f2a5a(제목 칸·번호 원), 주황 #d9692f(핵심 칸: 변수와 척도·분석 방법, 연한 배경 #fbe9df), 연한 파랑 #eef1f8 칸, 테두리 #5b7bc4. 둥근 사각형(rx 10)과 화살표로 단계를 잇고, 칸 안 글자는 칸을 넘지 않게 짧게 줄을 나눈다. script·foreignObject·외부 이미지·링크는 쓰지 않는다. 그림 위나 아래에 "그림 1. …" 설명을 한 줄 쓴다. 해부도 그림은 왼쪽 남색 라벨(자료·변수와 척도·분석 방법·결과) + 오른쪽 내용 칸, 분석 흐름 그림은 번호 원이 달린 칸 3~6개를 왼쪽에서 오른쪽 화살표로 잇는다.`;
 
-// 우기's own paper analysis: 읽음 완료 → Scout asks for it → 분석 완료 opens six boxes → Scout reviews → 승인 = 정리 완료.
+// 우기's own paper analysis: 읽음 완료 opens six boxes (분석 중) → 제출 = 분석 완료, Scout reviews → 승인 = 정리 완료.
 export const ANALYSIS_FIELDS = [
   ["q", "연구 질문", "원인과 결과의 관계를 어떻게 설정했나"],
   ["data", "자료", "대상 · 표본 수 · 수집 방법"],
@@ -35,7 +35,7 @@ export const ANALYSIS_FIELDS = [
   ["limit", "해석과 한계", "일반화 범위와 연구의 한계"],
 ];
 export const ANALYSIS_MARK = { ok: "✓ 맞음", add: "＋ 보충", fix: "✗ 수정", empty: "○ 빈칸" };
-export const analysisView = { busy: new Set(), err: {}, hint: {}, draft: {} };
+export const analysisView = { busy: new Set(), err: {}, draft: {} };
 export const analysisValue = (p, k) => analysisView.draft[p.id]?.[k] ?? p.analysis?.[k] ?? "";
 
 export function commitAnalysis(id) {
@@ -119,7 +119,6 @@ async function reviewAnalysis(id) {
 /** 여섯 칸을 Scout에게 낸다. */
 export function submitAnalysis(paper) {
   if (ANALYSIS_FIELDS.some(([key]) => String(analysisValue(paper, key)).trim())) {
-    delete analysisView.hint[paper.id];
     reviewAnalysis(paper.id);
     return;
   }

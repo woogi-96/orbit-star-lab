@@ -60,7 +60,6 @@ export const study = {
       await lab.type("#paperAddTitle", "직접 넣은 논문");
       await lab.submit("#paperAdd");
       await lab.click(lab.all("#paperList .pl-more").at(-1));
-      await lab.click(lab.all("#paperList .pl-item").at(-1).querySelectorAll(".pl-step")[1]);
       look("분석 쓰는 칸");
       const fields = lab.all("#paperList .pl-an-form textarea");
       await lab.type(fields[0], "연구 질문을 적었다");
@@ -79,7 +78,10 @@ export const study = {
     run: async (lab, look) => {
       await clickOffice(lab, 110, 40);
       await lab.click(lab.all("#paperList .pl-more")[0]);
-      await lab.click(lab.all("#paperList .pl-item")[0].querySelectorAll(".pl-step")[0]);
+      await lab.click(lab.all("#paperList .pl-item")[0].querySelector(".pl-step"));
+      await lab.wait(100);
+      look("읽기를 누른 뒤");
+      await lab.click(lab.all("#paperList .pl-item")[0].querySelector(".pl-step"));
       await lab.wait(MINUTE);
       look("원문을 부탁한 뒤");
       await attach(lab, "#paperList .pl-study input[type=file]", [
@@ -88,7 +90,6 @@ export const study = {
       ]);
       await lab.wait(MINUTE);
       look("원문을 넣은 뒤");
-      await lab.click(lab.all("#paperList .pl-item")[0].querySelectorAll(".pl-step")[1]);
       const fields = lab.all("#paperList .pl-an-form textarea");
       await lab.type(fields[1], "표본 200명");
       await lab.submit("#paperList .pl-an-form");

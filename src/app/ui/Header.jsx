@@ -76,6 +76,7 @@ function CrewStatus() {
 
 /** 임무 중에 화면을 켜 두는 스위치 */
 function WakeButton() {
+  if (wake.app) return null; // 설치한 앱에서는 쓸 수 없는 버튼이다
   const supported = "wakeLock" in navigator;
   const label = !wake.on
     ? "화면 유지 꺼짐"

@@ -8,7 +8,19 @@ import { Markdown } from "../../../design-system/components/Html.jsx";
 import { Disclaimer, Empty } from "../../../design-system/components/Labels.jsx";
 import { selectAgent } from "../../talk/service/talk.js";
 import { analysisView } from "../service/analysis.js";
-import { PAPER_STEPS, addPaper, deletePaper, paperUrl, paperView, setPaperLink, setPaperStatus } from "../service/papers.js";
+import {
+  PAPER_STAGES,
+  STAGE,
+  addPaper,
+  deletePaper,
+  finishReading,
+  paperUrl,
+  paperView,
+  setPaperLink,
+  stageOf,
+  startReading,
+  stepBack,
+} from "../service/papers.js";
 import { PaperAnalysis } from "./PaperAnalysis.jsx";
 import { PaperStudy } from "./PaperStudy.jsx";
 import "./papers.css";
@@ -21,7 +33,7 @@ export function Lunaria() {
       label="Lunaria 논문 서재"
       title="LUNA"
       accent="RIA"
-      sub="Scout가 정리한 논문 서재 · 읽음 → 분석 → 정리"
+      sub="Scout가 정리한 논문 서재 · 읽기 → 분석 → 정리"
       actions={
         <Button id="paperAsk" onClick={() => selectAgent("paper", true)}>
           Scout에게 맡기기
@@ -51,8 +63,9 @@ export function Lunaria() {
         {isDialogOpen("paperPanel") && <PaperList />}
       </div>
       <Disclaimer>
-        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 읽음 완료(Scout도 원문 자료를 쌓음) → 분석 완료(여섯 칸
-        작성 · Scout 검토) → 승인하면 정리 완료. 서지 정보는 원문에서 꼭 확인하세요.
+        Scout가 논문 사이트에서 찾은 논문과 우기가 준 자료를 정리해요. 「읽기」를 누르면 읽는 중, 「읽음 완료」를 누르면 분석
+        중(여섯 칸 작성 · Scout도 원문 자료를 쌓음), Scout에게 제출하면 분석 완료, 승인하면 정리 완료예요. 서지 정보는 원문에서 꼭
+        확인하세요.
       </Disclaimer>
     </Dialog>
   );
@@ -63,12 +76,8 @@ const newestFirst = () => [...store.papers.values()].sort((a, b) => String(b.cre
 
 function PaperFilters() {
   const papers = newestFirst().filter((p) => !isMemo(p));
-  const count = (step) => papers.filter((p) => (p.status || 0) === step).length;
-  const filters = [
-    ["all", "전체", papers.length],
-    ["0", "안 읽음", count(0)],
-    ...PAPER_STEPS.map((s, i) => [String(i + 1), s, count(i + 1)]),
-  ];
+  const count = (step) => papers.filter((p) => stageOf(p) === step).length;
+  const filters = [["all", "전체", papers.length], ...PAPER_STAGES.map((name, i) => [String(i), name, count(i)])];
   return filters.map(([key, name, n]) => (
     <Button
       key={key}
@@ -114,7 +123,7 @@ function PaperList() {
   const matches = (p) =>
     !query ||
     [p.title, p.authors, p.venue, p.year, (p.keywords || []).join(" "), p.content].join(" ").toLowerCase().includes(query);
-  const shown = papers.filter((p) => (paperView.filter === "all" || String(p.status || 0) === paperView.filter) && matches(p));
+  const shown = papers.filter((p) => (paperView.filter === "all" || String(stageOf(p)) === paperView.filter) && matches(p));
   const memos = paperView.filter === "all" ? all.filter(isMemo) : [];
   return (
     <>
@@ -166,32 +175,56 @@ function Paper({ paper: p }) {
   );
 }
 
-/** 읽음 완료 → 분석 완료 → 정리 완료 */
-function Steps({ paper }) {
-  const status = paper.status || 0;
-  const hint = (step, i) => {
-    if (i > status) return `${PAPER_STEPS[i - 1]}부터 눌러 주세요`;
-    if (i === 2 && !paper.review && status < 3) return "Scout 검토 후 「승인」을 누르면 켜져요";
-    return status === i + 1 ? `${step} 취소` : `${step}로 표시`;
+/** 지금 단계와, 다음 단계로 가는 버튼 하나. 「읽기」는 새 탭이 열린 다음에 바뀐다(먼저 바꾸면 링크가 사라진다). */
+function Steps({ paper: p }) {
+  const stage = stageOf(p);
+  const open = paperView.open.has(p.id);
+  const show = () => {
+    paperView.open.add(p.id);
+    notify();
   };
   return (
-    <div className="pl-steps" role="group" aria-label="진행 단계">
-      {PAPER_STEPS.map((step, i) => (
+    <div className="pl-steps">
+      <span className={`pl-stage s${stage}`}>{PAPER_STAGES[stage]}</span>
+      {stage === STAGE.unread && (
+        <OutLink
+          className="pl-step"
+          href={paperUrl(p)}
+          title="논문을 열고 읽는 중으로 바꿔요"
+          onClick={() => setTimeout(() => startReading(p))}
+        >
+          📖 읽기
+        </OutLink>
+      )}
+      {stage === STAGE.reading && (
         <button
-          key={step}
           type="button"
           className="pl-step"
-          aria-pressed={status > i}
-          disabled={i > status}
-          title={hint(step, i)}
-          onClick={() => setPaperStatus(paper, i + 1)}
+          title="다 읽었으면 눌러 주세요. 분석 칸이 열려요"
+          onClick={() => finishReading(p)}
         >
-          {step}
+          ✓ 읽음 완료
         </button>
-      ))}
+      )}
+      {stage === STAGE.writing && !open && (
+        <button type="button" className="pl-step" onClick={show}>
+          ✏️ 분석 쓰기
+        </button>
+      )}
+      {stage === STAGE.submitted && !open && (
+        <button type="button" className="pl-step" onClick={show}>
+          {analysisView.busy.has(p.id) ? "Scout가 검토 중…" : "검토 보기"}
+        </button>
+      )}
     </div>
   );
 }
+
+const BACK = {
+  [STAGE.reading]: "읽는 중 취소",
+  [STAGE.writing]: "읽는 중으로 돌아가기",
+  [STAGE.settled]: "승인 취소",
+};
 
 function PaperDetail({ paper: p }) {
   const facts = [
@@ -216,13 +249,17 @@ function PaperDetail({ paper: p }) {
       )}
       <LinkForm paper={p} />
       {((p.status || 0) >= 1 || p.study) && <PaperStudy paper={p} />}
-      {((p.status || 0) >= 2 || p.review) && <PaperAnalysis paper={p} />}
-      {analysisView.hint[p.id] && <p className="pl-an-hint">{analysisView.hint[p.id]}</p>}
+      {((p.status || 0) >= 1 || p.review) && <PaperAnalysis paper={p} />}
       {analysisView.err[p.id] && <p className="pl-an-err">{analysisView.err[p.id]}</p>}
       <div className="pl-acts">
         <span className="muted">
           {p.by === "me" ? "직접 추가" : "Scout 정리"} · {formatDay(p.createdAt)}
         </span>
+        {BACK[stageOf(p)] && (
+          <Button className="tiny" onClick={() => stepBack(p)}>
+            {BACK[stageOf(p)]}
+          </Button>
+        )}
         <DeletePaper id={p.id} />
       </div>
     </div>

@@ -101,7 +101,7 @@ function AnalysisForm({ paper: p }) {
     <>
       <p className="muted pl-an-help">
         논문을 읽고 여섯 칸을 채워 Scout에게 제출하세요. Scout가 퀴즈 오답 정리처럼 칸마다 맞음·보충·수정을 표시하고 고친 글을
-        보여 줘요. 확인 후 「승인」을 누르면 정리 완료가 초록색으로 켜져요.
+        보여 줘요. 제출하면 분석 완료, 확인 후 「승인」을 누르면 정리 완료로 넘어가요.
       </p>
       <form className="pl-an-form" onSubmit={submit}>
         {ANALYSIS_FIELDS.map(([key, label, hint], i) => (

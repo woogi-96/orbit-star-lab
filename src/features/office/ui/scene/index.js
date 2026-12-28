@@ -4,7 +4,7 @@ import { subscribe, ui } from "../../../../core/store.js";
 import { selectAgent } from "../../../talk/service/talk.js";
 import { announce, atDesk, greet, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
 import { attachCanvas } from "./canvas.js";
-import { loop } from "./draw/frame.js";
+import { loop, walkUnseen } from "./draw/frame.js";
 import { pick } from "./input.js";
 import { claudeIn, claudeOut, kyoIn, kyoOut } from "./kyorong.js";
 import { MEET, mgr } from "./state.js";
@@ -17,6 +17,7 @@ export function startOffice(canvas) {
   canvas.addEventListener("keydown", chooseByKey);
   subscribe(syncCrew); // 업무 상태가 바뀌면 캐릭터도 따라 움직인다
   setInterval(boardRound, 15000);
+  setInterval(walkUnseen, 500);
   requestAnimationFrame(loop);
   connectScene({
     sync: syncCrew,

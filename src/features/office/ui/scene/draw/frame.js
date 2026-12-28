@@ -350,8 +350,16 @@ function draw(t) {
   kyorong(nowT);
 }
 
+/** 가려져 있을 때는 그리지 않고 움직임만 이어 간다. 그래야 결재하러 가는 일이 중간에 멈추지 않는다. */
+export function walkUnseen() {
+  if (!document.hidden) return;
+  const now = performance.now();
+  for (let left = Math.min(2, (now - flow.lastFrame) / 1000); left > 0; left -= 0.05) step(Math.min(0.05, left));
+  flow.lastFrame = now;
+}
+
 export function loop(t) {
-  const dt = Math.min(0.05, (t - flow.lastFrame) / 1000);
+  const dt = Math.max(0, Math.min(0.05, (t - flow.lastFrame) / 1000));
   flow.lastFrame = t;
   if (!document.hidden) {
     step(dt);

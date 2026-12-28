@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { store } from "../../src/core/store.js";
 import { CENTER, centerSet } from "../../src/features/library/service/center.js";
-import { submitAnalysis } from "../../src/features/papers/service/analysis.js";
-import { setPaperStatus } from "../../src/features/papers/service/papers.js";
+import { analysisView, approvePaper, submitAnalysis } from "../../src/features/papers/service/analysis.js";
+import { PAPER_STAGES, finishReading, stageOf, startReading, stepBack } from "../../src/features/papers/service/papers.js";
 import { addOriginal, isStudying, paperMails, studyView } from "../../src/features/papers/service/study.js";
 import { gmail } from "../../src/platform/gmail.js";
 import { runtime } from "../../src/platform/runtime.js";
@@ -76,21 +76,21 @@ afterEach(() => {
 });
 
 it("읽음 완료를 누르면 초록을 정리하고 원문을 한 번만 부탁한다", async () => {
-  setPaperStatus(paper(), 1);
+  finishReading(paper());
   await settle();
   expect(paper().study).toMatchObject({ level: "abstract", facts: { data: { text: "대학원생 설문" } } });
   expect(paper().study.sources).toEqual([{ title: "KCI", url: "https://paper.example/1" }]);
   expect(sent).toHaveLength(1);
   expect([...store.museReq.values()][0]).toMatchObject({ paper: "w1", crew: "paper", status: "sent" });
-  setPaperStatus(paper(), 1);
-  setPaperStatus(paper(), 1);
+  stepBack(paper());
+  finishReading(paper());
   await settle();
   expect(asked(SEARCH)).toHaveLength(1);
   expect(sent).toHaveLength(1);
 });
 
 it("크요롱이 보낸 원문을 읽고, 분석을 원문과 대조한다", async () => {
-  setPaperStatus(paper(), 1);
+  finishReading(paper());
   await settle();
   const mail = reply([{ name: "논문.txt" }]);
   await paperMails([mail], []);
@@ -113,7 +113,7 @@ it("원문이 없으면 초록까지만 봤다고 적는다", async () => {
 });
 
 it("답장에 원문이 없으면 우기에게 PDF를 부탁하고, 찾는 중이라는 답은 기다린다", async () => {
-  setPaperStatus(paper(), 1);
+  finishReading(paper());
   await settle();
   const [reqId] = store.museReq.keys();
   const wait = reply([]);
@@ -129,4 +129,46 @@ it("다른 논문 파일은 쌓지 않는다", async () => {
   await addOriginal("w1", new File([TEXT], "다른 논문.txt"));
   expect(paper().study).toBeUndefined();
   expect(studyView.err.w1).toContain("이 논문이 아닌 것 같아요");
+});
+
+it("읽기 → 읽는 중 → 분석 중 → 제출하면 분석 완료 → 승인하면 정리 완료", async () => {
+  const stage = () => PAPER_STAGES[stageOf(paper())];
+  expect(stage()).toBe("안 읽음");
+  startReading(paper());
+  expect(stage()).toBe("읽는 중");
+  finishReading(paper());
+  expect(stage()).toBe("분석 중");
+  await settle();
+  submitAnalysis(paper());
+  expect(stage()).toBe("분석 중"); // 빈칸뿐이면 넘어가지 않는다
+  paper().analysis = { data: "표본 200명" };
+  submitAnalysis(paper());
+  expect(stage()).toBe("분석 완료"); // 검토를 기다리는 동안에도
+  await vi.waitFor(() => expect(paper().review).toBeTruthy());
+  expect(stage()).toBe("분석 완료");
+  approvePaper("w1");
+  expect(stage()).toBe("정리 완료");
+  stepBack(paper());
+  expect(stage()).toBe("분석 완료");
+});
+
+it("검토에 실패하면 분석 중으로 돌아와 다시 낼 수 있다", async () => {
+  finishReading(paper());
+  await settle();
+  paper().analysis = { data: "표본 200명" };
+  runtime.sample.json = async () => {
+    throw new Error("끊김");
+  };
+  submitAnalysis(paper());
+  expect(stageOf(paper())).toBe(3);
+  await vi.waitFor(() => expect(analysisView.busy.size).toBe(0));
+  expect(stageOf(paper())).toBe(2);
+  expect(paper().analysis.data).toBe("표본 200명");
+});
+
+it("예전에 저장한 논문도 맞는 단계로 보인다", () => {
+  expect(stageOf({ status: 1 })).toBe(2);
+  expect(stageOf({ status: 2 })).toBe(2); // 칸만 열고 아직 내지 않은 논문
+  expect(stageOf({ status: 2, review: {} })).toBe(3);
+  expect(stageOf({ status: 3, review: {} })).toBe(4);
 });
