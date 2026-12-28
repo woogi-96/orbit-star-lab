@@ -6,10 +6,12 @@ import { readProfile } from "../features/profile/repository.js";
 import { quizState } from "../features/quizzes/service/quizzes.js";
 import { offDuty } from "../features/shift/service/hours.js";
 import { restoreAgent } from "../features/talk/service/talk.js";
+import { setAppIcon } from "../platform/app-icon.js";
 import { gmail } from "../platform/gmail.js";
 import { runtime } from "../platform/runtime.js";
 import { gateSample } from "../platform/sample-gate.js";
 import { restoreWake, syncWake } from "../platform/wake-lock.js";
+import appIcon from "../design-system/images/app-icon.png";
 import { watchAll } from "./subscriptions.js";
 import { startTimers } from "./timers.js";
 
@@ -53,6 +55,10 @@ function connectClaude() {
   use("comments").then((comments) => {
     runtime.comments = comments;
   });
+  // 우기 지시(2026-12-28): 맥에 설치한 앱의 아이콘도 OSL 로고로 나오게 한다.
+  use("desktop")
+    .then((desktop) => setAppIcon(desktop, appIcon))
+    .catch((e) => console.warn("앱 아이콘", e));
   use("sample").then((sample) => {
     runtime.sample = sample ? gateSample(sample) : null;
     if (!sample) say(NOT_IN_CLAUDE);
