@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v191 | Scout sends a reminder when a paper has stayed in reading for a week, then once a week until it is finished |
 | v190 | Papers in Lunaria move through clear stages: Read opens the paper, then reading, analysing, submitted to Scout and settled, with one button for the next step |
 | v189 | Work keeps going while the center is covered by other windows: timers stay on time and the crew keep walking. The keep-screen-on button is hidden in the installed Mac app, where it cannot work |
 | v188 | Crew members rest in the Galaxy Lounge: they charge up at the snack and drink machines, lie down on the sofa or recliners, and swap places during a break. Snacks are eaten bite by bite, with chewing, crumbs and a charge meter |

@@ -26,6 +26,7 @@ import { crewReqTick } from "../features/missions/service/crew-requests.js";
 import { startWaitingTasks } from "../features/missions/service/queue.js";
 import { beatTick, cutTick } from "../features/missions/service/resume.js";
 import { deckTick } from "../features/papers/service/deck.js";
+import { nudgeTick } from "../features/papers/service/nudge.js";
 import { dailyQuizTick, dropStaleQuizzes } from "../features/quizzes/service/make.js";
 import { examTick } from "../features/quizzes/service/review.js";
 import { clearLastMonthNotices } from "../features/notices/service/board.js";
@@ -74,6 +75,7 @@ const JOBS = [
 
   // 논문
   [deckTick, MINUTE],
+  [nudgeTick, MINUTE],
 
   // 퀴즈와 성적
   [dailyQuizTick, MINUTE],

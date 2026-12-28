@@ -144,7 +144,7 @@ const savePaper = (p, part) => {
 };
 
 /** 「읽기」: 논문을 열고 읽는 중이 된다. */
-export const startReading = (p) => savePaper(p, { reading: true });
+export const startReading = (p) => savePaper(p, { reading: true, readingAt: nowIso(), nudgedAt: "" });
 
 /** 「읽음 완료」: 분석 중으로 넘어가 여섯 칸이 열리고, Scout도 이 논문을 찾아 읽는다. */
 export function finishReading(p) {
@@ -164,7 +164,7 @@ export function finishReading(p) {
 export function stepBack(p) {
   const stage = stageOf(p);
   if (stage === STAGE.reading) savePaper(p, { reading: false });
-  if (stage === STAGE.writing) savePaper(p, { reading: true, status: 0 });
+  if (stage === STAGE.writing) savePaper(p, { reading: true, readingAt: nowIso(), nudgedAt: "", status: 0 });
   if (stage === STAGE.settled) savePaper(p, { status: 2, approved: false });
 }
 
