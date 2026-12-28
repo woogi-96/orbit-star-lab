@@ -6,7 +6,16 @@ import { agentState, missionList } from "../../../missions/service/missions.js";
 import { heldMessages } from "../../../missions/service/queue.js";
 import { boardList, crewNoticeLine, markRead, unreadBy } from "../../../notices/service/board.js";
 import { flushNotices } from "../../../notices/service/rules.js";
-import { WORK_HOURS, currentBreak, extraOn, leaveDay, minuteOf, offDuty, regularOff } from "../../../shift/service/hours.js";
+import {
+  WORK_HOURS,
+  currentBreak,
+  extraOn,
+  leaveDay,
+  leftEarly,
+  minuteOf,
+  offDuty,
+  regularOff,
+} from "../../../shift/service/hours.js";
 import { endMailHold, shiftHold, shiftWait } from "../../../shift/service/shift-mail.js";
 import { postMessage } from "../../../talk/service/talk.js";
 import { readWorklogs, todaysWorklogs, unreadWorklogs, worklogLine } from "../../../worklog/service/worklog.js";
@@ -121,7 +130,7 @@ function startOff(first) {
     if (store.live.size || reportState.busy.size) {
       flashOn(
         mgr,
-        `퇴근 시간이지만 남은 업무가 있어요. ${left.length ? left.map((sp) => sp.a.name).join(", ") + "와 " : ""}야근합니다!`,
+        `${leftEarly() ? "오늘은 일찍 퇴근이지만" : "퇴근 시간이지만"} 남은 업무가 있어요. ${left.length ? left.map((sp) => sp.a.name).join(", ") + "와 " : ""}야근합니다!`,
         "err",
         7000,
       );
@@ -129,9 +138,11 @@ function startOff(first) {
     } else {
       flashOn(
         mgr,
-        shiftWait()
-          ? "오늘 업무 끝! 모두 퇴근하세요. 저는 크요롱에게 메일 보내고 갈게요"
-          : "오늘 업무 끝! 모두 퇴근하세요. 저는 마지막에 갈게요",
+        leftEarly()
+          ? `우기 특별 지시예요! 오늘은 모두 일찍 퇴근하세요. ${shiftWait() ? "저는 메일 보내고 갈게요" : "저는 마지막에 갈게요"}`
+          : shiftWait()
+            ? "오늘 업무 끝! 모두 퇴근하세요. 저는 크요롱에게 메일 보내고 갈게요"
+            : "오늘 업무 끝! 모두 퇴근하세요. 저는 마지막에 갈게요",
         "ok",
         4500,
       );

@@ -3,7 +3,7 @@ import { store } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
 import { REPORT_ASK, reportAsk } from "../../grades/service/report-card.js";
 import { QZ_AGENTS } from "../../quizzes/service/quizzes.js";
-import { clockIn, clockOut, overtimeNotice } from "../../shift/service/clock.js";
+import { LEAVE_TEXT, callIn, clockIn, clockOut, isLeaveOrder, leaveNow, overtimeNotice } from "../../shift/service/clock.js";
 import { currentPause, extraOn, offDuty, pauseText, regularOff } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { launch } from "./launch.js";
@@ -25,7 +25,11 @@ export function sendTask(agent, text, material, urgent, files = [], tasks = null
   ) {
     const wasOff = offDuty();
     postMessage({ agent, role: "user", text });
-    clockIn();
+    const back = /야근|특근|연장\s*근무|특별\s*근무|남아서/.test(text) ? clockIn() : callIn();
+    if (back) {
+      postMessage({ agent: "manager", role: "agent", text: back });
+      return null;
+    }
     overtimeNotice();
     postMessage({
       agent: "manager",
@@ -44,6 +48,14 @@ export function sendTask(agent, text, material, urgent, files = [], tasks = null
       role: "agent",
       text: "[특근 종료] 알겠어요. 모두 퇴근하세요! 하던 업무가 있으면 마치고 가요. 저는 크요롱에게 퇴근 메일을 보내고 마지막에 퇴근할게요.",
     });
+    return null;
+  }
+  // 근무 시간에 "오늘만 일찍 퇴근": Nova에게 했거나 모두에게 한 말일 때만
+  const toAll = agent === "manager" || /모두|다들|전부|전원|크루/.test(text);
+  if (!material && !tasks && !files.length && toAll && !offDuty() && isLeaveOrder(text)) {
+    postMessage({ agent, role: "user", text });
+    leaveNow();
+    postMessage({ agent: "manager", role: "agent", text: LEAVE_TEXT });
     return null;
   }
   if (!material && !tasks && (agent === "manager" || QZ_AGENTS.includes(agent)) && REPORT_ASK(text)) {

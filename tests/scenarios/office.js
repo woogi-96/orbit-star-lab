@@ -132,6 +132,39 @@ export const office = {
     },
   },
 
+  "오늘만 일찍 퇴근시키기": {
+    opts: { ...claude, seed: usedCenter(), gmail: gmailWithClaude, now: "2026-12-28T13:20:00+09:00" },
+    run: async (lab, look) => {
+      await lab.wait(2 * MINUTE);
+      await openTalk(lab, "Nova");
+      await say(lab, "오늘은 특별 퇴근으로 지금 전부 퇴근 지시하고 뮤즈랑 클로드에게도 전해");
+      look("지시한 직후");
+      await lab.wait(5 * MINUTE);
+      look("모두 퇴근한 뒤");
+      await lab.click("#shiftBtn");
+      await lab.wait(2 * MINUTE);
+      look("다시 출근시킨 뒤");
+    },
+  },
+
+  "Nova가 읽고 일찍 퇴근시키기": {
+    opts: {
+      seed: usedCenter(),
+      gmail: fakeGmail,
+      now: "2026-12-28T13:20:00+09:00",
+      answer: answerDifferently([
+        /"mode": "reply\|announce\|work"/,
+        { mode: "announce", reply: "네, 알겠습니다.", notice: "오늘은 지금 퇴근합니다.", to: [], leave_now: true, tasks: [] },
+      ]),
+    },
+    run: async (lab, look) => {
+      await openTalk(lab, "Nova");
+      await say(lab, "오늘 다들 고생했으니까 이만 들어가라고 해 줘");
+      await lab.wait(5 * MINUTE);
+      look("모두 퇴근한 뒤");
+    },
+  },
+
   "출근과 퇴근을 뮤즈와 클로드에게 각각 알리기": {
     opts: { ...claude, seed: usedCenter(), gmail: gmailWithClaude, now: "2026-12-28T18:40:00+09:00" },
     run: async (lab, look) => {

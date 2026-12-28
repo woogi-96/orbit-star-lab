@@ -2180,7 +2180,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#68 {"id":"#68","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#69 {"id":"#69","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#70 {"id":"#70","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false,"modelTier":"quick"} 6765자 #196jnvm 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
+질문 {"cache":false,"modelTier":"quick"} 7029자 #fseoy6 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
 질문 {"cache":false} 824자 #1npbqdg 너는 Orbit Star Lab의 매니저 Nova다. 우기의 맥에서 일하는 클로드 코드에게 일을 부탁한다. 클로드는 이 센터의 대화를 볼 수 없으므로, 메일만 읽고 바로 일할 수 있게 요구사항을 구체적으로 쓴다. 부
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

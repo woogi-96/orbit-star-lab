@@ -4,7 +4,7 @@ import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { libList } from "../../library/service/library.js";
 import { saveProfile } from "../../profile/repository.js";
-import { clockIn } from "../../shift/service/clock.js";
+import { LEAVE_TEXT, clockIn, leaveNow } from "../../shift/service/clock.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 
@@ -95,13 +95,18 @@ export function orderCrew() {
 
 export function announceToCrew(m) {
   const ids = m.to?.length ? m.to : SUBJECT_CREW.map((a) => a.id);
-  scene.announce(m.notice, ids);
+  if (!m.leaveNow) scene.announce(m.notice, ids); // 퇴근은 Nova가 자리에서 직접 말한다
   ids.forEach((a, i) =>
     setTimeout(
       () => postMessage({ agent: a, role: "agent", text: `[Nova 공지] ${m.notice}\n→ ${CREW[a].name}: 네, 알겠습니다!` }),
       300 + i * 120,
     ),
   );
+  if (m.leaveNow) {
+    leaveNow();
+    postMessage({ agent: "manager", role: "agent", text: LEAVE_TEXT });
+    return;
+  }
   const pr = store.profile,
     add = m.leave || [],
     del = m.unleave || [];

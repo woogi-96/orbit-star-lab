@@ -24,14 +24,20 @@ export const leaveDays = () =>
     .sort();
 export const leaveDay = (d = new Date()) => leaveDays().includes(ymd(d));
 
+// 우기 지시(2026-12-28): "오늘만 일찍 퇴근"이라고 하면 근무 시간이어도 그때 퇴근한다. 다음 날은 평소대로 출근한다.
+export const leftEarly = (d = new Date()) => {
+  const at = +store.profile?.earlyOffAt || 0;
+  return at > 0 && d.getTime() >= at && ymd(new Date(at)) === ymd(d);
+};
+
 export function offDuty(d = new Date()) {
   if (extraOn(d)) return false;
-  if (leaveDay(d)) return true;
+  if (leaveDay(d) || leftEarly(d)) return true;
   const mm = minuteOf(d);
   return mm < WORK_HOURS.s || mm >= WORK_HOURS.e;
 }
 export const regularOff = (d = new Date()) => {
-  if (leaveDay(d)) return true;
+  if (leaveDay(d) || leftEarly(d)) return true;
   const mm = minuteOf(d);
   return mm < WORK_HOURS.s || mm >= WORK_HOURS.e;
 };

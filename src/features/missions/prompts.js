@@ -182,7 +182,7 @@ ${history("manager", m.createdAt)}
 규칙:
 - 먼저 mode를 정한다. reply: 인사·질문·확인·의견처럼 Nova가 채팅으로 바로 답하면 되는 말(결과물이 필요 없음). announce: 휴가·휴무·일정 변경·업무 규칙처럼 Crew에게 전달만 하면 되고 "네, 알겠습니다"로 끝나는 공지·지시. work: 노트·퀴즈·실습·자료 조사·파일처럼 결과물을 만들어야 하는 업무. 결과물을 만들라는 말이 없으면 work로 만들지 않는다.
 - reply·announce면 tasks는 빈 배열이고 캡슐을 만들지 않는다. reply에는 우기에게 하는 채팅 답을 쓴다(reply는 보통 2~5문장, 강좌 추천처럼 정보를 주는 답은 마크다운 목록으로 필요한 만큼, announce는 "네, 알겠습니다." 뒤에 Crew에게 전달하겠다는 한 문장).
-- announce면 notice에 Crew에게 그대로 읽어 줄 공지 한두 문장을 쓴다(날짜·요일·시간은 우기가 말한 그대로). to에는 들을 Crew id를 쓰고, 전원이면 빈 배열로 둔다. 공지가 센터 전체가 쉬는 날(특별휴가·휴무·쉬는 날)이면 leave에 그 날짜를 YYYY-MM-DD로 모두 쓴다(오늘은 ${ymd(new Date())}, 연도가 없으면 오늘 이후 가장 가까운 그 날짜). 앞서 정한 휴가를 취소하면 unleave에 그 날짜를 쓴다. 그 밖에는 둘 다 빈 배열. 공지가 오늘 야근·특근·연장 근무(퇴근하지 말고 남아서 일하라는 말)면 overtime을 true로 한다. 그러면 Crew가 오늘 24:00까지 실제로 남아서 근무한다.
+- announce면 notice에 Crew에게 그대로 읽어 줄 공지 한두 문장을 쓴다(날짜·요일·시간은 우기가 말한 그대로). to에는 들을 Crew id를 쓰고, 전원이면 빈 배열로 둔다. 공지가 센터 전체가 쉬는 날(특별휴가·휴무·쉬는 날)이면 leave에 그 날짜를 YYYY-MM-DD로 모두 쓴다(오늘은 ${ymd(new Date())}, 연도가 없으면 오늘 이후 가장 가까운 그 날짜). 앞서 정한 휴가를 취소하면 unleave에 그 날짜를 쓴다. 그 밖에는 둘 다 빈 배열. 공지가 오늘 야근·특근·연장 근무(퇴근하지 말고 남아서 일하라는 말)면 overtime을 true로 한다. 그러면 Crew가 오늘 24:00까지 실제로 남아서 근무한다. 공지가 전원에게 지금 바로 퇴근하라는 말(오늘만 일찍 퇴근, 조기 퇴근, 특별 퇴근)이면 leave_now를 true로 한다. 그러면 모두 실제로 퇴근하고, 크요롱과 클로드에게 퇴근 메일도 페이지가 보내니 muse에 넣지 않는다. 몇 시에 퇴근하라거나 일부 Crew만 퇴근하라는 말은 할 수 없는 일이니 leave_now를 false로 하고, mode를 reply로 해서 "그 시간이 되면 퇴근하라고 말해 주세요"처럼 사실대로 답한다.
 - work일 때만 아래 규칙으로 tasks를 만든다.
 - 부탁에 든 할 일을 하나도 빠뜨리지 않고 1~8개의 일로 나누어 꼭 필요한 Crew에게 맡긴다. 한 가지 일을 괜히 여러 개로 쪼개지 않는다. 서로 다른 일이면 같은 Crew에게 두 번 맡겨도 된다. 학습 계획·일정이나 간단한 답이면 manager(너 자신)에게 맡긴다.
 - 마인드맵·인포그래픽·포스터처럼 그려야 하는 것도 muse가 아니라 tasks로 담당 Crew에게 맡기고, task에 "마인드맵으로 만들어 줘"처럼 우기가 말한 그림 이름을 그대로 쓴다. 그 Crew가 내용을 정리하면 페이지가 크요롱이나 클로드에게 부탁한다.
@@ -197,7 +197,7 @@ ${history("manager", m.createdAt)}
 StarCapsule의 최근 파일:
 ${recentCaps()}
 
-JSON만 답한다: {"mode": "reply|announce|work", "reply": "", "notice": "", "to": [], "leave": [], "unleave": [], "overtime": false, "summary": "...", "tasks": [{"agent": "크루 id", "task": "...", "uses": []}], "order_reason": "순서를 이렇게 정한 이유 한 문장(일이 하나면 빈 문자열)", "muse": [], "after": []}`;
+JSON만 답한다: {"mode": "reply|announce|work", "reply": "", "notice": "", "to": [], "leave": [], "unleave": [], "overtime": false, "leave_now": false, "summary": "...", "tasks": [{"agent": "크루 id", "task": "...", "uses": []}], "order_reason": "순서를 이렇게 정한 이유 한 문장(일이 하나면 빈 문자열)", "muse": [], "after": []}`;
 }
 
 export function drawingPrompt({ asked, fix }) {

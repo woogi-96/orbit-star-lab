@@ -1,4 +1,4 @@
-import { CREW, CREW_LIST } from "../../../core/crew.js";
+import { CREW, CREW_LIST, SUBJECT_CREW } from "../../../core/crew.js";
 import { scene } from "../../../core/scene.js";
 import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
@@ -163,6 +163,7 @@ async function plan(run) {
       m.leave = days(res.leave);
       m.unleave = days(res.unleave);
       m.overtime = res.overtime === true;
+      m.leaveNow = res.leave_now === true && !m.overtime && (!m.to.length || m.to.length >= SUBJECT_CREW.length);
     }
     m.log.push({ t: nowIso(), text: mode === "announce" ? "공지 전달: 캡슐 없이 Crew에게 전달" : "채팅으로 바로 답변" });
     return;

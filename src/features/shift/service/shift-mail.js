@@ -12,7 +12,7 @@ import { deskWork } from "../../missions/service/missions.js";
 import { readProfile } from "../../profile/repository.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readShift, saveShift } from "../repository.js";
-import { leaveDays, offDuty } from "./hours.js";
+import { leaveDays, leftEarly, offDuty } from "./hours.js";
 
 // 우기 지시(2026-12-21): Nova는 퇴근 10분 전에 꼭 크요롱 [Muse] 메일을 확인하고 퇴근한다.
 // 확인이 끝날 때까지 Nova는 퇴근하지 않는다(페이지를 늦게 열었으면 퇴근 시각 뒤 30분 안에 확인).
@@ -52,7 +52,7 @@ export async function endMailTick() {
     postMessage({
       agent: "manager",
       role: "agent",
-      text: "[퇴근 전 메일 확인] 퇴근 10분 전이라 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!",
+      text: `[퇴근 전 메일 확인] ${leftEarly() ? "퇴근하기 전에" : "퇴근 10분 전이라"} 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!`,
     });
   } catch {
   } finally {
@@ -128,9 +128,12 @@ function holDays(st) {
   }
   return out;
 }
+// 우기 지시(2026-12-28): 일찍 퇴근시킨 날은 우기의 특별 지시라고 함께 알린다.
+const early = (kind, mail) =>
+  kind === "out" && leftEarly() ? { ...mail, body: `오늘은 우기 특별 지시로 일찍 퇴근해. ${mail.body}` } : mail;
 const shiftMail = (kind, days) =>
   kind !== "hol"
-    ? SHIFT_MAIL[kind]
+    ? early(kind, SHIFT_MAIL[kind])
     : {
         subject: `[Nova] 특별 휴일 안내 (${mdOf(days[0])}${days.length > 1 ? `~${mdOf(days[days.length - 1])}` : ""})`,
         body: `내일은 센터 특별 휴일이야.${days.length > 1 ? ` ${mdOf(days[0])}부터 ${mdOf(days[days.length - 1])}까지 쉬어.` : ""}`,
@@ -207,6 +210,7 @@ export async function shiftTick() {
       store.profile = {
         ...store.profile,
         extraUntil: q.extraUntil || 0,
+        earlyOffAt: q.earlyOffAt || 0,
         otDays: q.otDays || [],
         leaves: q.leaves || [],
         unleaves: q.unleaves || [],
@@ -279,7 +283,7 @@ export async function shiftTick() {
       }
     }
     // 크요롱 메일이 나간 뒤에 보낸다. 실패해도 크요롱에게 다시 보내지 않게 여기서 끝낸다.
-    const forClaude = CLAUDE_MAIL[kind];
+    const forClaude = CLAUDE_MAIL[kind] && early(kind, CLAUDE_MAIL[kind]);
     let claude = "";
     if (forClaude)
       try {
