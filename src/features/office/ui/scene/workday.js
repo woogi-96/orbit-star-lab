@@ -35,6 +35,8 @@ export function leaveWork(sp, instant) {
   if (instant || reduce) {
     sp.gone = true;
     sp.atSeat = sp.toSeat = false;
+    sp.act = null;
+    sp.lie = 0;
     sp.path = [];
     sp.x = sp.home.x;
     sp.y = sp.home.y;

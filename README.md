@@ -248,6 +248,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | Version | Changes |
 |---|---|
 | v178 | Claude's reply is recorded once even when the center is open in two tabs, and the finished request mail leaves the inbox right after Nova reads the reply |
+| v188 | Crew members rest in the Galaxy Lounge: they charge up at the snack and drink machines, lie down on the sofa or recliners, and swap places during a break. Snacks are eaten bite by bite, with chewing, crumbs and a charge meter |
 | v187 | Installed as an app from the Claude desktop app, the center shows its own OSL icon instead of a plain letter |
 | v186 | Meeting invitations and answers of the separate Meeting Station app are left alone: Nova no longer walks over to read them, and the center does not file or delete them |
 | v185 | Scout's paper PowerPoints have their own simple, clean design: white slides, one accent color, thin rules and page numbers in a quiet column. Decks approved earlier get it too when downloaded again |

@@ -1,7 +1,7 @@
 {
   "name": "orbit-star-lab",
   "private": true,
-  "version": "187.0.0",
+  "version": "188.0.0",
   "description": "Orbit Star Lab: React screens on a layered core",
   "type": "module",
   "scripts": {

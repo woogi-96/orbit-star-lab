@@ -1,9 +1,10 @@
 import { CREW } from "../../../../core/crew.js";
 import { strollTime } from "../../../shift/service/hours.js";
 import { docStep } from "./actions.js";
-import { EAT, MGR, ROOMS, doorOut, roomOf } from "./map.js";
+import { isLying, restNow } from "./draw/lounge.js";
+import { EAT, MGR, ROOMS, SPOTS, doorOut, roomOf } from "./map.js";
 import { clockScan, railStep, sensorAt } from "./monorail.js";
-import { atHome, flashOn, goSeat, job, sitStep, turnNow } from "./movement.js";
+import { atHome, flashOn, goSeat, job, sitStep, swapSeats, turnNow } from "./movement.js";
 import { flow, mgr, people, reduce, sparks, sprites, states } from "./state.js";
 import { arriveWork, checkBreak, crewBusy, lastDay, leaveWork, overtimeNow, yearBye } from "./workday.js";
 
@@ -32,9 +33,22 @@ export function step(dt) {
     checkBreak();
   }
   sitStep(dt);
+  if (flow.breakId && !reduce && (flow.swapT -= dt) <= 0) {
+    flow.swapT = 18 + Math.random() * 10;
+    swapSeats();
+  }
   docStep(nowT);
   for (const sp of people) {
     const st = states[sp.id]?.state || "idle";
+    if (sp.act != null && sp.pause > 0 && (flow.breakId || flow.offMode || sp.queue.length || crewBusy(sp))) sp.pause = 0; // 할 일이 생기면 바로 일어난다
+    // 눕고 일어나는 동작. 다 일어난 다음에 걷는다.
+    const lying = (sp.atSeat || sp.pause > 0) && isLying(sp, nowT);
+    if (lying) sp.bed = sp.atSeat ? sp.seat : sp.act;
+    sp.lie = reduce ? +lying : Math.max(0, Math.min(1, sp.lie + (lying ? dt : -dt) * 1.8));
+    if (sp.lie > 0 && !lying && sp.path.length) {
+      sp.moving = false;
+      continue;
+    }
     if (sp.pause > 0) {
       sp.pause -= dt;
       sp.moving = false;
@@ -42,6 +56,10 @@ export function step(dt) {
     }
     if (!sp.path.length && sp.queue.length && atHome(sp)) sp.queue.shift()();
     if (sp.path.length) {
+      if (sp.act != null) {
+        sp.act = sp.goal = null;
+        sp.say = "";
+      }
       if (sp.path[0].turn && turnNow(sp)) continue;
       const p = sp.path[0];
       // 우기 지시(2026-12-21): Crew는 자기 본부(방)에 들어갈 때 문 앞에서 크루증을 찍고 들어간다.
@@ -132,7 +150,10 @@ export function step(dt) {
       if (!sp.atSeat && !sp.toSeat && atHome(sp) && !sp.queue.length && (!sp.breakAt || nowT >= sp.breakAt) && !crewBusy(sp))
         goSeat(sp);
       if (sp.atSeat && (sp.eatT -= dt) <= 0) {
-        sp.say = Math.random() < 0.55 ? EAT[Math.floor(Math.random() * EAT.length)] : "";
+        // 말은 간식 먹는 크루만, 한 번에 둘까지. 말풍선이 쉬는 얼굴을 가리지 않게 한다.
+        const quiet =
+          SPOTS[sp.seat].use === "chair" || restNow(sp, nowT) !== "eat" || people.filter((o) => o.atSeat && o.say).length > 1;
+        sp.say = !quiet && Math.random() < 0.55 ? EAT[Math.floor(Math.random() * EAT.length)] : "";
         sp.eatT = 5 + Math.random() * 8;
         if (sp.say)
           setTimeout(() => {
@@ -143,16 +164,29 @@ export function step(dt) {
       sp.idleT -= dt;
       if (sp.idleT <= 0 && !reduce && !strollTime()) sp.idleT = 20;
       else if (sp.idleT <= 0 && !reduce) {
-        const places = ["window", "snack", "plant", "strip"],
+        const places = ["window", "snack", "rest", "plant", "strip"],
           pl = places[Math.floor(Math.random() * places.length)];
-        const lines = { window: "행성이 보여요", snack: "간식 충전", plant: "식물 돌보는 중", strip: "순찰 중" };
+        const lines = {
+          window: "행성이 보여요",
+          snack: "간식 충전!",
+          rest: "잠깐 누울래요",
+          plant: "식물 돌보는 중",
+          strip: "순찰 중",
+        };
         job(sp, pl, {
-          pause: 3 + Math.random() * 3,
+          pause: pl === "snack" ? 13 : pl === "rest" ? 14 + Math.random() * 8 : 3 + Math.random() * 3,
           arrive: () => {
             sp.say = lines[pl];
+            if (sp.goal == null) return;
+            sp.act = sp.goal;
+            sp.actAt = nowT;
+            setTimeout(() => {
+              if (sp.act != null) sp.say = "";
+            }, 2600);
           },
           done: () => {
             sp.say = "";
+            sp.act = sp.goal = null;
           },
         });
         sp.idleT = 14 + Math.random() * 22;

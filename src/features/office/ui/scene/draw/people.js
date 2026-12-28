@@ -2,10 +2,11 @@ import { CREW, SUBJECT_CREW } from "../../../../../core/crew.js";
 import { MINI } from "../../../../../design-system/images.js";
 import { DISPLAY, FONT, MINI_IMG } from "../art.js";
 import { cx } from "../canvas.js";
-import { LAMP, MGR, SEATS, SOFA_Y } from "../map.js";
+import { LAMP, MGR, SEATS, SPOTS } from "../map.js";
 import { atHome } from "../movement.js";
 import { flow, mgr, people, reduce, states } from "../state.js";
 import { lamp, lampTop, monitor } from "./desk.js";
+import { blanket, mouth, restNow, sleepMask, snack, snackBits, snackNow, zzz } from "./lounge.js";
 import { ell, rr } from "./shapes.js";
 
 // 크루 미니미: 얼굴은 우기가 준 그림, 몸·팔·다리는 사람처럼 관절이 움직이게 그린다. 손에는 아무것도 들지 않는다.
@@ -42,6 +43,10 @@ function limb(p, w, color, edge) {
   cx.lineJoin = "miter";
 }
 
+// 얼굴 그림에서 입과 두 눈 사이가 있는 자리(가로)
+const MOUTH = { manager: 2, predict: 6, stats: 6, sqld: 0.4, python: 6, paper: 6, finder: 6 },
+  EYES = { manager: 2, predict: 6, stats: 5, sqld: 1.6, python: 6, paper: 6, finder: 6 };
+
 function hand(x, y) {
   cx.fillStyle = SKIN_D;
   ell(x, y, 2.9, 2.9);
@@ -65,14 +70,17 @@ export function alien(x, y, a, opts = {}) {
     side = go && !!opts.look;
   if (opts.look) FACE[a.id] = opts.look;
   else if (!go) FACE[a.id] = 1;
-  const tag = opts.tag,
+  const eat = opts.eat,
+    tag = opts.tag,
     flip = tag ? (tag.x < x ? -1 : 1) : FACE[a.id] === -1 ? -1 : 1,
     foot = y + 22,
     hipY = Y + 9;
-  cx.fillStyle = "rgba(0,0,0,.35)";
-  ell(x, y + 24, 13, 4);
-  cx.fill();
-  if (opts.selected) {
+  if (!opts.lying) {
+    cx.fillStyle = "rgba(0,0,0,.35)";
+    ell(x, y + 24, 13, 4);
+    cx.fill();
+  }
+  if (opts.selected && !opts.lying) {
     cx.strokeStyle = a.tone;
     cx.lineWidth = 2;
     ell(x, y + 24, 20, 7);
@@ -291,7 +299,7 @@ export function alien(x, y, a, opts = {}) {
     if (opts.hand) arm(-1, 0);
     else typeArm(-1);
   } else {
-    if (!side) arm(1, sn);
+    if (!side && (!eat || eat.full)) arm(1, sn);
     arm(-1, -sn);
   }
   cx.imageSmoothingQuality = "high";
@@ -299,8 +307,28 @@ export function alien(x, y, a, opts = {}) {
     cx.save();
     cx.translate(sit ? 1 : 0, Y - 5);
     cx.rotate(go ? sn * 0.02 : sit ? 0.05 + Math.sin(t / 1500 + x) * 0.015 : 0);
+    if (eat?.chew && !reduce) cx.scale(1 + Math.sin(t / 75) * 0.012, 1 - Math.sin(t / 75) * 0.022);
+    if (eat && !eat.full) cx.rotate(eat.food === "boba" ? -0.1 * eat.lift : 0.07 * eat.lift);
     cx.drawImage(im.head, hx, -29, m.w * k, 30);
+    if (eat) mouth(MOUTH[id], -2.6, eat, t);
+    if (opts.asleep) sleepMask(EYES[id], -7.6, w.top);
     cx.restore();
+  }
+  if (eat) {
+    // 간식을 쥔 손: 가슴 앞에서 입까지 올렸다 내린다
+    const mx = MOUTH[id],
+      fx = 9 + (mx + 5.4 - 9) * eat.lift,
+      fy = Y + 3 + (-10.4 + (eat.food === "boba" ? 7 : 0)) * eat.lift;
+    if (!eat.full) {
+      limb([7, Y - 1.4, 10.6, Y + 4.4 - eat.lift * 2, fx + 2, fy + 4], 4.4, w.top, w.dark);
+      cx.save();
+      cx.translate(fx, fy);
+      cx.scale(eat.fresh, eat.fresh);
+      snack(eat.food, eat.bites, 1.25);
+      cx.restore();
+      hand(fx + 2.6, fy + 5);
+    }
+    snackBits(mx, Y - 7.6, eat);
   }
   if (opts.carrying) {
     cx.fillStyle = "#eef3ff";
@@ -311,6 +339,41 @@ export function alien(x, y, a, opts = {}) {
     cx.fill();
   }
   cx.restore();
+}
+
+/** 휴게실에 있는 크루: 간식을 먹거나, 눕거나, 누워서 마신다. 휴게실에 있지 않으면 false */
+export function resting(sp, a, opts, t) {
+  const act = restNow(sp, t),
+    k = sp.lie * sp.lie * (3 - 2 * sp.lie);
+  if (!act && !k) return false;
+  const eat = act === "eat" || act === "sip" ? snackNow(sp, t) : null;
+  if (eat && act === "sip") eat.food = "boba";
+  if (!k) {
+    const spot = SPOTS[sp.atSeat ? sp.seat : sp.act];
+    alien(sp.x, sp.y, a, { ...opts, eat, look: spot.use === "eat" ? spot.dir : 1 });
+    return true;
+  }
+  const { use, dir, y } = SPOTS[sp.bed],
+    look = -dir, // 누우면 얼굴이 위(하늘)를 본다
+    asleep = act === "sleep" && k === 1,
+    turn = dir * (use === "bed" ? Math.PI / 2 : 1.12) * k;
+  cx.save();
+  cx.translate(SEATS[sp.bed][0], sp.y - 5 + (y - sp.y + 5) * k);
+  cx.rotate(turn);
+  cx.scale(1 - 0.08 * k, 1 - 0.08 * k);
+  if (use === "bed") {
+    cx.save();
+    cx.globalAlpha = k;
+    cx.fillStyle = "#eef1ff";
+    rr(look > 0 ? -16 : 7, -30, 9, 27, 4);
+    cx.fill();
+    cx.restore();
+  }
+  alien(0, 5, a, { eat, look, lying: true, asleep });
+  if (act === "sleep") blanket(a.tone, look, t, k);
+  cx.restore();
+  if (asleep) zzz(SEATS[sp.bed][0] + dir * 14, y - 18, t, sp.seat);
+  return true;
 }
 
 export function holo(id, ix, iy, tone, lit) {
@@ -630,19 +693,6 @@ export function captainFront(active) {
 }
 
 export function plates() {}
-export const plate = (x, y) => {
-  cx.fillStyle = "#eef3ff";
-  ell(x, y + 2, 7, 4.5);
-  cx.fill();
-  cx.fillStyle = flow.breakId === "dinner" ? "#ff8a5c" : "#ffd27a";
-  ell(x, y + 1, 4, 2.4);
-  cx.fill();
-  cx.fillStyle = "#5fd3b0";
-  ell(x + 2, y, 1.6, 1.2);
-  cx.fill();
-};
-export const eaters = (row) => people.filter((sp) => sp.atSeat && (SEATS[sp.seat][1] === SOFA_Y) === row);
-
 export function bubbleFor(sp, nowT) {
   const s = states[sp.id] || { state: "idle" };
   if (sp.flash && sp.flash.until > nowT) return [sp.flash.text, sp.flash.kind];

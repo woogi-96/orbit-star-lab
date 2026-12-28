@@ -1,4 +1,4 @@
-import { CORR, doorOut, roomOf } from "./map.js";
+import { CORR, SEATS, SPOTS, doorOut, roomOf } from "./map.js";
 import { PLACES } from "./places.js";
 import { MEET, flow, mgr, people, reduce, view } from "./state.js";
 import { crewBusy } from "./workday.js";
@@ -132,21 +132,50 @@ export function goSeat(sp, instant) {
     sp.x = d.x;
     sp.y = d.y;
     sp.atSeat = true;
+    sp.actAt = performance.now() - 60000;
     return;
   }
+  walkToSeat(sp, route(sp, d));
+}
+
+function walkToSeat(sp, path) {
   sp.toSeat = true;
-  sp.path = route(sp, d).map((p, i, arr) =>
+  sp.path = path.map((p, i, arr) =>
     i === arr.length - 1
       ? {
           ...p,
           arrive: () => {
             sp.toSeat = false;
             sp.atSeat = true;
+            sp.actAt = performance.now();
             if (!flow.breakId) leaveSeat(sp);
           },
         }
       : p,
   );
+}
+
+/** 우기 지시(2026-12-28): 쉬는 동안 간식 먹던 크루와 누워 있던 크루가 가끔 자리를 바꾼다. */
+export function swapSeats() {
+  const now = performance.now(),
+    ready = people.filter((sp) => sp.atSeat && !sp.path.length && !sp.queue.length && now - sp.actAt > 30000 && !crewBusy(sp)),
+    any = (list) => list[Math.floor(Math.random() * list.length)],
+    a = any(ready.filter((sp) => SPOTS[sp.seat].use === "eat")),
+    b = any(ready.filter((sp) => SPOTS[sp.seat].use !== "eat"));
+  if (!a || !b) return;
+  const from = [a, b].map((sp) => SEATS[sp.seat]);
+  [a.seat, b.seat] = [b.seat, a.seat];
+  [a, b].forEach((sp, i) => {
+    const [x0] = from[i],
+      [x, y] = from[1 - i];
+    sp.atSeat = false;
+    sp.say = "";
+    walkToSeat(sp, [
+      { x: x0, y: 484 },
+      { x, y: 484 },
+      { x, y },
+    ]);
+  });
 }
 
 export function leaveSeat(sp) {
@@ -157,6 +186,7 @@ export function leaveSeat(sp) {
   sp.toSeat = false;
   sp.say = "";
   if (reduce) {
+    sp.lie = 0;
     sp.x = sp.home.x;
     sp.y = sp.home.y;
     sp.path = [];

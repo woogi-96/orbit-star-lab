@@ -1,5 +1,29 @@
-import { AISLE_LOW, AISLE_MID, AISLE_TOP, CORR, LTABLE, MGR, SEATS, SOFA_Y } from "./map.js";
-import { sprites } from "./state.js";
+import { AISLE_MID, AISLE_TOP, CORR, LTABLE, MGR, SEATS, SOFA_Y } from "./map.js";
+import { people, sprites } from "./state.js";
+
+// 휴게실 자리로 가는 길
+function toSpot(i) {
+  const [x, y] = SEATS[i],
+    way = y !== SOFA_Y && x < LTABLE.x ? y : 484;
+  return {
+    x,
+    y,
+    spot: i,
+    lane: "corr",
+    via: [
+      { x: CORR, y: way },
+      { x, y: way },
+    ],
+  };
+}
+
+// 비어 있는 자리 하나를 고른다
+function visit(sp, spots) {
+  const free = spots.filter((i) => !people.some((o) => o !== sp && (o.act === i || o.goal === i || (o.atSeat && o.seat === i)))),
+    list = free.length ? free : spots;
+  sp.goal = list[Math.floor(Math.random() * list.length)];
+  return toSpot(sp.goal);
+}
 
 // Crew가 걸어가는 곳. 장소마다 설 자리(x, y)와 지나갈 통로(lane)를 준다.
 export const PLACES = {
@@ -10,22 +34,12 @@ export const PLACES = {
   },
   crew: (sp, target) => ({ x: target.home.x + 34, y: target.aisle, lane: target.aisle }),
   archive: () => ({ x: 752, y: 122 + Math.random() * 40, lane: "corr" }),
-  seat: (sp) => {
-    const [x, y] = SEATS[sp.seat];
-    const way = y === SOFA_Y ? 484 : x > LTABLE.x ? 484 : y;
-    return {
-      x,
-      y,
-      lane: "corr",
-      via: [
-        { x: CORR, y: way },
-        { x, y: way },
-      ],
-    };
-  },
+  seat: (sp) => toSpot(sp.seat),
   window: () => ({ x: 640, y: AISLE_TOP, lane: AISLE_TOP }),
   podium: () => ({ x: 430, y: AISLE_TOP, lane: AISLE_TOP }),
-  snack: () => ({ x: 806, y: 532, lane: AISLE_LOW }),
+  // 산책 중에 들르는 휴게실: 간식·음료 기계 앞, 누워 쉬는 자리
+  snack: (sp) => visit(sp, [3, 4]),
+  rest: (sp) => visit(sp, [5, 6, 1, 2]),
   plant: () => ({ x: 60, y: AISLE_MID, lane: AISLE_MID }),
   door: () => ({ x: CORR, y: 548, lane: "corr" }),
   strip: () => ({ x: 300 + Math.random() * 160, y: AISLE_MID, lane: AISLE_MID }),

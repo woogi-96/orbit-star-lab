@@ -1,9 +1,9 @@
 import { handsUp } from "../../../../talk/service/talk.js";
 import { DISPLAY, FONT } from "../art.js";
 import { cx } from "../canvas.js";
-import { LAMP, LTABLE, SEATS } from "../map.js";
+import { LAMP, LTABLE } from "../map.js";
 import { MONITORS, reduce } from "../state.js";
-import { eaters, holo, plate, prop } from "./people.js";
+import { holo, prop } from "./people.js";
 import { ell, rr } from "./shapes.js";
 
 export function lamp(id, x, y, w, lit) {
@@ -239,7 +239,6 @@ export function loungeSofa() {
     rr(x, 442, 12, 41, 5.5);
     cx.stroke();
   });
-  eaters(true).forEach((sp) => plate(SEATS[sp.seat][0], 460));
 }
 
 export function loungeTable(t) {
@@ -281,25 +280,16 @@ export function loungeTable(t) {
   cx.beginPath();
   cx.ellipse(x, y - 11, 10, 2.6, -0.2, 0, 6.3);
   cx.stroke();
-  const e = eaters(false),
-    L0 = e.some((sp) => SEATS[sp.seat][0] < x),
-    R0 = e.some((sp) => SEATS[sp.seat][0] > x);
-  if (L0) plate(x - 17, y - 2);
-  else {
-    cx.fillStyle = "#e9e6f4";
-    rr(x - 20, y - 4, 6, 5.4, 1.6);
-    cx.fill();
-    cx.fillStyle = "#6b4a3a";
-    ell(x - 17, y - 3.8, 2.4, 0.9);
-    cx.fill();
-  }
-  if (R0) plate(x + 17, y - 2);
-  else {
-    cx.fillStyle = "#cbbfe8";
-    rr(x + 13, y - 3, 8, 2.6, 1);
-    cx.fill();
-    cx.fillStyle = "#5a6bd0";
-    rr(x + 12, y - 0.6, 9.6, 2.6, 1);
-    cx.fill();
-  }
+  cx.fillStyle = "#e9e6f4";
+  rr(x - 20, y - 4, 6, 5.4, 1.6);
+  cx.fill();
+  cx.fillStyle = "#6b4a3a";
+  ell(x - 17, y - 3.8, 2.4, 0.9);
+  cx.fill();
+  cx.fillStyle = "#cbbfe8";
+  rr(x + 13, y - 3, 8, 2.6, 1);
+  cx.fill();
+  cx.fillStyle = "#5a6bd0";
+  rr(x + 12, y - 0.6, 9.6, 2.6, 1);
+  cx.fill();
 }

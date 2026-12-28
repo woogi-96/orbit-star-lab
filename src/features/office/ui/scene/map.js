@@ -23,15 +23,25 @@ export const LOUNGE = { x: 772, y: 346, w: 168, h: 200 };
 export const LTABLE = { x: 856, y: 503, rx: 27, ry: 10 },
   SOFA_Y = 448;
 
-// 소파에 다섯, 탁자 양옆에 둘
+// 우기 지시(2026-12-28): 휴게실 자리 일곱. 소파 가운데 하나, 소파 양 끝에 눕는 자리 둘, 간식·음료 기계 앞 둘, 앞쪽 누워 쉬는 의자 둘
 export const SEATS = [
   [856, SOFA_Y],
-  [829, SOFA_Y],
-  [883, SOFA_Y],
-  [803, SOFA_Y],
-  [909, SOFA_Y],
-  [803, 511],
-  [909, 511],
+  [819, SOFA_Y],
+  [893, SOFA_Y],
+  [808, 500],
+  [904, 500],
+  [806, 522],
+  [906, 522],
+];
+// 자리마다 하는 일: eat 간식, bed 간식 하나 먹고 눕기, chair 기대서 마시다 잠들기. dir은 보는 쪽(eat) 또는 머리 쪽(bed·chair)
+export const SPOTS = [
+  { use: "eat", dir: 1 },
+  { use: "bed", dir: -1, y: 447 },
+  { use: "bed", dir: 1, y: 447 },
+  { use: "eat", dir: -1 },
+  { use: "eat", dir: 1 },
+  { use: "chair", dir: -1, y: 526 },
+  { use: "chair", dir: 1, y: 526 },
 ];
 // Notice board beside Nova's desk (사내 공지 게시판)
 export const NOTICEB = { x: 514, y: 98, w: 232, h: 94 };
@@ -69,7 +79,7 @@ export const LAMP = {
   paper: "#b87643",
   finder: "#f04a2c",
 };
-export const EAT = ["냠냠", "맛있어요!", "오늘 메뉴 최고", "든든하다", "후식은 뭐예요?", "커피 한 잔"];
+export const EAT = ["냠냠", "맛있어요!", "오늘 간식 최고", "바삭바삭", "간식 충전 중", "한 입만 더!"];
 
 // Wide screens: the widened corridor right of Review DB holds two boards (Orbit Mission Control, school D-day).
 export const BOARDS = { top: null, low: null };

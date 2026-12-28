@@ -14,9 +14,10 @@ import { step } from "../step.js";
 import { crewBusy, overtimeNow } from "../workday.js";
 import { boards } from "./boards.js";
 import { console_, loungeSofa, loungeTable, monitorCalls } from "./desk.js";
+import { lounger, machine } from "./lounge.js";
 import { meetingStation } from "./meeting-station.js";
 import { noticeBoard } from "./notice-board.js";
-import { alien, bubbleFor, captainBack, captainFront, plates } from "./people.js";
+import { alien, bubbleFor, captainBack, captainFront, plates, resting } from "./people.js";
 import { room } from "./room.js";
 import { bubble, rr } from "./shapes.js";
 
@@ -154,14 +155,15 @@ function draw(t) {
         draw: () => {
           const k = shiftW(sp.x);
           cx.translate(k, 0);
-          alien(sp.x, sp.y + SIT(sp), sp.a, {
-            sit: sp.sit,
-            tag: sp.tag && performance.now() - sp.tag.t < 1500 ? sp.tag : null,
-            walking: sp.moving,
-            carrying: sp.carrying,
-            selected: ui.agent === sp.id,
-            look: sp.dir,
-          });
+          if (!resting(sp, sp.a, { selected: ui.agent === sp.id }, performance.now()))
+            alien(sp.x, sp.y + SIT(sp), sp.a, {
+              sit: sp.sit,
+              tag: sp.tag && performance.now() - sp.tag.t < 1500 ? sp.tag : null,
+              walking: sp.moving,
+              carrying: sp.carrying,
+              selected: ui.agent === sp.id,
+              look: sp.dir,
+            });
           cx.translate(-k, 0);
         },
       });
@@ -177,6 +179,7 @@ function draw(t) {
       },
     });
   function alienMgr() {
+    if (resting(mgr, CREW.manager, { selected: ui.agent === "manager" }, performance.now())) return;
     alien(mgr.x, mgr.y, CREW.manager, {
       walking: mgr.moving,
       carrying: mgr.carrying,
@@ -187,6 +190,10 @@ function draw(t) {
   [
     [SOFA_Y + 30.5, loungeSofa],
     [LTABLE.y + 14, () => loungeTable(t)],
+    [512, () => machine(3, performance.now())],
+    [512.1, () => machine(4, performance.now())],
+    [551, () => lounger(5)],
+    [551.1, () => lounger(6)],
   ].forEach(([y, f]) =>
     items.push({
       y,

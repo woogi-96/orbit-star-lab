@@ -26,6 +26,9 @@ const person = (a, home, aisle, seat) => ({
   dir: 0,
   atSeat: false,
   toSeat: false,
+  act: null, // 산책 중에 들른 휴게실 자리 번호
+  actAt: 0, // 휴게실 자리에 온 때
+  lie: 0, // 누운 정도(0~1)
   eatT: 3 + Math.random() * 6,
   stack: 0,
   gone: false,
@@ -66,6 +69,7 @@ export const flow = {
   wasOvertime: false,
   morningTimer: 0,
   boardHold: 0,
+  swapT: 40, // 휴게실에서 다음에 자리를 바꿀 때까지
 };
 export const view = { sc: 1, sy: 1, ox: 0, oy: 0, slack: 0, xb: 764 };
 export const rail = { x: -200, v: 0, state: "away", wait: [], inbound: [], hold: 0, tick: 0, riders: 0 };
