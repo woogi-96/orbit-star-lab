@@ -10,6 +10,10 @@ const CLAUDE_ANSWER = /^\s*(?:\[Nova_Claude\]\s*작업\s*결과\s*[:：]|\[Claud
 
 export const isMuseMail = (subject) => /^\s*\[Muse\]/i.test(String(subject || ""));
 export const isClaudeMail = (subject) => CLAUDE_ANSWER.test(String(subject || ""));
+// 우기 지시(2026-12-28): 따로 만든 앱 Meeting Station(AI 회의실)의 초대 메일과 답장은 센터의 일이 아니다.
+// 뮤즈가 회의 답장도 [Muse] 작업 결과: …로 보내므로, 메일에 든 회의 번호(MS + 8자)로 가린다. 센터는 이 메일을 읽거나 옮기거나 지우지 않는다.
+const MEETING = /\(MS[A-HJ-NP-Z2-9]{8}\)|회의\s*번호\s*[:：]\s*MS[A-HJ-NP-Z2-9]{8}(?![A-Z0-9])/;
+export const isMeetingMail = (...texts) => texts.some((t) => MEETING.test(String(t || "")));
 /** 클로드의 답장 제목에서 작업 이름만 */
 export const claudeMailName = (subject) =>
   String(subject || "")

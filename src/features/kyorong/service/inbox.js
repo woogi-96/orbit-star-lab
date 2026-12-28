@@ -12,14 +12,18 @@ import { readNews, saveNews } from "../repository.js";
 import { claudeMailKnown } from "./claude-code.js";
 import { claudeNovaGo, lineUpClaude } from "./claude-mail.js";
 import { museNovaGo } from "./news.js";
-import { TO_CLAUDE, TO_MUSE, fromNova, isClaudeMail, isMuseMail } from "./subjects.js";
+import { TO_CLAUDE, TO_MUSE, fromNova, isClaudeMail, isMeetingMail, isMuseMail } from "./subjects.js";
 
+// 회의 답장으로 드러난 메일. 저장하지 않고, 이 페이지에서 다시 열지만 않는다.
+const meetingIds = new Set();
 export const inbox = { busy: false, walking: false, slot: "", me: "", labelId: "" };
 // 클로드 코드는 1시간마다 확인하므로 답장을 넉넉하게 7일 동안 기다린다.
 const MUSE_Q =
   '{(subject:"[Muse]" newer_than:2d) (subject:"[Nova_Claude] 작업 결과" newer_than:7d) (subject:"[Claude]" newer_than:7d)}';
 export const museList = () =>
-  [...store.muse.values()].filter((m) => m.by !== "claude").sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  [...store.muse.values()]
+    .filter((m) => m.by !== "claude" && !isMeetingMail(m.subject, m.body))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 export const museLit = () => museList().some((m) => m.status === "new");
 const museAllowed = (from) => {
   const f = String(from || "").toLowerCase();
@@ -110,6 +114,7 @@ async function novaTidy() {
         const lb = m.labelIds || [],
           sj = String(m.subject || "").trim();
         return (
+          !isMeetingMail(sj) &&
           (fromNova(sj) || claudeMailKnown(m.id)) &&
           String(m.sender || "").toLowerCase() === CENTER.museTo &&
           lb.includes("INBOX") &&
@@ -180,7 +185,14 @@ export async function museCheck(manual) {
       const au = String(t.viewUrl || "").match(/authuser=([^&#]+)/);
       if (au && !inbox.me) inbox.me = decodeURIComponent(au[1]).toLowerCase();
       (t.messages || []).forEach((m) => {
-        if (m?.id && isMuseMail(m.subject) && !store.muse.has(m.id)) msgs.push(m);
+        if (
+          m?.id &&
+          isMuseMail(m.subject) &&
+          !store.muse.has(m.id) &&
+          !meetingIds.has(m.id) &&
+          !isMeetingMail(m.subject, m.snippet)
+        )
+          msgs.push(m);
         if (m?.id && isClaudeMail(m.subject) && !claudeMailKnown(m.id)) fromClaude.push(m);
       });
     });
@@ -197,6 +209,10 @@ export async function museCheck(manual) {
       try {
         r = mailPayload(await gmail.gm.callTool("Gmail", "get_message", { messageId: m.id, messageFormat: "PLAIN_TEXT" }));
       } catch {}
+      if (isMeetingMail(r.subject, r.plaintextBody)) {
+        meetingIds.add(m.id);
+        continue;
+      }
       const from = String(r.sender || m.sender || "").toLowerCase(),
         url = String(r.viewUrl || m.viewUrl || "");
       const ok = museAllowed(from);
