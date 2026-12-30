@@ -77,6 +77,26 @@
   --night-dim: #a9b6ec;
   --iris: #8f8cff;
 
+  /* Meeting Station 회의실 */
+  --room-ground: #070a22;
+  --room-panel: #0c0d36;
+  --room-field: #0d0f3a;
+  --room-button: #120f3c;
+  --room-hover: #1d1758;
+  --room-line: #4a3aa8;
+  --room-text: #f1eeff;
+  --room-dim: #aeb0d8;
+  --room-nova: #a375ff;
+  --room-nova-bubble: #22125c;
+  --room-claude: #ff9f4a;
+  --room-claude-bubble: #3c1d14;
+  --room-muse: #4fe07e;
+  --room-muse-bubble: #0b3328;
+  --room-me: #8fc4ff;
+  --room-me-bubble: #102f63;
+  --room-main: linear-gradient(#8250ff, #5a2be0);
+  --room-end: #a81f3f;
+
   /* 글꼴 */
   --body: "Gowun Dodum", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --display: "Black Han Sans", "Apple SD Gothic Neo", sans-serif;

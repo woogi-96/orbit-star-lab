@@ -14,6 +14,10 @@ import wallAstra from "./images/wall-astra.webp";
 import capsuleArt from "./images/capsule-art.webp";
 import capsuleName from "./images/capsule-name.webp";
 import train from "./images/train.webp";
+import meetingRoom from "./images/meeting-room.webp";
+import meetingNova from "./images/meeting-nova.webp";
+import meetingClaude from "./images/meeting-claude.webp";
+import meetingMuse from "./images/meeting-muse.webp";
 import titleLogo from "./images/title-logo.webp";
 import crestLogo from "./images/crest-logo.webp";
 
@@ -40,4 +44,8 @@ export const IMAGES = {
   train,
   titleLogo,
   crestLogo,
+  meetingRoom,
+  meetingNova,
+  meetingClaude,
+  meetingMuse,
 };

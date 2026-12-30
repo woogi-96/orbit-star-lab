@@ -239,7 +239,7 @@ export function submitWorklog({ date, rows: written, common }) {
 }
 
 // 우기 지시(2026-12-27): 퇴근하면 다 끝낸 업무일지를 목록에서 지운다. 못 한 일이 있거나 실행 안 된 것은 우기가 보도록 남긴다.
-export function isWorklogDone(l) {
+function isWorklogDone(l) {
   if (l.status !== "sent") return false;
   const m = worklogMission(l);
   if (m) return m.status === "done" && (m.tasks || []).every((t) => t.status === "done");

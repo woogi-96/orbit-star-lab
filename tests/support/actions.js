@@ -14,6 +14,11 @@ export const clickOffice = async (lab, x, y) => {
   lab.fire(lab.$("office"), "click", { clientX: x * SCALE + (x > 764 ? CORRIDOR : 0), clientY: TOP + y * SCALE });
   await lab.wait(800);
 };
+/** Meeting Station의 요청함을 연다. */
+export const openRequests = async (lab) => {
+  await clickOffice(lab, 120, 120);
+  await lab.click(button(lab, "#msTabs", "요청함"));
+};
 export const openTalk = async (lab, name) => {
   await lab.click(button(lab, ".bar-right", "조직도"));
   const leaf = lab.all("#orgBody [role=button]").find((g) => g.getAttribute("aria-label").startsWith(name));

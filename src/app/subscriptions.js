@@ -7,6 +7,7 @@ import { checkResults } from "../features/contests/service/joins.js";
 import { pumpMuseTalk } from "../features/kyorong/service/chat.js";
 import { claudeTick } from "../features/kyorong/service/claude-code.js";
 import { museNovaGo } from "../features/kyorong/service/news.js";
+import { takeMeetings } from "../features/meeting/service/meetings.js";
 import { cutCollect } from "../features/missions/service/resume.js";
 import { dropStaleQuizzes } from "../features/quizzes/service/make.js";
 import { quizState } from "../features/quizzes/service/quizzes.js";
@@ -70,6 +71,7 @@ export function watchAll() {
   watchDocs("missions", { order: "createdAt", limit: 40 }, renderAfter(onMissions), onMissionsFailed);
   watchDocs("scrolls", { order: "createdAt", limit: 150 }, renderAfter(onCapsules));
   watchDocs("quizzes", { limit: 1000 }, renderAfter(onQuizzes), () => (quizState.loaded = true));
+  watchDocs("meetings", { order: "at", limit: 200 }, renderAfter(takeMeetings));
   watchDocs("imgreq", { limit: 300 }, renderAfter(onPictures));
   watchDocs("worklog", { order: "date", limit: 200 }, renderAfter(onWorklogs));
   watchDocs("shift", { limit: 5 }, renderAfter(onShift));

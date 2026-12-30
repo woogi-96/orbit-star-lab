@@ -2,15 +2,7 @@ import { actDocTick } from "../features/activities/service/activities.js";
 import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded } from "../features/contests/service/deadlines.js";
 import { checkResults } from "../features/contests/service/joins.js";
-import {
-  crewMuseOrder,
-  crewStudyOrder,
-  libAllOrder,
-  sqlLabNote,
-  workRule2Order,
-  workRule3Order,
-  workRuleOrder,
-} from "../features/crew/service/nova-notices.js";
+import { sqlLabNote } from "../features/crew/service/nova-notices.js";
 import { gradeDailyTick } from "../features/grades/service/daily-mail.js";
 import { reportTick } from "../features/grades/service/report-card.js";
 import { roundReportTick } from "../features/grades/service/round-report.js";
@@ -22,6 +14,7 @@ import { inboxTick, museTrashTick, novaTidyTick } from "../features/kyorong/serv
 import { museJudge } from "../features/kyorong/service/news.js";
 import { sosTick } from "../features/kyorong/service/sos.js";
 import { judgeTick } from "../features/learning/service/learning.js";
+import { meetingTick } from "../features/meeting/service/talk.js";
 import { crewReqTick } from "../features/missions/service/crew-requests.js";
 import { startWaitingTasks } from "../features/missions/service/queue.js";
 import { beatTick, cutTick } from "../features/missions/service/resume.js";
@@ -44,6 +37,9 @@ const JOBS = [
   [syncWake, 3 * SECOND],
   [leaveCancelNotice, 5 * SECOND],
 
+  // 회의실(열어 둔 동안에만 우체통 서버를 확인한다)
+  [meetingTick, SECOND],
+
   // 업무
   [startWaitingTasks, 5 * SECOND],
   [crewReqTick, 4 * SECOND],
@@ -52,14 +48,8 @@ const JOBS = [
   [beatTick, MINUTE],
   [cutTick, 20 * SECOND],
 
-  // Nova가 전 Crew에게 알리는 규칙
+  // 새 실습 SQL 알림과 결재 기준 학습
   [sqlLabNote, 20 * SECOND],
-  [crewStudyOrder, 20 * SECOND],
-  [crewMuseOrder, 20 * SECOND],
-  [libAllOrder, 20 * SECOND],
-  [workRuleOrder, 20 * SECOND],
-  [workRule2Order, 20 * SECOND],
-  [workRule3Order, 20 * SECOND],
   [judgeTick, 15 * SECOND],
 
   // 공지

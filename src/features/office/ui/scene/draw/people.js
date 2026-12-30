@@ -4,7 +4,7 @@ import { DISPLAY, FONT, MINI_IMG } from "../art.js";
 import { cx } from "../canvas.js";
 import { LAMP, MGR, SEATS, SPOTS } from "../map.js";
 import { atHome } from "../movement.js";
-import { flow, mgr, people, reduce, states } from "../state.js";
+import { flow, mgr, reduce, states } from "../state.js";
 import { lamp, lampTop, monitor } from "./desk.js";
 import { blanket, mouth, restNow, sleepMask, snack, snackBits, snackNow, zzz } from "./lounge.js";
 import { ell, rr } from "./shapes.js";

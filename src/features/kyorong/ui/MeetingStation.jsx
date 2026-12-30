@@ -5,12 +5,21 @@ import { Disclaimer, Empty, Pill } from "../../../design-system/components/Label
 import { IMAGES } from "../../../design-system/images.js";
 import { callView, copyMuseCall, museCallMsg, museWaiting, sendTestMail } from "../service/chat.js";
 import { CLAUDE_CALL, callClaude, claudeCall, claudeDoing, claudeWaiting } from "../service/claude-code.js";
+import { MeetingRoom } from "../../meeting/ui/MeetingRoom.jsx";
+import { PastMeetings } from "../../meeting/ui/PastMeetings.jsx";
+import { room, showTab } from "../../meeting/service/meetings.js";
 import { allowSender, ignoreNews, inbox, museCheck, museList, museLit } from "../service/inbox.js";
 import { KyorongChat } from "./KyorongChat.jsx";
 import { RequestBoard } from "./RequestBoard.jsx";
 import "./kyorong.css";
 
-/** MEETING STATION: 크요롱과 클로드 코드가 함께 오는 회의실. 부탁한 일의 진행 상황과 Nova와의 대화 */
+const TABS = [
+  ["room", "회의실"],
+  ["past", "지난 회의"],
+  ["requests", "요청함"],
+];
+
+/** MEETING STATION: 노바·클로드·뮤즈와 실시간으로 이야기하는 회의실, 지난 회의, 크요롱과 클로드 코드에게 부탁한 일 */
 export function MeetingStation() {
   const open = isDialogOpen("musePanel");
   return (
@@ -19,9 +28,9 @@ export function MeetingStation() {
       label="Meeting Station · Muse 소식함"
       title="MEETING "
       accent="STATION"
-      sub="크요롱과 클로드 코드에게 부탁한 일의 진행 상황과 Nova와의 대화예요"
+      sub="노바, 클로드, 뮤즈와 실시간으로 회의해요"
       actions={
-        <>
+        <div className="head-right" hidden={room.tab !== "requests"}>
           <span className="muted" id="museState">
             {open && inboxLine()}
           </span>
@@ -31,9 +40,36 @@ export function MeetingStation() {
           <Button id="museCheck" onClick={() => museCheck(true)}>
             메일 확인
           </Button>
-        </>
+        </div>
       }
     >
+      <div className="mt-tabs" role="tablist" id="msTabs">
+        {TABS.map(([id, name]) => (
+          <button key={id} type="button" role="tab" aria-selected={room.tab === id} onClick={() => showTab(id)}>
+            {name}
+            {id === "requests" && museLit() && " · 새 소식"}
+          </button>
+        ))}
+      </div>
+      {open && room.tab === "room" && (
+        <div className="mt-page">
+          <MeetingRoom />
+        </div>
+      )}
+      {open && room.tab === "past" && (
+        <div className="mt-page">
+          <PastMeetings />
+        </div>
+      )}
+      <Requests open={open} />
+    </Dialog>
+  );
+}
+
+/** 요청함: 크요롱과 클로드 코드에게 부탁한 일의 진행 상황과 Nova와의 대화 */
+function Requests({ open }) {
+  return (
+    <div className="mt-page" role="tabpanel" hidden={room.tab !== "requests"}>
       {open && <Seats />}
       <div className="ms-main">
         <RequestBoard open={open} />
@@ -63,7 +99,7 @@ export function MeetingStation() {
           받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.
         </Disclaimer>
       </details>
-    </Dialog>
+    </div>
   );
 }
 

@@ -188,14 +188,9 @@ function startWork() {
     flow.morningTimer = setTimeout(() => morning(), resv ? 9000 : 2500);
   }
 }
-const RENEW_DAY = "2026-12-24";
 
 // 우기 지시(2026-12-24): 하루만 하는 특별 인사. [Nova의 말, Crew의 대답]
 const DAY_HELLO = {
-  [RENEW_DAY]: [
-    "Orbit Star Lab 학습 연구소가 새단장을 하였습니다. 여러분 앞으로도 우기를 위해서 열심히 일합시다.",
-    "넵! 앞으로도 우기를 위해서 화이팅!",
-  ],
   "2026-12-31": ["오늘은 2026년 마지막 날입니다. 최선을 다해 봅시다!", "네! 최선을 다하겠습니다!"],
 };
 const morningDue = () => {
@@ -224,12 +219,11 @@ function morning(tries = 0) {
     localStorage.setItem("orbit:morning", ymd(new Date()));
   } catch {}
   const crew = here.filter((sp) => sp !== mgr);
-  // 우기 지시(2026-12-23): 12/24 하루만 새단장 인사를 하고, 그 뒤로는 평소 인사와 공지·특별 업무 일지 안내를 한다.
-  const day = ymd(new Date()),
-    grand = DAY_HELLO[day],
-    t1 = grand ? (day === RENEW_DAY ? 7500 : 5000) : 1500,
+  // 우기 지시(2026-12-23): 평소 인사를 하고 공지·특별 업무 일지를 안내한다.
+  const grand = DAY_HELLO[ymd(new Date())],
+    t1 = grand ? 5000 : 1500,
     t2 = t1 + crew.length * 420 + (grand ? 3200 : 2400),
-    t3 = day === RENEW_DAY ? 0 : 4200;
+    t3 = 4200;
   flow.boardHold = performance.now() + t2 + t3 + 15000;
   flashOn(mgr, grand ? grand[0] : "좋은 아침!", "say", grand ? t1 + 1000 : 3200);
   crew.forEach((sp, i) =>
@@ -240,7 +234,7 @@ function morning(tries = 0) {
     const list = boardList(),
       n = list.length,
       top = list[0];
-    if (t3) flashOn(mgr, "오늘 공지와 각 크루들은 우기의 특별 업무 일지를 확인하세요", "say", 4600);
+    flashOn(mgr, "오늘 공지와 각 크루들은 우기의 특별 업무 일지를 확인하세요", "say", 4600);
     const team = [mgr, ...crew.filter((sp) => !crewBusy(sp))];
     team.forEach((sp, i) =>
       setTimeout(

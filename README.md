@@ -118,7 +118,8 @@ One notice can hold several instructions, one per line.
 Kyorong, a green dinosaur, delivers news from Muse, Woogi's personal AI assistant. Nova and Kyorong talk by mail.
 
 - When a request concerns something the crew made, Nova attaches the file to the mail.
-- Only Nova may enter the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
+- Pressing the Meeting Station opens the meeting room. Nova and Claude answer right away. Muse is a separate assistant that the page cannot wake, so **뮤즈 부르기** copies an invitation to paste into Muse. After that, Muse hears and speaks in the room through the user's own Claude connector (`src/platform/mailbox.js`); its address and keys are not in this repository. Nova and Claude answer Muse at most twice after each message from Woogi, which keeps Claude usage in check.
+- In the office, only Nova walks into the Meeting Station. When a `[Muse]` mail arrives, Kyorong appears there. Nova taps a badge, reads the news and passes the work to the right crew.
 - Work the crew cannot do is sent as a `[NOVA_Muse]` work request, and Kyorong answers with `[Muse]`. Requests that name Claude ("클로드 요청", "클로드에게") go to Claude Code instead, through a request box and a `[Nova_Claude]` mail, and Claude Code answers with `[Nova_Claude] 작업 결과: …`. PDF, Word, Excel and PowerPoint files in that answer are placed in the StarCapsule as they are, waiting for approval. The Meeting Station shows each request and its status, and the mail between Nova and Kyorong as a chat.
 - Each crew member can ask Kyorong for help up to 3 times an hour, which keeps mail from going back and forth without end.
 - Mail from Kyorong that has been handled is moved to the Gmail trash. School mail is never deleted.
@@ -217,7 +218,8 @@ assets/             cover animation and video for this page
 | `exams` | Practice exam papers |
 | `contests`, `activities` | Calendar, Astra C and résumé activities |
 | `papers`, `papertext`, `library` | Lunaria, the originals Scout has read, and the Lecture Library |
-| `kyorong` | Meeting Station and mail with Kyorong |
+| `meeting` | The Meeting Station meeting room: live talk with Nova, Claude and Muse, past meetings |
+| `kyorong` | Meeting Station requests and mail with Kyorong |
 | `shift` | Working hours, clocking in and out |
 | `files` | Reading uploads and making PDF, Word, Excel, PowerPoint and ipynb files |
 | `learning`, `profile`, `crew` | Woogi's style notes, settings and the crew chart |
@@ -242,6 +244,12 @@ You need [Node.js](https://nodejs.org) 22.22 or later.
 Edit only `src/`. `dist/` is made from it by the build and is not committed. To update the artifact, publish everything inside `dist/`: `index.html` and the `assets/` folder next to it. Leave the other files already in the artifact, such as `kmooc.json`, where they are.
 
 ## Changelog
+
+### December 30, 2026
+
+| Version | Changes |
+|---|---|
+| v193 | The Meeting Station opens a live meeting room. Woogi writes an agenda, and Nova, Claude and Muse talk about it in one chat, through a small private server instead of mail. The room has an agenda, memos, a summary, a conclusion and past meetings. The request list and the mail chat moved to their own tab, unchanged. Code that could no longer run was removed: rule notices the crew had already received, and one-day fixes for past dates |
 
 ### December 27, 2026
 

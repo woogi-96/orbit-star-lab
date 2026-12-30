@@ -1,5 +1,5 @@
 // 공지, 업무일지, 크요롱 메일, 출근과 퇴근
-import { MINUTE, attach, clickOffice, openTalk, say, tap } from "../support/actions.js";
+import { MINUTE, attach, clickOffice, openTalk, say, tap, openRequests } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude, claudeError } from "../support/fake-claude.js";
 import { BASE } from "../support/lab.js";
 import { gmailWithAnswered, gmailWithBoth, gmailWithClaude, gmailWithClaudeFiles, fakeGmail } from "../support/fake-gmail.js";
@@ -61,7 +61,7 @@ export const office = {
       await lab.wait(MINUTE);
       look("Nova가 요청함에 넣은 뒤");
       const [path, asked] = requests()[0];
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(8000);
       look("Meeting Station");
       await lab.click("#claudeCallBtn");
@@ -86,7 +86,7 @@ export const office = {
   "크요롱과 메일": {
     opts: { ...claude, seed: usedCenter(), gmail: fakeGmail },
     run: async (lab, look) => {
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(8000);
       look("Meeting Station");
       await lab.click("#museAskTest");
@@ -101,7 +101,7 @@ export const office = {
       await lab.wait(MINUTE);
       look("부탁한 뒤");
       await lab.wait(11 * MINUTE);
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(8000);
       look("답장이 온 뒤");
     },
@@ -292,7 +292,7 @@ export const office = {
         throw new Error(`뮤즈의 메일을 먼저 읽어야 한다: ${read}`);
       await openTalk(lab, "Nova");
       look("뮤즈, 클로드 순서로 읽은 뒤");
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(8000);
       look("Meeting Station");
     },
@@ -359,7 +359,7 @@ export const office = {
       await say(lab, "가설검정 요약 노트를 md 파일로 만들고 크요롱에게 확인받아 줘");
       await lab.wait(3 * MINUTE);
       look("확인을 맡긴 뒤");
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(9 * MINUTE);
       look("Meeting Station");
       await tap(lab, "#museList", "이 주소 허용");

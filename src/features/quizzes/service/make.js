@@ -21,7 +21,6 @@ import {
   lecOf,
   nextLecture,
   nextRoundOf,
-  oldPlan,
   quizId,
   quizLecs,
   quizList,
@@ -32,17 +31,15 @@ import {
   reviewId,
   roundWord,
   todayQuiz,
-  untouched,
 } from "./quizzes.js";
 import { makeReviewQuiz, reviewSource } from "./review.js";
 
 export async function makeQuiz(agent, lec, round, prev) {
   if (round === 1 && restDay()) return null;
   if (!runtime.sample || !lec || quizState.busy.has(agent)) return null;
-  const old = round === 1 ? oldPlan(agent) : null,
-    plan = !CODE_QUIZ(agent),
+  const plan = !CODE_QUIZ(agent),
     noteRound = plan && round === 3;
-  if (!old && dayCapReached(agent)) return null;
+  if (dayCapReached(agent)) return null;
   quizState.busy.add(agent);
   quizState.err = "";
   notify();
@@ -74,7 +71,6 @@ export async function makeQuiz(agent, lec, round, prev) {
     );
     const made = plan ? parsePlan(round, res, prev) : null,
       qs = noteRound ? [] : plan ? made : parseQuizQs(res).slice(0, 10);
-    if (old && !(store.quizzes.has(old.id) && untouched(store.quizzes.get(old.id)))) return null; // 만드는 사이에 풀기 시작했으면 그대로 둔다
     if (!noteRound && qs.length < 5) throw new Error("문제를 만들지 못했어요");
     const id = quizId(agent, lec.week, round);
     const doc = {
@@ -102,7 +98,7 @@ export async function makeQuiz(agent, lec, round, prev) {
         role: "agent",
         text: noteRound
           ? `[Review DB] ${lec.week}주차 「${lec.title}」 3회차 오늘 배운 내용 정리를 올렸어요. 문제는 없어요. 핵심 개념과 오늘 틀린 것을 읽고, 내 말로 한 번 정리해 보세요.`
-          : `[Review DB] ${lec.week}주차 「${lec.title}」 ${round}회차 ${roundWord(agent, round)} ${qs.length}문제를 ${old ? "새 방식으로 바꿔 " : ""}올렸어요. ${round === 1 ? "빈칸을 채우면 오늘 주차 개념 정리가 완성돼요." : "1회차에서 정리한 개념을 쉬움 → 중간 → 어려움 순서로 풀어 보세요."}`,
+          : `[Review DB] ${lec.week}주차 「${lec.title}」 ${round}회차 ${roundWord(agent, round)} ${qs.length}문제를 올렸어요. ${round === 1 ? "빈칸을 채우면 오늘 주차 개념 정리가 완성돼요." : "1회차에서 정리한 개념을 쉬움 → 중간 → 어려움 순서로 풀어 보세요."}`,
       });
     else
       postMessage({
@@ -147,11 +143,6 @@ export function dailyQuizTick() {
       return;
     // Pyro never starts on its own: every Pyro quiz waits until Quanty has set today's week.
     if (a === "python" && !todayQuiz("stats")) return;
-    const swap = oldPlan(a);
-    if (swap && lecOf(swap)) {
-      makeQuiz(a, lecOf(swap), 1, null);
-      return;
-    }
     const stuck = quizList(a)
       .filter((q) => !isSide(q) && q.status === "graded" && q.round < QZ_DAY_MAX && q.date === ymd(new Date()) && !nextRoundOf(q))
       .sort((x, y) => y.round - x.round)[0];
@@ -167,14 +158,6 @@ export function dailyQuizTick() {
     if (todayQuiz(a)) return;
     const rv = store.quizzes.get(reviewId(a, ymd(new Date())));
     const skipRv = (store.profile.skipReview || {})[a] === ymd(new Date()); // 우기가 그날 오답 복습을 건너뛰게 한 날
-    // 오늘(12/23) 예전 방식(직접 쓰기)으로 나왔고 아직 손대지 않은 Pyro 복습은 객관식으로 한 번 바꿔 낸다.
-    if (rv && a === "python" && rv.date === "2026-12-23" && untouched(rv) && rv.questions.some((q) => q.kind !== "choice")) {
-      const src = reviewSource(a);
-      if (src) {
-        makeReviewQuiz(a, src);
-        return;
-      }
-    }
     if (!rv && !skipRv) {
       const src = reviewSource(a);
       if (src) {

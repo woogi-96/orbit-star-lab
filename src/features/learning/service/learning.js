@@ -3,7 +3,6 @@ import { scene } from "../../../core/scene.js";
 import { store } from "../../../core/store.js";
 import { nowIso } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
-import { orderCrew } from "../../crew/service/nova-notices.js";
 import { saveProfile } from "../../profile/repository.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { judgePrompt, stylePrompt } from "../prompts.js";
@@ -92,7 +91,6 @@ export async function learnJudge(first) {
       role: "agent",
       text: `[결재 기준 학습] ${String(r.report || "우기의 승인·반려 기록으로 결재 기준을 정리했어요.").trim()}\n\n지금 쓰는 결재 기준 (승인 ${ds.filter((d) => d.verdict === "approved").length}건 · 반려 ${ds.filter((d) => d.verdict === "rejected").length}건 학습):\n${judge}`,
     });
-    if (first || !store.profile.gateAt) orderCrew();
   } catch {
     postMessage({
       agent: "manager",

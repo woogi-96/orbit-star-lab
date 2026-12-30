@@ -81,18 +81,6 @@ export const roundGo = (a, n) => (!CODE_QUIZ(a) && n === 3 ? "3회차 정리하�
 export const scoreText = (q) => (isNote(q) ? "정리 완료" : `${q.score}/${q.questions.length}`);
 export const levelName = (q, qz) => (qz?.plan && q.level === "보통" ? "중간" : q.level || "보통");
 
-// 오늘 예전 방식으로 나와 있고 아직 손대지 않은 1회차는 새 방식으로 한 번 바꿔 낸다.
-export const untouched = (q) =>
-  q.status === "open" &&
-  !(q.answers || []).some((x) => x !== "" && x != null) &&
-  !Object.values(quizState.draft[q.id] || {}).some((x) => String(x).trim()) &&
-  quizState.open !== q.id;
-export const oldPlan = (a) =>
-  CODE_QUIZ(a)
-    ? null
-    : quizList(a).find(
-        (q) => !isSide(q) && q.round === 1 && !q.plan && q.date === ymd(new Date()) && q.date === "2026-12-23" && untouched(q),
-      ) || null;
 const chainOf = (qz) =>
   quizList(qz.agent)
     .filter((q) => !isSide(q) && !isNote(q) && q.status === "graded" && q.date === qz.date && String(q.week) === String(qz.week))

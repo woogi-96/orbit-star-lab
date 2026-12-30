@@ -27,6 +27,7 @@ export const store = {
   muse: new Map(), // 크요롱이 보낸 소식 메일
   museReq: new Map(), // 크요롱에게 부탁한 일
   ccreq: new Map(), // 클로드 코드에게 부탁한 일
+  meetings: new Map(), // Meeting Station 회의실의 회의
   klearn: new Map(), // 크요롱에게 배운 점
   imgs: new Map(),
   lib: new Map(), // 교안 서재

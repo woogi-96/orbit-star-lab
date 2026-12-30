@@ -1,5 +1,5 @@
 // 화면을 열고 닫기
-import { button, clickOffice, openTalk, say, tap } from "../support/actions.js";
+import { button, clickOffice, openTalk, say, tap, openRequests } from "../support/actions.js";
 import { answerLikeClaude } from "../support/fake-claude.js";
 import { usedCenter } from "../support/sample-data.js";
 
@@ -69,9 +69,13 @@ export const screens = {
       look("Review DB · 정리");
       await lab.click("#rvToMC");
       look("Mission Control");
-      await clickOffice(lab, 120, 120);
+      await openRequests(lab);
       await lab.wait(6000);
-      look("Meeting Station");
+      look("Meeting Station · 요청함");
+      await lab.click(button(lab, "#msTabs", "회의실"));
+      look("Meeting Station · 회의실");
+      await lab.click(button(lab, "#msTabs", "지난 회의"));
+      look("Meeting Station · 지난 회의");
       await clickOffice(lab, 850, 140);
       look("StarCapsule");
       await lab.click(button(lab, "#counts", "승인 내역"));

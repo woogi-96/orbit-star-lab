@@ -335,7 +335,6 @@ async function kyoTickOnce() {
         .slice(0, 600);
       c.kyo = { ...k, state: "fixing", runAt: nowIso(), tab: shiftState.tab };
       saveCapsuleRecord(c);
-      const n0 = new Set(store.missions.keys());
       const done = launch({
         goal: `[크요롱 확인 반영] 「${c.title}」을 고쳐 주세요.\n고칠 점: ${k.fix}\n나머지 내용과 구성은 그대로 두고 완성본 전체를 다시 만든다.${orig ? `\n원래 요청: ${orig}` : ""}`,
         agent: c.agent,
