@@ -165,7 +165,7 @@ function Notice({ notice: n }) {
       <div className="nb-meta">
         <span>
           {n.pinned ? "📌 상단 고정 · " : ""}
-          {n.fromCC ? "Claude Code" : "우기"} · {formatDay(n.t)}
+          {n.fromCC ? "Claude Code" : n.from === "nova" ? "노바" : "우기"} · {formatDay(n.t)}
         </span>
         <Button kind="" onClick={() => togglePin(n)}>
           {n.pinned ? "고정 해제" : "상단 고정"}

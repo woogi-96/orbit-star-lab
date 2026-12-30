@@ -18,7 +18,7 @@ export const announce = (text, ids) => {
     flashOn(mgr, `📢 ${text}`, "ok", 4000 + crew.length * 700);
     crew.forEach((sp, i) => setTimeout(() => flashOn(sp, "네, 알겠습니다!", "ok", 3500), 2400 + i * 700));
   };
-  if (reduce || flow.offMode || mgr.gone) {
+  if (reduce || flow.offMode || mgr.gone || mgr.inRoom) {
     speak();
     return;
   }
@@ -74,7 +74,7 @@ export const novaTo = (id, text, reply) => {
     flashOn(mgr, text, null, 2600);
     setTimeout(() => flashOn(tg, reply, "ok", 2600), 1300);
   };
-  if (reduce || flow.offMode || mgr.gone || tg.gone || MEET.away) talk();
+  if (reduce || flow.offMode || mgr.gone || tg.gone || MEET.away || mgr.inRoom) talk();
   else
     job(
       mgr,
@@ -122,7 +122,8 @@ export function docStep(n) {
   }
   const next = DESKDOC.find((d) => d.state === "wait");
   if (!next) return;
-  if (mgr.gone) {
+  // 회의 중에는 서류를 회의실에서 바로 본다. 회의가 길어도 Crew의 일이 멈추지 않는다.
+  if (mgr.gone || mgr.inRoom) {
     next.take();
     return;
   }
@@ -326,7 +327,7 @@ export const meeting = (read, from = "muse") => {
     MEET.log.push({ k, t: performance.now() });
     if (MEET.log.length > 20) MEET.log.shift();
   };
-  if (reduce || flow.offMode || mgr.gone) {
+  if (reduce || flow.offMode || mgr.gone || mgr.inRoom) {
     note("scan");
     note("enter");
     note("thanks");

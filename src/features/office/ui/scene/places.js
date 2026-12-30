@@ -45,5 +45,7 @@ export const PLACES = {
   strip: () => ({ x: 300 + Math.random() * 160, y: AISLE_MID, lane: AISLE_MID }),
   board: (sp, i) => ({ x: 530 + (i || 0) * 30, y: AISLE_TOP, lane: AISLE_TOP }),
   // 우기 지시(2026-12-27): Meeting Station 안에는 초록·주황 크요롱만 나온다. Nova는 문 옆 출입증 기계 앞에 선다.
+  // 우기 지시(2026-12-30): 우기와 회의할 때는 Nova가 문 안으로 들어간다.
   meeting: () => ({ x: 290, y: AISLE_TOP, lane: AISLE_TOP }),
+  room: () => ({ x: 227, y: AISLE_TOP, lane: AISLE_TOP }),
 };

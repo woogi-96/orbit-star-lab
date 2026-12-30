@@ -7,6 +7,7 @@ import { attachCanvas } from "./canvas.js";
 import { loop, walkUnseen } from "./draw/frame.js";
 import { pick } from "./input.js";
 import { claudeIn, claudeOut, kyoIn, kyoOut } from "./kyorong.js";
+import { minutesPosted } from "./meeting-walk.js";
 import { MEET, mgr } from "./state.js";
 import { boardRound, syncCrew } from "./workday.js";
 
@@ -24,6 +25,7 @@ export function startOffice(canvas) {
     say,
     announce,
     meeting,
+    minutesPosted,
     greet,
     visitNova,
     reviewEnd,
@@ -59,7 +61,8 @@ function whenHome(max = 90000) {
   return new Promise((done) => {
     MEET.leave = true;
     const start = Date.now();
-    const check = () => ((!MEET.away && !mgr.path.length) || Date.now() - start > max ? done() : setTimeout(check, 400));
+    const check = () =>
+      (!MEET.away && (mgr.inRoom || !mgr.path.length)) || Date.now() - start > max ? done() : setTimeout(check, 400);
     check();
   });
 }

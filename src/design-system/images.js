@@ -15,6 +15,7 @@ import capsuleArt from "./images/capsule-art.webp";
 import capsuleName from "./images/capsule-name.webp";
 import train from "./images/train.webp";
 import meetingRoom from "./images/meeting-room.webp";
+import meetingEmpty from "./images/meeting-empty.webp";
 import meetingNova from "./images/meeting-nova.webp";
 import meetingClaude from "./images/meeting-claude.webp";
 import meetingMuse from "./images/meeting-muse.webp";
@@ -45,6 +46,7 @@ export const IMAGES = {
   titleLogo,
   crestLogo,
   meetingRoom,
+  meetingEmpty,
   meetingNova,
   meetingClaude,
   meetingMuse,

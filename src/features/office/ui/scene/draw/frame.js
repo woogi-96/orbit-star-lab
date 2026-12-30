@@ -6,7 +6,7 @@ import { docDraw } from "../actions.js";
 import { FONT } from "../art.js";
 import { cv, cx } from "../canvas.js";
 import { kyorong } from "../kyorong.js";
-import { BOARDS, DESKS, H, LOUNGE, LTABLE, MGR, NOTICEB, ROOMS, SIT, SOFA_Y, W } from "../map.js";
+import { BOARDS, DESKS, H, LOUNGE, LTABLE, MEETB, MGR, NOTICEB, ROOMS, SIT, SOFA_Y, W } from "../map.js";
 import { railDraw, sensorAt } from "../monorail.js";
 import { atHome, shiftW } from "../movement.js";
 import { flow, mgr, people, reduce, sparks, sprites, states, view } from "../state.js";
@@ -168,7 +168,7 @@ function draw(t) {
         },
       });
   });
-  if (!novaHome && !mgr.gone)
+  if (!novaHome && !mgr.gone && !mgr.inRoom)
     items.push({
       y: mgr.y + 30,
       draw: () => {
@@ -239,6 +239,7 @@ function draw(t) {
     cx.beginPath();
     cx.rect(-ox / sc, 0, w / sc, H + 200);
     cx.roundRect(NOTICEB.x - 0.8, NOTICEB.y - 0.8, NOTICEB.w + 1.6, NOTICEB.h + 1.6, 9.8);
+    cx.roundRect(MEETB.x - 0.8, MEETB.y - 0.8, MEETB.w + 1.6, MEETB.h + 1.6, 12.8);
     if (BOARDS.top) cx.roundRect(BOARDS.top.x - 0.8, BOARDS.top.y - 0.8, BOARDS.top.w + 1.6, BOARDS.top.h + 1.6, 12.8);
     cx.roundRect(LOUNGE.x + shiftW(856) - 0.8, LOUNGE.y - 0.8, LOUNGE.w + 1.6, LOUNGE.h + 1.6, 12.8);
     cx.clip("evenodd");

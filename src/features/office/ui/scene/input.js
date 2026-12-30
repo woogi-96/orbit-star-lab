@@ -36,7 +36,13 @@ export function pick(ev) {
     return;
   }
   const MB = MEETB;
-  if (x >= MB.x && x <= MB.x + MB.w && y >= MB.y && y <= MB.y + MB.h && !(Math.hypot(mgr.x - x, mgr.y + SIT(mgr) - 4 - y) < 26)) {
+  if (
+    x >= MB.x &&
+    x <= MB.x + MB.w &&
+    y >= MB.y &&
+    y <= MB.y + MB.h &&
+    (mgr.inRoom || Math.hypot(mgr.x - x, mgr.y + SIT(mgr) - 4 - y) >= 26)
+  ) {
     openMuse();
     return;
   }

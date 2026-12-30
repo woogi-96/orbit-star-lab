@@ -14,6 +14,7 @@ const quiet = {
   claudeIn() {},
   claudeOut() {},
   checkBoard() {},
+  minutesPosted() {},
   meeting: (read) => read(),
   greet() {},
   visitCrew: (from, to, text, onMet) => onMet?.(),

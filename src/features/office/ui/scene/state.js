@@ -5,7 +5,8 @@ export const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // 출입증 리더기: 문 오른쪽 벽. Nova가 문 앞에 서서 찍으면 초록불이 켜지고 문이 열린다.
 export const DESKDOC = []; // Nova 책상 위 결재 서류
-export const MEET = { scanAt: 0, open: false, log: [], away: false, wait: [] };
+// id·greet·begun: 우기와 하는 회의. Nova가 방에 들어가면 begun이 켜지고 방에 회의 그림이 뜬다.
+export const MEET = { scanAt: 0, open: false, log: [], away: false, wait: [], id: null, greet: false, begun: false };
 const person = (a, home, aisle, seat) => ({
   id: a.id,
   a,

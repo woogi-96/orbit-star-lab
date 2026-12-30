@@ -16,6 +16,7 @@ export const room = {
   partial: "", // 말하는 중인 글
   queued: 0,
   memos: [], // 회의 전에 적은 메모
+  files: [], // 입력칸에 붙인 파일
   summing: null, // { id, text } 요약하는 중
 };
 
@@ -24,6 +25,12 @@ export const startedText = (m) =>
 export const isOpen = (m) => m?.status === "open";
 export const recentMeetings = () => [...store.meetings.values()].sort((a, b) => b.at - a.at);
 export const openMeeting = () => recentMeetings().find(isOpen) || null;
+const LIVE = 3 * 60 * 60 * 1000;
+/** 지금 하고 있는 회의. 마치지 않고 잊은 회의에 Nova가 계속 묶여 있지 않게, 세 시간 동안 조용하면 뺀다. */
+export function liveMeeting() {
+  const m = openMeeting();
+  return m && Date.now() - Math.max(m.openedAt || m.at, m.lines.at(-1)?.at || 0) < LIVE ? m : null;
+}
 export const currentMeeting = () => store.meetings.get(room.cur) || null;
 export const hasJoined = (m) => m.lines.some((l) => l.who === "kyo");
 export const conclusionOf = (m) => m.lines.findLast((l) => l.kind === "conclusion")?.text || "";
@@ -40,9 +47,11 @@ export function keep(m) {
 }
 
 export function addLine(m, line) {
-  if (m.lines.some((l) => l.id === line.id)) return;
-  m.lines.push({ id: newId(), at: Date.now(), ...line });
+  if (m.lines.some((l) => l.id === line.id)) return null;
+  const added = { id: newId(), at: Date.now(), ...line };
+  m.lines.push(added);
   keep(m);
+  return added;
 }
 
 let first = true;
@@ -71,6 +80,7 @@ export function createMeeting(topic, withMuse) {
     topic,
     name: (one.length > 24 ? one.slice(0, 24) + "…" : one) + (items.length > 1 ? ` 외 ${items.length - 1}개` : ""),
     at: Date.now(),
+    openedAt: Date.now(),
     status: "open",
     muse: withMuse,
     lines: [],

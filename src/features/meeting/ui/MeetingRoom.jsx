@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button, ConfirmButton, OutLink } from "../../../design-system/components/Button.jsx";
+import { Attachment, FileInput, READABLE_FILES } from "../../../design-system/components/fields.jsx";
 import { useStickToBottom } from "../../../design-system/components/useStickToBottom.js";
 import { IMAGES } from "../../../design-system/images.js";
 import {
@@ -13,8 +14,9 @@ import {
   room,
   startedText,
 } from "../service/meetings.js";
-import { copyCall, museHere } from "../service/muse.js";
-import { conclude, discussMore, endMeeting, museState, resumeMeeting, say, startMeeting } from "../service/talk.js";
+import { attachBusy, attachFiles, attachReady, dropAttached } from "../service/material.js";
+import { callMuse, museHere } from "../service/muse.js";
+import { conclude, discussMore, endMeeting, museState, resumeMeeting, retryMinutes, say, startMeeting } from "../service/talk.js";
 import { Panels } from "./Panels.jsx";
 import { RichText } from "./RichText.jsx";
 import "./meeting.css";
@@ -51,10 +53,19 @@ export function MeetingRoom() {
 function Table({ meeting: m }) {
   const live = isOpen(m);
   const seat = (who) => {
-    if (live && room.talking === who) return ["talk", "말하는 중"];
+    if (room.talking === who) return ["talk", "말하는 중"];
     if (who === "kyo") return museState(m);
-    return ["in", live ? "참석 중" : m ? "회의 끝" : "기다리는 중"];
+    return ["in", "참석 중"];
   };
+  // 우기 지시(2026-12-30): 회의가 끝나면 비어 있는 회의실을 보여 준다.
+  if (!live)
+    return (
+      <div className="mt-table">
+        <img src={IMAGES.meetingEmpty} width="1200" height="779" alt="우주 창문 앞의 비어 있는 회의실" />
+        <span className="mt-badge">{m ? "끝난 회의" : "회의실"}</span>
+        <div className="mt-count">비어 있음</div>
+      </div>
+    );
   const here = ["cc", "nova", "kyo"].filter((who) => who !== "kyo" || seat("kyo")[0] === "in");
   return (
     <div className="mt-table">
@@ -64,14 +75,14 @@ function Table({ meeting: m }) {
         height="779"
         alt="우주 창문 앞 회의 테이블에 주황 용 클로드, 노바, 초록 용 뮤즈가 앉아 있어요"
       />
-      <span className="mt-badge">{live ? "회의 중" : m ? "끝난 회의" : "회의실"}</span>
+      <span className="mt-badge">회의 중</span>
       <div className="mt-count">
         <div>
           {here.map((who) => (
             <img key={who} src={FACES[who]} alt="" />
           ))}
         </div>
-        {here.length}명 {live ? "참여 중" : m ? "참여" : "대기 중"}
+        {here.length}명 참여 중
       </div>
       {seat("kyo")[0] !== "in" && <i className="mt-shade" />}
       {["cc", "nova", "kyo"].map((who) => {
@@ -174,24 +185,52 @@ const Line = ({ line: l }) => (
       {l.at && <time>{clock(l.at)}</time>}
     </b>
     <RichText text={l.text} />
+    <Material line={l} />
   </div>
 );
 
-/** 뮤즈는 다른 회사의 AI라서 사이트가 직접 깨울 수 없다. 부르는 글을 우기가 붙여 넣으면 그때부터 실시간으로 이야기한다. */
+/** 그 말에 붙은 파일과, 읽어 온 링크 내용 */
+const Material = ({ line: l }) =>
+  (l.files || l.links) && (
+    <div className="mt-material">
+      {l.files?.map((f, i) => (
+        <span key={i}>
+          📎 {f.name} · {f.text.length.toLocaleString()}자{f.cut ? " (앞부분만)" : ""}
+        </span>
+      ))}
+      {l.links?.map((x) =>
+        x.text ? (
+          <details key={x.url}>
+            <summary>🔗 링크 내용을 읽었어요</summary>
+            <RichText text={x.text} />
+          </details>
+        ) : (
+          <span key={x.url}>
+            {x.busy ? "🔗 링크 내용을 찾는 중…" : "🔗 이 링크의 내용은 찾지 못했어요. 글을 복사하거나 파일로 올려 주세요"}
+          </span>
+        ),
+      )}
+    </div>
+  );
+
+/** 뮤즈는 다른 회사의 AI라서 사이트가 직접 깨울 수 없다. 맥북의 ‘뮤즈 부르미’가 뮤즈 앱에 회의 번호를 보내면 그때부터 실시간으로 이야기한다. */
 const CallMuse = ({ meeting: m }) => (
   <div className="mt-call" id="mtCall">
     <img src={FACES.kyo} alt="" />
     <div>
       <b>{hasJoined(m) ? "뮤즈가 자리를 비웠어요" : "뮤즈를 불러 주세요"}</b>
-      <span>누르면 부르는 글이 복사되고 뮤즈가 열려요. 붙여 넣고 보내면 들어와요.</span>
+      <span>‘뮤즈야’라고 말하거나 버튼을 누르면 맥북의 뮤즈 앱으로 초대가 가요.</span>
       <details>
         <summary>부르는 글 보기</summary>
         <p>{callText(m)}</p>
+        <p>
+          맥북이 아니면 이 글을 <OutLink href="https://muse.ai">뮤즈</OutLink>에 붙여 넣어 주세요.
+        </p>
       </details>
     </div>
-    <OutLink className="mt-call-b" href="https://muse.ai" onClick={() => copyCall(m)}>
+    <button type="button" className="mt-call-b" onClick={() => callMuse(m)}>
       뮤즈 부르기
-    </OutLink>
+    </button>
   </div>
 );
 
@@ -199,7 +238,7 @@ function SayBox({ meeting: m }) {
   const [text, setText] = useState("");
   const send = (e) => {
     e?.preventDefault();
-    if (!text.trim() || room.queued) return;
+    if ((!text.trim() && !attachReady()) || attachBusy() || room.queued) return;
     say(m, text.trim());
     setText("");
   };
@@ -210,17 +249,36 @@ function SayBox({ meeting: m }) {
   };
   return (
     <form className="mt-say" id="mtSay" onSubmit={send}>
+      {room.files.length > 0 && (
+        <div className="att-list">
+          {room.files.map((f) => (
+            <Attachment
+              key={f.id}
+              className={f.busy ? "busy" : f.err ? "bad" : ""}
+              title={f.err || f.name}
+              name={f.name}
+              size={f.busy ? "읽는 중…" : f.err || `${f.text.length.toLocaleString()}자${f.cut ? " (앞부분만)" : ""}`}
+              removeLabel={`${f.name} 첨부 취소`}
+              onRemove={() => dropAttached(f)}
+            />
+          ))}
+        </div>
+      )}
+      <label className="attach" htmlFor="mtFile" title="파일 첨부 (PDF, Word, 엑셀, 텍스트)" aria-label="파일 첨부">
+        📎
+      </label>
+      <FileInput id="mtFile" multiple accept={`${READABLE_FILES},.xlsx,.xls`} onFiles={attachFiles} />
       <textarea
         id="mtText"
         rows="2"
         maxLength="2000"
         value={text}
         aria-label="내 의견"
-        placeholder="의견 쓰기 (예: 뮤즈는 어때?)"
+        placeholder="의견 쓰기 (예: 뮤즈야, 이 링크 어때?)"
         onChange={(e) => setText(e.target.value)}
         onKeyDown={onKey}
       />
-      <button type="submit" className="mt-main" disabled={!text.trim() || room.queued > 0}>
+      <button type="submit" className="mt-main" disabled={(!text.trim() && !attachReady()) || attachBusy() || room.queued > 0}>
         말하기
       </button>
     </form>
@@ -240,7 +298,7 @@ function Tools({ meeting: m, live }) {
           <Button disabled={busy || !m.lines.length} onClick={() => conclude(m)}>
             결론 정리
           </Button>
-          {!m.muse && <Button onClick={() => copyCall(m)}>뮤즈 초대하기</Button>}
+          {!m.muse && <Button onClick={() => callMuse(m)}>뮤즈 초대하기</Button>}
           <ConfirmButton className="mt-end" ask="한 번 더 누르면 마쳐요" onConfirm={() => endMeeting(m)}>
             회의 마치기
           </ConfirmButton>
@@ -249,6 +307,11 @@ function Tools({ meeting: m, live }) {
         <>
           <Button onClick={() => enter(other)}>{other ? "진행 중인 회의로" : "새 회의"}</Button>
           {!other && <Button onClick={() => resumeMeeting(m)}>이어서 회의하기</Button>}
+          {m.lines.length > 0 && m.noticeAt !== m.lines.length && (
+            <Button disabled={busy} onClick={() => retryMinutes(m)}>
+              회의 요약 올리기
+            </Button>
+          )}
         </>
       )}
     </div>

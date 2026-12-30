@@ -3426,26 +3426,7 @@ div#alertToast role="alert"
             span.mt-badge
               “회의실”
             div.mt-count
-              div
-                img
-                img
-              “2명 대기 중”
-            i.mt-shade
-            div.cc.in.mt-seat
-              b
-                “클로드”
-              span
-                “기다리는 중”
-            div.in.mt-seat.nova
-              b
-                “노바”
-              span
-                “기다리는 중”
-            div.kyo.mt-seat.out
-              b
-                “뮤즈”
-              span
-                “부르면 와요”
+              “비어 있음”
           div.mt-panels
             section.mt-panel aria-label="오늘의 안건"
               div.mt-panel-head

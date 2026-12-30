@@ -31,10 +31,22 @@ async function openRoom(m) {
   keep(m);
 }
 
+const PIECE = 5500; // 서버가 한 번에 받는 글보다 조금 짧게
+/** 뮤즈도 첨부 파일을 읽을 수 있게 나누어 올린다. */
+const filePieces = (l) =>
+  (l.files || []).flatMap((f, n) => {
+    const count = Math.ceil(f.text.length / PIECE);
+    return Array.from({ length: count }, (_, i) => [
+      `${l.id}-f${n}-${i}`,
+      `[첨부 파일: ${f.name.slice(0, 120)} (${i + 1}/${count})]\n${f.text.slice(i * PIECE, (i + 1) * PIECE)}`,
+    ]);
+  });
+
 async function shareLines(m) {
   if (m.sharedTopic !== m.topic) await openRoom(m);
   for (const l of m.lines.filter((x) => x.who !== "kyo" && !x.shared)) {
     await callMailbox("meeting_say", { meeting: m.code, id: l.id, who: NAMES[l.who], text: l.text.slice(0, 6000) });
+    for (const [id, text] of filePieces(l)) await callMailbox("meeting_say", { meeting: m.code, id, who: NAMES[l.who], text });
     l.shared = true;
     keep(m);
   }
@@ -81,8 +93,8 @@ export async function linkTick(onHeard) {
   link.busy = false;
 }
 
-/** 부르는 글을 복사한다. muse.ai는 링크가 연다. */
-export async function copyCall(m) {
+/** 뮤즈를 부른다. 부르는 글을 복사하면 맥북의 ‘뮤즈 부르미’가 알아채고 뮤즈 앱에 회의 번호를 보낸다. */
+export async function callMuse(m) {
   wakeLink();
   m.muse = true;
   m.sharedTopic = null; // 서버에 회의를 다시 열어, 뮤즈가 꼭 찾을 수 있게 한다
@@ -90,8 +102,8 @@ export async function copyCall(m) {
   const copied = await copyText(callText(m));
   tell(
     copied
-      ? "복사했어요. 열린 뮤즈 채팅에 붙여 넣고 보내면 뮤즈가 들어와요."
-      : "복사하지 못했어요. 아래 글을 직접 복사해 주세요.",
+      ? "뮤즈를 불렀어요. 맥북의 ‘뮤즈 부르미’가 뮤즈 앱에 회의 번호를 보내요. 1분쯤 걸려요."
+      : "부르는 글을 복사하지 못했어요. 아래 ‘부르는 글 보기’에서 직접 복사해 주세요.",
   );
 }
 

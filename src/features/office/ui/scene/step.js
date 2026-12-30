@@ -2,6 +2,7 @@ import { CREW } from "../../../../core/crew.js";
 import { strollTime } from "../../../shift/service/hours.js";
 import { docStep } from "./actions.js";
 import { isLying, restNow } from "./draw/lounge.js";
+import { meetingStep } from "./meeting-walk.js";
 import { EAT, MGR, ROOMS, SPOTS, doorOut, roomOf } from "./map.js";
 import { clockScan, railStep, sensorAt } from "./monorail.js";
 import { atHome, flashOn, goSeat, job, sitStep, swapSeats, turnNow } from "./movement.js";
@@ -38,6 +39,7 @@ export function step(dt) {
     swapSeats();
   }
   docStep(nowT);
+  meetingStep(nowT);
   for (const sp of people) {
     const st = states[sp.id]?.state || "idle";
     if (sp.act != null && sp.pause > 0 && (flow.breakId || flow.offMode || sp.queue.length || crewBusy(sp))) sp.pause = 0; // 할 일이 생기면 바로 일어난다

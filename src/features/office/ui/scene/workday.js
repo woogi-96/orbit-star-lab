@@ -23,7 +23,7 @@ import { roomOf } from "./map.js";
 import { clockScan } from "./monorail.js";
 import { atHome, endBreak, flashOn, job, leaveSeat, route, startBreak } from "./movement.js";
 import { PLACES } from "./places.js";
-import { byId, delivered, flow, mgr, people, prev, rail, reduce, sceneStartedAt, seen, sprites, states } from "./state.js";
+import { MEET, byId, delivered, flow, mgr, people, prev, rail, reduce, sceneStartedAt, seen, sprites, states } from "./state.js";
 
 export const overtimeNow = () => flow.offMode && (store.live.size > 0 || reportState.busy.size > 0);
 
@@ -31,11 +31,15 @@ export const overtimeNow = () => flow.offMode && (store.live.size > 0 || reportS
 const novaLast = () =>
   !!flow.offMode && !mgr.gone && !mgr.leaving && !mgr.waitTrain && (shiftHold() || sprites.some((sp) => !sp.gone));
 
+/** 회의 중에는 Nova가 쉬러 가지 않는다. 퇴근 시간이 되면 회의실에서 나와 퇴근한다. */
+const inMeeting = () => !!MEET.id && !flow.offMode;
+
 export function crewBusy(sp) {
   const st = states[sp.id]?.state;
   if (st === "running" || st === "queued") return true;
   if (reportState.busy.has(sp.id)) return true;
-  if (sp === mgr) return store.live.size > 0 || reportState.busy.size > 0 || sp.queue.length > 0 || endMailHold() || novaLast();
+  if (sp === mgr)
+    return store.live.size > 0 || reportState.busy.size > 0 || sp.queue.length > 0 || endMailHold() || novaLast() || inMeeting();
   return false;
 }
 

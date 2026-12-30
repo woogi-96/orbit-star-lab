@@ -71,14 +71,20 @@ When a crew member runs into an error, Nova has them try again. Only problems No
 
 Pressing the Meeting Station in the office opens a meeting room. Write an agenda, one item per line, and Nova and Claude start talking about it right away.
 
-**Inviting Muse.** Muse is made by another company, and the page cannot wake it. The **뮤즈 부르기** (Call Muse) button copies an invitation to paste into Muse. After that, Muse can listen and speak in the room through a small private server, without mail.
+**Inviting Muse.** Muse is made by another company, and the page cannot wake it. Write "뮤즈야" (Hey Muse) in the chat, or press **뮤즈 부르기** (Call Muse), and the page copies an invitation. A small helper on the owner's Mac, which is not part of this repository, notices it and sends the meeting number to the Muse app. Without the helper, paste the invitation into Muse yourself. After that, Muse can listen and speak in the room through a small private server, without mail.
+
+**In the office.** When a meeting starts, Nova tells the crew "잠시 회의 다녀오겠습니다" (I'm off to a meeting), they answer, and Nova walks into the Meeting Station. It shows the meeting while it lasts and an empty room the rest of the time. When the meeting ends, Nova posts a summary on the notice board, and the crew walk over to read it.
 
 **In the room**
 
 - An agenda you can tick off and add to
 - Your own notes, together with the next steps from the conclusion
 - A short AI summary and a conclusion that lists where opinions differed
+- Attached files (PDF, Word, Excel, text and code) that everyone in the room can read
+- Web addresses, which Claude looks up through web search. If it finds nothing, the room says so instead of guessing
 - Past meetings that you can search, reopen or delete
+
+Pictures and pages that need a login cannot be read.
 
 **Ground rules**
 
@@ -159,7 +165,7 @@ This repository contains no lecture material, personal details, mail addresses, 
 - **Saved data.** Chats, grades, quizzes, files and meetings are saved separately for each signed-in user, and other users cannot read them.
 - **Lecture material.** It belongs to its authors and is not included. The page reads it from the owner's private storage, and everyone else sees a locked library.
 - **Mail.** The page reads and sends mail only through the viewer's own Gmail connection, with their permission. School mail is never deleted.
-- **Meetings with Muse.** What is said in a meeting that Muse is invited to passes through a small private server. The page reaches it through the user's own Claude connector, so its address and keys are not in the code.
+- **Meetings with Muse.** What is said in a meeting that Muse is invited to, and the text of files attached there, passes through a small private server. The page reaches it through the user's own Claude connector, so its address and keys are not in the code.
 
 ## Runtime
 
@@ -212,7 +218,7 @@ assets/             cover animation and video for this page
 | `exams` | Practice exam papers |
 | `contests`, `activities` | Calendar, Astra C and résumé activities |
 | `papers`, `papertext`, `library` | Lunaria, the originals Scout has read, and the Lecture Library |
-| `meeting` | The live meeting room with Nova, Claude and Muse, and past meetings |
+| `meeting` | The live meeting room with Nova, Claude and Muse, attached files and links, meeting summaries, and past meetings |
 | `kyorong` | Meeting Station requests and mail with Kyorong |
 | `shift` | Working hours, clocking in and out |
 | `files` | Reading uploads and making PDF, Word, Excel, PowerPoint and ipynb files |
@@ -243,6 +249,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v194 | The Meeting Station shows the meeting while one is on, and an empty room after it ends · Nova tells the crew about the meeting, goes in, and comes out when it ends · Nova posts a summary of the meeting on the Notice Board, and the crew go and read it · Files and web addresses can be shared in the meeting room · Writing "뮤즈야" in the meeting calls Muse |
 | v193 | The Meeting Station opens a live meeting room. Woogi writes an agenda, and Nova, Claude and Muse talk about it in one chat, through a small private server instead of mail. The room has an agenda, memos, a summary, a conclusion and past meetings. The request list and the mail chat moved to their own tab, unchanged. Code that could no longer run was removed: rule notices the crew had already received, and one-day fixes for past dates |
 
 ### December 27, 2026
