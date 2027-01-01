@@ -106,11 +106,41 @@ export const yearBye = (sp) => {
   flashOn(sp, "네, 내년에 봐요!", "ok", 5000);
 };
 
+// 우기 지시(2027-01-01): 새해 첫날 퇴근 인사. Nova의 새해 인사 → Crew의 대답 → 모두 앞을 보고 손을 흔들며 우기에게 인사하고 퇴근한다.
+export const newYearDay = () => ymd(new Date(Date.now() - 3 * 36e5)) === "2027-01-01";
+const NEW_YEAR = { answer: 6000, wave: 11500, gather: 9000, hold: 6000 };
+function newYearBye() {
+  flashOn(mgr, "2027년 새해가 밝았습니다. 여러분들 새해 복 많이 받으세요.", "say", NEW_YEAR.answer);
+  const here = () => (flow.offMode ? people.filter((sp) => !sp.gone && !sp.leaving) : []);
+  setTimeout(
+    () =>
+      here()
+        .filter((sp) => sp !== mgr)
+        .forEach((sp, i) => setTimeout(() => flashOn(sp, "노바도 새해 복 많이 받으세요!", "say", 4200), i * 200)),
+    NEW_YEAR.answer,
+  );
+  // 산책하던 Crew가 자리에 돌아올 때까지 조금 기다렸다가 다 같이 인사한다.
+  const latest = performance.now() + NEW_YEAR.wave + NEW_YEAR.gather;
+  const wave = () => {
+    const now = performance.now(),
+      all = here();
+    if (now < latest && all.some((sp) => !atHome(sp) || sp.path.length)) return setTimeout(wave, 300);
+    all.forEach((sp, i) => {
+      sp.waveUntil = now + NEW_YEAR.hold;
+      sp.offAt = now + NEW_YEAR.hold + i * 500;
+      flashOn(sp, "우기도 새해 복 많이 받아. 그럼\u00a0퇴근해볼게!", "say", NEW_YEAR.hold); // 둘째 문장은 한 줄에 둔다
+    });
+  };
+  setTimeout(wave, NEW_YEAR.wave);
+}
+
 function startOff(first) {
   const t = performance.now(),
-    bye = !first && lastDay();
+    bye = !first && lastDay(),
+    hello = !first && newYearDay();
   const left = people.filter((sp) => sp !== mgr && crewBusy(sp));
-  if (bye) {
+  if (hello) newYearBye();
+  else if (bye) {
     flashOn(
       mgr,
       "2026년 마지막 근무가 끝났습니다. 2027년 새해부터는 과목본부에 새로운 크루가 들어올 예정입니다. 따뜻하게 맞이해 주세요.",
@@ -165,7 +195,7 @@ function startOff(first) {
   flow.wasOvertime = store.live.size > 0 || reportState.busy.size > 0;
   [...sprites, mgr].forEach((sp, i) => {
     sp.arriveAt = 0;
-    sp.offAt = first ? 0 : t + (bye ? 10500 : 2400) + i * 500;
+    sp.offAt = first ? 0 : t + (hello ? NEW_YEAR.wave + NEW_YEAR.gather + NEW_YEAR.hold : bye ? 10500 : 2400) + i * 500;
     if (first && !crewBusy(sp)) leaveWork(sp, true);
   });
 }

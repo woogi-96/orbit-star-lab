@@ -3,7 +3,7 @@ import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { saveFile } from "../../files/service/build.js";
-import { restDay } from "../../quizzes/service/quizzes.js";
+import { QZ_AGENTS, quizList, restDay } from "../../quizzes/service/quizzes.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { readPracticeData, savePractice } from "../repository.js";
@@ -19,6 +19,9 @@ export const isDone = (week) => logOf(week)?.status === "done";
 export const openWeek = () => practiceWeeks().find((w) => logOf(w)?.status === "open") || null;
 export const nextWeek = () => practiceWeeks().find((w) => !logOf(w)) || null;
 export const doneCount = () => practiceWeeks().filter(isDone).length;
+
+/** 퀴즈를 내는 Crew. Pyro는 연습이 준비되어 있거나 낸 코드 퀴즈가 있을 때만 보인다. */
+export const quizCrew = () => (practicePlan() || quizList("python").length ? [...QZ_AGENTS, "python"] : QZ_AGENTS);
 
 const today = () => ymd(new Date());
 const logs = () => practiceWeeks().map(logOf).filter(Boolean);

@@ -290,6 +290,28 @@ describe("일요일 코드 퀴즈", () => {
       expect(quizList("python")[0].questions).toHaveLength(8);
     });
 
+    it("빈칸을 두 번 적거나 준비 코드에 적어도 빈칸 문제가 빠지지 않는다", async () => {
+      tick("01");
+      const blank = (q, answer, code = "x = df['무게']") => ({ kind: "blank", fn: answer, q, answer, code, point: "" });
+      ready(
+        vi.fn().mockResolvedValue({
+          questions: [
+            blank("평균을 구한다: 빈칸 ____ 을 채우세요. x.____()", "mean"),
+            blank("중앙값을 구한다: 빈칸(____)에 들어갈 함수는? x.____()", "median"),
+            blank("가장 큰 값을 구한다", "max", "x = df['무게']\nx.____()"),
+            blank("가장 작은 값을 구한다: 빈칸 ____", "min", "x = df['무게']\nx.____()"),
+            blank("합을 구한다: x.____()", "sum"),
+          ],
+        }),
+      );
+      approveCapsule(capsule(1, { practice: "lab-1" }));
+      await made();
+      const made5 = quizList("python")[0].questions;
+      expect(made5.map((q) => q.answer)).toEqual(["mean", "median", "max", "min", "sum"]);
+      expect(made5.every((q) => q.q.split("____").length === 2 && q.q.includes("x.____()"))).toBe(true);
+      expect(made5.every((q) => q.code === "x = df['무게']")).toBe(true);
+    });
+
     it("만들지 못하면 캡슐을 지워도 30분 뒤 다시 낸다", async () => {
       tick("01");
       ready(vi.fn().mockRejectedValue(new Error("한도")));
@@ -310,7 +332,7 @@ describe("일요일 코드 퀴즈", () => {
       const ask = ready();
       approveCapsule(capsule(9));
       await made();
-      expect(ask).not.toHaveBeenCalled();
+      expect(ask.mock.calls.filter(([p]) => p.includes("코드 퀴즈"))).toEqual([]); // 결재 기록을 배우는 일은 따로 부른다
       await handIn(1, { codes: codes("did", "did", "did", "did") });
       ready();
       weekQuizTick();

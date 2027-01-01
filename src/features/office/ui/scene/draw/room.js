@@ -5,8 +5,9 @@ import { reviewOf } from "../../../../capsules/service/capsules.js";
 import { myEvents } from "../../../../contests/service/joins.js";
 import { missionList } from "../../../../missions/service/missions.js";
 import { paperView } from "../../../../papers/service/papers.js";
-import { QZ_AGENTS, quizList, quizState } from "../../../../quizzes/service/quizzes.js";
-import { CAPART, DISPLAY, FONT, wallBtn } from "../art.js";
+import { quizCrew } from "../../../../practice/service/practice.js";
+import { quizList, quizState } from "../../../../quizzes/service/quizzes.js";
+import { CAPART, DISPLAY, FONT, wallBtn, fortunePlanet } from "../art.js";
 import { cx } from "../canvas.js";
 import { AISLE_MID, ARCHIVE, ASTRABTN, CMDBTN, CORR, H, LECBTN, LOUNGE, PAPERBTN, REVIEWBTN, ROOMS, W } from "../map.js";
 import { flow, reduce, winStars } from "../state.js";
@@ -233,48 +234,80 @@ export function room(t) {
     px = vx + vw - 82 + Math.sin(slow / 7) * 9,
     py = vy + 44 + Math.sin(slow / 5) * 2.2,
     tilt = -0.25 + Math.sin(slow / 9) * 0.05;
-  const pc = {
-    dawn: ["#ffd9a8", "#b86a4a"],
-    day: ["#ffd08a", "#c4643a"],
-    dusk: ["#ffb07a", "#8a3048"],
-    night: ["#c9b8ff", "#4a3a8a"],
-  }[phase];
-  const pg = cx.createRadialGradient(px - 8, py - 10, 2, px, py, 30);
-  pg.addColorStop(0, pc[0]);
-  pg.addColorStop(1, pc[1]);
-  cx.fillStyle = pg;
-  ell(px, py, 28, 28);
-  cx.fill();
-  // 표면 무늬가 천천히 돌아간다
-  cx.save();
-  ell(px, py, 28, 28);
-  cx.clip();
-  cx.translate(px, py);
-  cx.rotate(tilt);
-  [
-    [-15, 5, 0],
-    [-3, 7, 31],
-    [10, 5, 58],
-  ].forEach(([by, bh, o], n) => {
-    cx.fillStyle = n % 2 ? "rgba(255,255,255,.10)" : "rgba(30,10,60,.16)";
-    for (let q = -1; q < 3; q++) {
-      const bx = ((slow * 1.6 + o) % 74) - 74 + q * 74;
+  const pouch = fortunePlanet(ymd(new Date()));
+  if (pouch?.naturalWidth) {
+    winGlow(px, py, 58, "rgba(255,150,70,A)", 0.5);
+    const ring = (from, to) => {
+      cx.strokeStyle = "rgba(255,214,120,.85)";
+      cx.lineWidth = 2;
       cx.beginPath();
-      cx.ellipse(bx, by, 24, bh / 2, 0, 0, 6.3);
+      cx.ellipse(px, py + 4, 50, 11, tilt, Math.PI * from, Math.PI * to);
+      cx.stroke();
+    };
+    ring(0, 2);
+    const h = 64,
+      w = (h * pouch.naturalWidth) / pouch.naturalHeight;
+    cx.save();
+    cx.imageSmoothingQuality = "high";
+    cx.translate(px, py - 9);
+    cx.rotate(Math.sin(slow / 4) * 0.05);
+    cx.drawImage(pouch, -w / 2, -h / 2, w, h);
+    cx.restore();
+    // 고리를 따라 도는 금빛 별
+    cx.fillStyle = "#ffe08a";
+    [0, 2.1, 4.2].forEach((o) => {
+      const a = slow / 3 + o,
+        x = Math.cos(a) * 50,
+        y = Math.sin(a) * 11;
+      if (y < 0 && Math.abs(x) < 28) return; // 복주머니 뒤로 지나간다
+      ell(px + x * Math.cos(tilt) - y * Math.sin(tilt), py + 4 + x * Math.sin(tilt) + y * Math.cos(tilt), 1.8, 1.8);
+      cx.fill();
+    });
+  } else planet();
+  function planet() {
+    const pc = {
+      dawn: ["#ffd9a8", "#b86a4a"],
+      day: ["#ffd08a", "#c4643a"],
+      dusk: ["#ffb07a", "#8a3048"],
+      night: ["#c9b8ff", "#4a3a8a"],
+    }[phase];
+    const pg = cx.createRadialGradient(px - 8, py - 10, 2, px, py, 30);
+    pg.addColorStop(0, pc[0]);
+    pg.addColorStop(1, pc[1]);
+    cx.fillStyle = pg;
+    ell(px, py, 28, 28);
+    cx.fill();
+    // 표면 무늬가 천천히 돌아간다
+    cx.save();
+    ell(px, py, 28, 28);
+    cx.clip();
+    cx.translate(px, py);
+    cx.rotate(tilt);
+    [
+      [-15, 5, 0],
+      [-3, 7, 31],
+      [10, 5, 58],
+    ].forEach(([by, bh, o], n) => {
+      cx.fillStyle = n % 2 ? "rgba(255,255,255,.10)" : "rgba(30,10,60,.16)";
+      for (let q = -1; q < 3; q++) {
+        const bx = ((slow * 1.6 + o) % 74) - 74 + q * 74;
+        cx.beginPath();
+        cx.ellipse(bx, by, 24, bh / 2, 0, 0, 6.3);
+        cx.fill();
+      }
+    });
+    cx.restore();
+    if (phase === "night") {
+      cx.fillStyle = "rgba(2,4,11,.55)";
+      ell(px + 10, py - 6, 26, 26);
       cx.fill();
     }
-  });
-  cx.restore();
-  if (phase === "night") {
-    cx.fillStyle = "rgba(2,4,11,.55)";
-    ell(px + 10, py - 6, 26, 26);
-    cx.fill();
+    cx.strokeStyle = phase === "night" ? "rgba(200,190,255,.55)" : "rgba(255,220,170,.7)";
+    cx.lineWidth = 2.5;
+    cx.beginPath();
+    cx.ellipse(px, py, 48, 10, tilt, Math.PI * 0.9, Math.PI * 2.1);
+    cx.stroke();
   }
-  cx.strokeStyle = phase === "night" ? "rgba(200,190,255,.55)" : "rgba(255,220,170,.7)";
-  cx.lineWidth = 2.5;
-  cx.beginPath();
-  cx.ellipse(px, py, 48, 10, tilt, Math.PI * 0.9, Math.PI * 2.1);
-  cx.stroke();
   // the small moon drifts slowly across the window through the day
   const mx = vx + 30 + ((hr * 60 + new Date().getMinutes()) / 1440) * (vw - 140) + (reduce ? 0 : Math.sin(t / 11000) * 4);
   cx.fillStyle = phase === "night" ? "#e8eefc" : "#7fb2ff";
@@ -504,17 +537,21 @@ export function room(t) {
     cx.font = `11px ${FONT}`;
     cx.fillStyle = "#c9d2ea";
     cx.fillText("본부", lx + w1 + 6, ly);
-    const nq = QZ_AGENTS.length,
+    const crew = quizCrew(),
+      nq = crew.length,
       rh = nq > 2 ? 30 : 38,
       gap = nq > 2 ? 32.5 : 44,
       top = nq > 2 ? 5 : 10,
       x = R.x - 4,
       w = R.w + 8;
-    QZ_AGENTS.forEach((a, i) => {
+    crew.forEach((a, i) => {
       const dy = R.y + top + i * gap,
         qs = quizList(a),
         open = qs.filter((q) => q.status === "open").length,
-        busy = quizState.busy.has(a) || [...quizState.busy].some((k) => k.startsWith("grade:qz-" + a));
+        busy =
+          quizState.busy.has(a) ||
+          quizState.busy.has("code:" + a) ||
+          [...quizState.busy].some((k) => k.startsWith("grade:qz-" + a));
       cx.fillStyle = "#1a2242";
       rr(x, dy, w, rh, 7);
       cx.fill();

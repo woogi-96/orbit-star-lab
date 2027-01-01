@@ -20,6 +20,7 @@ import meetingNova from "./images/meeting-nova.webp";
 import meetingClaude from "./images/meeting-claude.webp";
 import meetingMuse from "./images/meeting-muse.webp";
 import titleLogo from "./images/title-logo.webp";
+import fortunePlanet from "./images/fortune-planet.webp";
 import crestLogo from "./images/crest-logo.webp";
 
 // 크루 미니미 얼굴(우기가 준 그림). w·h 크기, cx 얼굴 중심, fit 옷 색, back Nova의 뒷머리
@@ -45,6 +46,7 @@ export const IMAGES = {
   train,
   titleLogo,
   crestLogo,
+  fortunePlanet,
   meetingRoom,
   meetingEmpty,
   meetingNova,

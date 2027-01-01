@@ -249,6 +249,8 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v206 | Fill-in-the-blank questions no longer go missing from Pyro's code quizzes |
+| v205 | The office shows Pyro in Review DB and Mission Control, and the crew leave on New Year's Day with a New Year greeting, waving to you. A fortune-pouch planet floats outside the window that day |
 | v204 | Approve a checked practice notebook in Star Capsule and Pyro adds up to ten code questions on that week to Review DB |
 | v203 | A Colab notebook is recognized by its contents even when its file name has no .ipynb, and Pyro accepts whichever columns you practiced on |
 | v202 | Pyro compares your own notebook with that week's practice file, whichever columns you chose, and adds what is missing. Colab notebooks (.ipynb) can be picked with the paperclip on a Mac and an iPhone |

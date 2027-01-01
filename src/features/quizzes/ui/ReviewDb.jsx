@@ -7,10 +7,9 @@ import { Disclaimer, Empty } from "../../../design-system/components/Labels.jsx"
 import { tone } from "../../../design-system/components/tone.js";
 import { runtime } from "../../../platform/runtime.js";
 import { openMC } from "../../grades/service/mission-control.js";
-import { doneCount, openWeek, practicePlan, practiceWeeks } from "../../practice/service/practice.js";
+import { doneCount, openWeek, practiceWeeks, quizCrew } from "../../practice/service/practice.js";
 import { makeQuiz } from "../service/make.js";
 import {
-  QZ_AGENTS,
   QZ_DAY_MAX,
   isCodeQuiz,
   isExam,
@@ -51,7 +50,7 @@ export function ReviewDb() {
     >
       <div className="pl-tools">
         <div className="chips" id="rvFilters">
-          {[...QZ_AGENTS, ...(showsPyro() ? ["python"] : [])].map((a) => (
+          {quizCrew().map((a) => (
             <Button key={a} kind="chip" aria-pressed={agent === a} onClick={() => showQuiz(null, a)}>
               {CREW[a].name} · {SUBJECT_OF[a]} {quizList(a).length}
             </Button>
@@ -80,9 +79,6 @@ export function ReviewDb() {
     </Dialog>
   );
 }
-
-/** Pyro는 연습이 준비되어 있거나 낸 코드 퀴즈가 있을 때만 보인다. */
-const showsPyro = () => !!practicePlan() || quizList("python").length > 0;
 
 function CodeQuizLine() {
   const week = openWeek();

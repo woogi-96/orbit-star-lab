@@ -116,9 +116,12 @@ export function job(sp, place, opts = {}, arg) {
   else go();
 }
 
+/** 앞을 보고 서서 손을 흔드는 중인지 */
+export const waving = (sp, now = performance.now()) => now < (sp.waveUntil || 0) && !sp.moving;
+
 export function sitStep(dt) {
   people.forEach((sp) => {
-    const w = atHome(sp) && !sp.path.length && !sp.gone && !sp.atSeat ? 1 : 0;
+    const w = atHome(sp) && !sp.path.length && !sp.gone && !sp.atSeat && !waving(sp) ? 1 : 0;
     sp.sit = reduce ? w : Math.max(0, Math.min(1, (sp.sit || 0) + (w ? dt : -dt) * 3.2));
   });
 }

@@ -3,7 +3,8 @@ import { isDate } from "../../../../../core/time.js";
 import { academicList } from "../../../../contests/service/academic.js";
 import { daysLeft } from "../../../../contests/service/joins.js";
 import { mcNew } from "../../../../grades/service/mission-control.js";
-import { QZ_AGENTS, quizLecs, quizList, scoreText, weekDone } from "../../../../quizzes/service/quizzes.js";
+import { doneCount, practiceWeeks, quizCrew } from "../../../../practice/service/practice.js";
+import { quizLecs, quizList, scoreText, weekDone } from "../../../../quizzes/service/quizzes.js";
 import { FONT } from "../art.js";
 import { cx } from "../canvas.js";
 import { BOARDS } from "../map.js";
@@ -23,13 +24,14 @@ export function boards(gapW) {
     rw = bw - 16 - side,
     MF = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
   const C2 = { predict: ["#6a35e8", "#c08bff"], stats: ["#2f4fd8", "#6cc3ff"] };
-  const info = QZ_AGENTS.map((a) => {
-    const lecs = quizLecs(a),
+  const info = quizCrew().map((a) => {
+    const pyro = a === "python", // Pyro는 실습파일 연습을 마친 주차로 센다
+      lecs = quizLecs(a),
       qs = quizList(a);
     return {
       a,
-      total: lecs.length,
-      done: lecs.filter((e) => weekDone(a, e.week)).length,
+      total: pyro ? practiceWeeks().length : lecs.length,
+      done: pyro ? doneCount() : lecs.filter((e) => weekDone(a, e.week)).length,
       last: qs.filter((q) => q.status === "graded").sort((x, z) => String(z.gradedAt).localeCompare(String(x.gradedAt)))[0],
       open: qs.filter((q) => q.status === "open").length,
     };

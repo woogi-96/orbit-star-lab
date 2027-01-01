@@ -8,7 +8,7 @@ import { cv, cx } from "../canvas.js";
 import { kyorong } from "../kyorong.js";
 import { BOARDS, DESKS, H, LOUNGE, LTABLE, MEETB, MGR, NOTICEB, ROOMS, SIT, SOFA_Y, W } from "../map.js";
 import { railDraw, sensorAt } from "../monorail.js";
-import { atHome, shiftW } from "../movement.js";
+import { atHome, shiftW, waving } from "../movement.js";
 import { flow, mgr, people, reduce, sparks, sprites, states, view } from "../state.js";
 import { step } from "../step.js";
 import { crewBusy, overtimeNow } from "../workday.js";
@@ -103,7 +103,8 @@ function draw(t) {
   captainBack();
   const novaHome = atHome(mgr);
   captainFront(states.manager?.state === "running" || !!mgr.status);
-  if (novaHome && !mgr.gone) alien(mgr.x, mgr.y + SIT(mgr), CREW.manager, { selected: ui.agent === "manager", sit: mgr.sit });
+  if (novaHome && !mgr.gone)
+    alien(mgr.x, mgr.y + SIT(mgr), CREW.manager, { selected: ui.agent === "manager", sit: mgr.sit, hand: waving(mgr) });
   // collected capsules waiting on Nova's desk
   for (let k = 0; k < Math.min(mgr.stack, 8); k++) {
     cx.fillStyle = "#eef3ff";
@@ -158,6 +159,7 @@ function draw(t) {
           if (!resting(sp, sp.a, { selected: ui.agent === sp.id }, performance.now()))
             alien(sp.x, sp.y + SIT(sp), sp.a, {
               sit: sp.sit,
+              hand: waving(sp),
               tag: sp.tag && performance.now() - sp.tag.t < 1500 ? sp.tag : null,
               walking: sp.moving,
               carrying: sp.carrying,
@@ -181,6 +183,7 @@ function draw(t) {
   function alienMgr() {
     if (resting(mgr, CREW.manager, { selected: ui.agent === "manager" }, performance.now())) return;
     alien(mgr.x, mgr.y, CREW.manager, {
+      hand: waving(mgr),
       walking: mgr.moving,
       carrying: mgr.carrying,
       selected: ui.agent === "manager",

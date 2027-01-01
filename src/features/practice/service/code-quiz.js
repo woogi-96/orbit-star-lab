@@ -83,6 +83,25 @@ export function codeQuizTick() {
   });
 }
 
+/**
+ * 빈칸 문제는 문제 글에 ____ 이 한 번만 있어야 한다. "빈칸 ____ 을 채우세요: x.____()"처럼 말로 한 번 더 적었거나
+ * 빈칸이 든 줄을 준비 코드에 두었으면 바로잡는다. 그대로 두면 빈칸 문제가 모두 빠진다.
+ */
+function oneBlank(q) {
+  if (q?.kind !== "blank") return q;
+  const count = (x) => (String(x || "").match(/_{2,}/g) || []).length;
+  let text = String(q.q || ""),
+    code = String(q.code || "");
+  if (count(text) > 1) text = text.replace(/빈칸\s*[\[(（「'"`]*_{2,}[\])）」'"`]*/g, "빈칸");
+  const lines = code.split("\n"),
+    at = lines.findIndex((l) => count(l));
+  if (at >= 0) {
+    if (!count(text) || /빈칸\s*_{2,}(?![\w(.])/.test(text)) text = `${text.replace(/_{2,}/g, "")}\n${lines[at].trim()}`;
+    code = lines.filter((_, i) => i !== at).join("\n");
+  }
+  return { ...q, q: text, code };
+}
+
 async function makeCodeQuiz(weeks, { id, title, period, lib, what, why }) {
   const A = CREW.python;
   quizState.busy.add(BUSY);
@@ -98,7 +117,7 @@ async function makeCodeQuiz(weeks, { id, title, period, lib, what, why }) {
     });
     const res = await runtime.sample.json(withNotices(prompt), { cache: false });
     // 우기 지시(2027-01-01): 겹치는 문제는 빼고, 꼭 10문제가 아니어도 된다.
-    const questions = parseQuizQs(res)
+    const questions = parseQuizQs({ questions: (res?.questions || []).map(oneBlank) })
       .filter((q) => q.kind !== "choice")
       .slice(0, 10);
     if (questions.length < 5) throw new Error("문제를 만들지 못했어요");

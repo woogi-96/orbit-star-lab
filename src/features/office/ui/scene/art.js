@@ -66,6 +66,10 @@ export const DISPLAY = '"Black Han Sans", "Apple SD Gothic Neo", sans-serif';
 // Side view of the spaceship monorail: navy-and-silver hull, angled cockpit glass, lit cabin windows, solar wing, rear thruster.
 export const TRAIN_IMG = pic(IMAGES.train);
 
+// 우기 지시(2027-01-01): 새해 첫날 하루만 창밖에 복주머니 행성이 뜬다. 그림은 그날만 읽는다.
+let fortune = null;
+export const fortunePlanet = (day) => (day === "2027-01-01" ? (fortune ||= pic(IMAGES.fortunePlanet)) : null);
+
 // 크요롱: Muse 소식을 배달하는 초록 공룡(우기가 준 그림, 배경 제거). Meeting Station 탁자의 MUSE 화면 자리에 나타났다가 메일 처리가 끝나면 사라진다.
 // 회의실 그림(우기가 준 그림)과 아무도 없는 회의실
 export const ROOM_IMG = pic(IMAGES.meetingRoom);

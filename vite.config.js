@@ -16,7 +16,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["tests/**/*.test.js"],
+    include: ["tests/**/*.test.{js,jsx}"],
     environment: "jsdom",
     globalSetup: "tests/support/build-once.js",
     env: { TZ: "Asia/Seoul" },
