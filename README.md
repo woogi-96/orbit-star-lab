@@ -87,7 +87,7 @@ Pressing the Meeting Station in the office opens a meeting room. Write an agenda
 - Attached files (PDF, Word, Excel, text and code) that everyone in the room can read
 - Web addresses, which Claude looks up through web search. If it finds nothing, the room says so instead of guessing
 - A choice of who to ask: everyone, Nova, Claude or Muse. Only the one you pick answers
-- Nova's view of your study records. When the talk turns to quizzes or studying, Nova can report your scores, missed questions and the weeks left, so Claude and Muse can plan with you
+- Nova's view of the whole center. Ask about notices, days off, today's quizzes, crew work, deadlines or papers and Nova answers from the records. When the talk turns to studying, Nova also sees your scores and missed questions, so Claude and Muse can plan with you
 - Past meetings that you can search, reopen or delete
 
 Pictures and pages that need a login cannot be read.
@@ -273,6 +273,9 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v214 | Outside the office window, the green and the orange Kyorong drift by in soft 3D. They float in, wave to each other, roll over once and fly off, then come back from the other side a little later |
+| v213 | In the meeting room Nova sees the whole center: notices, days off, working hours, which week and round of quizzes you are on, practice, crew work, results waiting for approval, the school calendar, contests and papers. Ask about any of them and Nova answers from the records. Claude and Muse know only what Nova says · When you ask everyone, Nova answers first, so Claude hears the facts · Everyone speaks in one or two short sentences · New meeting notes replace the earlier ones on the Notice Board. Pinned notes stay, and work a crew member has not picked up yet moves to the new notes |
+| v212 | If you say in a meeting what the crew may be told ("share only this, nothing else"), the meeting notes on the Notice Board hold only that. The full notes stay in **Past meetings**, for you. If Nova cannot tell what may be shared, nothing is posted and you can try again |
 | v211 | In the meeting room you choose who you are asking: everyone, Nova, Claude or Muse. Only the one you pick answers, and everyone answers when you ask everyone. Asking Muse while Muse is away also calls Muse · The Notice Board has a new **Meeting notes** tab. When a meeting ends, Nova posts what was decided, the main opinions and the next steps there, tells the crew, and they read and check it off · If the meeting gave a crew member something to do, it goes into the work log by itself as soon as that crew member checks the notes, and the work starts · Nova says "잠시 회의 다녀오겠습니다" only when going to a meeting. When going to ask Muse or Claude something, or to read their answers, Nova says "잠시 자리를 비웁니다" (I'll be away for a moment) and the crew answer |
 | v210 | In a meeting about studying, Nova can look at the quizzes the crew gave, your answers and scores, and what is left, and share them with Claude and Muse · Asking "뮤즈는?" also calls Muse · Last month's capsules are cleared a minute after the center opens instead of ten |
 | v209 | On the first of each month, capsules approved in earlier months are deleted to free storage, and Nova lists what was removed · The center takes only the answers to its own requests from the request box, so answers meant for other tools are no longer taken · Pictures and videos that arrive are reported as received instead of unreadable · This page describes the current features |

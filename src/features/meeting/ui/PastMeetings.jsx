@@ -49,11 +49,12 @@ function PastMeeting({ meeting: m }) {
           </ConfirmButton>
         )}
       </div>
-      {(end || m.summary) && (
+      {(end || m.summary || m.minutes) && (
         <details>
           <summary>결론과 요약 보기</summary>
           {m.summary && <RichText text={m.summary.text} />}
           {end && <RichText text={end} />}
+          {m.minutes && <RichText text={m.minutes.text} />}
         </details>
       )}
     </article>

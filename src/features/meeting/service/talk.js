@@ -1,10 +1,10 @@
 import { notify } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
-import { NAMES, conclusionPrompt, minutesPrompt, summaryPrompt, turnPrompt } from "../prompts.js";
+import { NAMES, conclusionPrompt, minutesPrompt, splitShare, summaryPrompt, turnPrompt } from "../prompts.js";
 import { addLine, createMeeting, hasJoined, isOpen, keep, openMeeting, room, tell } from "./meetings.js";
 import { linksIn, readLinks, takeAttached } from "./material.js";
 import { postMinutes } from "./minutes.js";
-import { studyRecord } from "./records.js";
+import { centerRecord } from "./center.js";
 import { askMuseIn, callMuse, closeRoom, linkTick, museHere, wakeLink } from "./muse.js";
 
 // 뮤즈의 말에 노바나 클로드가 이어서 답하는 횟수. 우기가 말할 때마다 다시 채운다.
@@ -55,7 +55,7 @@ async function speak(m, who, isConclusion) {
   try {
     const clean = isConclusion ? (t) => t : tidy;
     const text = await ask(
-      isConclusion ? conclusionPrompt(m) : turnPrompt(m, who, who === "nova" ? studyRecord(m) : null),
+      isConclusion ? conclusionPrompt(m) : turnPrompt(m, who, who === "nova" ? centerRecord(m) : null),
       (t) => {
         room.partial = clean(t);
         notify();
@@ -105,7 +105,8 @@ export function chooseTarget(to) {
   notify();
 }
 
-const ANSWERS = { all: ["cc", "nova"], nova: ["nova"], cc: ["cc"], kyo: [] };
+// 센터의 사실은 노바가 먼저 알려 주고, 클로드는 그것을 듣고 말한다.
+const ANSWERS = { all: ["nova", "cc"], nova: ["nova"], cc: ["cc"], kyo: [] };
 
 export function say(m, typed) {
   const files = takeAttached(m);
@@ -170,7 +171,12 @@ export function summarize(m) {
 async function minutes(m) {
   tell("노바가 회의 결과를 정리하고 있어요.");
   try {
-    if (m.minutes?.heard !== m.lines.length) m.minutes = { text: await ask(minutesPrompt(m), () => {}), heard: m.lines.length };
+    if (m.minutes?.heard !== m.lines.length) {
+      const text = await ask(minutesPrompt(m), () => {});
+      // 공유할 내용을 모르면 감출 말까지 올릴 수 있으니 올리지 않는다.
+      if (!splitShare(text)) throw { say: "크루에게 무엇을 공유할지 정리하지 못했어요." };
+      m.minutes = { text, heard: m.lines.length };
+    }
     keep(m);
     tell(postMinutes(m));
   } catch (e) {

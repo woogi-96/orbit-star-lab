@@ -8,6 +8,7 @@ import scout from "./images/crew-scout.webp";
 import finder from "./images/crew-finder.webp";
 import kyorong from "./images/kyorong.webp";
 import kyorongClaude from "./images/kyorong-claude.webp";
+import kyorongSpace from "./images/kyorong-space.webp";
 import wallPaper from "./images/wall-paper.webp";
 import wallLectures from "./images/wall-lec.webp";
 import wallAstra from "./images/wall-astra.webp";
@@ -38,6 +39,7 @@ export const MINI = {
 export const IMAGES = {
   kyorong,
   kyorongClaude,
+  kyorongSpace,
   wallPaper,
   wallLectures,
   wallAstra,

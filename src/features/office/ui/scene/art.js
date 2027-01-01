@@ -75,6 +75,8 @@ export const fortunePlanet = (day) => (day === "2027-01-01" ? (fortune ||= pic(I
 export const ROOM_IMG = pic(IMAGES.meetingRoom);
 export const EMPTY_IMG = pic(IMAGES.meetingEmpty);
 export const KYO_IMG = pic(IMAGES.kyorong);
+// 창밖을 떠다니는 두 크요롱(우기가 준 영상에서 오린 그림 60장)
+export const SPACE_KYO = pic(IMAGES.kyorongSpace);
 export const CLD_IMG = pic(IMAGES.kyorongClaude);
 export const MINI_IMG = Object.fromEntries(
   Object.entries(MINI).map(([id, m]) => [id, { head: pic(m.src), back: m.back ? pic(m.back.src) : null }]),

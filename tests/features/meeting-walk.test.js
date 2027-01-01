@@ -131,13 +131,20 @@ test("퇴근 시간이 되면 회의 중이어도 회의실에서 나온다", ()
 });
 
 test("요청함을 보러 가거나 부탁하러 갈 때는 자리를 비운다고 말하고, Crew가 대답한다", async () => {
+  // 앞 테스트에서 퇴근하던 Crew가 모두 돌아올 때까지 기다린다.
+  for (let i = 0; i < 120 && sprites.some((sp) => sp.gone || sp.leaving); i++) walk(0.5);
   walk(5);
   room.tab = "requests";
   const open = vi.fn(() => (ui.dialog = "musePanel"));
   visitRoom(open);
   expect(mgr.flash.text).toBe("잠시 자리를 비웁니다");
-  walk(2.5);
-  expect(sprites.every((sp) => sp.flash?.text === "네!")).toBe(true);
+  // 대답한 뒤 바로 아침 인사를 하는 Crew도 있어서, 그사이에 한 번이라도 대답했는지 본다.
+  const answered = new Set();
+  for (let i = 0; i < 50; i++) {
+    walk(0.05);
+    sprites.filter((sp) => sp.flash?.text === "네!").forEach((sp) => answered.add(sp));
+  }
+  expect(answered.size).toBe(sprites.length);
   walk(20);
   expect(open).toHaveBeenCalledTimes(1);
   ui.dialog = null;

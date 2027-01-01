@@ -9,13 +9,14 @@ import {
   meetingTick,
   museState,
   resumeMeeting,
+  retryMinutes,
   say,
   targetOf,
   startMeeting,
 } from "../../src/features/meeting/service/talk.js";
 import { attachFiles, linksIn } from "../../src/features/meeting/service/material.js";
-import { markRead, minutesList, noticeList } from "../../src/features/notices/service/board.js";
-import { crewWorkOf } from "../../src/features/meeting/prompts.js";
+import { markRead, minutesList, noticeList, postCrewNotice } from "../../src/features/notices/service/board.js";
+import { crewWorkOf, splitShare } from "../../src/features/meeting/prompts.js";
 import { gmail } from "../../src/platform/gmail.js";
 import { runtime } from "../../src/platform/runtime.js";
 
@@ -68,7 +69,9 @@ beforeEach(() => {
   Object.assign(link, { busy: false, checkedAt: 0, fails: 0, seenAt: 0, activeAt: 0, calledAt: 0, meeting: null });
   runtime.sample = async (prompt) => {
     prompts.push(prompt);
-    return { text: `의견 ${prompts.length}` };
+    return {
+      text: `${prompt.includes("**크루 공유**") ? "**크루 공유**\n- 모두\n\n**정한 것**\n- " : ""}의견 ${prompts.length}`,
+    };
   };
   gmail.gm = {
     callTool: async (name, tool, args) => {
@@ -193,14 +196,37 @@ test("마치면 노바가 결과를 회의기록에 올리고, 다시 마쳐도 
   expect([minutesList().length, noticeList().length]).toEqual([1, 0]);
   expect(prompts.at(-1)).toContain("**정한 것**");
   expect(notice.text).toContain("참석: 우기, 노바, 클로드\n");
-  expect(notice.text).toContain(m.minutes.text);
+  const rest = () => splitShare(m.minutes.text).rest.replace(/\*\*/g, "").replace(/^- /gm, "· ");
+  expect(notice.text).toContain(rest());
+  expect(notice.text).not.toContain("크루 공유");
   resumeMeeting(m);
   say(m, "노바, 하나만 더");
   await pass(3);
   endMeeting(m);
   await pass(2);
   expect(store.profile.board.map((n) => n.id)).toEqual([notice.id]);
-  expect(store.profile.board[0].text).toContain(m.minutes.text);
+  expect(store.profile.board[0].text).toContain(rest());
+});
+
+test("우기가 공유할 내용을 정하면 크루에게는 그것만 올린다", async () => {
+  startMeeting("1월 계획", false);
+  await pass(3);
+  const m = currentMeeting();
+  say(m, "크루들한테는 퀴즈 현행 유지라고만 공유해. 다른 건 공유하지 말고");
+  await pass(3);
+  let answer = "**정한 것**\n- 2차 미팅은 5일";
+  runtime.sample = async () => ({ text: answer });
+  endMeeting(m);
+  await pass(2);
+  expect(store.profile.board).toEqual([]);
+  expect(room.note).toContain("회의기록 올리기");
+  answer = `**크루 공유**\n- 1월 첫째 주는 퀴즈 현행 유지\n\n${answer}\n\n**Crew 업무**\n- 없음`;
+  retryMinutes(m);
+  await pass(2);
+  expect(store.profile.board[0].text).toBe("· 1월 첫째 주는 퀴즈 현행 유지");
+  expect(store.profile.board[0].todo).toBeUndefined();
+  expect(m.minutes.text).toContain("2차 미팅은 5일");
+  expect(splitShare("**크루 공유**\n- 모두\n\n**정한 것**\n- 복습")).toEqual({ only: "", rest: "**정한 것**\n- 복습" });
 });
 
 test("정리하지 못하면 기록을 올리지 않고 알려 준다", async () => {
@@ -257,6 +283,75 @@ test("마치지 않고 잊은 회의는 세 시간 뒤 진행 중으로 보지 �
   expect(liveMeeting()).toBe(null);
 });
 
+test("새 회의기록이 올라오면 이전 기록은 지우고, 고정한 기록과 아직 확인하지 않은 일은 남긴다", () => {
+  const first = postCrewNotice({ title: "회의기록 · 첫째", text: "가", work: [{ crew: "stats", task: "요약 노트" }] });
+  store.profile.board.push({
+    id: "pin",
+    t: "2026-12-29T01:00:00Z",
+    title: "회의기록 · 고정",
+    text: "나",
+    pinned: true,
+    from: "nova",
+  });
+  store.profile.board.push({ id: "mine", t: "2026-12-29T01:00:00Z", title: "우기 공지", text: "다", pinned: false });
+  const second = postCrewNotice({ title: "회의기록 · 둘째", text: "라", work: [] });
+  expect(store.profile.board.map((n) => n.id).sort()).toEqual(["mine", "pin", second].sort());
+  expect(first).not.toBe(second);
+  const notice = () => store.profile.board.find((n) => n.id === second);
+  expect(notice().todo.map((x) => x.task)).toEqual(["요약 노트"]);
+  postCrewNotice({ id: second, title: "회의기록 · 둘째", text: "라마", work: [] });
+  expect(notice()).toMatchObject({ text: "라마", todo: [{ task: "요약 노트" }] });
+});
+
+/** 노바가 건네받은 센터의 모습 */
+const centerIn = (prompt) => JSON.parse(prompt.split("\n").find((l) => l.startsWith('{"오늘"')) || "null");
+
+test("센터 운영을 물으면 노바는 공지와 휴일, 지금 푸는 주차를 보고 대답한다", async () => {
+  store.loaded = true;
+  const before = store.profile;
+  store.profile = {
+    ...before,
+    leaves: ["2026-12-31"],
+    board: [{ id: "n1", t: "2026-12-30T00:30:00Z", title: "특별 휴무", text: "내일은 센터가 쉬어요", pinned: false }],
+  };
+  ["3", "4"].forEach((week) =>
+    store.lib.set(`s${week}`, { id: `s${week}`, agent: "stats", week, title: `${week}주차`, text: "가" }),
+  );
+  const quiz = { agent: "stats", date: "2026-12-30", kind: "week", type: "choice", questions: [{ q: "평균은?" }], results: [] };
+  store.quizzes.set("q1", {
+    ...quiz,
+    id: "q1",
+    week: "3",
+    round: 1,
+    status: "graded",
+    gradedAt: "2026-12-30T01:30:00Z",
+    score: 1,
+  });
+  store.quizzes.set("q2", { ...quiz, id: "q2", week: "3", round: 2, status: "open" });
+  startMeeting("내일 계획", false);
+  await pass(3);
+  say(currentMeeting(), "내일 쉬는 날이라고 올렸는데, 지금 통계 몇 주차야?");
+  await pass(3);
+  const [nova, claude] = prompts.slice(-2);
+  expect(centerIn(nova)).toMatchObject({
+    오늘: "2026-12-30(수)",
+    특별휴일: "2026-12-31(목)",
+    다음_출근일: "2027-01-01(금)",
+    공지_게시판: expect.stringContaining("내일은 센터가 쉬어요"),
+  });
+  expect(centerIn(nova).퀴즈.find((x) => x.담당 === "Quanty")).toMatchObject({
+    지금_주차: "3주차",
+    오늘_나온_퀴즈: ["3주차 1회차: 1/1", "3주차 2회차: 아직 안 풂"],
+    남은_주차: "3, 4",
+  });
+  expect(claude).toContain("너는 클로드다");
+  expect(claude).not.toContain("내일은 센터가 쉬어요");
+  expect([nova, claude].every((p) => p.includes("1~2문장"))).toBe(true);
+  store.quizzes.clear();
+  store.lib.clear();
+  Object.assign(store, { profile: before, loaded: false });
+});
+
 test("공부 이야기가 나오면 노바만 퀴즈 기록을 보고, 아니면 아무도 보지 않는다", async () => {
   store.loaded = true;
   const quiz = (more) => ({ agent: "stats", week: "3", date: "2026-12-29", kind: "week", type: "choice", ...more });
@@ -284,7 +379,7 @@ test("공부 이야기가 나오면 노바만 퀴즈 기록을 보고, 아니면
   say(currentMeeting(), "노바야, 내가 퀴즈 푼 거 확인해서 공유해 줘");
   await pass(3);
   expect(prompts).toHaveLength(1);
-  const record = JSON.parse(prompts[0].split("\n").find((l) => l.startsWith('{"오늘"')));
+  const record = centerIn(prompts[0]).학습_기록;
   expect(record.과목별.find((x) => x.담당 === "Quanty")).toMatchObject({
     최근_결과: [{ 퀴즈: "3주차 2회차", 결과: "1/2" }],
     아직_안_푼_퀴즈: ["3주차 3회차"],
@@ -331,7 +426,7 @@ test("고른 상대만 대답하고, 모두를 고르면 모두 대답한다", a
   museSays("좋은 생각이야");
   await pass(4);
   expect(said().at(-1)).toBe("kyo");
-  expect(await ask("all", "다들 어때?")).toEqual(["me", "cc", "nova"]);
+  expect(await ask("all", "다들 어때?")).toEqual(["me", "nova", "cc"]);
   expect(server.lines.find((l) => l.text === "[모두에게] 다들 어때?")).toBeTruthy();
   expect(prompts.at(-1)).toContain("우기가 모두에게 물었다");
   museSays("나도 좋아");
@@ -362,7 +457,7 @@ test("자리에 없는 뮤즈에게 물으면 한 번만 부르고, 고르지 �
 });
 
 test("회의에서 정한 Crew의 일은 그 Crew가 회의기록을 확인하면 업무일지에 한 번만 들어간다", async () => {
-  const work = (text) => `**정한 것**\n- 복습\n\n**Crew 업무**\n${text}`;
+  const work = (text) => `**크루 공유**\n- 모두\n\n**정한 것**\n- 복습\n\n**Crew 업무**\n${text}`;
   expect(crewWorkOf(work("- 없음"))).toEqual([]);
   expect(crewWorkOf("**정한 것**\n- Orbit: 이건 업무가 아니다")).toEqual([]);
   store.wlog.clear();

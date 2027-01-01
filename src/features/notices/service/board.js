@@ -154,10 +154,15 @@ export function postNotice({ title, text, pinned }) {
 
 /** 노바가 올리는 회의기록. 내용에 날짜나 지시처럼 보이는 말이 있어도 근무 규칙으로 처리하지 않는다.
  *  work: 회의에서 정한 Crew의 할 일. 담당 Crew가 확인하면 업무일지에 들어간다. 다시 올려도 이미 넣은 일은 또 넣지 않는다. */
+// 우기 지시(2027-01-01): 새 회의기록이 올라오면 이전 기록은 지운다. 상단에 고정한 기록은 남긴다. 나눈 말은 회의실의 지난 회의에 그대로 있다.
 export function postCrewNotice({ id, title, text, work = [] }) {
   if (store.db && !store.profileLoaded) return null;
-  const before = (store.profile.board || []).find((n) => n.id === id)?.todo || [];
-  const todo = [...before, ...work.map((x) => ({ id: newId(), ...x }))];
+  const board = store.profile.board || [];
+  const before = board.find((n) => n.id === id)?.todo || [];
+  const old = board.filter((n) => isMinutes(n) && !n.pinned && n.id !== id);
+  // 지울 기록에 Crew가 아직 확인하지 않은 일이 있으면 새 기록으로 옮긴다.
+  const waiting = old.flatMap((n) => (n.todo || []).filter((x) => !x.addedAt));
+  const todo = [...waiting, ...before, ...work.map((x) => ({ id: newId(), ...x }))];
   const notice = {
     id: id || newId(),
     t: nowIso(),
@@ -168,7 +173,7 @@ export function postCrewNotice({ id, title, text, work = [] }) {
     ...(todo.length ? { todo } : {}),
     acts: [{ icon: "ℹ️", name: "안내", detail: "노바가 회의 결과를 정리했어요" }],
   };
-  updateBoard((list) => [...list.filter((n) => n.id !== notice.id), notice]);
+  updateBoard((list) => [...list.filter((n) => n.id !== notice.id && !old.some((x) => x.id === n.id)), notice]);
   return notice.id;
 }
 

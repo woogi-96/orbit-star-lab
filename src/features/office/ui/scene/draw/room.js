@@ -12,6 +12,7 @@ import { cx } from "../canvas.js";
 import { AISLE_MID, ARCHIVE, ASTRABTN, CMDBTN, CORR, H, LECBTN, LOUNGE, PAPERBTN, REVIEWBTN, ROOMS, W } from "../map.js";
 import { flow, reduce, winStars } from "../state.js";
 import { ell, fitText, rr } from "./shapes.js";
+import { windowKyorong } from "./window-kyorong.js";
 
 export function room(t) {
   // deck plating
@@ -230,6 +231,7 @@ export function room(t) {
     ell(vx + 64, vy + vh - 2, 13, 13);
     cx.fill();
   }
+  windowKyorong({ x: vx, y: vy, w: vw, h: vh }, t, phase === "night");
   const slow = reduce ? 0 : t / 1000,
     px = vx + vw - 82 + Math.sin(slow / 7) * 9,
     py = vy + 44 + Math.sin(slow / 5) * 2.2,
