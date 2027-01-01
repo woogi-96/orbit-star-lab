@@ -3,6 +3,7 @@ import { store, ui } from "../../src/core/store.js";
 import { currentMeeting, room } from "../../src/features/meeting/service/meetings.js";
 import { endMeeting, startMeeting } from "../../src/features/meeting/service/talk.js";
 import { minutesPosted, visitRoom } from "../../src/features/office/ui/scene/meeting-walk.js";
+import { askVisit, meeting } from "../../src/features/office/ui/scene/actions.js";
 import { atHome, job } from "../../src/features/office/ui/scene/movement.js";
 import { MEET, flow, mgr, sprites } from "../../src/features/office/ui/scene/state.js";
 import { step } from "../../src/features/office/ui/scene/step.js";
@@ -24,7 +25,7 @@ beforeEach(() => {
   store.profile = { ...store.profile, board: [] };
   ui.dialog = null;
   sprites.forEach((sp) => (sp.boardGo = 0));
-  Object.assign(room, { cur: null, files: [] });
+  Object.assign(room, { cur: null, files: [], tab: "room" });
   runtime.sample = async () => ({ text: "의견" });
   walk(1);
 });
@@ -50,10 +51,13 @@ test("회의를 시작하면 인사하고 회의실에 들어가고, 마치면 �
   expect([mgr.inRoom, atHome(mgr)]).toEqual([false, true]);
   expect(mgr.flash.text).toBe("회의 끝났습니다!");
   walk(4);
-  store.profile = { ...store.profile, board: [{ id: "n", t: new Date().toISOString(), title: "회의 요약", acts: [] }] };
+  store.profile = {
+    ...store.profile,
+    board: [{ id: "n", t: new Date().toISOString(), title: "회의기록", from: "nova", acts: [] }],
+  };
   minutesPosted();
   walk(6);
-  expect(mgr.flash.text).toBe("회의 내용 올렸습니다. 확인해 보세요!");
+  expect(mgr.flash.text).toBe("회의가 끝나서 기록을 올렸어요. 확인해 주세요!");
   walk(60);
   expect(Object.keys(store.profile.board[0].reads)).toHaveLength(7);
 });
@@ -73,7 +77,10 @@ test("Meeting Station을 누르면 Nova가 출입증을 찍고 들어간 다음 
   walk(3);
   expect([mgr.inRoom, MEET.begun]).toEqual([true, true]);
   endMeeting(currentMeeting());
-  store.profile = { ...store.profile, board: [{ id: "n", t: new Date().toISOString(), title: "회의 요약", acts: [] }] };
+  store.profile = {
+    ...store.profile,
+    board: [{ id: "n", t: new Date().toISOString(), title: "회의기록", from: "nova", acts: [] }],
+  };
   minutesPosted();
   walk(40);
   expect([mgr.inRoom, MEET.begun && !!MEET.id]).toEqual([true, false]); // 창을 닫을 때까지 회의실에 있는다
@@ -85,7 +92,7 @@ test("Meeting Station을 누르면 Nova가 출입증을 찍고 들어간 다음 
     if (mgr.flash) said.add(mgr.flash.text);
   }
   const order = [...said].filter((t) => /^회의/.test(t));
-  expect(order).toEqual(["회의 끝났습니다!", "회의 내용 올렸습니다. 확인해 보세요!"]);
+  expect(order).toEqual(["회의 끝났습니다!", "회의가 끝나서 기록을 올렸어요. 확인해 주세요!"]);
   walk(60);
   expect(Object.keys(store.profile.board[0].reads)).toHaveLength(7);
   expect(open).toHaveBeenCalledTimes(1);
@@ -121,4 +128,45 @@ test("퇴근 시간이 되면 회의 중이어도 회의실에서 나온다", ()
   expect(flow.offMode).toBe(true);
   expect(mgr.inRoom).toBe(false);
   expect(MEET.id).toBe(currentMeeting().id);
+});
+
+test("요청함을 보러 가거나 부탁하러 갈 때는 자리를 비운다고 말하고, Crew가 대답한다", async () => {
+  walk(5);
+  room.tab = "requests";
+  const open = vi.fn(() => (ui.dialog = "musePanel"));
+  visitRoom(open);
+  expect(mgr.flash.text).toBe("잠시 자리를 비웁니다");
+  walk(2.5);
+  expect(sprites.every((sp) => sp.flash?.text === "네!")).toBe(true);
+  walk(20);
+  expect(open).toHaveBeenCalledTimes(1);
+  ui.dialog = null;
+  walk(30);
+  expect([mgr.inRoom, atHome(mgr)]).toEqual([false, true]);
+
+  const heard = async (go) => {
+    const said = new Set();
+    go();
+    for (let i = 0; i < 80; i++) {
+      walk(0.5);
+      if (mgr.flash) said.add(mgr.flash.text);
+      if (sprites[0].flash) said.add(sprites[0].flash.text);
+      await vi.advanceTimersByTimeAsync(0);
+    }
+    return said;
+  };
+  const met = vi.fn();
+  const asked = await heard(() => {
+    askVisit(met);
+    askVisit(met); // 잇달아 부탁해도 한 번만 다녀온다
+  });
+  expect(met).toHaveBeenCalledTimes(1);
+  expect(asked).toContain("잠시 자리를 비웁니다");
+  expect(asked).toContain("네!");
+  expect(asked).toContain("뮤즈야, 부탁할게!");
+  const read = await heard(() => meeting(() => {}, "claude"));
+  expect(read).toContain("잠시 자리를 비웁니다");
+  expect(read).toContain("클로드야 고마워! 바로 읽어 볼게");
+  for (const said of [asked, read]) expect([...said].join()).not.toContain("회의");
+  expect(atHome(mgr)).toBe(true);
 });

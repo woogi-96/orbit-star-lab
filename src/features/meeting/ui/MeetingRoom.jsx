@@ -5,6 +5,7 @@ import { useStickToBottom } from "../../../design-system/components/useStickToBo
 import { IMAGES } from "../../../design-system/images.js";
 import {
   NAMES,
+  TARGETS,
   callText,
   currentMeeting,
   enter,
@@ -16,7 +17,18 @@ import {
 } from "../service/meetings.js";
 import { attachBusy, attachFiles, attachReady, dropAttached } from "../service/material.js";
 import { callMuse, museHere } from "../service/muse.js";
-import { conclude, discussMore, endMeeting, museState, resumeMeeting, retryMinutes, say, startMeeting } from "../service/talk.js";
+import {
+  chooseTarget,
+  conclude,
+  discussMore,
+  endMeeting,
+  museState,
+  resumeMeeting,
+  retryMinutes,
+  say,
+  startMeeting,
+  targetOf,
+} from "../service/talk.js";
 import { Panels } from "./Panels.jsx";
 import { RichText } from "./RichText.jsx";
 import "./meeting.css";
@@ -182,6 +194,7 @@ const Line = ({ line: l }) => (
     {FACES[l.who] && <img src={FACES[l.who]} alt="" />}
     <b>
       {l.kind ? "노바의 결론" : NAMES[l.who]}
+      {l.to && <i className={`mt-to ${l.to}`}>→ {TARGETS[l.to]}</i>}
       {l.at && <time>{clock(l.at)}</time>}
     </b>
     <RichText text={l.text} />
@@ -234,8 +247,21 @@ const CallMuse = ({ meeting: m }) => (
   </div>
 );
 
+/** 누구에게 물을지 고른다. 아직 고르지 않았으면 글에서 부른 이름을 따라 저절로 바뀐다. */
+const AskWho = ({ to }) => (
+  <div className="mt-who" role="group" aria-label="누구에게 물을까요?">
+    {Object.entries(TARGETS).map(([id, name]) => (
+      <button key={id} type="button" className={id} aria-pressed={to === id} onClick={() => chooseTarget(id)}>
+        {FACES[id] && <img src={FACES[id]} alt="" />}
+        {name}
+      </button>
+    ))}
+  </div>
+);
+
 function SayBox({ meeting: m }) {
   const [text, setText] = useState("");
+  const to = targetOf(text);
   const send = (e) => {
     e?.preventDefault();
     if ((!text.trim() && !attachReady()) || attachBusy() || room.queued) return;
@@ -249,6 +275,7 @@ function SayBox({ meeting: m }) {
   };
   return (
     <form className="mt-say" id="mtSay" onSubmit={send}>
+      <AskWho to={to} />
       {room.files.length > 0 && (
         <div className="att-list">
           {room.files.map((f) => (
@@ -274,7 +301,7 @@ function SayBox({ meeting: m }) {
         maxLength="2000"
         value={text}
         aria-label="내 의견"
-        placeholder="의견 쓰기 (예: 뮤즈야, 이 링크 어때?)"
+        placeholder={to === "all" ? "모두에게 말하기" : `${TARGETS[to]}에게만 말하기`}
         onChange={(e) => setText(e.target.value)}
         onKeyDown={onKey}
       />
@@ -309,7 +336,7 @@ function Tools({ meeting: m, live }) {
           {!other && <Button onClick={() => resumeMeeting(m)}>이어서 회의하기</Button>}
           {m.lines.length > 0 && m.noticeAt !== m.lines.length && (
             <Button disabled={busy} onClick={() => retryMinutes(m)}>
-              회의 요약 올리기
+              회의기록 올리기
             </Button>
           )}
         </>

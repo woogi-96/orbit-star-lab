@@ -7,7 +7,7 @@ import { notify, store, ui } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { saveProfile } from "../../profile/repository.js";
 import { postMessage } from "../../talk/service/talk.js";
-import { resetWorklogForm, worklogState } from "../../worklog/service/worklog.js";
+import { addCrewWork, resetWorklogForm, worklogState } from "../../worklog/service/worklog.js";
 import { removeBoardPost, saveBoardPost } from "../repository.js";
 import { flushNotices, planNotice } from "./rules.js";
 
@@ -35,6 +35,11 @@ export function boardList() {
     .filter((n) => n && n.title)
     .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.t).localeCompare(String(a.t)));
 }
+
+// 우기 지시(2027-01-01): 노바가 올린 회의 결과는 공지와 나누어 ‘회의기록’ 탭에 보여 준다. Crew는 공지처럼 읽고 체크한다.
+export const isMinutes = (n) => n.from === "nova";
+export const noticeList = () => boardList().filter((n) => !isMinutes(n));
+export const minutesList = () => boardList().filter(isMinutes);
 
 function keepBoard(list) {
   const pinned = list.filter((n) => n.pinned),
@@ -71,15 +76,20 @@ export const freshNotice = (n) => Date.now() - Date.parse(n.t) < 864e5;
 export const readsOf = (n) => (n && n.reads && typeof n.reads === "object" ? n.reads : {});
 export const unreadBy = (id) => boardList().filter((n) => !readsOf(n)[id]);
 
+/** 아직 확인하지 않은 회의기록에서 이 Crew가 할 일 */
+export const newWorkFor = (id) => unreadBy(id).flatMap((n) => (n.todo || []).filter((x) => x.crew === id && !x.addedAt));
+
 export function markRead(id) {
   if (store.db && !store.profileLoaded) return 0;
   if (!unreadBy(id).length) return 0;
   let c = 0;
   const t = nowIso();
+  newWorkFor(id).forEach(addCrewWork);
+  const addWork = (n) => (n.todo ? { todo: n.todo.map((x) => (x.crew === id && !x.addedAt ? { ...x, addedAt: t } : x)) } : {});
   store.profile = {
     ...store.profile,
     board: (store.profile.board || []).map((n) =>
-      n && n.title && !readsOf(n)[id] ? (c++, { ...n, reads: { ...readsOf(n), [id]: t } }) : n,
+      n && n.title && !readsOf(n)[id] ? (c++, { ...n, ...addWork(n), reads: { ...readsOf(n), [id]: t } }) : n,
     ),
   };
   store.cc.forEach((x, k) => {
@@ -122,8 +132,8 @@ function updateBoard(fn) {
 
 export function openNotices(tab) {
   openDialog("noticePanel");
-  boardTab(tab === "log" ? "log" : "note");
-  if (tab !== "log" && !isTouch()) requestFocus("nbTitle");
+  boardTab(["log", "minutes"].includes(tab) ? tab : "note");
+  if (ui.boardTab === "note" && !isTouch()) requestFocus("nbTitle");
 }
 
 export function boardTab(tab) {
@@ -142,17 +152,21 @@ export function postNotice({ title, text, pinned }) {
   return note;
 }
 
-/** 노바가 올리는 알림 공지. 내용에 날짜나 지시처럼 보이는 말이 있어도 근무 규칙으로 처리하지 않는다. */
-export function postCrewNotice({ id, title, text }) {
+/** 노바가 올리는 회의기록. 내용에 날짜나 지시처럼 보이는 말이 있어도 근무 규칙으로 처리하지 않는다.
+ *  work: 회의에서 정한 Crew의 할 일. 담당 Crew가 확인하면 업무일지에 들어간다. 다시 올려도 이미 넣은 일은 또 넣지 않는다. */
+export function postCrewNotice({ id, title, text, work = [] }) {
   if (store.db && !store.profileLoaded) return null;
+  const before = (store.profile.board || []).find((n) => n.id === id)?.todo || [];
+  const todo = [...before, ...work.map((x) => ({ id: newId(), ...x }))];
   const notice = {
     id: id || newId(),
     t: nowIso(),
     title: title.slice(0, 80),
-    text: text.slice(0, 1500),
+    text: text.slice(0, 2000),
     pinned: false,
     from: "nova",
-    acts: [{ icon: "ℹ️", name: "안내", detail: "노바가 회의 내용을 정리했어요" }],
+    ...(todo.length ? { todo } : {}),
+    acts: [{ icon: "ℹ️", name: "안내", detail: "노바가 회의 결과를 정리했어요" }],
   };
   updateBoard((list) => [...list.filter((n) => n.id !== notice.id), notice]);
   return notice.id;
@@ -204,7 +218,7 @@ export function clearLastMonthNotices() {
   postMessage({
     agent: "manager",
     role: "agent",
-    text: `[공지 정리] 달이 바뀌어 지난 공지 ${old.length}개를 게시판에서 지웠어요. 상단 고정한 공지와 정해 둔 휴무·야근은 그대로예요.\n${old
+    text: `[공지 정리] 달이 바뀌어 지난 공지와 회의기록 ${old.length}개를 게시판에서 지웠어요. 상단 고정한 공지와 정해 둔 휴무·야근은 그대로예요.\n${old
       .slice(0, 15)
       .map((n) => `- ${n.title}`)
       .join("\n")}`,

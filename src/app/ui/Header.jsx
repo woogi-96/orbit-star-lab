@@ -7,7 +7,7 @@ import { IMAGES } from "../../design-system/images.js";
 import { activeContests, openCalendar } from "../../features/contests/service/contests.js";
 import { agentState } from "../../features/missions/service/missions.js";
 import { heldMessages } from "../../features/missions/service/queue.js";
-import { boardList, openNotices } from "../../features/notices/service/board.js";
+import { noticeList, openNotices } from "../../features/notices/service/board.js";
 import { Clock } from "../../features/shift/ui/Clock.jsx";
 import { toggleWake, wake } from "../../platform/wake-lock.js";
 
@@ -43,7 +43,7 @@ export function Header() {
         </Button>
         <Button id="openNotice" onClick={() => openNotices("note")}>
           공지
-          <Count id="noticeCount" n={boardList().length} />
+          <Count id="noticeCount" n={noticeList().length} />
         </Button>
         <Button id="openCal" onClick={() => openCalendar("all")}>
           일정

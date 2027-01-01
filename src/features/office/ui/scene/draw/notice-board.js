@@ -1,7 +1,7 @@
 import { CREW_LIST } from "../../../../../core/crew.js";
 import { store } from "../../../../../core/store.js";
 import { ymd } from "../../../../../core/time.js";
-import { boardList, freshNotice, readsOf } from "../../../../notices/service/board.js";
+import { boardList, freshNotice, isMinutes, readsOf } from "../../../../notices/service/board.js";
 import { noticeDates, shortDate } from "../../../../notices/service/rules.js";
 import { hasSeenWorklog, worklogDate, worklogTeam, worklogWho } from "../../../../worklog/service/worklog.js";
 import { FONT } from "../art.js";
@@ -166,7 +166,7 @@ export function noticeBoard(t) {
   list.slice(0, wl ? 1 : 2).forEach((n) => {
     const d0 = new Date(n.t),
       rc = CREW_LIST.filter((a) => readsOf(n)[a.id]).length,
-      w = nbWhen(n),
+      w = isMinutes(n) ? "" : nbWhen(n), // 회의기록에 나온 날짜는 공지 날짜가 아니다
       p = `${d0.getMonth() + 1}/${d0.getDate()}`;
     cards.push({
       title: n.title,

@@ -4,7 +4,7 @@ import { ymd } from "../../../../core/time.js";
 import { reportState } from "../../../grades/service/report-card.js";
 import { agentState, missionList } from "../../../missions/service/missions.js";
 import { heldMessages } from "../../../missions/service/queue.js";
-import { boardList, crewNoticeLine, markRead, unreadBy } from "../../../notices/service/board.js";
+import { boardList, isMinutes, crewNoticeLine, markRead, newWorkFor, unreadBy } from "../../../notices/service/board.js";
 import { flushNotices } from "../../../notices/service/rules.js";
 import {
   WORK_HOURS,
@@ -340,9 +340,26 @@ export function boardRound() {
           arrive: () => {
             const wl = worklogLine(sp.id, unreadWorklogs(sp.id)),
               nl = crewNoticeLine(unreadBy(sp.id)),
+              log = unreadBy(sp.id).some(isMinutes),
+              work = newWorkFor(sp.id).length,
               c = markRead(sp.id);
             readWorklogs(sp.id);
-            flashOn(sp, wl ? wl : nl ? `${nl} · 체크 ✓` : c ? `공지 ${c}건 읽었어요 · 체크 ✓` : "공지 확인했습니다!", "ok", 3800);
+            flashOn(
+              sp,
+              work
+                ? "제 할 일 확인! 업무에 추가할게요 ✓"
+                : wl
+                  ? wl
+                  : nl
+                    ? `${nl} · 체크 ✓`
+                    : log
+                      ? "회의기록 확인했어요 · 체크 ✓"
+                      : c
+                        ? `공지 ${c}건 읽었어요 · 체크 ✓`
+                        : "공지 확인했습니다!",
+              "ok",
+              3800,
+            );
           },
         },
         i,

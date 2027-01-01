@@ -58,7 +58,7 @@ function Worklog({ log: l }) {
       </div>
       <div className="nb-meta">
         <span>
-          우기 · {formatDay(l.createdAt)} 작성{l.err ? " · ⚠️ " + l.err : ""}
+          {l.from === "meeting" ? "회의에서 정한 일" : "우기"} · {formatDay(l.createdAt)} 작성{l.err ? " · ⚠️ " + l.err : ""}
         </span>
         {sent || missed ? (
           <Button kind="" onClick={() => reuseWorklog(l)}>

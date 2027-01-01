@@ -136,10 +136,12 @@ export async function museAsk(reqs, m, opts = {}) {
     const task = await claudeTask(q, m, files);
     sent.push(await askClaude({ ...q, ask: q.task, task }, m, files));
     if (!inbox.walking) {
-      scene.claudeIn("부탁 받았어! 다녀올게");
-      setTimeout(() => {
-        if (inbox.walking !== "claude" && !claudeMailWaiting()) scene.claudeOut("금방 올게!");
-      }, 3200);
+      scene.askVisit(() => {
+        scene.claudeIn("부탁 받았어! 다녀올게");
+        setTimeout(() => {
+          if (inbox.walking !== "claude" && !claudeMailWaiting()) scene.claudeOut("금방 올게!");
+        }, 3200);
+      }, "claude");
     }
   }
   for (const q of reqs) {
@@ -169,10 +171,12 @@ export async function museAsk(reqs, m, opts = {}) {
     saveKyoRequest(id, doc);
     notify();
     if (!inbox.walking) {
-      scene.kyoIn("부탁 받았어! 다녀올게");
-      setTimeout(() => {
-        if (inbox.walking !== "muse") scene.kyoOut("금방 올게!");
-      }, 3200);
+      scene.askVisit(() => {
+        scene.kyoIn("부탁 받았어! 다녀올게");
+        setTimeout(() => {
+          if (inbox.walking !== "muse") scene.kyoOut("금방 올게!");
+        }, 3200);
+      }, "muse");
     }
     let status = "failed",
       err = "",

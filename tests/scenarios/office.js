@@ -8,6 +8,13 @@ import { usedCenter } from "../support/sample-data.js";
 
 const claude = { answer: answerLikeClaude };
 const CREW_WORK = /"capsule": \{"title"/;
+/** 노바가 올린 회의기록이 있는 센터 */
+function withMinutes(notice) {
+  const seed = usedCenter();
+  const profile = Object.keys(seed).find((k) => k.endsWith("/profile"));
+  seed[profile] = { ...seed[profile], board: [...(seed[profile].board || []), notice] };
+  return seed;
+}
 /** 스스로 만들지 않고 크요롱에게 부탁했다고만 답하는 Crew */
 const passOn = (name, task) => ({
   progress: "부탁함",
@@ -42,6 +49,31 @@ export const office = {
       look("업무일지 저장");
       await lab.wait(5 * MINUTE);
       look("전달한 뒤");
+    },
+  },
+
+  "회의에서 정한 일을 Crew가 확인하고 시작하기": {
+    opts: {
+      ...claude,
+      seed: withMinutes({
+        id: "mn1",
+        t: "2026-12-28T01:20:00.000Z",
+        title: "회의기록 · 복습 계획",
+        text: "**정한 것**",
+        pinned: false,
+        from: "nova",
+        acts: [{ icon: "ℹ️", name: "안내", detail: "노바가 회의 결과를 정리했어요" }],
+        todo: [{ id: "w1", crew: "stats", task: "통계 3주차 요약 노트 만들기" }],
+      }),
+    },
+    run: async (lab, look) => {
+      await lab.click("#openNotice");
+      await lab.click("#nbTabMinutes");
+      look("회의기록");
+      await lab.wait(6 * MINUTE);
+      look("Crew가 확인하고 일을 마친 뒤");
+      await lab.click("#nbTabLog");
+      look("업무일지");
     },
   },
 

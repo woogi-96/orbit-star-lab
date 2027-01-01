@@ -63,6 +63,22 @@ export function readWorklogs(id) {
   return ls.length;
 }
 
+// 우기 지시(2027-01-01): 회의에서 정해진 할 일은, 맡은 Crew가 회의기록을 확인하면 업무일지에 저절로 들어간다.
+// 번호가 정해져 있어서 여러 화면이 함께 열려 있어도 한 번만 들어가고 한 번만 전달된다.
+export function addCrewWork({ id, crew, task }) {
+  const at = nowIso();
+  saveWorklogEntry({
+    id: `mn-${id}`,
+    date: offDuty() ? nextWorkday() : ymd(new Date()),
+    rows: { [crew]: task },
+    common: "",
+    status: "ready",
+    reads: Object.fromEntries(CREW_LIST.map((a) => [a.id, at])), // 회의기록에서 이미 확인했으니 게시판에 다시 오지 않는다
+    createdAt: at,
+    from: "meeting",
+  });
+}
+
 // 게시판에서 업무일지를 읽은 Crew가 하는 말
 export const worklogLine = (id, ls) =>
   !ls.length

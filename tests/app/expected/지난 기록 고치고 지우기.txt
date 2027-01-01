@@ -70,6 +70,9 @@ div.wrap
         “📢 공지”
         span#nbCount
           “3”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#nbPane.nb-pane aria-labelledby="nbTabNote" role="tabpanel"
       form#nbForm.nb-form
         input#nbTitle aria-label="공지 제목" maxlength="80" placeholder="공지 제목 (예: 이번 주는 중간고사 대비 위주로)"
@@ -300,6 +303,9 @@ div#alertToast role="alert"
         “📢 공지”
         span#nbCount
           “2”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#nbPane.nb-pane aria-labelledby="nbTabNote" role="tabpanel"
       form#nbForm.nb-form
         input#nbTitle aria-label="공지 제목" maxlength="80" placeholder="공지 제목 (예: 이번 주는 중간고사 대비 위주로)"
@@ -460,6 +466,9 @@ div#alertToast role="alert"
         “📢 공지”
         span#nbCount
           “2”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#wlPane.nb-pane aria-labelledby="nbTabLog" role="tabpanel"
       form#wlForm.nb-form
         div.wl-top
@@ -609,6 +618,9 @@ div#alertToast role="alert"
         “📢 공지”
         span#nbCount
           “2”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#wlPane.nb-pane aria-labelledby="nbTabLog" role="tabpanel"
       form#wlForm.nb-form
         div.wl-top
@@ -756,6 +768,9 @@ div#alertToast role="alert"
         “📢 공지”
         span#nbCount
           “2”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#wlPane.nb-pane aria-labelledby="nbTabLog" role="tabpanel"
       form#wlForm.nb-form
         div.wl-top
@@ -904,6 +919,9 @@ div#alertToast role="alert"
         “📢 공지”
         span#nbCount
           “2”
+      button#nbTabMinutes aria-controls="mnPane" aria-selected="false" role="tab"
+        “📝 회의기록”
+        span#mnCount
     div#wlPane.nb-pane aria-labelledby="nbTabLog" role="tabpanel"
       form#wlForm.nb-form
         div.wl-top

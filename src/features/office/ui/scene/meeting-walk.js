@@ -1,5 +1,5 @@
 import { ui } from "../../../../core/store.js";
-import { liveMeeting } from "../../../meeting/service/meetings.js";
+import { liveMeeting, room } from "../../../meeting/service/meetings.js";
 import { boardList, markRead } from "../../../notices/service/board.js";
 import { atHome, flashOn, homeStep, job, leaveSeat, route } from "./movement.js";
 import { PLACES } from "./places.js";
@@ -8,9 +8,10 @@ import { boardRound } from "./workday.js";
 
 // 우기 지시(2026-12-30): 우기가 Meeting Station을 누르면
 // 1. Nova가 Crew에게 "잠시 회의 다녀오겠습니다" 하고, Crew가 "네!" 한다.
+//    (우기 지시 2027-01-01: 회의실에 갈 때만 그렇게 말하고, 요청함을 보러 갈 때는 "잠시 자리를 비웁니다"라고 한다.)
 // 2. Nova가 문 앞에서 출입증을 찍고 들어가면 회의실 창이 열린다.
 // 3. 회의가 끝나고 우기가 창을 닫으면 Nova가 나와서 자리로 돌아가 "회의 끝났습니다" 하고 알린다.
-// 4. 그다음 회의 요약을 공지 게시판에 올렸다고 알리고, Crew가 가서 확인한다.
+// 4. 그다음 회의기록을 공지 게시판에 올렸다고 알리고, Crew가 가서 확인한다.
 
 const PANEL = "musePanel";
 const PATIENCE = 15000; // Nova가 멀리 있거나 바쁘면 이만큼만 기다리고 창을 먼저 연다
@@ -22,7 +23,8 @@ const crewSay = (text, after) =>
 
 function sayHello() {
   flow.boardHold = Math.max(flow.boardHold, performance.now() + 6000);
-  flashOn(mgr, "잠시 회의 다녀오겠습니다", "say", 2800);
+  const toMeeting = liveMeeting() || room.tab === "room";
+  flashOn(mgr, toMeeting ? "잠시 회의 다녀오겠습니다" : "잠시 자리를 비웁니다", "say", 2800);
   crewSay("네!", 1300);
 }
 
@@ -139,7 +141,7 @@ function sayBack() {
   if (minutes) minutesPosted();
 }
 
-/** 회의 요약 공지가 올라왔다. Nova가 게시판에 가서 알리고, Crew가 차례로 읽으러 온다. */
+/** 회의기록이 올라왔다. Nova가 게시판에 가서 알리고, Crew가 차례로 읽으러 온다. */
 export function minutesPosted() {
   if (flow.offMode || mgr.gone) return; // 다음 날 아침 조회에서 읽는다
   if (!reduce && (mgr.inRoom || MEET.back || wanted())) {
@@ -150,7 +152,7 @@ export function minutesPosted() {
   job(mgr, "board", {
     pause: 4,
     arrive: () => {
-      flashOn(mgr, "회의 내용 올렸습니다. 확인해 보세요!", "say", 4200);
+      flashOn(mgr, "회의가 끝나서 기록을 올렸어요. 확인해 주세요!", "say", 4200);
       if (boardList().length) markRead("manager");
       crewSay("네, 확인할게요!", 1500);
       flow.boardHold = 0;

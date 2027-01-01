@@ -1,7 +1,7 @@
 import { notify, ui } from "../../../core/store.js";
 import { copyText } from "../../../platform/clipboard.js";
 import { callMailbox, mailboxReady } from "../../../platform/mailbox.js";
-import { NAMES, callText } from "../prompts.js";
+import { NAMES, TARGETS, callText } from "../prompts.js";
 import { addLine, isOpen, keep, openMeeting, tell } from "./meetings.js";
 
 // 우기 지시(2026-12-30): 메일이 아니라 우체통 서버로 뮤즈와 실시간으로 이야기한다.
@@ -10,7 +10,7 @@ const SECOND = 1000;
 const HERE = 90 * SECOND; // 뮤즈가 이 안에 듣고 갔으면 회의실에 있는 것으로 본다
 const QUIET = 10 * 60 * SECOND; // 이만큼 조용하면 드물게 확인한다
 
-export const link = { busy: false, checkedAt: 0, fails: 0, seenAt: 0, activeAt: 0, meeting: null };
+export const link = { busy: false, checkedAt: 0, fails: 0, seenAt: 0, activeAt: 0, calledAt: 0, meeting: null };
 
 export const museHere = () => Date.now() - link.seenAt < HERE;
 
@@ -42,10 +42,17 @@ const filePieces = (l) =>
     ]);
   });
 
+/** 뮤즈도 누구에게 한 말인지 알게, 우기의 말 앞에 상대를 적는다. */
+function textFor(l) {
+  if (!l.to) return l.text.slice(0, 6000);
+  const others = l.to === "nova" || l.to === "cc";
+  return `[${TARGETS[l.to]}에게] ${l.text.slice(0, 5900)}${others ? "\n(뮤즈는 이번에는 듣기만 해 줘)" : ""}`;
+}
+
 async function shareLines(m) {
   if (m.sharedTopic !== m.topic) await openRoom(m);
   for (const l of m.lines.filter((x) => x.who !== "kyo" && !x.shared)) {
-    await callMailbox("meeting_say", { meeting: m.code, id: l.id, who: NAMES[l.who], text: l.text.slice(0, 6000) });
+    await callMailbox("meeting_say", { meeting: m.code, id: l.id, who: NAMES[l.who], text: textFor(l) });
     for (const [id, text] of filePieces(l)) await callMailbox("meeting_say", { meeting: m.code, id, who: NAMES[l.who], text });
     l.shared = true;
     keep(m);
@@ -96,15 +103,23 @@ export async function linkTick(onHeard) {
 /** 뮤즈를 부른다. 부르는 글을 복사하면 맥북의 ‘뮤즈 부르미’가 알아채고 뮤즈 앱에 회의 번호를 보낸다. */
 export async function callMuse(m) {
   wakeLink();
+  link.calledAt = Date.now();
   m.muse = true;
   m.sharedTopic = null; // 서버에 회의를 다시 열어, 뮤즈가 꼭 찾을 수 있게 한다
   keep(m);
   const copied = await copyText(callText(m));
   tell(
     copied
-      ? "뮤즈를 불렀어요. 맥북의 ‘뮤즈 부르미’가 뮤즈 앱에 회의 번호를 보내요. 1분쯤 걸려요."
+      ? "뮤즈를 부르는 글을 복사했어요. 맥북의 ‘뮤즈 부르미’가 뮤즈 앱에 보내 줘요. 1분이 지나도 안 오면 뮤즈 채팅에 직접 붙여 넣어 주세요."
       : "부르는 글을 복사하지 못했어요. 아래 ‘부르는 글 보기’에서 직접 복사해 주세요.",
   );
+}
+
+const COMING = 60 * SECOND;
+/** 자리에 없는 뮤즈에게 물었을 때 부른다. 방금 불렀으면 또 부르지 않는다. */
+export function askMuseIn(m) {
+  if (Date.now() - link.calledAt < COMING) tell("뮤즈를 부르고 있어요. 들어오면 이 말도 듣고 대답해요.");
+  else callMuse(m);
 }
 
 /** 회의를 마쳤다고 알린다. 뮤즈는 다음에 들을 때 회의가 끝난 것을 안다. */

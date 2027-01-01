@@ -57,7 +57,7 @@ const JOBS = [
 
   // 공지와 캡슐의 달마다 정리
   [clearLastMonthNotices, 10 * MINUTE],
-  [clearLastMonthCapsules, 10 * MINUTE],
+  [clearLastMonthCapsules, MINUTE],
 
   // 대회와 학사일정
   [checkDeadlines, MINUTE],

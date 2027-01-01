@@ -2,7 +2,7 @@ import { CREW_LIST } from "../../../../core/crew.js";
 import { connectScene } from "../../../../core/scene.js";
 import { subscribe, ui } from "../../../../core/store.js";
 import { selectAgent } from "../../../talk/service/talk.js";
-import { announce, atDesk, greet, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
+import { announce, askVisit, atDesk, greet, meeting, novaTo, readNote, reviewEnd, say, visitCrew, visitNova } from "./actions.js";
 import { attachCanvas } from "./canvas.js";
 import { loop, walkUnseen } from "./draw/frame.js";
 import { pick } from "./input.js";
@@ -28,6 +28,7 @@ export function startOffice(canvas) {
     minutesPosted,
     greet,
     visitNova,
+    askVisit,
     reviewEnd,
     kyoIn,
     kyoOut,

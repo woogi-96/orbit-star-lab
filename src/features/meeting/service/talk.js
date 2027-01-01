@@ -1,10 +1,11 @@
 import { notify } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
-import { NAMES, conclusionPrompt, summaryPrompt, turnPrompt } from "../prompts.js";
+import { NAMES, conclusionPrompt, minutesPrompt, summaryPrompt, turnPrompt } from "../prompts.js";
 import { addLine, createMeeting, hasJoined, isOpen, keep, openMeeting, room, tell } from "./meetings.js";
 import { linksIn, readLinks, takeAttached } from "./material.js";
 import { postMinutes } from "./minutes.js";
-import { callMuse, closeRoom, linkTick, museHere, wakeLink } from "./muse.js";
+import { studyRecord } from "./records.js";
+import { askMuseIn, callMuse, closeRoom, linkTick, museHere, wakeLink } from "./muse.js";
 
 // 뮤즈의 말에 노바나 클로드가 이어서 답하는 횟수. 우기가 말할 때마다 다시 채운다.
 // AI끼리 끝없이 이야기해 Claude 사용량이 새지 않게 한다.
@@ -53,10 +54,13 @@ async function speak(m, who, isConclusion) {
   notify();
   try {
     const clean = isConclusion ? (t) => t : tidy;
-    const text = await ask(isConclusion ? conclusionPrompt(m) : turnPrompt(m, who), (t) => {
-      room.partial = clean(t);
-      notify();
-    });
+    const text = await ask(
+      isConclusion ? conclusionPrompt(m) : turnPrompt(m, who, who === "nova" ? studyRecord(m) : null),
+      (t) => {
+        room.partial = clean(t);
+        notify();
+      },
+    );
     room.talking = null;
     if (!isOpen(m)) return false;
     addLine(m, { who, text: clean(text), ...(isConclusion ? { kind: "conclusion" } : {}) });
@@ -83,23 +87,41 @@ export function startMeeting(topic, withMuse) {
 }
 
 // 우기 지시(2026-12-30): "뮤즈야"라고 부르면 맥북의 뮤즈 앱으로 초대가 가서 뮤즈가 들어온다.
-const CALLS_MUSE = /뮤즈야|뮤즈\s*(?:불러|들어와|와\s*줘)|muse야/i;
+const CALLS_MUSE = /뮤즈야|뮤즈\s*(?:는\s*\??\s*$|어디|불러|들어와|와\s*줘)|muse야/i;
+
+const CALLED = [
+  ["nova", /노바야|노바는\s*(?:\?|어때|어떻게)/],
+  ["cc", /클로드야|클로드는\s*(?:\?|어때|어떻게)/],
+  ["kyo", /뮤즈야|뮤즈는\s*(?:\?|어때|어떻게|$)/],
+];
+/** 누구에게 하는 말인지. 버튼으로 골랐으면 그대로 따르고, 고르지 않았으면 "노바야"처럼 부른 한 명 또는 모두다. */
+export function targetOf(text) {
+  if (room.to) return room.to;
+  const called = CALLED.filter(([, name]) => name.test(text));
+  return called.length === 1 ? called[0][0] : "all";
+}
+export function chooseTarget(to) {
+  room.to = to;
+  notify();
+}
+
+const ANSWERS = { all: ["cc", "nova"], nova: ["nova"], cc: ["cc"], kyo: [] };
 
 export function say(m, typed) {
   const files = takeAttached(m);
   const text = typed || "첨부한 파일을 확인해 줘.";
-  const line = addLine(m, { who: "me", text, ...(files.length ? { files } : {}) });
+  const to = targetOf(text);
+  const line = addLine(m, { who: "me", to, text, ...(files.length ? { files } : {}) });
   tell("");
-  replies.left = REPLIES;
+  replies.left = to === "all" ? REPLIES : 0; // 한 명에게 물었으면 다른 AI가 이어서 끼어들지 않는다
   wakeLink();
-  const nova = /노바|nova/i.test(text);
-  const claude = /클로드|claude/i.test(text);
-  const muse = /뮤즈|muse/i.test(text);
-  if (CALLS_MUSE.test(text) && !museHere()) callMuse(m);
-  else if (muse && !museHere()) tell("뮤즈가 지금 회의실에 없어요. ‘뮤즈야’라고 부르면 들어와요.");
+  if (!museHere()) {
+    if (CALLS_MUSE.test(text)) callMuse(m);
+    else if (to === "kyo") askMuseIn(m);
+    else if (to === "all" && m.muse) tell("뮤즈가 지금 회의실에 없어서 노바와 클로드만 대답해요. ‘뮤즈야’라고 부르면 들어와요.");
+  }
   if (linksIn(text).length) inTurn(() => readLinks(m, line));
-  if (muse && !nova && !claude) return;
-  discuss(m, nova && !claude ? ["nova"] : claude && !nova ? ["cc"] : ["cc", "nova"]);
+  if (ANSWERS[to].length) discuss(m, ANSWERS[to]);
 }
 
 export function discussMore(m) {
@@ -144,15 +166,15 @@ export function summarize(m) {
   });
 }
 
-// 우기 지시(2026-12-30): 회의가 끝나면 노바가 내용을 요약해 공지 게시판에 올리고, Crew가 가서 확인한다.
+// 우기 지시(2026-12-30): 회의가 끝나면 노바가 결과를 정리해 공지 게시판의 회의기록에 올리고, Crew가 가서 확인한다.
 async function minutes(m) {
-  tell("노바가 회의 내용을 요약하고 있어요.");
+  tell("노바가 회의 결과를 정리하고 있어요.");
   try {
-    if (m.summary?.heard !== m.lines.length) m.summary = { text: await ask(summaryPrompt(m), () => {}), heard: m.lines.length };
+    if (m.minutes?.heard !== m.lines.length) m.minutes = { text: await ask(minutesPrompt(m), () => {}), heard: m.lines.length };
     keep(m);
     tell(postMinutes(m));
   } catch (e) {
-    tell(`${e?.say || WHY[e?.code] || "회의 내용을 요약하지 못했어요."} ‘회의 요약 올리기’를 누르면 다시 해요.`);
+    tell(`${e?.say || WHY[e?.code] || "회의 결과를 정리하지 못했어요."} ‘회의기록 올리기’를 누르면 다시 해요.`);
   }
 }
 
@@ -165,7 +187,7 @@ export function endMeeting(m) {
   if (m.lines.length) inTurn(() => minutes(m));
 }
 
-/** 요약을 만들지 못해 공지를 못 올렸을 때 다시 올린다. */
+/** 정리하지 못해 회의기록을 못 올렸을 때 다시 올린다. */
 export const retryMinutes = (m) => inTurn(() => minutes(m));
 
 export function resumeMeeting(m) {

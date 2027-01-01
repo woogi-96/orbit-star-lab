@@ -16,6 +16,7 @@ const quiet = {
   checkBoard() {},
   minutesPosted() {},
   meeting: (read) => read(),
+  askVisit: (meet) => meet(),
   greet() {},
   visitCrew: (from, to, text, onMet) => onMet?.(),
   visitNova: (id, text, reply, then) => then?.(),

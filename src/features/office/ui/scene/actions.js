@@ -306,6 +306,23 @@ export const visitNova = (id, text, reply, then, stay, hook = {}) => {
   setTimeout(fallback, 30000);
 };
 
+// 우기 지시(2027-01-01): 부탁하러 갈 때도 "잠시 자리를 비웁니다" 하고 다녀온다. 이미 가는 중이면 한 번에 다녀온다.
+const asking = new Set();
+/** Nova가 Meeting Station에 가서 부탁한다. meet: 안에 들어갔을 때 크요롱을 부르는 함수. 부탁 글은 기다리지 않고 따로 보낸다. */
+export const askVisit = (meet, from = "muse") => {
+  if (asking.has(from)) return;
+  asking.add(from);
+  meeting(
+    () => {
+      asking.delete(from);
+      meet();
+    },
+    from,
+    true,
+  );
+};
+const askHello = (from) => flashOn(mgr, `${from === "claude" ? "클로드" : "뮤즈"}야, 부탁할게!`, "ok", 2600);
+
 /** 문 앞의 Nova가 온 크요롱에게 고맙다고 하고 메일을 읽는다. from: "muse"(초록) · "claude"(주황) */
 export const greet = (from) => {
   const visitor = from === "claude" ? CLD : KYO,
@@ -322,7 +339,7 @@ export const greet = (from) => {
 
 // Nova walks to the Meeting Station door, taps the badge on the reader (green light, door opens), reads the news there, then walks back.
 // Only the two Kyorongs appear inside. from: "muse" (green) or "claude" (orange).
-export const meeting = (read, from = "muse") => {
+export const meeting = (read, from = "muse", isAsk = false) => {
   const note = (k) => {
     MEET.log.push({ k, t: performance.now() });
     if (MEET.log.length > 20) MEET.log.shift();
@@ -366,7 +383,7 @@ export const meeting = (read, from = "muse") => {
         y: mgr.y,
         pause: 2.4,
         arrive: () => {
-          flashOn(mgr, "여러분, 잠시 자리 비웁니다!", null, 2400);
+          flashOn(mgr, "잠시 자리를 비웁니다", null, 2400);
           note("away");
           crewSay();
         },
@@ -386,13 +403,14 @@ export const meeting = (read, from = "muse") => {
           : i === out.length - 1
             ? {
                 ...p,
-                pause: 7.5,
+                pause: isAsk ? 4 : 7.5,
                 arrive: () => {
                   mgr.inMeeting = true;
                   MEET.open = false;
                   note("enter");
                   note("thanks");
-                  greet(from);
+                  if (isAsk) askHello(from);
+                  else greet(from);
                   if (!done) {
                     done = true;
                     t0.v = performance.now();

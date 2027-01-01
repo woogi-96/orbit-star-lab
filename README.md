@@ -75,9 +75,9 @@ When a crew member runs into an error, Nova has them try again. Only problems No
 
 Pressing the Meeting Station in the office opens a meeting room. Write an agenda, one item per line, and Nova and Claude start talking about it right away.
 
-**Inviting Muse.** Muse is made by another company, and the page cannot wake it. Write "뮤즈야" (Hey Muse) in the chat, or press **뮤즈 부르기** (Call Muse), and the page copies an invitation. A small helper on the owner's Mac, which is not part of this repository, notices it and sends the meeting number to the Muse app. Without the helper, paste the invitation into Muse yourself. After that, Muse can listen and speak in the room through a small private server, without mail.
+**Inviting Muse.** Muse is made by another company, and the page cannot wake it. Write "뮤즈야" (Hey Muse) or "뮤즈는?" (Where is Muse?) in the chat, or press **뮤즈 부르기** (Call Muse), and the page copies an invitation. A small helper on the owner's Mac, which is not part of this repository, notices it and sends the meeting number to the Muse app. Without the helper, paste the invitation into Muse yourself. After that, Muse can listen and speak in the room through a small private server, without mail.
 
-**In the office.** When a meeting starts, Nova tells the crew "잠시 회의 다녀오겠습니다" (I'm off to a meeting), they answer, and Nova walks into the Meeting Station. It shows the meeting while it lasts and an empty room the rest of the time. When the meeting ends, Nova posts a summary on the notice board, and the crew walk over to read it.
+**In the office.** When a meeting starts, Nova tells the crew "잠시 회의 다녀오겠습니다" (I'm off to a meeting), they answer, and Nova walks into the Meeting Station. It shows the meeting while it lasts and an empty room the rest of the time. When the meeting ends, Nova posts the results in the **Meeting notes** tab of the notice board, and the crew walk over, read them and check them off. Work that you agreed to give a crew member is listed there too, and it is added to the work log when that crew member checks the notes. When Nova goes to ask Muse or Claude for something, or to read an answer, Nova says "잠시 자리를 비웁니다" (I'll be away for a moment) instead.
 
 **In the room**
 
@@ -86,6 +86,8 @@ Pressing the Meeting Station in the office opens a meeting room. Write an agenda
 - A short AI summary and a conclusion that lists where opinions differed
 - Attached files (PDF, Word, Excel, text and code) that everyone in the room can read
 - Web addresses, which Claude looks up through web search. If it finds nothing, the room says so instead of guessing
+- A choice of who to ask: everyone, Nova, Claude or Muse. Only the one you pick answers
+- Nova's view of your study records. When the talk turns to quizzes or studying, Nova can report your scores, missed questions and the weeks left, so Claude and Muse can plan with you
 - Past meetings that you can search, reopen or delete
 
 Pictures and pages that need a login cannot be read.
@@ -175,7 +177,7 @@ Overtime, days off and quiz breaks can be cancelled with another notice.
 | Calendar | Academic events and contests, grouped by month |
 | Astra C | Opening, deadline and result dates of the contests you joined |
 | D-Day | The next four academic events |
-| Notice Board | Notices and work logs |
+| Notice Board | Notices, work logs and meeting notes |
 | Galaxy Lounge | Where the crew rests, snacks and lies down |
 | Space window and monorail | The view changes with the time of day, and the monorail brings the crew to work |
 
@@ -271,6 +273,8 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v211 | In the meeting room you choose who you are asking: everyone, Nova, Claude or Muse. Only the one you pick answers, and everyone answers when you ask everyone. Asking Muse while Muse is away also calls Muse · The Notice Board has a new **Meeting notes** tab. When a meeting ends, Nova posts what was decided, the main opinions and the next steps there, tells the crew, and they read and check it off · If the meeting gave a crew member something to do, it goes into the work log by itself as soon as that crew member checks the notes, and the work starts · Nova says "잠시 회의 다녀오겠습니다" only when going to a meeting. When going to ask Muse or Claude something, or to read their answers, Nova says "잠시 자리를 비웁니다" (I'll be away for a moment) and the crew answer |
+| v210 | In a meeting about studying, Nova can look at the quizzes the crew gave, your answers and scores, and what is left, and share them with Claude and Muse · Asking "뮤즈는?" also calls Muse · Last month's capsules are cleared a minute after the center opens instead of ten |
 | v209 | On the first of each month, capsules approved in earlier months are deleted to free storage, and Nova lists what was removed · The center takes only the answers to its own requests from the request box, so answers meant for other tools are no longer taken · Pictures and videos that arrive are reported as received instead of unreadable · This page describes the current features |
 | v208 | In code quizzes `df.shape()` is no longer accepted for `df.shape`, and a chart without `plt.show()` counts as correct because Colab draws it anyway |
 | v207 | Pyro's weekly code quiz now has three rounds: fill in the blanks, write the code, then explain that week's code in your own words and approve Pyro's comments. Questions are easy to medium. The Sunday quiz alternates blanks and code |

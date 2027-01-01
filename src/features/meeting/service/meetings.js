@@ -5,7 +5,7 @@ import { isSaving, removeMeeting, saveMeeting } from "../repository.js";
 
 // 우기 지시(2026-12-30): 센터에서 Meeting Station을 누르면 회의실이 뜨고, 회의를 시작하면 노바·클로드·뮤즈와 실시간으로 이야기한다.
 
-export { NAMES, agendaOf, callText } from "../prompts.js";
+export { NAMES, TARGETS, agendaOf, callText } from "../prompts.js";
 
 /** 회의실 화면의 상태(저장하지 않는다) */
 export const room = {
@@ -17,6 +17,7 @@ export const room = {
   queued: 0,
   memos: [], // 회의 전에 적은 메모
   files: [], // 입력칸에 붙인 파일
+  to: null, // 우기가 고른 질문 상대. 아직 고르지 않았으면 null
   summing: null, // { id, text } 요약하는 중
 };
 

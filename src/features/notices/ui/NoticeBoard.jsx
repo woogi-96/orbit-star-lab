@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CREW_LIST } from "../../../core/crew.js";
+import { CREW, CREW_LIST } from "../../../core/crew.js";
 import { requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { formatDay } from "../../../core/time.js";
@@ -10,14 +10,31 @@ import { tone } from "../../../design-system/components/tone.js";
 import { comingWorklogs, worklogState } from "../../worklog/service/worklog.js";
 import { WorklogForm } from "../../worklog/ui/WorklogForm.jsx";
 import { WorklogList } from "../../worklog/ui/WorklogList.jsx";
-import { boardList, boardTab, deleteNotice, freshNotice, postNotice, readsOf, togglePin } from "../service/board.js";
+import {
+  boardTab,
+  deleteNotice,
+  freshNotice,
+  minutesList,
+  noticeList,
+  postNotice,
+  readsOf,
+  togglePin,
+} from "../service/board.js";
 import { NOTICE_INFO, NOTICE_RULES } from "../service/rules.js";
 import "./notices.css";
 
-/** NOTICE BOARD: 업무일지와 사내 공지 */
+const TABS = [
+  { tab: "log", id: "nbTabLog", pane: "wlPane", name: "📋 업무일지", count: "wlCount", list: comingWorklogs },
+  { tab: "note", id: "nbTabNote", pane: "nbPane", name: "📢 공지", count: "nbCount", list: noticeList },
+  { tab: "minutes", id: "nbTabMinutes", pane: "mnPane", name: "📝 회의기록", count: "mnCount", list: minutesList },
+];
+
+/** NOTICE BOARD: 업무일지, 사내 공지, 회의기록 */
 export function NoticeBoard() {
   const open = isDialogOpen("noticePanel");
   const isLog = ui.boardTab === "log";
+  const isNote = ui.boardTab === "note";
+  const isMinutesTab = ui.boardTab === "minutes";
   return (
     <Dialog
       id="noticePanel"
@@ -27,28 +44,20 @@ export function NoticeBoard() {
       sub="사내 공지 게시판 · 공지와 업무일지를 모든 Crew가 매일 아침 확인하고 업무에 반영해요"
     >
       <div className="nb-tabs" role="tablist" aria-label="게시판 종류">
-        <button
-          type="button"
-          role="tab"
-          id="nbTabLog"
-          aria-controls="wlPane"
-          aria-selected={isLog}
-          onClick={() => boardTab("log")}
-        >
-          📋 업무일지
-          <Count id="wlCount" n={comingWorklogs().length} />
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="nbTabNote"
-          aria-controls="nbPane"
-          aria-selected={!isLog}
-          onClick={() => boardTab("note")}
-        >
-          📢 공지
-          <Count id="nbCount" n={boardList().length} />
-        </button>
+        {TABS.map((t) => (
+          <button
+            key={t.tab}
+            type="button"
+            role="tab"
+            id={t.id}
+            aria-controls={t.pane}
+            aria-selected={ui.boardTab === t.tab}
+            onClick={() => boardTab(t.tab)}
+          >
+            {t.name}
+            <Count id={t.count} n={t.list().length} />
+          </button>
+        ))}
       </div>
       <div className="nb-pane" id="wlPane" role="tabpanel" aria-labelledby="nbTabLog" hidden={!isLog}>
         <WorklogForm key={worklogState.formNo} />
@@ -56,11 +65,16 @@ export function NoticeBoard() {
           {open && isLog && <WorklogList />}
         </div>
       </div>
-      <div className="nb-pane" id="nbPane" role="tabpanel" aria-labelledby="nbTabNote" hidden={isLog}>
+      <div className="nb-pane" id="nbPane" role="tabpanel" aria-labelledby="nbTabNote" hidden={!isNote}>
         <NoticeForm />
         <NoticeRules />
         <div className="pl-list" id="nbList">
-          {open && !isLog && <NoticeList />}
+          {open && isNote && <NoticeList />}
+        </div>
+      </div>
+      <div className="nb-pane" id="mnPane" role="tabpanel" aria-labelledby="nbTabMinutes" hidden={!isMinutesTab}>
+        <div className="pl-list" id="mnList">
+          {open && isMinutesTab && <MinutesList />}
         </div>
       </div>
     </Dialog>
@@ -141,8 +155,20 @@ const NoticeRules = () => (
   </details>
 );
 
+function MinutesList() {
+  const list = minutesList();
+  if (!list.length)
+    return (
+      <Empty>
+        아직 회의기록이 없어요. 회의실에서 회의를 마치면 Nova가 결과를 정리해 여기에 올리고, Crew가 와서 읽고 체크해요. 달이
+        바뀌면 지난달 기록은 지워지고, 상단 고정한 기록은 남아요.
+      </Empty>
+    );
+  return list.map((n) => <Notice key={n.id} notice={n} />);
+}
+
 function NoticeList() {
-  const list = boardList();
+  const list = noticeList();
   if (!list.length)
     return (
       <Empty>아직 올라온 공지가 없어요. 위에 공지를 적어 올리면 내일 아침부터 Nova와 모든 Crew가 출근하자마자 확인해요.</Empty>
@@ -159,6 +185,16 @@ function Notice({ notice: n }) {
       </div>
       {n.text && <p className="nb-body">{n.text}</p>}
       <ReadChecks notice={n} />
+      {n.todo?.length > 0 && (
+        <NoticeActs
+          title="Crew 업무"
+          acts={n.todo.map((x) => ({
+            icon: x.addedAt ? "✅" : "⏳",
+            name: CREW[x.crew].name,
+            detail: `${x.task} (${x.addedAt ? "업무일지에 추가함" : "확인하면 추가돼요"})`,
+          }))}
+        />
+      )}
       {!n.acts && n.plan?.length > 0 && <NoticeActs className=" plan" title="전원 확인 후 반영" acts={n.plan} />}
       {n.acts?.length > 0 && <NoticeActs title="공지 처리" acts={n.acts} />}
       <ClaudeCodeReply notice={n} />

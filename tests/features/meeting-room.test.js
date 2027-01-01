@@ -3,15 +3,19 @@ import { store, ui } from "../../src/core/store.js";
 import { currentMeeting, liveMeeting, room, takeMeetings } from "../../src/features/meeting/service/meetings.js";
 import { callMuse, link } from "../../src/features/meeting/service/muse.js";
 import {
+  chooseTarget,
   conclude,
   endMeeting,
   meetingTick,
   museState,
   resumeMeeting,
   say,
+  targetOf,
   startMeeting,
 } from "../../src/features/meeting/service/talk.js";
 import { attachFiles, linksIn } from "../../src/features/meeting/service/material.js";
+import { markRead, minutesList, noticeList } from "../../src/features/notices/service/board.js";
+import { crewWorkOf } from "../../src/features/meeting/prompts.js";
 import { gmail } from "../../src/platform/gmail.js";
 import { runtime } from "../../src/platform/runtime.js";
 
@@ -58,10 +62,10 @@ beforeEach(() => {
   store.db = { doc: () => ({ set: async () => {}, delete: async () => {} }) };
   store.base = "data/users/tester/arcana";
   ui.dialog = "musePanel";
-  Object.assign(room, { cur: null, note: "", memos: [], files: [] });
+  Object.assign(room, { cur: null, note: "", memos: [], files: [], to: null });
   store.profile = { ...store.profile, board: [] };
   store.profileLoaded = true;
-  Object.assign(link, { busy: false, checkedAt: 0, fails: 0, seenAt: 0, activeAt: 0, meeting: null });
+  Object.assign(link, { busy: false, checkedAt: 0, fails: 0, seenAt: 0, activeAt: 0, calledAt: 0, meeting: null });
   runtime.sample = async (prompt) => {
     prompts.push(prompt);
     return { text: `의견 ${prompts.length}` };
@@ -95,12 +99,11 @@ test("뮤즈가 말하면 채팅에 뜨고 노바와 클로드가 답하지만, 
   expect(museState(currentMeeting())).toEqual(["in", "참석 중"]);
   say(currentMeeting(), "뮤즈는 어때?");
   await pass(3);
-  expect(server.lines.at(-1)).toMatchObject({ who: "우기", text: "뮤즈는 어때?" });
+  expect(server.lines.at(-1)).toMatchObject({ who: "우기", text: "[뮤즈에게] 뮤즈는 어때?" });
   expect(said().at(-1)).toBe("me");
   museSays("좋아!");
   await pass(4);
-  expect(said().at(-2)).toBe("kyo");
-  expect(["nova", "cc"]).toContain(said().at(-1));
+  expect(said().at(-1)).toBe("kyo");
 });
 
 test("뮤즈가 없을 때 말하면 알려 주고, 부르는 글에는 회의 번호가 있다", async () => {
@@ -108,7 +111,7 @@ test("뮤즈가 없을 때 말하면 알려 주고, 부르는 글에는 회의 �
   vi.stubGlobal("navigator", { clipboard: { writeText: async (t) => (copied = t) } });
   startMeeting("방학 공부 순서", true);
   await pass(3);
-  say(currentMeeting(), "뮤즈는 어때?");
+  say(currentMeeting(), "나는 아침이 좋아");
   expect(room.note).toContain("‘뮤즈야’라고 부르면");
   await callMuse(currentMeeting());
   expect(copied).toContain(currentMeeting().code);
@@ -179,26 +182,28 @@ test("‘뮤즈야’라고 부르면 회의 번호가 든 초대가 복사된�
   vi.unstubAllGlobals();
 });
 
-test("마치면 노바가 요약을 공지로 올리고, 다시 마쳐도 공지는 하나다", async () => {
+test("마치면 노바가 결과를 회의기록에 올리고, 다시 마쳐도 기록은 하나다", async () => {
   startMeeting("1월 3일 휴무 공지 정리해 줘", false);
   await pass(3);
   const m = currentMeeting();
   endMeeting(m);
   await pass(2);
   const [notice] = store.profile.board;
-  expect(notice).toMatchObject({ title: `회의 요약 · ${m.name}`, from: "nova", acts: [{ name: "안내" }] });
+  expect(notice).toMatchObject({ title: `회의기록 · ${m.name}`, from: "nova", acts: [{ name: "안내" }] });
+  expect([minutesList().length, noticeList().length]).toEqual([1, 0]);
+  expect(prompts.at(-1)).toContain("**정한 것**");
   expect(notice.text).toContain("참석: 우기, 노바, 클로드\n");
-  expect(notice.text).toContain(m.summary.text);
+  expect(notice.text).toContain(m.minutes.text);
   resumeMeeting(m);
   say(m, "노바, 하나만 더");
   await pass(3);
   endMeeting(m);
   await pass(2);
   expect(store.profile.board.map((n) => n.id)).toEqual([notice.id]);
-  expect(store.profile.board[0].text).toContain(m.summary.text);
+  expect(store.profile.board[0].text).toContain(m.minutes.text);
 });
 
-test("요약하지 못하면 공지를 올리지 않고 알려 준다", async () => {
+test("정리하지 못하면 기록을 올리지 않고 알려 준다", async () => {
   startMeeting("방학 공부 순서", false);
   await pass(3);
   runtime.sample = async () => {
@@ -207,7 +212,7 @@ test("요약하지 못하면 공지를 올리지 않고 알려 준다", async ()
   endMeeting(currentMeeting());
   await pass(2);
   expect(store.profile.board).toEqual([]);
-  expect(room.note).toContain("회의 요약 올리기");
+  expect(room.note).toContain("회의기록 올리기");
 });
 
 test("첨부 파일은 노바와 클로드가 읽고 뮤즈에게도 나누어 간다", async () => {
@@ -250,4 +255,147 @@ test("마치지 않고 잊은 회의는 세 시간 뒤 진행 중으로 보지 �
   expect(liveMeeting()).toBe(currentMeeting());
   vi.setSystemTime(Date.now() + 4 * 3600_000);
   expect(liveMeeting()).toBe(null);
+});
+
+test("공부 이야기가 나오면 노바만 퀴즈 기록을 보고, 아니면 아무도 보지 않는다", async () => {
+  store.loaded = true;
+  const quiz = (more) => ({ agent: "stats", week: "3", date: "2026-12-29", kind: "week", type: "choice", ...more });
+  store.quizzes.set(
+    "q1",
+    quiz({
+      id: "q1",
+      round: 2,
+      status: "graded",
+      gradedAt: "2026-12-29T03:00:00Z",
+      score: 1,
+      questions: [
+        { kind: "choice", q: "평균은?", options: ["가", "나"], ans: 0, answer: "가" },
+        { kind: "choice", q: "분산은?", options: ["다", "라"], ans: 1, answer: "라" },
+      ],
+      answers: ["0", "0"],
+      results: [{ ok: true }, { ok: false }],
+    }),
+  );
+  store.quizzes.set("q2", quiz({ id: "q2", round: 3, status: "open", questions: [] }));
+  startMeeting("점심 메뉴 정하기", false);
+  await pass(3);
+  expect(prompts.join()).not.toContain("분산은?");
+  prompts.length = 0;
+  say(currentMeeting(), "노바야, 내가 퀴즈 푼 거 확인해서 공유해 줘");
+  await pass(3);
+  expect(prompts).toHaveLength(1);
+  const record = JSON.parse(prompts[0].split("\n").find((l) => l.startsWith('{"오늘"')));
+  expect(record.과목별.find((x) => x.담당 === "Quanty")).toMatchObject({
+    최근_결과: [{ 퀴즈: "3주차 2회차", 결과: "1/2" }],
+    아직_안_푼_퀴즈: ["3주차 3회차"],
+    틀린_문제: [{ 문제: "분산은?", 우기_답: "① 다", 정답: "② 라" }],
+  });
+  say(currentMeeting(), "클로드야, 너는 어떻게 생각해?");
+  await pass(3);
+  expect(prompts.at(-1)).toContain("너는 클로드다");
+  expect(prompts.at(-1)).not.toContain("분산은?");
+  store.quizzes.clear();
+  store.loaded = false;
+});
+
+test("「뮤즈는?」이라고만 물어도 뮤즈를 부른다", async () => {
+  let copied = "";
+  vi.stubGlobal("navigator", { clipboard: { writeText: async (t) => (copied = t) } });
+  startMeeting("방학 공부 순서", true);
+  await pass(3);
+  say(currentMeeting(), "뮤즈는?");
+  await pass(1);
+  expect(copied).toContain(currentMeeting().code);
+  vi.unstubAllGlobals();
+});
+
+test("고른 상대만 대답하고, 모두를 고르면 모두 대답한다", async () => {
+  startMeeting("방학 공부 순서", true);
+  await pass(3);
+  const ask = async (to, text) => {
+    const from = said().length;
+    chooseTarget(to);
+    say(currentMeeting(), text);
+    await pass(4);
+    return said().slice(from);
+  };
+  museSays("왔어");
+  await pass(6);
+  expect(await ask("nova", "클로드 말이 맞을까?")).toEqual(["me", "nova"]);
+  expect(server.lines.at(-2).text).toBe("[노바에게] 클로드 말이 맞을까?\n(뮤즈는 이번에는 듣기만 해 줘)");
+  expect(await ask("cc", "너는?")).toEqual(["me", "cc"]);
+  museSays("나도 한마디");
+  await pass(4);
+  expect(said().at(-1)).toBe("kyo"); // 클로드에게만 물었으니 노바와 클로드가 더 끼어들지 않는다
+  expect(await ask("kyo", "노바 말은 어때?")).toEqual(["me"]);
+  museSays("좋은 생각이야");
+  await pass(4);
+  expect(said().at(-1)).toBe("kyo");
+  expect(await ask("all", "다들 어때?")).toEqual(["me", "cc", "nova"]);
+  expect(server.lines.find((l) => l.text === "[모두에게] 다들 어때?")).toBeTruthy();
+  expect(prompts.at(-1)).toContain("우기가 모두에게 물었다");
+  museSays("나도 좋아");
+  await pass(4);
+  expect(said().at(-2)).toBe("kyo");
+});
+
+test("자리에 없는 뮤즈에게 물으면 한 번만 부르고, 고르지 않았으면 부른 이름을 따른다", async () => {
+  const copied = [];
+  vi.stubGlobal("navigator", { clipboard: { writeText: async (t) => copied.push(t) } });
+  startMeeting("방학 공부 순서", true);
+  await pass(3);
+  expect(["노바야, 어때?", "클로드는 어때?", "뮤즈는?", "아까 뮤즈가 한 말 좋더라", "노바야 클로드야"].map(targetOf)).toEqual([
+    "nova",
+    "cc",
+    "kyo",
+    "all",
+    "all",
+  ]);
+  chooseTarget("kyo");
+  say(currentMeeting(), "이 계획 어때?");
+  await pass(2);
+  say(currentMeeting(), "운동은?");
+  await pass(2);
+  expect(copied).toHaveLength(1);
+  expect(said().slice(-2)).toEqual(["me", "me"]);
+  vi.unstubAllGlobals();
+});
+
+test("회의에서 정한 Crew의 일은 그 Crew가 회의기록을 확인하면 업무일지에 한 번만 들어간다", async () => {
+  const work = (text) => `**정한 것**\n- 복습\n\n**Crew 업무**\n${text}`;
+  expect(crewWorkOf(work("- 없음"))).toEqual([]);
+  expect(crewWorkOf("**정한 것**\n- Orbit: 이건 업무가 아니다")).toEqual([]);
+  store.wlog.clear();
+  startMeeting("복습 계획", false);
+  await pass(3);
+  const m = currentMeeting();
+  runtime.sample = async (prompt) => {
+    prompts.push(prompt);
+    return { text: work("- Quanty: 통계 3주차 요약 노트 만들기\n- **Pyro**: 2주차 코드 정리\n- 우기: 복습하기") };
+  };
+  endMeeting(m);
+  await pass(2);
+  const notice = () => store.profile.board[0];
+  expect(notice().todo.map((x) => [x.crew, x.task])).toEqual([
+    ["stats", "통계 3주차 요약 노트 만들기"],
+    ["python", "2주차 코드 정리"],
+  ]);
+  markRead("predict");
+  expect(store.wlog.size).toBe(0);
+  markRead("stats");
+  markRead("stats");
+  expect([...store.wlog.values()].map((l) => [l.rows, l.status, l.date])).toEqual([
+    [{ stats: "통계 3주차 요약 노트 만들기" }, "ready", "2026-12-30"],
+  ]);
+  expect(notice().todo.map((x) => !!x.addedAt)).toEqual([true, false]);
+  // 이어서 회의하고 다시 마쳐도 이미 맡긴 일은 또 맡기지 않고, 아직 확인하지 않은 일은 남아 있다.
+  resumeMeeting(m);
+  say(m, "노바야, 하나만 더");
+  await pass(3);
+  endMeeting(m);
+  await pass(2);
+  expect(prompts.at(-1)).toContain("이미 맡긴 일이라");
+  ["stats", "python"].forEach(markRead);
+  expect([...store.wlog.values()].map((l) => Object.keys(l.rows)[0])).toEqual(["stats", "python"]);
+  store.wlog.clear();
 });
