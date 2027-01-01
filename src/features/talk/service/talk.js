@@ -58,9 +58,14 @@ export const keepOriginal = (f) => {
   while (originalFiles.size > 12) originalFiles.delete(originalFiles.keys().next().value);
 };
 
+// Safari는 노트북을 "이름.ipynb.txt"나 "이름.ipynb.json"으로 받기도 한다. 그때는 노트북으로 본다.
+const asNotebook = (file) =>
+  /\.ipynb\.(txt|json)$/i.test(file.name) ? new File([file], file.name.replace(/\.\w+$/, ""), { type: file.type }) : file;
+
 export function addFiles(list) {
-  [...list].slice(0, 8).forEach((file) => {
+  [...list].slice(0, 8).forEach((picked) => {
     if (ui.files.length >= 8) return;
+    const file = asNotebook(picked);
     const f = { id: newId(), name: file.name, size: file.size, busy: true, text: "", err: "" };
     ui.files.push(f);
     notify();

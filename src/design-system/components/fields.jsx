@@ -23,10 +23,11 @@ export const submitOnModEnter = (e) => {
   e.currentTarget.form.requestSubmit();
 };
 
-export const READABLE_FILES =
-  ".pdf,.docx,.txt,.md,.markdown,.csv,.tsv,.py,.sql,.r,.json,.ipynb,.html,.xml,.yaml,.yml,.tex,.log,text/plain";
-
-/** 숨은 파일 고르기. 고른 뒤 비워서 같은 파일을 다시 고를 수 있게 한다. */
+/**
+ * 숨은 파일 고르기. 고른 뒤 비워서 같은 파일을 다시 고를 수 있게 한다.
+ * accept를 주지 않는다: 맥과 아이폰은 .ipynb를 모르는 형식으로 보고 고르는 창에서 회색으로 막는다.
+ * 읽을 수 없는 파일은 붙인 뒤에 이유를 알려 준다(files/service/read.js).
+ */
 export const FileInput = ({ id, onFiles, ...rest }) => (
   <input
     type="file"

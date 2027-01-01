@@ -30,13 +30,13 @@ export function PracticeCard() {
       </details>
       <div className="practice-go">
         <Button kind="rv-round" id="practiceBook" onClick={() => downloadStarter(week)}>
-          연습 노트북 받기
+          빈 노트북 받기
         </Button>
         <Button kind="rv-round" id="practiceData" onClick={downloadData}>
           가상 데이터 받기
         </Button>
       </div>
-      <p>{practiceState.err || "다 하면 노트북(.ipynb)을 이 채팅에 붙여 보내 주세요."}</p>
+      <p>{practiceState.err || "실습파일을 보며 만든 노트북(.ipynb)을 이 채팅에 붙여 주세요."}</p>
     </section>
   );
 }

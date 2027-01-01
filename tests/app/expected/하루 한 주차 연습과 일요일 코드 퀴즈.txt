@@ -112,11 +112,11 @@ div.wrap
                     “read_csv”
             div.practice-go
               button#practiceBook.rv-round
-                “연습 노트북 받기”
+                “빈 노트북 받기”
               button#practiceData.rv-round
                 “가상 데이터 받기”
             p
-              “다 하면 노트북(.ipynb)을 이 채팅에 붙여 보내 주세요.”
+              “실습파일을 보며 만든 노트북(.ipynb)을 이 채팅에 붙여 주세요.”
         form#composer.composer
           div#attList.att-list
           div.compose-row

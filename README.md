@@ -249,6 +249,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v202 | Pyro compares your own notebook with that week's practice file, whichever columns you chose, and adds what is missing. Colab notebooks (.ipynb) can be picked with the paperclip on a Mac and an iPhone |
 | v201 | Pyro gives one week of practice a day on your own dataset, checks the Colab notebook you hand in, and sends back a corrected one. On Sundays there is a code quiz on that week's practice |
 | v200 | Nova writes two kinds of requests: one for Muse, one for Claude Duet. Duet's answers and files come back through the request box |
 | v199 | The monthly set of missed questions is gone. Sunday review stays |

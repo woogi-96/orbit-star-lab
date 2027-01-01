@@ -3,8 +3,15 @@ import { store } from "../../src/core/store.js";
 import { notebookText } from "../../src/features/files/service/notebook.js";
 import { checkNotebook, notebookAsk } from "../../src/features/missions/service/notebook-check.js";
 import { partsOf } from "../../src/features/missions/service/parts.js";
+import { practiceCheckPrompt } from "../../src/features/practice/prompts.js";
 import { codeQuizTick } from "../../src/features/practice/service/code-quiz.js";
-import { downloadData, downloadStarter, openWeek, practiceTick } from "../../src/features/practice/service/practice.js";
+import {
+  downloadData,
+  downloadStarter,
+  openWeek,
+  practiceOf,
+  practiceTick,
+} from "../../src/features/practice/service/practice.js";
 import { starterNotebook } from "../../src/features/practice/service/starter.js";
 import { quizList, quizState } from "../../src/features/quizzes/service/quizzes.js";
 import { keepOriginal } from "../../src/features/talk/service/talk.js";
@@ -24,6 +31,7 @@ const plan = {
   data: "가짜.csv",
   about: "지어낸 기록",
   cols: ["과일이름", "무게그램", "가격원"].map((name) => ({ name, note: "예시" })),
+  stats: ["무게그램: 평균 5"],
   weeks: [week(1), week(2)],
 };
 const at = (day, time = "11:00") => vi.setSystemTime(new Date(`2027-03-${day}T${time}:00`)); // 3월 1일은 월요일
@@ -146,6 +154,18 @@ describe("올린 연습 확인", () => {
     expect(task.reply).toContain("4개 중 2개를 맞게");
     expect(task.reply).toContain("결측: 0 → 24");
     expect(task.reply).toContain("다음 연습은 「연습용 2주차");
+  });
+
+  it("우기가 직접 만든 노트북도 가상 데이터를 썼으면 이름의 주차나 오늘 주차의 실습파일과 비교한다", () => {
+    tick("01");
+    const own = "x = df['무게그램']; y = df['가격원']; df.groupby('과일이름')";
+    expect(practiceOf("내 분석.ipynb", own).week.label).toBe("연습용 1주차");
+    expect(practiceOf("2주차 실습.ipynb", own).week.label).toBe("연습용 2주차");
+    expect(practiceOf("12주차 실습.ipynb", own).week.label).toBe("연습용 1주차");
+    expect(practiceOf("2주차 실습.ipynb", "x = 1")).toBeNull();
+    const prompt = practiceCheckPrompt(practiceOf("내 분석.ipynb", own));
+    expect(prompt).toContain("우기가 고른 다른 열로 했으면 did다");
+    expect(prompt).toContain("- 무게그램: 평균 5");
   });
 
   it("절반도 안 했으면 끝난 것으로 보지 않는다", async () => {

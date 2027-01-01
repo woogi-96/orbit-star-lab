@@ -41,7 +41,7 @@ function tell(text, body) {
 }
 
 const HOW =
-  "아래 「연습 노트북 받기」와 「가상 데이터 받기」를 눌러 Colab에서 연습하고, 다 하면 **파일 → 다운로드 → .ipynb 다운로드**로 받은 파일을 이 채팅에 붙여 주세요.";
+  "실습파일을 보면서 가상 데이터로 Colab 노트북을 직접 만들어 보세요. 열은 마음대로 골라도 돼요. 다 하면 **파일 → 다운로드 → .ipynb 다운로드**로 받은 파일을 이 채팅에 붙여 주세요. 실습파일 코드와 비교해서 고치고 채운 노트북을 캡슐에 올려 드릴게요.";
 
 /** 근무 시간에 하루 한 주차씩 낸다. 못 끝낸 주차가 있으면 새로 내지 않고 하루에 한 번만 알려 준다. 일요일은 쉰다. */
 export function practiceTick() {
@@ -78,7 +78,10 @@ export function practiceOf(name, text) {
   const all = plain(text);
   const named = (where) => plan.weeks.find((w) => where.includes(plain(`${w.label} 연습`)));
   const usesData = plan.cols.filter((c) => c.name.length > 2 && all.includes(plain(c.name))).length >= 3;
-  const week = named(plain(name)) || named(all.slice(0, 1500)) || (usesData && (openWeek() || lastDone()));
+  // 우기가 직접 만든 노트북은 이름이 "2주차 실습"처럼 짧기도 하다. 가상 데이터를 쓴 노트북일 때만 주차 숫자로 찾는다.
+  const weekNo = (x) => /(\d+)주차/.exec(plain(x))?.[1];
+  const numbered = weekNo(name) && plan.weeks.find((w) => weekNo(w.label) === weekNo(name));
+  const week = named(plain(name)) || named(all.slice(0, 1500)) || (usesData && (numbered || openWeek() || lastDone()));
   return week ? { week, plan, lab: store.lib.get(week.lib) } : null;
 }
 const lastDone = () =>

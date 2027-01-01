@@ -3,13 +3,7 @@ import { CREW } from "../../../core/crew.js";
 import { requestFocus } from "../../../core/navigation.js";
 import { ui } from "../../../core/store.js";
 import { Button } from "../../../design-system/components/Button.jsx";
-import {
-  Attachment,
-  FileInput,
-  GrowingTextarea,
-  MaterialBox,
-  READABLE_FILES,
-} from "../../../design-system/components/fields.jsx";
+import { Attachment, FileInput, GrowingTextarea, MaterialBox } from "../../../design-system/components/fields.jsx";
 import { KYORONGS } from "../../kyorong/ui/kyorongs.js";
 import { dropFile, liveIn, sendFromTalk, openKyoMenu, pickKyorong, stopTalkMission } from "../service/composer.js";
 import { addFiles } from "../service/talk.js";
@@ -49,7 +43,6 @@ export function Composer({ text, setText }) {
         <FileInput
           id="chatFile"
           multiple
-          accept={READABLE_FILES}
           onFiles={(files) => {
             requestFocus("msg");
             addFiles(files);
@@ -81,7 +74,7 @@ export function Composer({ text, setText }) {
           <label className="ghost" htmlFor="matFile">
             파일 불러오기 (PDF·Word·텍스트)
           </label>
-          <FileInput id="matFile" accept={READABLE_FILES} onFiles={addFiles} />
+          <FileInput id="matFile" onFiles={addFiles} />
           <span>파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.</span>
         </div>
       </MaterialBox>

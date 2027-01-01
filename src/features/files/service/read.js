@@ -89,6 +89,7 @@ export async function readAny(f, limit = MAT_LIMIT) {
       }
     }
   }
+  if (n.endsWith(".zip")) throw { msg: "압축을 풀어서 안에 든 파일을 올려 주세요" };
   if (/\.(hwp|hwpx|pptx?|doc)$/.test(n)) throw { msg: "이 형식은 못 읽어요. PDF로 저장해서 올려 주세요" };
   throw image ? { msg: "사진은 아직 못 읽어요", picture: true } : { msg: "읽을 수 없는 형식이에요" };
 }

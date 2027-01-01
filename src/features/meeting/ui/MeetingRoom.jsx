@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, ConfirmButton, OutLink } from "../../../design-system/components/Button.jsx";
-import { Attachment, FileInput, READABLE_FILES } from "../../../design-system/components/fields.jsx";
+import { Attachment, FileInput } from "../../../design-system/components/fields.jsx";
 import { useStickToBottom } from "../../../design-system/components/useStickToBottom.js";
 import { IMAGES } from "../../../design-system/images.js";
 import {
@@ -267,7 +267,7 @@ function SayBox({ meeting: m }) {
       <label className="attach" htmlFor="mtFile" title="파일 첨부 (PDF, Word, 엑셀, 텍스트)" aria-label="파일 첨부">
         📎
       </label>
-      <FileInput id="mtFile" multiple accept={`${READABLE_FILES},.xlsx,.xls`} onFiles={attachFiles} />
+      <FileInput id="mtFile" multiple onFiles={attachFiles} />
       <textarea
         id="mtText"
         rows="2"

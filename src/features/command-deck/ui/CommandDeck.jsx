@@ -8,7 +8,6 @@ import {
   FileInput,
   GrowingTextarea,
   MaterialBox,
-  READABLE_FILES,
   submitOnModEnter,
 } from "../../../design-system/components/fields.jsx";
 import { tone } from "../../../design-system/components/tone.js";
@@ -187,7 +186,7 @@ function OrderForm() {
             <label className="ghost" htmlFor="cmdFile">
               파일 불러오기 (PDF·Word·텍스트)
             </label>
-            <FileInput id="cmdFile" multiple accept={READABLE_FILES} onFiles={addFiles} />
+            <FileInput id="cmdFile" multiple onFiles={addFiles} />
             <Button id="cmdLibBtn" onClick={() => openLectures("cmd")}>
               📚 교안 서재 열기
             </Button>
