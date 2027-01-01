@@ -638,8 +638,8 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/missions/#28 {"id":"#28","goal":"[Muse 전달] 작업 결과: 봄 그림\n\n[Crew별 지시]\n- Scout(논문 분석): 소식 정리","material":"[Muse 소식 · 작업 결과: 봄 그림]\n그림을 완성했어. 확인해 줘!","createdAt":"2026-12-28T01:31Z","chat":"manager","status":"done","summary":"우기의 지시대로 Scout에게 업무를 전달합니다.","tasks":[{"agent":"paper","task":"소식 정리","status":"done","steps":[{"t":"2026-12-28T01:31Z","text":"임무 접수"},{"t":"2026-12-28T01:31Z","text":"정리 끝"},{"t":"2026-12-28T01:31Z","text":"「표본 정리 노트」 작성 완료"},{"t":"2026-12-28T01:31Z","text":"Nova에게 보고: 요청하신 내용을 **정리**해서 캡슐로 올렸어요."},{"t":"2026-12-28T01:32Z","text":"📄 Nova가 자리에 없어서 책상에 결재 서류를 올려 두고 옴"},{"t":"2026-12-28T01:33Z","text":"Nova가 책상의 결재 서류를 확인하는 중"},{"t":"2026-12-28T01:33Z","text":"Nova 검토 중"},{"t":"2026-12-28T01:33Z","text":"Nova 결재 통과: 요청에 맞아요"},{"t":"2026-12-28T01:33Z","text":"🌙 Scout 메모를 Lunaria에 저장"}],"scrollIds":[],"no":1,"uses":[],"startedAt":"2026-12-28T01:31Z","museAsked":false,"kyoSelf":false,"parts":1,"papers":0,"reply":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","report":"요청하신 내용을 **정리**해서 캡슐로 올렸어요.","novaReview":{"ok":true,"reason":"요청에 맞아요"},"reviewNote":"Nova 결재 통과","memo":true},{"agent":"manager","task":"Crew별 결과물 결재 요청","status":"done","steps":[{"t":"2026-12-28T01:33Z","text":"Crew 결과물 수집 중"},{"t":"2026-12-28T01:33Z","text":"🌙 결과는 Lunaria에 정리됨 (캡슐 없음)"}],"scrollIds":[],"startedAt":"2026-12-28T01:33Z","report":"Lunaria에 정리"}],"log":[{"t":"2026-12-28T01:31Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T01:31Z","text":"업무 전달: Scout"},{"t":"2026-12-28T01:33Z","text":"임무 완료: Crew별 캡슐 결재 요청"}],"updatedAt":"2026-12-28T01:33Z"}
 저장 set data/users/tester/arcana/talk/#41 {"id":"#41","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false} 6128자 #3gbkhd 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
-질문 {"cache":false} 6241자 #1n0y31 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
+질문 {"cache":false} 6172자 #xox7ta 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
+질문 {"cache":false} 6285자 #ctl68g 너는 Orbit Star Lab의 "Quanty"(통계와 데이터분석)다. Knowledge Base(과목본부) 소속, 통계와 데이터분석 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -654,7 +654,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 2229자 #1349kk2 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 우기의 개인 AI 비서 Muse가 공모전·학교 메일 같은 새 소식을 정리해 보냈다. Meeting Station에서 읽고, 해야 할 일을 담당 Crew
-질문 {"cache":false} 7324자 #17x2d4o 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
+질문 {"cache":false} 7368자 #2j2ped 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -666,18 +666,24 @@ div#alertToast role="alert"
 질문 {"cache":false} 1467자 #1dkvbpx 너는 우기의 학습 총괄 매니저 Nova다. Crew는 결과물을 우기에게 바로 올리지 않고 먼저 너에게 결재를 받는다. 우기의 승인·반려 기록으로 배운 기준에 따라, 이 결과물이 우기가 원하는 답변인지 결재한다. 방향
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 send_task {"request_id":"shift-in-1798421430002","title":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","crew":"Nova"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"mail1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"mail1"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}

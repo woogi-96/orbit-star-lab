@@ -3,6 +3,7 @@ import { MINUTE, attach, button, clickOffice, openTalk, say, tap } from "../supp
 import { answerDifferently, answerLikeClaude } from "../support/fake-claude.js";
 import { fakeGmail, gmailWithGrades } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
+import { BASE } from "../support/lab.js";
 
 const claude = { answer: answerLikeClaude };
 /** 지금 열려 있는 퀴즈의 빈칸과 보기를 모두 채운다. */
@@ -19,7 +20,7 @@ export const study = {
       await clickOffice(lab, 680, 232);
       await tap(lab, "#rvFilters", "Orbit");
       look("오늘의 퀴즈가 나온 뒤");
-      for (const round of ["복습", "기출", "1회차", "2회차"]) {
+      for (const round of ["복습", "일요일 복습", "1회차", "2회차"]) {
         await lab.click(lab.all("#rvList .rv-round.open")[0]);
         look(`${round}`);
         await fillQuiz(lab);
@@ -44,6 +45,55 @@ export const study = {
       look("승인한 뒤");
       await lab.wait(2 * MINUTE);
       look("하루를 마친 뒤");
+    },
+  },
+
+  "하루 한 주차 연습과 일요일 코드 퀴즈": {
+    opts: {
+      now: "2027-01-03T10:30:00+09:00",
+      answer: answerDifferently([
+        /코드 퀴즈 10문제/,
+        {
+          questions: Array.from({ length: 10 }, (_, i) =>
+            i < 5
+              ? { kind: "blank", fn: `f${i}`, code: "import pandas as pd", q: `${i}번 df.____()`, answer: `f${i}`, point: "" }
+              : { kind: "write", fn: `f${i}`, code: "", q: `${i}번 코드 쓰기`, answer: `df.f${i}()`, point: "" },
+          ),
+        },
+      ]),
+      seed: {
+        ...usedCenter(),
+        [`${BASE}/practice/plan`]: {
+          data: "가짜.csv",
+          about: "지어낸 기록",
+          cols: [{ name: "가격원", note: "숫자" }],
+          weeks: [1, 2].map((n) => ({
+            lib: `lab-x${n}`,
+            label: `연습용 ${n}주차`,
+            title: `가짜 주제 ${n}`,
+            goal: "표를 읽어요.",
+            tasks: [{ do: "표 열기", use: "read_csv" }],
+            answers: ["3"],
+          })),
+        },
+        [`${BASE}/practice/lab-x1`]: { lib: "lab-x1", status: "done", givenOn: "2027-01-01", doneOn: "2027-01-01" },
+        [`${BASE}/practice/lab-x2`]: { lib: "lab-x2", status: "open", givenOn: "2027-01-02" },
+      },
+    },
+    run: async (lab, look) => {
+      await lab.wait(2 * MINUTE);
+      await openTalk(lab, "Pyro");
+      look("연습 카드");
+      await lab.click("#practiceBook");
+      await lab.wait(1000);
+      await clickOffice(lab, 680, 232);
+      await tap(lab, "#rvFilters", "Pyro");
+      look("일요일");
+      await lab.click(lab.all("#rvList .rv-round.open")[0]);
+      for (const blank of lab.all("#rvList .qz-blank")) await lab.type(blank, "f1");
+      await lab.click(button(lab, "#rvBar", "제출"));
+      await lab.wait(MINUTE);
+      look("채점한 뒤");
     },
   },
 
@@ -98,12 +148,12 @@ export const study = {
     },
   },
 
-  "코드 퀴즈와 지난 문제 다시 풀기": {
+  "Quanty 퀴즈를 풀고 채점받기": {
     opts: { ...claude, seed: usedCenter() },
     run: async (lab, look) => {
       await lab.wait(3 * MINUTE);
       await clickOffice(lab, 680, 232);
-      for (const name of ["Pyro", "Quanty"]) {
+      for (const name of ["Quanty"]) {
         const chip = lab.all("#rvFilters button, #rvFilters [role=tab]").find((b) => b.textContent.includes(name));
         if (chip) await lab.click(chip);
         look(`${name} 퀴즈 목록`);
@@ -121,7 +171,7 @@ export const study = {
   },
 
   "성적 분석 메일": {
-    opts: { ...claude, seed: { ...usedCenter(), ...pythonRounds() }, gmail: fakeGmail, now: "2026-12-27T14:00:00+09:00" },
+    opts: { ...claude, seed: usedCenter(), gmail: fakeGmail, now: "2026-12-27T14:00:00+09:00" },
     run: async (lab, look) => {
       await lab.wait(4 * MINUTE);
       await clickOffice(lab, 680, 232);
@@ -137,7 +187,7 @@ export const study = {
   "성적 분석 결과 받기": {
     opts: {
       ...claude,
-      seed: { ...usedCenter(), ...pythonRounds() },
+      seed: usedCenter(),
       gmail: gmailWithGrades("2026-12-26"),
       now: "2026-12-27T14:00:00+09:00",
     },
@@ -231,13 +281,3 @@ export const study = {
     },
   },
 };
-
-/** 어제 푼 실습 퀴즈 세 회차. 세 과목이 모두 끝난 날을 만든다. */
-function pythonRounds() {
-  const prefix = "data/users/tester/arcana/quizzes/";
-  return Object.fromEntries(
-    Object.entries(usedCenter())
-      .filter(([path]) => path.startsWith(prefix + "qz-predict"))
-      .map(([path, quiz]) => [path.replace("predict", "python"), { ...quiz, agent: "python", title: "실습 기초" }]),
-  );
-}

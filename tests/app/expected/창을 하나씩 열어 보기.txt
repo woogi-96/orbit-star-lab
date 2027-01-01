@@ -305,7 +305,7 @@ div#alertToast role="alert"
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
@@ -2415,8 +2415,6 @@ div#alertToast role="alert"
           “Orbit · 데이터기반 예측 3”
         button.chip aria-pressed="false"
           “Quanty · 통계와 데이터분석 3”
-        button.chip aria-pressed="false"
-          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
       div#rvToday.rv-today
         span
           “다음 출제: 2주차 「지수평활 이해」 (출근 시간에 자동 출제)”
@@ -2439,7 +2437,7 @@ div#alertToast role="alert"
             “3회차 · 정리 완료”
     div#rvBar.lec-send
     p.disclaimer
-      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
 
 ════ Review DB · 채점한 빈칸 ════
   section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
@@ -2462,8 +2460,6 @@ div#alertToast role="alert"
           “Orbit · 데이터기반 예측 3”
         button.chip aria-pressed="false"
           “Quanty · 통계와 데이터분석 3”
-        button.chip aria-pressed="false"
-          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
       div#rvToday.rv-today
     div#rvList.pl-list
       div.qz-head
@@ -2638,7 +2634,7 @@ div#alertToast role="alert"
       button.ghost
         “2회차 풀기”
     p.disclaimer
-      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
 
 ════ Review DB · 채점한 객관식 ════
   section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
@@ -2661,8 +2657,6 @@ div#alertToast role="alert"
           “Orbit · 데이터기반 예측 3”
         button.chip aria-pressed="false"
           “Quanty · 통계와 데이터분석 3”
-        button.chip aria-pressed="false"
-          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
       div#rvToday.rv-today
     div#rvList.pl-list
       div.qz-head
@@ -2975,7 +2969,7 @@ div#alertToast role="alert"
       button.ghost
         “3회차 정리하기”
     p.disclaimer
-      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
 
 ════ Review DB · 정리 ════
   section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
@@ -2998,8 +2992,6 @@ div#alertToast role="alert"
           “Orbit · 데이터기반 예측 3”
         button.chip aria-pressed="false"
           “Quanty · 통계와 데이터분석 3”
-        button.chip aria-pressed="false"
-          “Pyro · 실습노트북 (통계·파이썬 기초) 0”
       div#rvToday.rv-today
     div#rvList.pl-list
       div.qz-head
@@ -3069,7 +3061,7 @@ div#alertToast role="alert"
       button.ghost
         “결과판 보기”
     p.disclaimer
-      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty·Pyro(실습 코드, 12/14 월요일부터)가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. Orbit·Quanty의 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. 출제·채점마다 Claude 사용량이 들어요.”
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
 
 ════ Mission Control ════
   section#mcPanel.dialog.panel aria-label="Orbit Mission Control 퀴즈 결과판" role="dialog"
@@ -3102,7 +3094,7 @@ div#alertToast role="alert"
           span
             b
               “12/26(토) 성적표 2건 · 분석 도착 0건”
-            “· 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 부탁 하나에 과목별로 따로 담아 크요롱에게 분석을 부탁해요”
+            “· 두 과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 부탁 하나에 과목별로 따로 담아 크요롱에게 분석을 부탁해요”
         div.gd-sum
           div.gd-sum-c #b48cff
             span.nm
@@ -3122,15 +3114,6 @@ div#alertToast role="alert"
                 “17/20 · 3회차 합산”
             div.top.wait
               “⏳ 분석 대기 중”
-          div.gd-sum-c #ff8a5c
-            span.nm
-              “실습노트북 (통계·파이썬 기초) · Pyro”
-            div.acc
-              “-”
-              small
-                “3회차 합산 정답률”
-            div.top.wait
-              “이날 푼 퀴즈 없음”
         div.gd-cards
           div.gd-card #b48cff
             h3
@@ -3156,7 +3139,7 @@ div#alertToast role="alert"
                       “17/20”
                 div
                   div.rp-con.wait
-                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
+                    “⏳ 분석 대기 중 · 두 과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
               div.gd-redo
                 h4
                   “✅ 다시 해야 할 것”
@@ -3196,7 +3179,7 @@ div#alertToast role="alert"
                       “17/20”
                 div
                   div.rp-con.wait
-                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
+                    “⏳ 분석 대기 중 · 두 과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
               div.gd-redo
                 h4
                   “✅ 다시 해야 할 것”
@@ -3212,15 +3195,6 @@ div#alertToast role="alert"
                   “크요롱에게 다시 요청”
                 button.ghost title="요청함에 연결되어야 부탁할 수 있어요"
                   “📞 급하게 요청”
-          div.gd-card #ff8a5c
-            h3
-              “실습노트북 (통계·파이썬 기초)”
-              small
-                “담당 Pyro”
-              span.gd-badge.wait
-                “이날 기록 없음”
-            p.gd-wait
-              “이날 푼 퀴즈가 없어요.”
 
 ════ Meeting Station · 요청함 ════
   section#musePanel.dialog.panel aria-label="Meeting Station · Muse 소식함" role="dialog"
@@ -3272,7 +3246,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “맡은 일 없음”
       div.ms-main
@@ -3302,7 +3276,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -3405,9 +3379,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -4057,7 +4031,7 @@ aside#orgDrawer.drawer.orgmap.wide aria-label="조직도"
             text.om-div-ko x="80" y="44"
               “Review DB 본부”
             title
-              “Orbit·Quanty·Pyro가 매일 낸 빈칸 채우기 퀴즈를 과목·주차별로 보관하고 채점합니다”
+              “Orbit·Quanty가 매일 낸 빈칸 채우기 퀴즈를 과목·주차별로 보관하고 채점합니다”
           g.om-div transform="translate(755,132)" #ff8ab0
             rect.om-div-box height="58" rx="14" width="160"
             text.om-div-en x="80" y="25"

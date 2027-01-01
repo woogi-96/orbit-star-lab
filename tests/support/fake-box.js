@@ -14,9 +14,10 @@ export function fakeBox({ muse, gmail = () => ({}) } = {}) {
     given,
     calls,
     /** 뮤즈나 클로드가 답을 넣는다. */
-    answer(id, { result, files = {} }) {
+    answer(id, { result, files = {}, state }) {
       came[id] = { ...came[id], ...files };
-      if (tasks.has(id)) Object.assign(tasks.get(id), { result, done_at: `2026-12-28T0${3 + n++}:00:00.000Z`, read: false });
+      if (tasks.has(id))
+        Object.assign(tasks.get(id), { result, state, done_at: `2026-12-28T0${3 + n++}:00:00.000Z`, read: false });
     },
     tool: {
       add_file: ({ request_id: id, name, part, data }) => {
@@ -26,19 +27,26 @@ export function fakeBox({ muse, gmail = () => ({}) } = {}) {
       },
       send_task: (a) => {
         if (a.request_id.startsWith("shift-")) return { created: true }; // 부탁이 아니라 Nova의 출근·퇴근
+        if (a.request_id.startsWith("cancel-")) return { cancelled: tasks.delete(a.request_id.slice(7)) };
         if (tasks.has(a.request_id)) return { created: false };
         tasks.set(a.request_id, a);
         const said = muse?.(a);
         if (said) box.answer(a.request_id, said);
         return { created: true };
       },
-      check_results: () => ({
+      check_results: ({ who }) => ({
         results: [...tasks.values()]
-          .filter((t) => t.done_at && !t.read)
-          .map(({ request_id, title, result, done_at }) => ({ request_id, title, result, done_at })),
+          .filter((t) => t.done_at && !t.read && t.request_id.startsWith("cc-") === (who === "claude"))
+          .map(({ request_id, title, result, done_at, state }) => ({
+            request_id,
+            title,
+            result,
+            done_at,
+            ...(who === "claude" ? { state } : {}),
+          })),
       }),
       list_files: ({ request_id: id }) => ({
-        files: Object.keys(came[id] || {}).map((name) => ({ name })),
+        files: (tasks.get(id)?.read ? [] : Object.keys(came[id] || {})).map((name) => ({ name })),
         upload_url: url(id, ""),
       }),
       get_file: ({ request_id: id, name, part }) => {

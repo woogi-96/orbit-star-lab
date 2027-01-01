@@ -19,6 +19,8 @@ const passOn = (name, task) => ({
 /** 부탁을 받자마자 답하는 뮤즈 */
 const museInBox = fakeBox({ muse: () => ({ result: "봄 그림을 다 그렸어." }) });
 
+const duetBox = fakeBox({ gmail: fakeGmail });
+
 export const office = {
   "공지와 업무일지 올리기": {
     opts: { ...claude, seed: usedCenter() },
@@ -61,7 +63,7 @@ export const office = {
     run: async (lab, look) => {
       const requests = () => Object.entries(lab.db.dump()).filter(([path]) => path.startsWith(`${BASE}/ccreq/`));
       await openTalk(lab, "Nova");
-      await say(lab, "클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘");
+      await say(lab, "클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘");
       await lab.wait(MINUTE);
       look("Nova가 요청함에 넣은 뒤");
       const [path, asked] = requests()[0];
@@ -82,6 +84,31 @@ export const office = {
       });
       await lab.wait(3 * MINUTE);
       look("끝난 뒤");
+      await openTalk(lab, "Nova");
+      look("Nova의 보고");
+    },
+  },
+
+  "클로드 듀엣에게 부탁하기": {
+    opts: { ...claude, seed: usedCenter(), gmail: duetBox.reply },
+    run: async (lab, look) => {
+      const asked = () =>
+        Object.values(Object.fromEntries(Object.entries(lab.db.dump()).filter(([p]) => p.startsWith(`${BASE}/ccreq/`))));
+      await openTalk(lab, "Nova");
+      await lab.click("#kyoBtn");
+      await lab.click("#kyoMenu .claude");
+      await say(lab, "인구 통계 자료를 인터넷에서 찾아 줘");
+      await lab.wait(MINUTE);
+      await openRequests(lab);
+      look("듀엣에게 알리기 전");
+      const id = [...duetBox.tasks.keys()].find((x) => x.startsWith("cc-"));
+      if (!id || asked()[0]?.by !== "duet") throw new Error("듀엣의 부탁은 우체통 서버에 들어가야 한다");
+      await lab.click("#duetCallBtn");
+      look("듀엣에게 알린 뒤");
+      duetBox.answer(id, { result: "자료 두 개를 찾았어요.", state: "done" });
+      await lab.wait(3 * MINUTE);
+      look("듀엣의 답이 온 뒤");
+      if (asked()[0].status !== "done") throw new Error("듀엣의 답이 부탁에 적혀야 한다");
       await openTalk(lab, "Nova");
       look("Nova의 보고");
     },

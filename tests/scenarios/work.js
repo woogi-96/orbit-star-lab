@@ -8,6 +8,14 @@ const claude = { answer: answerLikeClaude };
 const REVIEW = /"can_fix"/;
 const REJECTED = { ok: false, reason: "예시가 없어요", fix: "예시를 넣어 주세요", can_fix: true };
 
+const codeCell = (...source) => ({ cell_type: "code", execution_count: 1, metadata: {}, outputs: [], source });
+const practiceNotebook = {
+  cells: [codeCell("import numpy as np"), codeCell("score = np.random.normal(70, 10, 30)"), codeCell("score.mean()")],
+  metadata: {},
+  nbformat: 4,
+  nbformat_minor: 0,
+};
+
 export const work = {
   "채팅으로 일을 맡기고 결재하기": {
     opts: { ...claude, seed: usedCenter() },
@@ -182,6 +190,24 @@ export const work = {
       look("Quanty 채팅");
       await openTalk(lab, "Nova");
       look("Nova 채팅");
+    },
+  },
+
+  "연습한 Colab 노트북을 Pyro에게 확인받기": {
+    opts: { ...claude, seed: usedCenter() },
+    run: async (lab, look) => {
+      await openTalk(lab, "Pyro");
+      await attach(lab, "#chatFile", ["점수 연습.ipynb", JSON.stringify(practiceNotebook)]);
+      await say(lab, "방금 연습한 거야. 확인하고 부족한 곳 수정해 줘");
+      await lab.wait(3 * MINUTE);
+      look("확인을 마친 뒤");
+      await clickOffice(lab, 850, 140);
+      await lab.click(lab.all("#capList .cap-row")[0]);
+      look("캡슐을 연 뒤");
+      await lab.click("#sdApprove");
+      await lab.click("#sdSave");
+      await lab.wait(3000);
+      look("내려받은 뒤");
     },
   },
 

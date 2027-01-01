@@ -98,7 +98,7 @@ div.wrap
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “맡은 일 없음”
       div.ms-main
@@ -128,7 +128,7 @@ div.wrap
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -258,9 +258,9 @@ div.wrap
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 div#alertToast role="alert"
@@ -326,7 +326,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “맡은 일 없음”
       div.ms-main
@@ -374,7 +374,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -521,9 +521,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -1879,7 +1879,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “맡은 일 없음”
       div.ms-main
@@ -1945,7 +1945,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -2136,9 +2136,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -2281,7 +2281,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 2417자 #7nn3zx 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 우기의 개인 AI 비서 Muse가 공모전·학교 메일 같은 새 소식을 정리해 보냈다. Meeting Station에서 읽고, 해야 할 일을 담당 Crew
-질문 {"cache":false} 7324자 #17x2d4o 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
+질문 {"cache":false} 7368자 #2j2ped 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -2325,41 +2325,59 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
 메일 send_task {"request_id":"nr-#1","title":"[muse] 연결 테스트","body":"담당 Crew: Nova\n할 일: Nova와 크요롱을 잇는 요청함 테스트야. 이 부탁이 보이면 '테스트 부탁 잘 받았어요' 한 줄만 결과로 보내 줘.\n결과 형식: 한 줄\n요청 번호: nr-#1","crew":"Nova"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 send_task {"request_id":"nr-#2","title":"[muse] 봄 느낌 그림 하나 부탁해","body":"담당 Crew: Nova\n할 일: 봄 느낌 그림 하나 부탁해\n결과 형식: 글로 정리 (파일이 필요하면 함께 올리기)\n요청 번호: nr-#2","crew":"Nova"}
 메일 send_task {"request_id":"shift-in-1798421430002","title":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","crew":"Nova"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"mail1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"mail1"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"u1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"u1"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{subject:\"[Nova]\" subject:\"[NOVA_Muse]\" subject:\"[Nova_Claude]\" subject:\"[Claude]\"} in:inbox newer_than:14d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}

@@ -67,6 +67,24 @@ const gradeOf = (agent) => ({
 
 /** [질문에 들어 있는 답 형식, 돌려줄 답] 위에서부터 처음 맞는 것을 쓴다. */
 const ANSWERS = [
+  [
+    /"action": "replace\|before\|after"/,
+    () => ({
+      summary: "가상 데이터를 잘 만들었어요. 난수 시드와 열 이름만 고치면 돼요.",
+      good: ["변수 이름이 알아보기 쉬워요."],
+      edits: [
+        {
+          cell: 2,
+          action: "replace",
+          source: "rng = np.random.default_rng(42)\nscore = rng.normal(70, 10, 30)",
+          why: "시드를 정해야 같은 값이 나와요.",
+        },
+        { cell: 3, action: "after", type: "markdown", source: "평균은 70점에 가까워요.", why: "결과 해석이 없었어요." },
+        { cell: 99, action: "replace", source: "x = 1", why: "없는 셀" },
+      ],
+      next: ["t검정 해 보기"],
+    }),
+  ],
   [/"sections":\[\{"title":"소주제 이름"/, quizPlan],
   [/"asks":\["\.\.\."/, studyNote],
   [
@@ -197,7 +215,7 @@ const ANSWERS = [
     /"mustKnow":\[/,
     () => ({ summary: "오늘 정리", weak: ["개념 3"], lacking: [], plan: "다시 보기", items: [], concepts: [], mustKnow: [] }),
   ],
-  [/"wrongTypes":\["틀린 유형"\]/, () => ({ subjects: ["predict", "stats", "python"].map(gradeOf) })],
+  [/"wrongTypes":\["틀린 유형"\]/, () => ({ subjects: ["predict", "stats"].map(gradeOf) })],
   [
     /"brief":"우기에게 보고할 요약/,
     () => ({ brief: "- 새 소식이 왔어요", tasks: [{ agent: "paper", task: "소식 정리" }], reqs: [] }),

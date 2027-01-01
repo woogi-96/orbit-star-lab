@@ -6,6 +6,7 @@ import {
   isSide,
   nextLecture,
   qLabel,
+  quizList,
   quizId,
   scoreText,
   weekDone,
@@ -73,4 +74,13 @@ describe("하루 세 회차", () => {
     expect(scoreText({ score: 7, questions: Array(10) })).toBe("7/10");
     expect(scoreText({ type: "note" })).toBe("정리 완료");
   });
+});
+
+it("없앤 월별 오답기출은 예전 기록이 있어도 목록에 넣지 않는다", () => {
+  store.quizzes = new Map([
+    ["m", { id: "m", agent: "stats", kind: "exam", examType: "month" }],
+    ["w", { id: "w", agent: "stats", kind: "exam", examType: "week" }],
+  ]);
+  expect(quizList("stats").map((q) => q.id)).toEqual(["w"]);
+  store.quizzes = new Map();
 });

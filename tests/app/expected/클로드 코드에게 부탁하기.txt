@@ -155,7 +155,7 @@ div.wrap
           div.me.msg
             div
               div.b
-                “클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
+                “클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -164,7 +164,7 @@ div.wrap
             div
               div.b
                 p
-                  “클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
+                  “클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -343,7 +343,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “대기 중 1”
       div.ms-main
@@ -368,7 +368,7 @@ div#alertToast role="alert"
                 p
                   b
                     “부탁한 내용”
-                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
+                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
                 p
                   b
                     “받고 싶은 형식”
@@ -394,7 +394,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -556,9 +556,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -612,7 +612,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “대기 중 1”
       div.ms-main
@@ -637,7 +637,7 @@ div#alertToast role="alert"
                 p
                   b
                     “부탁한 내용”
-                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
+                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
                 p
                   b
                     “받고 싶은 형식”
@@ -663,7 +663,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -825,9 +825,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -938,7 +938,7 @@ div#alertToast role="alert"
           div.me.msg
             div
               div.b
-                “클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
+                “클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -947,7 +947,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
+                  “클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -1121,7 +1121,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “진행 중 1”
       div.ms-main
@@ -1146,7 +1146,7 @@ div#alertToast role="alert"
                 p
                   b
                     “부탁한 내용”
-                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
+                  “인터넷에서 인구 통계 자료를 찾아 줘 [요구사항] 1. 우기의 부탁: "클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘" 2. 결과 형식: 표”
                 p
                   b
                     “받고 싶은 형식”
@@ -1169,7 +1169,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -1257,7 +1257,7 @@ div#alertToast role="alert"
               div.ms-b
                 “Nova, 확인했어. 「통계 자료 찾기」 지금 시작할게.”
               div.ms-t
-                “클로드 코드 · 10:40”
+                “클로드 · 10:40”
           div.ms-row.sys
             div
               div.ms-b
@@ -1339,9 +1339,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -1484,7 +1484,7 @@ div#alertToast role="alert"
           div.me.msg
             div
               div.b
-                “클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
+                “클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -1493,7 +1493,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
+                  “클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.”
               div.meta
                 “10:30”
           div.agent.msg #ffb547
@@ -1836,7 +1836,7 @@ div#alertToast role="alert"
             img
           div
             b
-              “클로드 코드”
+              “클로드”
             span
               “맡은 일 없음”
       div.ms-main
@@ -1866,7 +1866,7 @@ div#alertToast role="alert"
                   b
                     “받고 싶은 형식”
                   “표”
-        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드 코드의 대화" role="log" tabindex="0"
+        div#museChat.ms-chat aria-label="Nova, 크요롱, 클로드의 대화" role="log" tabindex="0"
           div.ms-day
             “12월 27일”
           div.ms-row.nova
@@ -1970,7 +1970,7 @@ div#alertToast role="alert"
               div.ms-b
                 “Nova, 확인했어. 「통계 자료 찾기」 지금 시작할게.”
               div.ms-t
-                “클로드 코드 · 10:40”
+                “클로드 · 10:40”
           div.cc.ms-row
             span.ms-av
               img
@@ -1978,7 +1978,7 @@ div#alertToast role="alert"
               div.ms-b
                 “「통계 자료 찾기」 다 했어! 자료 두 개를 찾았어요.”
               div.ms-t
-                “클로드 코드 · 10:42”
+                “클로드 · 10:42”
           div.ms-row.sys
             div
               div.ms-b
@@ -2055,9 +2055,9 @@ div#alertToast role="alert"
         summary
           “요청함은 언제 확인하나요?”
         p.disclaimer
-          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse], 클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.”
           br
-          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은 "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
           “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
@@ -2073,12 +2073,12 @@ div#alertToast role="alert"
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"]}
 저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[공지 처리] 게시판 공지 「이번 주는 복습 위주로」를 이렇게 반영했어요.\nℹ️ 안내: Nova와 Crew가 읽고 업무에 반영해요"}
-저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"user","text":"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","attached":0}
-저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T01:30Z"}
-저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"running","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T01:30Z","text":"채팅으로 바로 답변"}],"updatedAt":"2026-12-28T01:30Z","after":[],"mode":"reply","reply":"클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요."}
-저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.","missionId":"#6"}
-저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"done","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T01:30Z","text":"채팅으로 바로 답변"},{"t":"2026-12-28T01:30Z","text":"임무 실패"}],"updatedAt":"2026-12-28T01:30Z","after":[],"mode":"reply","reply":"클로드 코드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요."}
-저장 set data/users/tester/arcana/ccreq/cc-#8 {"name":"통계 자료 찾기","crew":"stats","task":"인터넷에서 인구 통계 자료를 찾아 줘\n\n[요구사항]\n1. 우기의 부탁: \"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘\"\n2. 결과 형식: 표","ask":"인터넷에서 인구 통계 자료를 찾아 줘","format":"표","status":"waiting","at":"2026-12-28T01:30Z","missionId":"#6","subject":"[claude] 통계 자료 찾기"}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"user","text":"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","attached":0}
+저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T01:30Z"}
+저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"running","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T01:30Z","text":"채팅으로 바로 답변"}],"updatedAt":"2026-12-28T01:30Z","after":[],"mode":"reply","reply":"클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요."}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요.","missionId":"#6"}
+저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘","material":"","createdAt":"2026-12-28T01:30Z","chat":"manager","status":"done","summary":"","tasks":[],"log":[{"t":"2026-12-28T01:30Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T01:30Z","text":"채팅으로 바로 답변"},{"t":"2026-12-28T01:30Z","text":"임무 실패"}],"updatedAt":"2026-12-28T01:30Z","after":[],"mode":"reply","reply":"클로드에게 작업을 부탁했어요: 통계 자료 찾기. 결과가 오면 여기에 알려 드릴게요."}
+저장 set data/users/tester/arcana/ccreq/cc-#8 {"name":"통계 자료 찾기","crew":"stats","task":"인터넷에서 인구 통계 자료를 찾아 줘\n\n[요구사항]\n1. 우기의 부탁: \"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘\"\n2. 결과 형식: 표","ask":"인터넷에서 인구 통계 자료를 찾아 줘","format":"표","status":"waiting","at":"2026-12-28T01:30Z","missionId":"#6","subject":"[claude] 통계 자료 찾기"}
 저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[클로드 코드에게 요청] Meeting Station 요청함에 \"[claude] 통계 자료 찾기\" 부탁을 넣었어요. 담당: Quanty. 클로드 코드가 요청함을 확인하면 가져가서 하고, 답이 오면 알려 드릴게요. 급하면 Meeting Station에서 \"클로드 코드 바로 부르기\"를 눌러 주세요."}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T01:30Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
 저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2026-12-28T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -2119,7 +2119,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#22 {"id":"#22","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[Mission Control] Quanty가 통계와 데이터분석 1주차 3회차 분석 보고서를 올렸어요(1회차 8/10 → 2회차 9/10 → 3회차 정리 완료). Mission Control 결과판 맨 위에서 확인해 주세요."}
 저장 set data/users/tester/arcana/talk/#23 {"id":"#23","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#24 {"id":"#24","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/ccreq/cc-#8 {"name":"통계 자료 찾기","crew":"stats","task":"인터넷에서 인구 통계 자료를 찾아 줘\n\n[요구사항]\n1. 우기의 부탁: \"클로드 요청: 인구 통계 자료를 인터넷에서 찾아 줘\"\n2. 결과 형식: 표","ask":"인터넷에서 인구 통계 자료를 찾아 줘","format":"표","status":"done","at":"2026-12-28T01:30Z","missionId":"#6","subject":"[claude] 통계 자료 찾기","startedAt":"2026-12-28T01:40:00Z","doneAt":"2026-12-28T01:42:00Z","reply":"자료 두 개를 찾았어요.","told":"done","toldAt":"2026-12-28T01:31Z"}
+저장 set data/users/tester/arcana/ccreq/cc-#8 {"name":"통계 자료 찾기","crew":"stats","task":"인터넷에서 인구 통계 자료를 찾아 줘\n\n[요구사항]\n1. 우기의 부탁: \"클로드 코드 요청: 인구 통계 자료를 인터넷에서 찾아 줘\"\n2. 결과 형식: 표","ask":"인터넷에서 인구 통계 자료를 찾아 줘","format":"표","status":"done","at":"2026-12-28T01:30Z","missionId":"#6","subject":"[claude] 통계 자료 찾기","startedAt":"2026-12-28T01:40:00Z","doneAt":"2026-12-28T01:42:00Z","reply":"자료 두 개를 찾았어요.","told":"done","toldAt":"2026-12-28T01:31Z"}
 저장 set data/users/tester/arcana/talk/told-cc-#8-done {"id":"told-cc-#8-done","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[클로드 코드 결과] 「통계 자료 찾기」 일을 끝냈어요.\n\n자료 두 개를 찾았어요."}
 저장 set data/users/tester/arcana/talk/#25 {"id":"#25","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -2153,8 +2153,8 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#41 {"id":"#41","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#43 {"id":"#43","createdAt":"2026-12-28T01:34Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false,"modelTier":"quick"} 7018자 #40kqub 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
-질문 {"cache":false} 826자 #4pkl5r 너는 Orbit Star Lab의 매니저 Nova다. 우기의 맥에서 일하는 클로드 코드에게 일을 부탁한다. 클로드는 이 센터의 대화를 볼 수 없으므로, 이 부탁만 읽고 바로 일할 수 있게 요구사항을 구체적으로 쓴다.
+질문 {"cache":false,"modelTier":"quick"} 7166자 #1borea8 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
+질문 {"cache":false} 832자 #8jane3 너는 Orbit Star Lab의 매니저 Nova다. 우기의 맥에서 일하는 클로드 코드에게 일을 부탁한다. 클로드는 이 센터의 대화를 볼 수 없으므로, 이 부탁만 읽고 바로 일할 수 있게 요구사항을 구체적으로 쓴다.
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -2169,7 +2169,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 2229자 #1349kk2 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 우기의 개인 AI 비서 Muse가 공모전·학교 메일 같은 새 소식을 정리해 보냈다. Meeting Station에서 읽고, 해야 할 일을 담당 Crew
-질문 {"cache":false} 7324자 #17x2d4o 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
+질문 {"cache":false} 7368자 #2j2ped 너는 Orbit Star Lab의 "Scout"(논문 분석)다. Discovery Hub(자료 조사 본부) 소속, 논문 분석 전문가 Crew. 세 가지 일을 한다. ① 논문 찾기: 우기가 필요한 논문을 요청하면 논문
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -2182,20 +2182,27 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 메일 list_files {"request_id":"cc-#8"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 send_task {"request_id":"shift-in-1798421430002","title":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","crew":"Nova"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"mail1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"mail1"}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
+메일 check_results {"who":"claude"}
 메일 check_results {}
 파일 {"copied":"센터 요청함에 새 부탁이 있어. 지금 확인하고 처리해 줘."}

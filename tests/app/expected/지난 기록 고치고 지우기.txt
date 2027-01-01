@@ -97,7 +97,7 @@ div.wrap
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
@@ -327,7 +327,7 @@ div#alertToast role="alert"
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li

@@ -85,7 +85,7 @@ div.wrap
               span.face
             div
               div.b
-                “Tech Bay의 Pyro입니다. 파이썬 실습을 단계별로 이끌어 드릴게요. 실습 파일과 해답 파일은 .py로, 구글 코랩에서 바로 여는 실습 노트북은 .ipynb로 만들어 드려요.”
+                “Tech Bay의 Pyro입니다. 파이썬 실습을 단계별로 이끌어 드릴게요. 실습 파일과 해답 파일은 .py로, 구글 코랩에서 바로 여는 실습 노트북은 .ipynb로 만들어 드려요. 근무일마다 한 주차씩 가상 데이터로 연습할 거리를 드리고, 연습한 코랩 노트북(.ipynb)을 첨부해 주시면 확인하고, 고칠 곳을 고쳐서 다시 코랩 노트북으로 올려 드릴게요.”
           div.me.msg
             div
               div.b
@@ -466,7 +466,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#26 {"id":"#26","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#27 {"id":"#27","createdAt":"2026-12-28T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#28 {"id":"#28","createdAt":"2026-12-28T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-질문 {"cache":false} 5485자 #oy6zn 너는 Orbit Star Lab의 "Pyro"(파이썬 실습)다. Tech Bay(실습본부) 소속, 파이썬 실습 학습 매니저. 질문을 받으면 함께 붙은 실습 노트북·파이썬 레퍼런스를 먼저 확인하고 근거를 밝힌다. 없는
+질문 {"cache":false} 5702자 #1h3947q 너는 Orbit Star Lab의 "Pyro"(파이썬 실습)다. Tech Bay(실습본부) 소속, 파이썬 실습 학습 매니저. 질문을 받으면 함께 붙은 실습 노트북·파이썬 레퍼런스를 먼저 확인하고 근거를 밝힌다. 없는
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤

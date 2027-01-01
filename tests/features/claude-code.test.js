@@ -37,6 +37,9 @@ test("우기가 클로드 요청이라고 쓰면 클로드에게 간다", () => 
     "[클로드] 자료 찾아 줘",
     "클로드야, 자료 찾아 줘",
     "Claude에게 보내 줘",
+    "클로드 듀엣에게 맡겨 줘",
+    "클로드듀엣한테 부탁해 줘",
+    "듀엣에게 보내 줘",
   ])
     expect([said, forClaude(ask("노트를 살펴봐 줘"), goal(said))]).toEqual([said, true]);
   expect(kyoOnly(ask("노트를 살펴봐 줘"), goal("클로드 요청 노트 살펴봐 줘"))).toBe(true);
@@ -73,9 +76,8 @@ test("부탁은 메일 없이 [claude] 제목으로 요청함에 들어간다", 
   expect(store.ccreq.size).toBe(2);
   expect(first).toMatchObject({ subject: "[claude] 통계 찾기", status: "waiting", ask: "가" });
   expect([first.task.includes("a,b"), first.links]).toEqual([true, undefined]);
-  expect(second).toMatchObject({ subject: "[claude] 논문 찾기", status: "waiting", task: "나", files: ["가.csv"] });
+  expect(second).toMatchObject({ subject: "[claude] 논문 찾기", status: "sent", by: "duet", task: "나", files: ["가.csv"] });
   expect(second.links[0].url).toContain("https://box.example.test/");
-  expect(second.uploadUrl).toContain("https://box.example.test/");
   expect(box.calls.filter((x) => x.server === "Gmail")).toEqual([]);
   gmail.gm = null;
   store.ccreq = new Map();

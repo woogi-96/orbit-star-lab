@@ -130,3 +130,15 @@ it("클로드가 답과 함께 올린 파일은 StarCapsule에 올라간다", as
   ]);
   expect(store.ccreq.get("cc-1").filesUp).toBe("done");
 });
+
+it("클로드 듀엣이 보낸 파일은 확인 표시를 한 뒤에도 StarCapsule에 올라간다", async () => {
+  await museAsk([{ ...ask, own: true, to: "claude" }], { goal: "표를 만들어 줘" }, { files: [] });
+  const id = [...box.tasks.keys()][0];
+  box.answer(id, { result: "표를 만들었어요.", state: "done", files: { "인구.pdf": "JVBERi0xLjQK" } });
+  await boxCheck();
+  expect(box.tasks.get(id).read).toBe(true);
+  claudeTick();
+  await claudeFilesTick();
+  expect(said()).toContain("[클로드 듀엣 결과]");
+  expect([...store.scrolls.values()].map((c) => [c.filename, c.fromClaude])).toEqual([["인구.pdf", id]]);
+});

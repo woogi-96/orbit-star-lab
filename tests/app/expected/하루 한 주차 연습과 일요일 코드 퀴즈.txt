@@ -1,0 +1,488 @@
+════ 연습 카드 ════
+div.wrap
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “1/3(일) 오전 10:32 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “2”
+  section.office-panel aria-label="Orbit Star Lab"
+    div.office-scroll
+      canvas#office aria-label="학습 매니저와 과목·논문 Crew 여섯 명이 일하는 Orbit Star Lab. Crew를 누르면 그 Crew와의 Orbit Talk가 열리고, 오른쪽 보관고를 누르면 StarCapsule로 이동합니다. 좌우 화살표로 Crew를 고르고 Enter로 대화를 엽니다." height="760" tabindex="0" width="1400"
+    p.scene-hint
+      “캐릭터를 누르면 그 Crew와”
+      b
+        “채팅 창”
+      “이 떠요. 창문 옆”
+      b
+        “COMMAND DECK”
+      “은 Nova에게 큰 업무 지시, 결과는 위”
+      b
+        “캡슐”
+      “버튼이나 휴게실 위 보관함을 누르면 옆에서 열려요. Nova 책상 옆”
+      b
+        “사내 공지 게시판”
+      “에 공지를 올리면 모든 Crew가 매일 아침 확인해요. 근무 10:00–19:00 · 휴게 점심 12:00–12:30 · 저녁 18:00–18:30”
+  section#talkPanel.panel.talkpop aria-label="Crew와 채팅" role="dialog"
+    div.panel-head
+      div.brand
+        h2 aria-label="ORBIT TALK"
+          svg.ot-o aria-hidden="true" fill="none" viewBox="0 0 34 30"
+            circle cx="18" cy="16" r="9.6" stroke="#fff" stroke-width="2.6"
+            ellipse cx="17" cy="17" rx="16" ry="6.4" stroke="#aebcff" stroke-width="1.2" transform="rotate(-32 17 17)"
+            circle cx="18" cy="16" fill="#fff" r="1.5"
+            path d="M29 1l1.1 3.4 3.4 1.1-3.4 1.1L29 10l-1.1-3.4-3.4-1.1 3.4-1.1z" fill="#8fc4ff"
+          “RBIT”
+          i
+            “TALK”
+        span#saveState.muted
+      button#talkClose.ghost
+        “닫기 ✕”
+    div.talk
+      div.thread-wrap
+        div#threadHead.thread-head #ff8a5c
+          span.avatar.mini title="Pyro · 파이썬 실습" #ff8a5c
+            span.face
+          div
+            div.th-top
+              span.th-name
+                “Pyro”
+              span.th-sub
+                “파이썬 실습”
+              span.idle.pill
+                “대기”
+            div.th-task
+              “아직 맡긴 임무가 없습니다.”
+        div#thread.thread aria-live="polite"
+          div.agent.msg #ff8a5c
+            span.avatar.mini title="Pyro · 파이썬 실습" #ff8a5c
+              span.face
+            div
+              div.b
+                “Tech Bay의 Pyro입니다. 파이썬 실습을 단계별로 이끌어 드릴게요. 실습 파일과 해답 파일은 .py로, 구글 코랩에서 바로 여는 실습 노트북은 .ipynb로 만들어 드려요. 근무일마다 한 주차씩 가상 데이터로 연습할 거리를 드리고, 연습한 코랩 노트북(.ipynb)을 첨부해 주시면 확인하고, 고칠 곳을 고쳐서 다시 코랩 노트북으로 올려 드릴게요.”
+          div.agent.msg #ff8a5c
+            span.avatar.mini title="Pyro · 파이썬 실습" #ff8a5c
+              span.face
+            div
+              div.b
+                p
+                  “[Review DB] 일요일 코드 퀴즈 10문제를 올렸어요. 이번 주에 연습한 실습파일(연습용 1주차)의 코드를 빈칸으로 채우고, 직접 써 보는 문제예요. Review DB의 Pyro 칸에서 풀어 주세요.”
+              div.meta
+                “10:31”
+          section#practiceCard.practice #ff8a5c
+            h4
+              “오늘의 연습 · 연습용 2주차”
+              span
+                “1/2 완료”
+            b
+              “가짜 주제 2”
+            details (접힘)
+              summary
+                “할 일 1개 보기”
+              ol
+                li
+                  “표 열기”
+                  code
+                    “read_csv”
+            div.practice-go
+              button#practiceBook.rv-round
+                “연습 노트북 받기”
+              button#practiceData.rv-round
+                “가상 데이터 받기”
+            p
+              “다 하면 노트북(.ipynb)을 이 채팅에 붙여 보내 주세요.”
+        form#composer.composer
+          div#attList.att-list
+          div.compose-row
+            label.attach aria-label="파일 첨부" for="chatFile" title="파일 첨부 (PDF, Word, 텍스트·코드 파일)"
+              svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"
+                path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"
+            textarea#msg placeholder="Pyro에게 임무를 적어 보내세요 (Shift+Enter 줄바꿈)" rows="1"
+            button#sendBtn.send
+              “보내기”
+          details#matBox.material (접힘)
+            summary
+              “학습 자료 첨부”
+              b#matCount
+            div.mat-body
+              textarea#material placeholder="강의 요약, 교안 텍스트, 기출 문제, 논문 초록, 내가 짠 코드나 SQL 등을 붙여 넣으면 이 메시지와 함께 보냅니다."
+              div.mat-tools
+                label.ghost for="matFile"
+                  “파일 불러오기 (PDF·Word·텍스트)”
+                span
+                  “파일은 입력창 왼쪽 클립 버튼으로 첨부하거나 채팅창에 끌어다 놓아도 돼요.”
+          div#notice.notice
+div#alertToast role="alert"
+  span.who
+    “FINDER”
+  p
+    “「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요.”
+  div.acts
+    button
+      “✦ Astra C”
+    button
+      “Nova 톡”
+    button
+      “확인”
+
+════ 일요일 ════
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="false"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="true"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 1”
+      div#rvToday.rv-today
+        span
+          “일요일마다 그 주에 연습한 실습파일의 코드로 퀴즈를 내요. 지금까지 연습 1/2 · 오늘의 연습: 연습용 2주차 「가짜 주제 2」 (Pyro 채팅에서 받기)”
+    div#rvList.pl-list
+      div.rv-week #c39bff
+        h4
+          b
+            “일요일”
+          “일요일 코드 퀴즈 · 이번 주에 연습한 실습파일 코드”
+        div.rv-rounds
+          button.open.rv-round title="연습용 1주차"
+            “1/3 일요일 코드 퀴즈 · 10문제 풀기”
+    div#rvBar.lec-send
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 채점한 뒤 ════
+  header.bar
+    div.crest
+      img.title-logo aria-hidden="true"
+      div
+        div.eyebrow
+          “One Crew, Infinite Knowledge”
+        h1
+          “Orbit”
+          span.st
+            “Star”
+          span.lb
+            “Lab”
+    div.bar-right
+      span#clock.clock aria-live="off"
+        “1/3(일) 오전 10:33 · 근무 중 · 다음 휴게 점심 12:00”
+      button#wakeBtn.ghost.wake aria-pressed="true" title="이 브라우저는 화면 유지를 지원하지 않습니다"
+        “화면 유지 안 됨”
+      span#status.status
+        “Crew 7명 · 모두 대기”
+      button.ghost
+        “조직도”
+      button#toCmd.ghost
+        “업무 지시”
+        span#resvCount.resv-badge
+      button#openNotice.ghost
+        “공지”
+        span#noticeCount
+          “3”
+      button#openCal.ghost
+        “일정”
+        span#calCount
+          “2”
+  section#reviewPanel.dialog.panel aria-label="Review DB 퀴즈 보관소" role="dialog"
+    div.panel-head
+      div.brand
+        h2
+          “REVIEW”
+          i
+            “DB”
+        span
+          “Orbit·Quanty: 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리”
+      div.head-right
+        button#rvToMC.ghost
+          “결과판”
+        button.ghost
+          “닫기”
+    div.pl-tools
+      div#rvFilters.chips
+        button.chip aria-pressed="false"
+          “Orbit · 데이터기반 예측 3”
+        button.chip aria-pressed="false"
+          “Quanty · 통계와 데이터분석 3”
+        button.chip aria-pressed="true"
+          “Pyro · 실습노트북 (통계·파이썬 기초) 1”
+      div#rvToday.rv-today
+    div#rvList.pl-list
+      div.qz-head
+        button.rv-round
+          “← 목록”
+        b
+          “Pyro · 1/3 일요일 코드 퀴즈 (10문제)”
+        span.muted
+          “4/10”
+      div.ng.qz-q
+        span.qz-mark
+          “Pyro의 오답 분석”
+        div.qz-fb
+          “3의 배수 문제를 다시 보세요.”
+      div.ok.qz-q #ff8a5c
+        p
+          b
+            “Q1”
+          span.lv-b.qz-lv
+            “빈칸 · 코드”
+          “0번 df.”
+          span.qz-fill
+            “f1”
+          “()”
+        pre.qz-code.setup
+          “import pandas as pd”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “1번 설명”
+      div.ok.qz-q #ff8a5c
+        p
+          b
+            “Q2”
+          span.lv-b.qz-lv
+            “빈칸 · 코드”
+          “1번 df.”
+          span.qz-fill
+            “f1”
+          “()”
+        pre.qz-code.setup
+          “import pandas as pd”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “2번 설명”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q3”
+          span.lv-b.qz-lv
+            “빈칸 · 코드”
+          “2번 df.”
+          span.qz-fill
+            “f1”
+          “()”
+        pre.qz-code.setup
+          “import pandas as pd”
+        span.qz-mark
+          “오답”
+        div.qz-ans
+          “정답: f2”
+        div.qz-fb
+          “3번 설명”
+      div.ok.qz-q #ff8a5c
+        p
+          b
+            “Q4”
+          span.lv-b.qz-lv
+            “빈칸 · 코드”
+          “3번 df.”
+          span.qz-fill
+            “f1”
+          “()”
+        pre.qz-code.setup
+          “import pandas as pd”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “4번 설명”
+      div.ok.qz-q #ff8a5c
+        p
+          b
+            “Q5”
+          span.lv-b.qz-lv
+            “빈칸 · 코드”
+          “4번 df.”
+          span.qz-fill
+            “f1”
+          “()”
+        pre.qz-code.setup
+          “import pandas as pd”
+        span.qz-mark
+          “정답”
+        div.qz-fb
+          “5번 설명”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q6”
+          span.lv-b.qz-lv
+            “코드 작성”
+          “5번 코드 쓰기”
+        pre.mine.qz-code
+          “(입력 안 함)”
+        span.qz-mark
+          “오답”
+        div.qz-fb
+          “6번 설명”
+        div.qz-ans
+          “모범 코드”
+        pre.qz-code
+          “df.f5()”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q7”
+          span.lv-b.qz-lv
+            “코드 작성”
+          “6번 코드 쓰기”
+        pre.mine.qz-code
+          “(입력 안 함)”
+        span.qz-mark
+          “오답”
+        div.qz-fb
+          “7번 설명”
+        div.qz-ans
+          “모범 코드”
+        pre.qz-code
+          “df.f6()”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q8”
+          span.lv-b.qz-lv
+            “코드 작성”
+          “7번 코드 쓰기”
+        pre.mine.qz-code
+          “(입력 안 함)”
+        span.qz-mark
+          “오답”
+        div.qz-fb
+          “8번 설명”
+        div.qz-ans
+          “모범 코드”
+        pre.qz-code
+          “df.f7()”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q9”
+          span.lv-b.qz-lv
+            “코드 작성”
+          “8번 코드 쓰기”
+        pre.mine.qz-code
+          “(입력 안 함)”
+        span.qz-mark
+          “오답”
+        div.qz-fb
+          “9번 설명”
+        div.qz-ans
+          “모범 코드”
+        pre.qz-code
+          “df.f8()”
+      div.ng.qz-q #ff8a5c
+        p
+          b
+            “Q10”
+          span.lv-b.qz-lv
+            “코드 작성”
+          “9번 코드 쓰기”
+        pre.mine.qz-code
+          “(입력 안 함)”
+        span.qz-mark
+          “오답”
+        div.qz-fb
+          “10번 설명”
+        div.qz-ans
+          “모범 코드”
+        pre.qz-code
+          “df.f9()”
+    div#rvBar.lec-send
+      span.muted
+        “10문제 중 4문제 정답. 틀린 문제의 해설을 다시 확인해 보세요.”
+    p.disclaimer
+      “출근 시간(10:00–19:00)에 사이트가 열려 있으면 Orbit·Quanty가 하루에 1주차씩 교안 순서대로 퀴즈를 내요. 한 주차는 그날 3회차까지 풀어야 다음 날 다음 주차로 넘어가고, 못 끝내면 다음 날도 같은 주차를 1회차부터 다시 내요. 전날 풀지 않은 퀴즈는 쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고 보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는 문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는 1·2회차(20문제)로 매겨요. Pyro는 일요일에만 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.”
+
+════ 남긴 기록 ════
+저장 set data/users/tester/arcana/joins/k3 {"name":"연말 경진대회","end":"2026-12-30","host":"어느 재단","joinedAt":"2026-12-05T11:00Z","submittedAt":"2026-12-20T11:00Z","entrant":"우기","resultStatus":"announced","resultDate":"2026-12-27","id":"k3","alerts":["rdate:2026-12-27","rs:announced"]}
+저장 set data/users/tester/arcana/talk/#1 {"id":"#1","createdAt":"2027-01-03T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/arcana/talk/#2 {"id":"#2","createdAt":"2027-01-03T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「연말 경진대회」 결과가 발표된 것 같아요. \n확인: https://contest.example/a\nAstra C에서 수상 여부를 눌러 기록해 주세요."}
+저장 set data/users/tester/arcana/joins/k9 {"name":"지난 가을 공모전","end":"2026-11-30","joinedAt":"2026-11-01T11:00Z","submittedAt":"2026-11-29T11:00Z","resultDate":"2026-12-27","work":"작품","workDesc":"설명","entrant":"우기팀","id":"k9","alerts":["rdate:2026-12-27"]}
+저장 set data/users/tester/arcana/talk/#3 {"id":"#3","createdAt":"2027-01-03T01:30Z","agent":"finder","role":"agent","text":"[대회 결과] 「지난 가을 공모전」 결과 발표일을 찾았어요: 2026.12.27. Astra C 달력에 넣었어요."}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#4 {"id":"#4","createdAt":"2027-01-03T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#5 {"id":"#5","createdAt":"2027-01-03T01:30Z","agent":"manager","role":"agent","text":"[아침 조회] 좋은 아침! 전 Crew와 사내 공지 게시판을 확인했어요.\n· 📌 이번 주는 복습 위주로\n· 일정 업데이트 끝\n· 지난 공지\n오늘도 공지대로 업무할게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2027-01-03T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z","python":"2027-01-03T01:30Z"}}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z","python":"2027-01-03T01:30Z"}},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"manager":"2027-01-03T01:30Z","sqld":"2027-01-03T01:30Z","stats":"2027-01-03T01:30Z","predict":"2027-01-03T01:30Z","paper":"2027-01-03T01:30Z","finder":"2027-01-03T01:30Z","python":"2027-01-03T01:30Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2027-01-03T01:30Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/quizzes/qz-python-exc-2027-01-03 {"agent":"python","kind":"exam","examType":"code","week":"코드","title":"1/3 일요일 코드 퀴즈","period":"연습용 1주차","round":1,"date":"2027-01-03","createdAt":"2027-01-03T01:31Z","type":"mixed","questions":[{"kind":"blank","q":"0번 df.____()","answer":"f0","point":"","code":"import pandas as pd","fn":"f0"},{"kind":"blank","q":"1번 df.____()","answer":"f1","point":"","code":"import pandas as pd","fn":"f1"},{"kind":"blank","q":"2번 df.____()","answer":"f2","point":"","code":"import pandas as pd","fn":"f2"},{"kind":"blank","q":"3번 df.____()","answer":"f3","point":"","code":"import pandas as pd","fn":"f3"},{"kind":"blank","q":"4번 df.____()","answer":"f4","point":"","code":"import pandas as pd","fn":"f4"},{"kind":"write","q":"5번 코드 쓰기","answer":"df.f5()","point":"","fn":"f5"},{"kind":"write","q":"6번 코드 쓰기","answer":"df.f6()","point":"","fn":"f6"},{"kind":"write","q":"7번 코드 쓰기","answer":"df.f7()","point":"","fn":"f7"},{"kind":"write","q":"8번 코드 쓰기","answer":"df.f8()","point":"","fn":"f8"},{"kind":"write","q":"9번 코드 쓰기","answer":"df.f9()","point":"","fn":"f9"}],"answers":[],"results":[],"status":"open"}
+저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2027-01-03T01:31Z","agent":"python","role":"agent","text":"[Review DB] 일요일 코드 퀴즈 10문제를 올렸어요. 이번 주에 연습한 실습파일(연습용 1주차)의 코드를 빈칸으로 채우고, 직접 써 보는 문제예요. Review DB의 Pyro 칸에서 풀어 주세요."}
+저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2027-01-03T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#10 {"id":"#10","createdAt":"2027-01-03T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#11 {"id":"#11","createdAt":"2027-01-03T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2027-01-03T01:31Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[Review DB] 우기가 파이썬 실습 1/3 일요일 코드 퀴즈 답안을 제출했어요. Pyro에게 전달해서 채점과 오답 분석을 맡길게요."}
+저장 set data/users/tester/arcana/quizzes/qz-python-exc-2027-01-03 {"agent":"python","kind":"exam","examType":"code","week":"코드","title":"1/3 일요일 코드 퀴즈","period":"연습용 1주차","round":1,"date":"2027-01-03","createdAt":"2027-01-03T01:31Z","type":"mixed","questions":[{"kind":"blank","q":"0번 df.____()","answer":"f0","point":"","code":"import pandas as pd","fn":"f0"},{"kind":"blank","q":"1번 df.____()","answer":"f1","point":"","code":"import pandas as pd","fn":"f1"},{"kind":"blank","q":"2번 df.____()","answer":"f2","point":"","code":"import pandas as pd","fn":"f2"},{"kind":"blank","q":"3번 df.____()","answer":"f3","point":"","code":"import pandas as pd","fn":"f3"},{"kind":"blank","q":"4번 df.____()","answer":"f4","point":"","code":"import pandas as pd","fn":"f4"},{"kind":"write","q":"5번 코드 쓰기","answer":"df.f5()","point":"","fn":"f5"},{"kind":"write","q":"6번 코드 쓰기","answer":"df.f6()","point":"","fn":"f6"},{"kind":"write","q":"7번 코드 쓰기","answer":"df.f7()","point":"","fn":"f7"},{"kind":"write","q":"8번 코드 쓰기","answer":"df.f8()","point":"","fn":"f8"},{"kind":"write","q":"9번 코드 쓰기","answer":"df.f9()","point":"","fn":"f9"}],"answers":["f1","f1","f1","f1","f1","","","","",""],"results":[{"ok":true,"feedback":"1번 설명","concept":"개념 1"},{"ok":true,"feedback":"2번 설명","concept":"개념 2"},{"ok":false,"feedback":"3번 설명","concept":"개념 3"},{"ok":true,"feedback":"4번 설명","concept":"개념 4"},{"ok":true,"feedback":"5번 설명","concept":"개념 5"},{"ok":false,"feedback":"6번 설명","concept":"개념 6"},{"ok":false,"feedback":"7번 설명","concept":"개념 7"},{"ok":false,"feedback":"8번 설명","concept":"개념 8"},{"ok":false,"feedback":"9번 설명","concept":"개념 9"},{"ok":false,"feedback":"10번 설명","concept":"개념 10"}],"status":"graded","score":4,"analysis":"3의 배수 문제를 다시 보세요.","expl":true,"gradedAt":"2027-01-03T01:32Z","mastered":false}
+저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[Review DB] Pyro 채점 결과: 파이썬 실습 1/3 일요일 코드 퀴즈 4/10. 틀린 6문제의 해설을 Review DB에서 확인해 보세요."}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2027-01-03T01:32Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+저장 set data/users/tester/arcana/talk/#19 {"id":"#19","createdAt":"2027-01-03T01:33Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1258자 #1k17k08 너는 Orbit Star Lab의 Pyro(파이썬 실습 담당)이다. 오늘은 일요일이다. 우기(대학원생, 파이썬 초보)가 이번 주에 연습한 실습파일의 코드를 다시 써 보며 손에 익히도록 코드 퀴즈 10문제를 만든다. 
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 1740자 #19okkgu 너는 Orbit Star Lab의 Pyro(파이썬 실습 담당)이다. 우기가 푼 빈칸 채우기 퀴즈를 채점한다. 객관식은 이미 정답 여부가 정해져 있으니 feedback만 쓴다. 빈칸에 들어갈 용어가 정답과 같은 개념이
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
+파일 {"filename":"연습용 2주차 연습.ipynb","size":1754,"text":"{\n \"cells\": [\n  {\n   \"cell_type\": \"markdown\",\n   \"id\": \"practice-1\",\n   \"metadata\": {},\n   \"source\": \"# 연습용 2주차 연습 · 가짜 주제 2\\n\\n표를 읽어요.\\n\\n**데이터:** 지어낸 기록\\n\\n| 열 | 내용 |\\n|---|---|\\n| 가격원 | 숫자 |\"\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"id\": \"practice-2\",\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"# 처음 한 번 실행하고, 파일 선택 창이 뜨면 「가짜.csv」을 골라 주세요\\nimport glob\\nimport numpy as np\\nimport pandas as pd\\nimport matplotlib.pyplot as plt\\n\\nif not glob.glob(\\\"*.csv\\\"):\\n    from google.colab import files\\n    files.upload()\\n\\ndf = pd.read_csv(glob.glob(\\\"*.csv\\\")[0])\\nprint(df.shape)\\ndf.head()\"\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"id\": \"practice-3\",\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"# 그래프의 한글이 깨지지 않게 하기\\n!apt-get -qq install -y fonts-nanum > /dev/null\\nimport matplotlib.font_manager as fm\\nfor path in glob.glob(\\\"/usr/share/fonts/truetype/nanum/*.ttf\\\"):\\n    fm.fontManager.addfont(path)\\nplt.rc(\\\"font\\\", family=\\\"NanumGothic\\\")\\nplt.rc(\\\"axes\\\", unicode_minus=False)\"\n  },\n  {\n   \"cell_type\": \"markdown\",\n   \"id\": \"practice-4\",\n   \"metadata\": {},\n   \"source\": \"## 1. 표 열기\\n\\n쓸 코드: `read_csv`\"\n  },\n  {\n   \"cell_type\": \"code\",\n   \"execution_count\": null,\n   \"id\": \"practice-5\",\n   \"metadata\": {},\n   \"outputs\": [],\n   \"source\": \"# 여기에 코드를 써 보세요\\n\"\n  },\n  {\n   \"cell_type\": \"markdown\",\n   \"id\": \"practice-6\",\n   \"metadata\": {},\n   \"source\": \"**해석:** \"\n  },\n  {\n   \"cell_type\": \"markdown\",\n   \"id\": \"practice-7\",\n   \"metadata\": {},\n   \"source\": \"## 오늘 알게 된 것\\n\\n- \"\n  }\n ],\n \"metadata\": {\n  \"kernelspec\": {\n   \"display_name\": \"Python 3\",\n   \"language\": \"python\",\n   \"name\": \"python3\"\n  },\n  \"language_info\": {\n   \"name\": \"python\"\n  }\n },\n \"nbformat\": 4,\n \"nbformat_minor\": 5\n}"}

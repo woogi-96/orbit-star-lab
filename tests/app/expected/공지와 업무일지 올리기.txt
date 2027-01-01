@@ -97,7 +97,7 @@ div.wrap
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
@@ -327,7 +327,7 @@ div#alertToast role="alert"
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
@@ -591,7 +591,7 @@ div#alertToast role="alert"
           li
             “📝 퀴즈 재개: 퀴즈 쉬는 날을 취소해요.”
           li
-            “📝 퀴즈 쉼: 그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
+            “📝 퀴즈 쉼: 그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.”
           li
             “📋 업무 지시: Nova에게 업무 지시로 넘겨요. Nova가 Crew를 정해 일을 맡기고 결과는 StarCapsule로 와요.”
           li
@@ -1451,7 +1451,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-질문 {"cache":false} 6274자 #6fn66d 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
+질문 {"cache":false} 6318자 #18ampeq 너는 Orbit Star Lab의 "Orbit"(데이터기반예측)다. Knowledge Base(과목본부) 소속, 데이터기반예측 과목 담당. 질문을 받으면 답하기 전에 먼저 함께 붙은 교안·학습 노트·실습파일을 확인하
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
