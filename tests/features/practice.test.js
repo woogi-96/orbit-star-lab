@@ -337,6 +337,31 @@ describe("일요일 코드 퀴즈", () => {
       expect(talks("「연습용 1주차 코드 복습」이 끝났어요")).toHaveLength(1);
     });
 
+    it("코드 빈칸은 괄호까지 비교하고, 그림 코드에 plt.show()를 요구하지 않는다", async () => {
+      const id = "qz-python-exp-lab-1";
+      const blank = (q, answer) => ({ kind: "blank", q, answer, point: "" });
+      store.quizzes.set(id, {
+        ...{ id, agent: "python", kind: "exam", examType: "code", title: "코드", round: 1, type: "mixed", status: "open" },
+        questions: [
+          blank("df.____", "shape"),
+          blank("x.____()", "median"),
+          blank("x.quantile(____)", ".75"),
+          { kind: "write", q: "상자그림", answer: "sns.boxplot(data=df)", point: "" },
+        ],
+        answers: ["shape()", " median ", "75", "sns.boxplot(data=df)"],
+      });
+      const ask = ready(
+        vi.fn().mockResolvedValue({
+          results: [false, true, false, true].map((ok) => ({ ok, feedback: ok ? "맞는 까닭" : "괄호 없이 써요" })),
+        }),
+      );
+      await gradeQuiz(id);
+      expect(store.quizzes.get(id).results.map((r) => r.ok)).toEqual([false, true, false, true]);
+      expect(store.quizzes.get(id).results[0].feedback).toBe("괄호 없이 써요");
+      expect(ask.mock.calls[0][0]).toContain("plt.show()나 print()가 없어도");
+      expect(ask.mock.calls[0][0]).toContain("속성에 괄호를 붙이면 오류가 나므로 오답");
+    });
+
     it("회차 표시가 없는 예전 퀴즈는 다음 회차를 만들지 않는다", async () => {
       const id = "qz-python-exp-lab-1";
       const old = { id, agent: "python", kind: "exam", examType: "code", lib: "lab-1", title: "예전", round: 1, type: "mixed" };

@@ -186,7 +186,8 @@ export async function gradeQuiz(id) {
     const norm = (t) =>
       String(t || "")
         .toLowerCase()
-        .replace(/[\s·.,()\-_'"]/g, "");
+        // 코드에서는 괄호와 점도 답의 일부다(df.shape와 df.shape()는 다르다)
+        .replace(isCodeQuiz(qz) ? /[\s'"]/g : /[\s·.,()\-_'"]/g, "");
     const exact = (q, i) =>
       blank &&
       q.kind !== "write" &&

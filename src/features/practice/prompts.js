@@ -59,7 +59,7 @@ ${
 }${
     round === 1
       ? ""
-      : `- write: code에 준비 코드, q에 무엇을 구하는 코드인지 한 문장과 쓸 함수의 힌트를 쓴다. 답은 한 줄에서 세 줄이다. answer에 모범 코드, point에 꼭 들어가야 할 것을 쓴다.
+      : `- write: code에 준비 코드, q에 무엇을 구하는 코드인지 한 문장과 쓸 함수의 힌트를 쓴다. 답은 한 줄에서 세 줄이다. answer에 모범 코드, point에 꼭 들어가야 할 것을 쓴다(plt.show()와 print()는 넣지 않는다).
 `
   }- fn에는 그 문제가 다루는 함수 이름을 쓴다.
 ${weak.length ? `- 노트북이나 앞 회차에서 빠뜨리거나 틀린 코드는 꼭 다시 낸다: ${weak.slice(0, 10).join(" / ")}\n` : ""}JSON만 답한다: {"questions":[${round === 1 ? sample.blank : round === 2 ? sample.write : `${sample.blank},${sample.write}`}]} questions는 정확히 10개.
