@@ -15,7 +15,7 @@ import {
   withoutOutputs,
 } from "../../files/service/notebook.js";
 import { practiceCheckPrompt } from "../../practice/prompts.js";
-import { practiceOf, recordPractice } from "../../practice/service/practice.js";
+import { practiceOf, recordPractice, readyForQuiz } from "../../practice/service/practice.js";
 import { practiceLines, practiceResult, practiceTalk } from "../../practice/service/result.js";
 import { originalNotebook } from "../../talk/service/talk.js";
 import { agentPrompt, notebookCheckPrompt } from "../prompts.js";
@@ -134,6 +134,7 @@ export async function checkNotebook(run, task, direct) {
   const practice = practiceResult(found, res);
   const after = practice ? recordPractice(practice, practice.codes) : "";
   if (!edits.length) {
+    if (found) readyForQuiz(found.week); // 승인할 캡슐이 없으니 바로 복습 퀴즈를 낸다
     const good = lines(res.good, 5);
     tell(
       `「${name}」을 끝까지 확인했어요. 고칠 곳이 없어서 새 파일은 만들지 않았어요.\n\n${line(res.summary, 600)}${good.length ? `\n${good.map((x) => `- ${x}`).join("\n")}` : ""}${practice ? `\n\n${practiceLines(practice).join("\n")}\n${after}` : ""}`,
@@ -158,7 +159,7 @@ export async function checkNotebook(run, task, direct) {
     file_type: "ipynb",
     content: report({ name, res, edits, practice, withCode: true }),
   });
-  part.notebook = { b64, filename, srcName: name };
+  part.notebook = { b64, filename, srcName: name, ...(found ? { practice: found.week.lib } : {}) };
   task.libRead = `우기의 노트북 「${name}」 ${book.cells.length}셀을 끝까지 읽었다. 페이지가 아래 수정만 넣고 나머지 셀은 원본 그대로 두어 .ipynb 파일을 만들었다. 결과물 글은 그 파일의 확인 결과다. 코드를 실행해 보지 못했다는 이유로는 반려하지 않는다.`;
   task.reply = `「${name}」을 확인하고 ${edits.length}곳을 고쳐서 Colab 노트북 「${filename}」으로 만들었어요.\n\n${line(res.summary, 600)}\n${edits
     .slice(0, 6)

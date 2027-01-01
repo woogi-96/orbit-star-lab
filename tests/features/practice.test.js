@@ -4,7 +4,8 @@ import { notebookText } from "../../src/features/files/service/notebook.js";
 import { checkNotebook, notebookAsk } from "../../src/features/missions/service/notebook-check.js";
 import { partsOf } from "../../src/features/missions/service/parts.js";
 import { practiceCheckPrompt } from "../../src/features/practice/prompts.js";
-import { codeQuizTick } from "../../src/features/practice/service/code-quiz.js";
+import { approveCapsule } from "../../src/features/capsules/service/approval.js";
+import { codeQuizTick, weekQuizTick } from "../../src/features/practice/service/code-quiz.js";
 import {
   downloadData,
   downloadStarter,
@@ -55,6 +56,7 @@ afterEach(() => {
   store.practice = new Map();
   store.lib = new Map();
   store.quizzes.clear();
+  store.scrolls.clear();
   store.talk.clear();
   store.loaded = false;
   store.db = null;
@@ -237,6 +239,92 @@ describe("일요일 코드 퀴즈", () => {
     expect(await sunday()).not.toHaveBeenCalled();
     tick("08");
     expect((await sunday("14")).mock.calls[0][0]).toContain("실습글 1");
+  });
+
+  describe("캡슐 승인 뒤 주차 복습", () => {
+    const capsule = (n, extra = {}) => {
+      const c = {
+        id: `c${n}`,
+        agent: "python",
+        title: "확인",
+        notebook: true,
+        ext: "ipynb",
+        content: "",
+        review: "pending",
+        ...extra,
+      };
+      store.scrolls.set(c.id, c);
+      return c;
+    };
+    const ready = (json = vi.fn().mockResolvedValue({ questions })) => (runtime.sample = { json }).json;
+    const made = () => vi.waitFor(() => expect(quizState.busy.size).toBe(0));
+
+    it("승인해야 그 주차 코드 10문제를 한 번만 낸다", async () => {
+      tick("01");
+      await handIn(1, { codes: ALL, edits: [{ cell: 1, action: "after", type: "code", source: "x = 1", why: "빠졌어요" }] });
+      const c = capsule(1, { practice: "lab-1" });
+      const ask = ready();
+      weekQuizTick();
+      expect(ask).not.toHaveBeenCalled();
+      approveCapsule(c);
+      await made();
+      weekQuizTick();
+      await made();
+      expect(ask).toHaveBeenCalledTimes(1);
+      expect(ask.mock.calls[0][0]).toContain("실습글 1");
+      expect(ask.mock.calls[0][0]).toContain("func13() / func14()");
+      expect(ask.mock.calls[0][0]).not.toContain("오늘은 일요일이다");
+      expect(quizList("python")).toMatchObject([{ kind: "exam", lib: "lab-1", title: "연습용 1주차 코드 복습", status: "open" }]);
+      expect(quizList("python")[0].questions).toHaveLength(10);
+      expect(talks("연습용 1주차 복습 퀴즈 10문제")).toHaveLength(1);
+    });
+
+    it("답이 겹치는 문제는 빼고 남은 문제만 낸다", async () => {
+      tick("01");
+      const ask = ready(
+        vi.fn().mockResolvedValue({ questions: questions.map((q, i) => (i > 7 ? { ...q, answer: "df.f7()" } : q)) }),
+      );
+      approveCapsule(capsule(1, { practice: "lab-1" }));
+      await made();
+      expect(ask).toHaveBeenCalledTimes(1);
+      expect(quizList("python")[0].questions).toHaveLength(8);
+    });
+
+    it("만들지 못하면 캡슐을 지워도 30분 뒤 다시 낸다", async () => {
+      tick("01");
+      ready(vi.fn().mockRejectedValue(new Error("한도")));
+      approveCapsule(capsule(1, { content: "### 실습파일 코드 연습 (연습용 1주차)" })); // 예전 캡슐에는 주차 표시가 없다
+      await made();
+      store.scrolls.clear();
+      const ask = ready();
+      weekQuizTick();
+      expect(ask).not.toHaveBeenCalled();
+      at("01", "11:31");
+      weekQuizTick();
+      await made();
+      expect(quizList("python")).toHaveLength(1);
+    });
+
+    it("다른 결과물은 승인해도 내지 않고, 고칠 곳이 없던 주차는 승인 없이 낸다", async () => {
+      tick("01");
+      const ask = ready();
+      approveCapsule(capsule(9));
+      await made();
+      expect(ask).not.toHaveBeenCalled();
+      await handIn(1, { codes: codes("did", "did", "did", "did") });
+      ready();
+      weekQuizTick();
+      await made();
+      expect(quizList("python")).toMatchObject([{ lib: "lab-1" }]);
+    });
+
+    it("시작하지 않은 주차를 미리 올려도 그 주차 연습을 건너뛰지 않는다", async () => {
+      ready();
+      approveCapsule(capsule(2, { practice: "lab-2" }));
+      await made();
+      expect(quizList("python")).toMatchObject([{ lib: "lab-2" }]);
+      expect(log(2)).toBeUndefined();
+    });
   });
 
   it("예전 매일 퀴즈는 여전히 보이지 않는다", () => {

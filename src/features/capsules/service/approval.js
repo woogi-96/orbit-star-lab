@@ -9,6 +9,7 @@ import { kyoForget } from "../../kyorong/service/files.js";
 import { rememberDecision, rememberFeedback } from "../../learning/service/learning.js";
 import { launch } from "../../missions/service/launch.js";
 import { busy } from "../../missions/service/missions.js";
+import { weekQuizTick } from "../../practice/service/code-quiz.js";
 import { postMessage, selectAgent } from "../../talk/service/talk.js";
 import { partCount } from "../repository.js";
 import { dropCapsule, isSeen, reviewOf, setReview } from "./capsules.js";
@@ -18,6 +19,7 @@ import { dropCapsule, isSeen, reviewOf, setReview } from "./capsules.js";
 export function approveCapsule(capsule) {
   setReview(capsule, "approved", "");
   rememberDecision(capsule, "approved", "");
+  weekQuizTick();
 }
 
 /** 반려하고 지운다. */

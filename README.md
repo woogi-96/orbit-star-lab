@@ -249,6 +249,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v204 | Approve a checked practice notebook in Star Capsule and Pyro adds up to ten code questions on that week to Review DB |
 | v203 | A Colab notebook is recognized by its contents even when its file name has no .ipynb, and Pyro accepts whichever columns you practiced on |
 | v202 | Pyro compares your own notebook with that week's practice file, whichever columns you chose, and adds what is missing. Colab notebooks (.ipynb) can be picked with the paperclip on a Mac and an iPhone |
 | v201 | Pyro gives one week of practice a day on your own dataset, checks the Colab notebook you hand in, and sends back a corrected one. On Sundays there is a code quiz on that week's practice |

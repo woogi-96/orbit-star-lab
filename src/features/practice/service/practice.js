@@ -90,6 +90,15 @@ const lastDone = () =>
     .sort((a, b) => String(logOf(a).doneAt).localeCompare(String(logOf(b).doneAt)))
     .at(-1);
 
+/** 이 캡슐이 어느 주차의 노트북을 확인한 것인지 */
+export const practiceOfCapsule = (c) =>
+  practiceWeeks().find((w) => c.practice === w.lib || String(c.content || "").includes(`실습파일 코드 연습 (${w.label})`));
+/** 확인이 끝나 복습 퀴즈를 낼 주차로 적어 둔다. 캡슐을 지워도 남는다. 시작하지 않은 주차는 건너뛰지 않게 적지 않는다. */
+export function readyForQuiz(week) {
+  const log = logOf(week);
+  if (log && !log.quizReadyAt) saveLog(week, { quizReadyAt: nowIso() });
+}
+
 /** 확인을 마친 뒤 기록한다. 할 일의 절반 이상을 해 보았으면 그 주차를 끝낸 것으로 본다. 우기에게 할 말을 돌려준다. */
 export function recordPractice({ week }, codes) {
   const tried = codes.filter((c) => c.state !== "missing").length;
