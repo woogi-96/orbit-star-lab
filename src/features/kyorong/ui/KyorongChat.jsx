@@ -3,10 +3,10 @@ import { useStickToBottom } from "../../../design-system/components/useStickToBo
 import { IMAGES } from "../../../design-system/images.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { chatView, museTalk, museWaiting } from "../service/chat.js";
-import { claudeDoing, claudeWaiting } from "../service/claude-code.js";
+import { claudeDoing, claudeWaiting, duetWaiting } from "../service/claude-code.js";
 import { inbox, museLit } from "../service/inbox.js";
 
-/** Nova·크요롱·클로드 코드의 대화. 실제로 주고받은 요청함과 메일 기록에서만 만든다. */
+/** Nova·크요롱·클로드의 대화. 실제로 주고받은 요청함과 메일 기록에서만 만든다. */
 export function KyorongChat({ open }) {
   const all = open ? museTalk() : [];
   const shown = all.filter((e) => chatView.shown.has(e.id));
@@ -22,7 +22,7 @@ export function KyorongChat({ open }) {
       className="ms-chat"
       id="museChat"
       role="log"
-      aria-label="Nova, 크요롱, 클로드 코드의 대화"
+      aria-label="Nova, 크요롱, 클로드의 대화"
       tabIndex={0}
       ref={ref}
       onScroll={onScroll}
@@ -56,6 +56,7 @@ const waitingLine = () => [mailLine(), claudeLine()].filter(Boolean).join(" · "
 
 function claudeLine() {
   if (claudeDoing().length) return "클로드 코드가 일하고 있어요";
+  if (duetWaiting().length) return "클로드 듀엣의 답을 기다리는 중";
   return claudeWaiting().length ? "클로드 코드가 요청함을 확인하기를 기다리는 중" : "";
 }
 
@@ -69,17 +70,17 @@ function mailLine() {
   return `크요롱의 답장을 기다리는 중 · ${since}`;
 }
 
-const NAMES = { nova: "Nova", kyo: "크요롱", cc: "클로드 코드" };
+const NAMES = { nova: "Nova", kyo: "크요롱", cc: "클로드" };
 const faceOf = (who) =>
   who === "kyo" ? (
     <img src={IMAGES.kyorong} alt="크요롱" />
   ) : who === "cc" ? (
-    <img src={IMAGES.kyorongClaude} alt="클로드 코드" />
+    <img src={IMAGES.kyorongClaude} alt="클로드" />
   ) : (
     "N"
   );
 
-/** 말 한 줄. who: nova · kyo · cc(클로드 코드) · sys(안내) */
+/** 말 한 줄. who: nova · kyo · cc(클로드) · sys(안내) */
 const Line = ({ who, time, children }) => (
   <div className={`ms-row ${who}`}>
     {who !== "sys" && <span className="ms-av">{faceOf(who)}</span>}

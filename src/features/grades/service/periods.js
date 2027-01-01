@@ -28,7 +28,7 @@ export function quizPeriod(q) {
 }
 export const periodQuizzes = (key, a) =>
   quizList(a)
-    .filter((q) => q.status === "graded" && !(isExam(q) && q.examType === "month") && quizPeriod(q) === key)
+    .filter((q) => q.status === "graded" && quizPeriod(q) === key)
     .sort((x, y) => String(x.gradedAt || "").localeCompare(String(y.gradedAt || "")));
 export const roundName = (q) =>
   isExam(q) ? (isSunExam(q) ? "일요일 복습" : q.title) : isReview(q) ? "전날 오답 복습" : `${q.round}회차`;

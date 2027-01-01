@@ -1,6 +1,7 @@
 import { runtime } from "../../../platform/runtime.js";
 import { history } from "../../missions/service/missions.js";
 import { claudeBriefPrompt } from "../prompts.js";
+import { forCode } from "./claude-code.js";
 
 // 우기 지시(2026-12-27): 클로드에게 부탁할 때는 무엇이 필요한지 요구사항을 구체적으로 써서 보낸다.
 const NEEDS = "[요구사항]";
@@ -16,7 +17,14 @@ export async function claudeTask(q, m, files) {
   let needs = [];
   try {
     const res = await runtime.sample.json(
-      claudeBriefPrompt({ said, goal, format: q.format, names, talk: history("manager", new Date().toISOString()) }),
+      claudeBriefPrompt({
+        duet: !forCode(q, m),
+        said,
+        goal,
+        format: q.format,
+        names,
+        talk: history("manager", new Date().toISOString()),
+      }),
       { cache: false },
     );
     needs = (Array.isArray(res?.needs) ? res.needs : [])

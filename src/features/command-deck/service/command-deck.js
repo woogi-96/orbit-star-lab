@@ -63,7 +63,7 @@ export function pickDeckKyorong(who) {
 
 /** 고른 크요롱에게 보내 달라는 말. Crew 결과물이 결재된 뒤에 Nova가 읽는다. */
 function novaAsk(typed) {
-  const who = { muse: "크요롱에게", claude: "클로드 코드에게" }[commandDeck.to];
+  const who = { muse: "크요롱에게", claude: "클로드에게" }[commandDeck.to];
   if (!who) return typed;
   return typed ? `${DECK_SEND}${who} 보내고 이렇게 부탁해 줘: ${typed}` : `${DECK_SEND}${who} 보내 줘.`;
 }

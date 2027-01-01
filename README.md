@@ -106,7 +106,7 @@ The meeting room began as a separate app, [AI Meeting Station](https://github.co
 - The quizzes cover one lecture week a day. The next week opens only after all three rounds are finished.
 - Questions missed the day before come back first.
 - Grading explains the right answers as well as the wrong ones.
-- Sunday is for review: variations on the week's weak concepts and a set of missed questions. A monthly set follows at the end of each month.
+- Sunday is for review: variations on the week's weak concepts and a set of missed questions.
 - Mission Control shows accuracy, mastery of each concept and what to study next.
 
 ## Daily routine and working hours
@@ -249,6 +249,10 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v201 | Pyro gives one week of practice a day on your own dataset, checks the Colab notebook you hand in, and sends back a corrected one. On Sundays there is a code quiz on that week's practice |
+| v200 | Nova writes two kinds of requests: one for Muse, one for Claude Duet. Duet's answers and files come back through the request box |
+| v199 | The monthly set of missed questions is gone. Sunday review stays |
+| v198 | Pyro's code quizzes are gone. Attach a Colab notebook (.ipynb) you practiced on and Pyro checks every cell, fixes or adds what is needed, and puts a new notebook in Star Capsule. Your other cells stay as they were, each change is marked with its reason and the original, and Pyro says plainly that the code was not run |
 | v197 | Meeting Station lists the requests that wait for Muse, with their full text: tick the ones you agree to and **Approve for Muse** copies an approval naming only those and opens Muse. You send it yourself, because Muse starts a request only after its owner says yes |
 | v196 | Nova writes clock-in, clock-out and special holidays in the request box instead of sending mail, so Muse and Claude Code see them when they open it · Pressing Meeting Station sends Nova to the meeting room: Nova tells the crew, taps the badge and goes in, and then the window opens · When the meeting is over and the window is closed, Nova returns to the desk and tells the crew, then shares the minutes |
 | v195 | Nova puts requests straight into the Meeting Station request box instead of sending mail: `[muse]` for Muse and `[claude]` for Claude Code · Files travel with the request and with the answer · While an answer is awaited Nova checks the box every minute during working hours, reads the answer and passes it to the crew member in charge |

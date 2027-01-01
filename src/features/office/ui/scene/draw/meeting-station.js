@@ -1,5 +1,5 @@
 import { museWaiting } from "../../../../kyorong/service/chat.js";
-import { claudeDoing, claudeWaiting } from "../../../../kyorong/service/claude-code.js";
+import { claudeDoing, claudeWaiting, duetWaiting } from "../../../../kyorong/service/claude-code.js";
 import { inbox, museLit } from "../../../../kyorong/service/inbox.js";
 import { kyoWaitN } from "../../../../kyorong/service/requests.js";
 import { liveMeeting } from "../../../../meeting/service/meetings.js";
@@ -112,7 +112,8 @@ export function meetingStation(t) {
   const lx = B.x + B.w / 2;
   if (!live) {
     if (!KYO.on && museWaiting().length) seat(lx - 20, B.y + 50, "MUSE", true, GREEN, glow); // 크요롱이 오면 화면 대신 그 자리에 선다
-    if (!CLD.on && claudeDoing().length + claudeWaiting().length) seat(lx + 20, B.y + 50, "CLAUDE", true, ORANGE, glow);
+    if (!CLD.on && claudeDoing().length + claudeWaiting().length + duetWaiting().length)
+      seat(lx + 20, B.y + 50, "CLAUDE", true, ORANGE, glow);
   }
   cx.textBaseline = "middle";
   // title & door sign

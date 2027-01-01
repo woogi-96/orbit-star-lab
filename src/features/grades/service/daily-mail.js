@@ -35,8 +35,8 @@ export const dayChain = (a, day, week) =>
         .pop() || null,
   );
 
-// 우기 지시(2026-12-21): 3과목 성적표를 메일 한 통에 과목별로 따로 담아 한 번에 요청한다(통합 분석 아님).
-// 오늘 3과목이 모두 1~3회차를 끝내면 바로, 아니면 21:00에 끝낸 과목만, 어제 것은 다음 날 따라잡기. 실패는 1시간 뒤 다시.
+// 우기 지시(2026-12-21): 과목별 성적표를 메일 한 통에 과목별로 따로 담아 한 번에 요청한다(통합 분석 아님).
+// 오늘 두 과목이 모두 1~3회차를 끝내면 바로, 아니면 21:00에 끝낸 과목만, 어제 것은 다음 날 따라잡기. 실패는 1시간 뒤 다시.
 const DAYREQ = new Set();
 const dayPending = (day, manual) =>
   QZ_AGENTS.flatMap((a) =>
@@ -59,7 +59,7 @@ const dayAllDone = (day) =>
     quizList(a).some((q) => !isSide(q) && q.status === "graded" && q.date === day && dayChain(a, day, q.week).every(Boolean)),
   );
 
-// 우기 지시(2026-12-21 v124): 제목의 (주차/기간). 3과목 주차가 같으면 "5주차 (2026-12-21)", 다르면 "2026-12-21 (Orbit 5주차·Quanty 6주차·Pyro 5주차)".
+// 우기 지시(2026-12-21 v124): 제목의 (주차/기간). 과목 주차가 같으면 "5주차 (2026-12-21)", 다르면 "2026-12-21 (Orbit 5주차·Quanty 6주차)".
 const dayPeriod = (day, items) => {
   const ws = [...new Set(items.map((x) => String(x.w)))];
   return ws.length === 1 ? `${ws[0]}주차 (${day})` : `${day} (${items.map((x) => `${CREW[x.a].name} ${x.w}주차`).join("·")})`;
@@ -70,7 +70,6 @@ export const subjCount = (items) => new Set(items.map((x) => x.a)).size;
 const SUBJ_RE = {
   predict: /데이터\s*기반|예측|orbit/i,
   stats: /통계와\s*데이터|quanty/i,
-  python: /실습\s*노트북|파이썬|python|pyro/i,
 };
 export const subjOfText = (t) => {
   const hit = QZ_AGENTS.filter((a) => SUBJ_RE[a]?.test(String(t || "")));
@@ -201,6 +200,6 @@ export function askAnalysisAgain(day, urgent) {
   postMessage({
     agent: "manager",
     role: "agent",
-    text: `[성적 분석 요청] ${day}에는 아직 3과목 성적표가 다 모이지 않았어요. 3과목이 다 모이면 Nova가 한 번에 부탁해요.`,
+    text: `[성적 분석 요청] ${day}에는 아직 두 과목 성적표가 다 모이지 않았어요. 두 과목이 다 모이면 Nova가 한 번에 부탁해요.`,
   });
 }

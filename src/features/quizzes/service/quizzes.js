@@ -5,15 +5,20 @@ import { ymd } from "../../../core/time.js";
 import { libList } from "../../library/service/library.js";
 import { postMessage } from "../../talk/service/talk.js";
 
-export const QZ_AGENTS = ["predict", "stats", "python"];
+// 우기 지시(2027-01-01): Pyro의 매일 퀴즈는 없앴다. 파이썬은 하루 한 주차씩 연습한 Colab 노트북을 Pyro가 확인한다(practice/service/practice.js).
+// 예전 Pyro 퀴즈 기록은 저장소에 그대로 두고, 화면과 집계에서만 뺀다.
+export const QZ_AGENTS = ["predict", "stats"];
 
-// Pyro joins from Monday 2026-12-14 and quizzes the 통계와 데이터분석 실습 notebook of the week Quanty quizzed that day.
-export const QZ_START = { python: "2026-12-14" };
-export const quizStarted = (a) => ymd(new Date()) >= (QZ_START[a] || "");
-export const quizLecs = (a) => libList(a).filter((e) => a !== "python" || /^lab-stats-/.test(e.id));
-export const CODE_QUIZ = (a) => a === "python";
+export const quizLecs = (a) => libList(a);
 export const quizState = { subj: "predict", open: null, busy: new Set(), failAt: {}, loaded: false, draft: {}, err: "" };
-export const quizList = (agent) => [...store.quizzes.values()].filter((q) => !agent || q.agent === agent);
+// 우기 지시(2027-01-01): 월별 오답기출은 없앴다. 예전에 낸 것은 저장소에 두고 화면과 집계에서만 뺀다.
+// Pyro는 일요일 코드 퀴즈만 보인다(practice/service/code-quiz.js). 성적표와 분석에는 들어가지 않는다.
+export const CODE_QUIZ = "code";
+export const isCodeQuiz = (q) => q.examType === CODE_QUIZ;
+export const quizList = (agent) =>
+  [...store.quizzes.values()].filter(
+    (q) => (!agent || q.agent === agent) && q.examType !== "month" && (q.agent !== "python" || isCodeQuiz(q)),
+  );
 
 // 같은 주차를 다음 날 다시 풀 수 있도록 퀴즈 id에 출제 날짜를 넣는다.
 export const quizId = (agent, week, round, day = ymd(new Date())) =>
@@ -69,15 +74,11 @@ export const quizCode = (c) =>
 // 일요일은 쉬는 날: 새 주차 퀴즈 없이 전날 오답 복습과 일요일 복습(그 주 성적표 기반)만 푼다.
 export const restDay = () => new Date().getDay() === 0;
 
-// 우기 지시(2026-12-22): 아직 파이썬 함수 개념이 없으니 Pyro 퀴즈는 1→2→3회차로 차근차근 난이도를 올린다.
-// 1회차 개념 빈칸 → 2회차 함수 주고 "어떤 함수·무엇을 구하나" 간단 확인 → 3회차 2회차 함수를 직접 써 보기(연습).
-const PYRO_ROUND = { 1: "개념 빈칸", 2: "함수 확인", 3: "함수 직접 써 보기" };
-
-// 우기 지시(2026-12-23): Orbit·Quanty는 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리(문제 없음). Pyro는 그대로.
+// 우기 지시(2026-12-23): Orbit·Quanty는 1회차 개념 정리 빈칸 → 2회차 객관식(쉬움→중간→어려움) → 3회차 오늘 배운 내용 정리(문제 없음).
 const PLAN_ROUND = { 1: "개념 정리 빈칸", 2: "객관식 쉬움→어려움", 3: "오늘 배운 내용 정리" };
 export const isNote = (q) => q?.type === "note";
-export const roundWord = (a, n) => (CODE_QUIZ(a) ? PYRO_ROUND[n] || "" : PLAN_ROUND[n] || "");
-export const roundGo = (a, n) => (!CODE_QUIZ(a) && n === 3 ? "3회차 정리하기" : `${n}회차 풀기`);
+export const roundWord = (n) => PLAN_ROUND[n] || "";
+export const roundGo = (n) => (n === 3 ? "3회차 정리하기" : `${n}회차 풀기`);
 export const scoreText = (q) => (isNote(q) ? "정리 완료" : `${q.score}/${q.questions.length}`);
 export const levelName = (q, qz) => (qz?.plan && q.level === "보통" ? "중간" : q.level || "보통");
 
@@ -100,7 +101,7 @@ export const noteWrong = (prev) =>
 export const NUM4 = "①②③④";
 export const isReview = (q) => q.kind === "review";
 
-// 주차별·월별 오답기출 are "exam" quizzes: like the review quiz they sit outside the weekly rounds.
+// 일요일 복습 quizzes are "exam" quizzes: like the review quiz they sit outside the weekly rounds.
 export const isExam = (q) => q.kind === "exam";
 export const isSide = (q) => q.kind === "review" || q.kind === "exam";
 export const gradedOn = (a, day) =>
@@ -122,7 +123,6 @@ export const mineText = (x) =>
 export const rightText = (q) => (q.kind === "choice" ? `${NUM4[q.ans]} ${q.answer}` : q.answer);
 export const qLabel = (qz) => (isExam(qz) ? qz.title : isReview(qz) ? `전날 오답 복습` : `${qz.week}주차 ${qz.round}회차`);
 
-// The questions are the ones 우기 got wrong, as they were asked (no new questions, so no Claude call to make them).
 export const examId = (a, t, key) => `qz-${a}-ex${t}-${key}`;
 export const reviewId = (a, day) => `qz-${a}-rv-${day}`;
 export const gradedList = (a) =>

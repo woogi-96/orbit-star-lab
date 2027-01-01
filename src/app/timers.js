@@ -20,6 +20,8 @@ import { startWaitingTasks } from "../features/missions/service/queue.js";
 import { beatTick, cutTick } from "../features/missions/service/resume.js";
 import { deckTick } from "../features/papers/service/deck.js";
 import { nudgeTick } from "../features/papers/service/nudge.js";
+import { codeQuizTick } from "../features/practice/service/code-quiz.js";
+import { practiceTick } from "../features/practice/service/practice.js";
 import { dailyQuizTick, dropStaleQuizzes } from "../features/quizzes/service/make.js";
 import { examTick } from "../features/quizzes/service/review.js";
 import { clearLastMonthNotices } from "../features/notices/service/board.js";
@@ -66,6 +68,10 @@ const JOBS = [
   // 논문
   [deckTick, MINUTE],
   [nudgeTick, MINUTE],
+
+  // 파이썬 연습과 일요일 코드 퀴즈
+  [practiceTick, MINUTE],
+  [codeQuizTick, MINUTE],
 
   // 퀴즈와 성적
   [dailyQuizTick, MINUTE],

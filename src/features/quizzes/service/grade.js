@@ -14,6 +14,7 @@ import { saveQuiz } from "../repository.js";
 import { makeQuiz } from "./make.js";
 import {
   QZ_DAY_MAX,
+  isCodeQuiz,
   isExam,
   isNote,
   isReview,
@@ -196,12 +197,17 @@ export async function gradeQuiz(id) {
     const { id: _id, ...doc } = qz;
     saveQuiz(id, toPlain(doc));
     delete quizState.draft[id];
-    postMessage({
-      agent: qz.agent,
-      role: "agent",
-      text: `[Mission Control] ${A.subj} ${qLabel(qz)} 결과 ${score}/${rs.length}을(를) 결과판에 올렸어요.`,
-    });
-    scene.say(qz.agent, `Mission Control에 결과 게시 ${score}/${rs.length}`, "ok");
+    if (!isCodeQuiz(qz))
+      postMessage({
+        agent: qz.agent,
+        role: "agent",
+        text: `[Mission Control] ${A.subj} ${qLabel(qz)} 결과 ${score}/${rs.length}을(를) 결과판에 올렸어요.`,
+      });
+    scene.say(
+      qz.agent,
+      isCodeQuiz(qz) ? `코드 퀴즈 ${score}/${rs.length}` : `Mission Control에 결과 게시 ${score}/${rs.length}`,
+      "ok",
+    );
     notify();
     try {
       gradeDailyCheck(qz);
@@ -245,13 +251,13 @@ export async function gradeQuiz(id) {
         agent: qz.agent,
         role: "agent",
         text: qz.mastered
-          ? `[Review DB] ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}, 모두 맞혔어요! 이어서 ${qz.round + 1}회차(${roundWord(qz.agent, qz.round + 1)})를 준비할게요. 다 만들면 결과 화면의 "${roundGo(qz.agent, qz.round + 1)}"를 눌러 주세요.`
-          : `[Review DB] ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}. 오답 분석: ${analysis || "틀린 문제의 핵심 개념을 다시 확인해야 해요."}\n이 분석을 바탕으로 ${qz.week}주차 ${qz.round + 1}회차(${roundWord(qz.agent, qz.round + 1)})를 준비할게요. ${QZ_DAY_MAX}회차까지 마쳐야 다음 주차로 넘어가요. 다 만들면 결과 화면의 "${roundGo(qz.agent, qz.round + 1)}"를 눌러 주세요.`,
+          ? `[Review DB] ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}, 모두 맞혔어요! 이어서 ${qz.round + 1}회차(${roundWord(qz.round + 1)})를 준비할게요. 다 만들면 결과 화면의 "${roundGo(qz.round + 1)}"를 눌러 주세요.`
+          : `[Review DB] ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}. 오답 분석: ${analysis || "틀린 문제의 핵심 개념을 다시 확인해야 해요."}\n이 분석을 바탕으로 ${qz.week}주차 ${qz.round + 1}회차(${roundWord(qz.round + 1)})를 준비할게요. ${QZ_DAY_MAX}회차까지 마쳐야 다음 주차로 넘어가요. 다 만들면 결과 화면의 "${roundGo(qz.round + 1)}"를 눌러 주세요.`,
       });
       postMessage({
         agent: "manager",
         role: "agent",
-        text: `[Review DB] ${A.name} 채점 결과: ${A.subj} ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}. ${qz.mastered ? `모두 정답이지만 ${QZ_DAY_MAX}회차까지 마쳐야 해서` : `틀린 ${rs.length - score}문제를 분석해서`} ${A.name}가 ${qz.round + 1}회차(${roundWord(qz.agent, qz.round + 1)})를 준비해요.`,
+        text: `[Review DB] ${A.name} 채점 결과: ${A.subj} ${qz.week}주차 ${qz.round}회차 ${score}/${rs.length}. ${qz.mastered ? `모두 정답이지만 ${QZ_DAY_MAX}회차까지 마쳐야 해서` : `틀린 ${rs.length - score}문제를 분석해서`} ${A.name}가 ${qz.round + 1}회차(${roundWord(qz.round + 1)})를 준비해요.`,
       });
       scene.say("manager", `${A.name} 채점 ${score}/${rs.length} · ${qz.round + 1}회차 준비`, null);
       quizState.busy.delete(key);

@@ -4,6 +4,7 @@ import { nowIso } from "../../../core/time.js";
 import { callMailbox, mailboxReady } from "../../../platform/mailbox.js";
 import { claimNews } from "../repository.js";
 import { boxFile, boxFiles } from "./box.js";
+import { duetCheck } from "./duet.js";
 import { museFresh, readFiles } from "./inbox.js";
 import { plainSubject } from "./subjects.js";
 
@@ -64,6 +65,7 @@ async function takeResult(r) {
 }
 
 async function checkOnce() {
+  await duetCheck().catch(() => {}); // 클로드 듀엣의 답을 못 받아도 뮤즈의 답은 받는다
   const { results } = await callMailbox("check_results", {});
   let got = 0;
   for (const r of Array.isArray(results) ? results : []) {
@@ -75,7 +77,7 @@ async function checkOnce() {
   return got;
 }
 
-/** 요청함에 온 뮤즈의 답을 모두 꺼낸다. 새로 받은 건수를 돌려준다(Claude 사용량 없음). */
+/** 요청함에 온 뮤즈와 클로드 듀엣의 답을 모두 꺼낸다. 새로 받은 뮤즈의 답 건수를 돌려준다(Claude 사용량 없음). */
 export function boxCheck() {
   if (!mailboxReady() || !store.loaded || !store.db) return Promise.resolve(0);
   checking ||= checkOnce().finally(() => (checking = null));

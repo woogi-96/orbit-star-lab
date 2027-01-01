@@ -268,7 +268,7 @@ export async function gradeAnalysisRead(m) {
 }
 
 // 우기 지시(2026-12-21 v124): 한 요청 메일로 부탁한 과목이 전부 Mission Control에 올라가면
-// "[Nova] Mission Control 등록 완료: (주차/기간) 3과목" 메일을 한 통만 보낸다(과목마다 보내지 않음).
+// "[Nova] Mission Control 등록 완료: (주차/기간) N과목" 메일을 한 통만 보낸다(과목마다 보내지 않음).
 const missionControlDone = new Set();
 
 export async function mcDoneMaybe(day) {

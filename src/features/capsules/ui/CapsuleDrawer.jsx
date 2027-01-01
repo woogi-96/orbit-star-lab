@@ -235,6 +235,7 @@ function FileCard({ capsule: s }) {
 
 function Content({ capsule: s }) {
   const ext = s.ext || "md";
+  if (s.notebook) return <Markdown text={s.content} />;
   if ((isStoredFile(s) && !s.raw) || s.mailUrl)
     return (
       <>

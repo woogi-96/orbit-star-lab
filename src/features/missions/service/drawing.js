@@ -73,7 +73,7 @@ export async function askDrawing(run, task, direct, asked) {
   ]);
   const request = { must: true, name, task: spec, format };
   const sent = crewMuse(run, task, [request]);
-  const who = forClaude(request, m) ? "클로드 코드" : "크요롱";
+  const who = forClaude(request, m) ? "클로드" : "크요롱";
   task.reply = sent
     ? `「${name}」은 그림이라 저희 Crew가 직접 그릴 수 없어요. 표로 대신하지 않고, Nova에게 ${who}에게 부탁해 달라고 했어요.\n${line(res.say)}\n제가 정리한 내용과 요구사항을 파일로 함께 보내고, 완성본이 오면 알려 드릴게요.`
     : `「${name}」은 그림이라 저희 Crew가 직접 그릴 수 없어요. 한 시간에 부탁할 수 있는 횟수를 다 써서 이번에는 보내지 않았어요. 조금 뒤 다시 말해 주세요.`;

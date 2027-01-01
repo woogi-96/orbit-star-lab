@@ -4,7 +4,7 @@ import { notify, store, ui } from "../../../core/store.js";
 import { copyText } from "../../../platform/clipboard.js";
 import { gmail } from "../../../platform/gmail.js";
 import { offDuty } from "../../shift/service/hours.js";
-import { claudeTalk } from "./claude-code.js";
+import { claudeTalk, duetWaiting } from "./claude-code.js";
 import { boxCheck } from "./box-results.js";
 import { inbox, museCheck } from "./inbox.js";
 import { museNovaGo } from "./news.js";
@@ -194,7 +194,8 @@ let boxAt = 0;
 
 export async function replyTick() {
   pumpMuseTalk();
-  if (!store.loaded || offDuty() || inbox.busy || Date.now() - boxAt < 55e3 || !museWaiting().length) return;
+  if (!store.loaded || offDuty() || inbox.busy || Date.now() - boxAt < 55e3 || !(museWaiting().length || duetWaiting().length))
+    return;
   boxAt = Date.now();
   if (await boxCheck().catch(() => 0)) museNovaGo();
 }

@@ -16,6 +16,7 @@ import { addContestTool, toolsFor } from "./crew-tools.js";
 import { askDrawing, drawingOf } from "./drawing.js";
 import { NB_HINT, crewGoal, wantFile } from "./formats.js";
 import { sync } from "./missions.js";
+import { checkNotebook, notebookAsk } from "./notebook-check.js";
 import { addPart, partsByTask, partsOf } from "./parts.js";
 
 async function runSplit(run, task, direct, list) {
@@ -124,12 +125,14 @@ export async function runTask(run, task, direct) {
   task.startedAt = nowIso();
   task.museAsked = false;
   task.kyoSelf = false;
+  delete task.told;
   if (run.m.sos?.how && !task.help) task.help = run.m.sos.how;
   task.steps.push({ t: nowIso(), text: "임무 접수" });
   sync(run);
   const scoutAsk = task.agent === "paper" && !run.revisionOf ? (direct ? run.m.goal : task.task) : "";
   const drawing = drawingOf(run, task, direct);
-  if (drawing) await askDrawing(run, task, direct, drawing);
+  if (notebookAsk(run, task, direct)) await checkNotebook(run, task, direct);
+  else if (drawing) await askDrawing(run, task, direct, drawing);
   else if (scoutAsk && scoutDataAsk(scoutAsk) && (await runtime.sample.limits?.().catch(() => null))?.webSearch)
     await scoutData(run, task, scoutAsk);
   else if (run.paperSearch && (await runtime.sample.limits?.().catch(() => null))?.webSearch) await scoutSearch(run, task);
@@ -201,7 +204,7 @@ export async function runTask(run, task, direct) {
   {
     const wf = wantFile(crewGoal(run.m), run.revisionOf);
     if (wf.kyo && partsOf(task).length) partsByTask.set(task, []); // 센터가 못 만드는 형식을 다른 형식으로 흉내 내지 않는다
-    if (wf.file && wf.name && !run.talkOnly && !partsOf(task).length && !task.museAsked && !museBorn(run.m)) {
+    if (wf.file && wf.name && !run.talkOnly && !partsOf(task).length && !task.told && !task.museAsked && !museBorn(run.m)) {
       crewMuse(run, task, [
         {
           must: true,
@@ -237,7 +240,7 @@ export async function runTask(run, task, direct) {
     }
   }
   await kyoCheck(run, task);
-  if (!direct && !task.after && !partsOf(task).length && !task.papers && !task.museAsked && !task.kyoHeld)
+  if (!direct && !task.after && !partsOf(task).length && !task.papers && !task.museAsked && !task.kyoHeld && !task.told)
     throw { code: "no_output" };
   task.status = "done";
   task.steps.push({ t: nowIso(), text: direct ? "답변 완료" : "Nova에게 보고: " + (task.report || "완료") });

@@ -139,9 +139,9 @@ async function plan(run) {
 
   if (museReqs.length && !tasks.length && res?.mode !== "announce") {
     res.mode = "reply";
-    // 클로드 코드에게만 부탁했는데 크요롱에게 부탁했다고 말하지 않게 한다
+    // 클로드에게만 부탁했는데 크요롱에게 부탁했다고 말하지 않게 한다
     if (toClaude.length === museReqs.length)
-      res.reply = `클로드 코드에게 작업을 부탁했어요: ${toClaude.map((x) => x.name).join(", ")}. 결과가 오면 여기에 알려 드릴게요.`;
+      res.reply = `클로드에게 작업을 부탁했어요: ${toClaude.map((x) => x.name).join(", ")}. 결과가 오면 여기에 알려 드릴게요.`;
     res.reply =
       res.reply ||
       `크요롱에게 작업을 부탁했어요: ${museReqs.map((x) => x.name).join(", ")}. 답이 요청함에 오면 담당 Crew에게 전달할게요.`;

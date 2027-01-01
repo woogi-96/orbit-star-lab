@@ -1,62 +1,5 @@
 import { periodLabel } from "../grades/service/periods.js";
-import { CODE_QUIZ, mineText, noteWrong, rightText } from "./service/quizzes.js";
-
-// Pyro: questions on the practice notebook's code (functions, arguments, what a line does), still 빈칸 5 + 객관식 5.
-export const CODE_NO_REF =
-  '우기는 노트북을 펼쳐 놓지 않고 문제만 보고 푼다. 그래서 "실습 5번", "3번 셀", "노트북의 ~", "위에서 만든 df", "앞의 코드"처럼 노트북 안 위치나 문제 밖 코드를 가리키는 말은 절대 쓰지 않는다. 문제를 푸는 데 필요한 코드와 데이터는 모두 그 문제의 code에 넣는다: import, 작은 예제 데이터를 직접 만드는 줄(pd.DataFrame({...}), np.array([...]) 등, 3~6행 정도), 그리고 문제의 대상 코드까지 3~10줄로, 그대로 코랩에 붙이면 실행되게 쓴다. 노트북에 나온 변수명(df 등)을 쓰려면 그 변수를 code 안에서 직접 만든다.';
-const pyroFns = (qz) => [...new Set((qz?.questions || []).map((q) => q.fn || "").filter(Boolean))];
-export const CODE_QUIZ_RULES = (A, lec, round = 1, prev = null) => {
-  const src = `통계와 데이터분석 실습 ${+lec.week === 15 ? "기말레포트 검증노트북" : lec.week + "주차 노트북"} 「${lec.title}」`;
-  const head = `너는 Orbit Star Lab의 ${A.name}(파이썬 실습 담당)이다. 우기(대학원생)는 아직 파이썬 함수 개념이 거의 없는 초보다. ${src}에 나온 함수·메서드로 오늘의 파이썬 연습 10문제를 만든다. 노트북에 실제로 나온 함수만 쓰고, 어려운 문법(람다·리스트 컴프리헨션·여러 단계 체이닝)은 피한다. 1회차 → 2회차 → 3회차로 같은 함수들을 점점 깊게 연습시키는 것이 목표다.\n${CODE_NO_REF}\n모든 문제에 fn(그 문제가 다루는 함수 이름, 예: "df.mean()", "pd.read_csv()", "stats.ttest_ind()")을 넣는다.\n`;
-  const wrong = prev
-    ? prev.questions.map((q, k) => ({ q, r: prev.results?.[k], a: prev.answers?.[k] })).filter((x) => !x.r?.ok)
-    : [];
-  const wrongTxt = wrong.length
-    ? `\n지난 회차에 우기가 틀린 문제(이 함수들은 이번 회차에서 꼭 다시 다룬다):\n` +
-      wrong
-        .map(
-          (x, k) => `${k + 1}. ${x.q.fn ? `[${x.q.fn}] ` : ""}${x.q.q} → 정답 ${x.q.kind === "choice" ? x.q.answer : x.q.answer}`,
-        )
-        .join("\n") +
-      "\n"
-    : "";
-  const jsonTail = (spec) => `\n\nJSON만 답한다: ${spec}`;
-  if (+round >= 3) {
-    const fns = pyroFns(prev);
-    return (
-      head +
-      `이번은 3회차 [함수 직접 써 보기]다. 퀴즈라기보다 연습이다. 2회차에서 확인한 함수${fns.length ? `(${fns.join(", ")})` : ""} 5개를 그대로 골라, 함수마다 "빈칸으로 한 번 → 한 줄 직접 쓰기 한 번" 2문제씩 10문제를 낸다(순서: 함수1 빈칸, 함수1 쓰기, 함수2 빈칸, 함수2 쓰기 …).${prev ? "" : " (2회차 기록이 없으면 노트북의 기본 함수 5개를 고른다.)"}
-[빈칸 = 코드 완성] code에 준비 코드(import·작은 예제 데이터 3~5행)를 두고, q에 "하려는 일: 빈칸 ____ 이 든 코드 한 줄"을 쓴다. 빈칸은 함수 이름 하나다.
-[쓰기 = 한 줄 직접 쓰기] 바로 앞 빈칸 문제와 같은 함수를, 같은 준비 코드로 우기가 처음부터 한 줄(길어야 두 줄)로 쓰게 한다. q에는 무엇을 구하는 코드인지와 힌트를 쓴다. 난이도를 차근차근 올린다: 1·2번째 함수는 "(힌트: df.mean() 처럼 쓰면 돼요)"처럼 쓰는 모양까지 알려 주고, 3·4번째는 함수 이름만 힌트로 주고, 5번째만 힌트 없이 두 함수를 이어 쓰게 한다. answer는 그대로 실행되는 모범 코드, point에는 꼭 들어가야 할 함수·인자와 "같은 결과를 내는 다른 방법도 정답"이라는 말을 쓴다.` +
-      wrongTxt +
-      jsonTail(
-        `{"questions":[{"kind":"blank","fn":"함수 이름","code":"준비 코드","q":"하려는 일: 빈칸 ____ 이 든 코드 한 줄","answer":"함수 이름","point":"인정할 다른 표현(없으면 빈 문자열)"},{"kind":"write","fn":"함수 이름","code":"준비 코드","q":"무엇을 구하는 코드를 한 줄로 쓰세요 (힌트: …)","answer":"모범 코드","point":"채점 핵심"}]} questions는 정확히 10개(blank 5, write 5, 번갈아), 모두 code와 fn이 있다. 객관식은 만들지 않는다.`,
-      )
-    );
-  }
-  if (+round === 2) {
-    const r1 = prev ? prev.questions.map((q) => q.fn || q.answer).filter(Boolean) : [];
-    return (
-      head +
-      `이번은 2회차 [함수 확인]이다. 퀴즈라기보다 함수를 하나씩 확인하는 연습이다. 1회차에 나온 함수${r1.length ? `(${[...new Set(r1)].join(", ")})` : ""} 가운데 5개를 골라, 함수마다 2문제씩 10문제를 낸다(순서: 함수1 객관식, 함수1 빈칸, 함수2 객관식 …).
-[객관식 = 어떤 함수인가] code에 그 함수 한 줄을 실행하는 아주 짧은 코드(import·3~5행 예제 데이터·함수 한 줄)를 둔다. q는 "이 코드의 ○○()는 어떤 함수인가요?"처럼 묻고, 보기는 함수가 하는 일을 쉬운 우리말 한 줄로 쓴다(예: "열별 평균을 구한다", "결측값이 있는 행을 지운다"). 오답 보기도 노트북에 나온 다른 함수의 역할로 만든다. 난이도는 모두 쉬움~보통.
-[빈칸 = 무엇을 구하나] 같은 code를 두고 q에 "이 코드를 실행하면 ____이(가) 나온다"처럼 쓴다. 답은 짧은 우리말 핵심어(예: 평균, 행과 열의 개수, p값)다. 함수 이름을 묻지 않는다.` +
-      wrongTxt +
-      jsonTail(
-        `{"questions":[{"kind":"choice","level":"쉬움|보통","fn":"함수 이름","code":"짧은 코드","q":"이 코드의 ○○()는 어떤 함수인가요?","options":["보기1","보기2","보기3","보기4"],"ans":정답 번호(0~3),"point":"정답 이유 한 문장"},{"kind":"blank","fn":"함수 이름","code":"같은 코드","q":"이 코드를 실행하면 ____이(가) 나온다","answer":"우리말 핵심어","point":"인정할 다른 표현"}]} questions는 정확히 10개(choice 5, blank 5, 번갈아), 모두 code와 fn이 있다.`,
-      )
-    );
-  }
-  return (
-    head +
-    `이번은 1회차 [개념 빈칸]이다. 노트북에 나온 핵심 함수 5~6개와 그 함수로 하는 통계·데이터 개념을 빈칸 10문제로 익힌다. 코드보다 개념 문장 위주다.
-[빈칸] 한두 문장으로 개념이나 함수의 역할을 설명하고, 핵심어 하나를 ____(밑줄 4개)로 비운다. 두 꼴을 섞는다: ① 함수 → 역할 ("pandas의 dropna()는 ____이(가) 있는 행을 지운다" → 결측값) ② 역할 → 함수 이름 ("데이터의 평균·표준편차 같은 요약 통계를 한 번에 보여 주는 pandas 메서드는 ____()이다" → describe). 함수 이름이 답일 때는 괄호 없이 이름만 답으로 한다. 빈칸 옆에 답을 드러내는 힌트를 쓰지 않는다. code는 넣지 않아도 된다(필요하면 3줄 이하).` +
-    wrongTxt +
-    jsonTail(
-      `{"questions":[{"kind":"blank","fn":"함수 이름","q":"빈칸 ____ 이 하나 든 문장","answer":"정답 핵심어","point":"인정할 다른 표현(쉼표로 구분, 없으면 빈 문자열)"}]} questions는 정확히 10개, 모두 blank이고 fn이 있다. 객관식·서술형은 만들지 않는다.`,
-    )
-  );
-};
+import { mineText, noteWrong, rightText } from "./service/quizzes.js";
 
 export function planPrompt(A, lec, round, prev) {
   const src = `\n\n[교안 ${lec.week}주차 「${lec.title}」]\n${String(lec.text).slice(0, 32000)}`,
@@ -106,27 +49,10 @@ ${wr.map((x, i) => `${i + 1}. (${x.round}회차) ${x.q}\n   정답: ${x.answer} 
   );
 }
 
-export function codeReviewQuizPrompt({ A, src, wr }) {
-  return `너는 Orbit Star Lab의 ${A.name}(파이썬 실습 담당)이다. 오늘 첫 퀴즈로 우기가 ${src.day}에 틀린 파이썬 함수의 개념을 복습시킨다. 우기는 아직 파이썬 함수 개념이 거의 없는 초보다. 목표는 틀린 함수마다 "무엇을 하는 함수인지, 언제 쓰는지, 비슷한 함수와 무엇이 다른지"를 확실히 아는 것이다.
-${CODE_NO_REF}
-모두 4지선다 객관식이다(빈칸·코드 작성 없음). 틀린 문제에 나온 함수마다 1개씩 내고, 같은 함수가 여러 번 나오면 하나만 낸다. 아래 형식을 섞되 개념을 묻는 문제가 절반을 넘게 한다.
-[개념] 함수가 하는 일, 쓰는 상황, 돌려주는 결과, 인자의 뜻, 비슷한 함수와의 차이를 묻는다.
-[알맞은 함수·코드 고르기] 하려는 일을 말해 주고 맞는 함수나 짧은 코드 한 줄을 고르게 한다. 이때 q와 code에 정답 함수 이름을 쓰지 않는다.
-[결과] 짧은 code를 실행하면 무엇이 나오는지 묻는다. 정답은 직접 계산해 확인한다.
-- code는 문제를 푸는 데 필요할 때만 넣고, 필요 없으면 빈 문자열로 둔다.
-- 보기 4개, 정답 하나. 틀린 보기는 우기가 실제로 헷갈린 함수나 자주 하는 오해로 만들고, "모두 정답"·"정답 없음"은 쓰지 않는다.
-- point에는 정답인 이유와 헷갈리기 쉬운 보기가 왜 아닌지를 2~3문장으로 쓴다. 보기는 번호 말고 내용으로 가리킨다.
-- fn에는 그 문제가 다루는 함수 이름을 쓴다.
-JSON만 답한다: {"questions":[{"kind":"choice","fn":"함수 이름","level":"쉬움|보통|어려움","code":"","q":"문제","options":["","","",""],"ans":0,"point":"정답 이유"}]} questions는 최대 ${wr.length}개. 문제끼리 정답이 겹치지 않게 한다.
-
-[틀린 문제]
-${wr.map((x, k) => `${k + 1}. (${x.q.kind === "choice" ? "객관식" : x.q.kind === "write" ? "코드 작성" : "빈칸"}) ${x.q.code ? `[코드] ${x.q.code.replace(/\n/g, " ⏎ ")} ` : ""}${x.q.q} / 정답: ${rightText(x.q).replace(/\n/g, " ⏎ ")} / 우기 답: ${mineText(x).replace(/\n/g, " ⏎ ")}`).join("\n")}`;
-}
-
-export function reviewQuizPrompt({ A, src, a, wr }) {
+export function reviewQuizPrompt({ A, src, wr }) {
   return `너는 Orbit Star Lab의 ${A.name}(${A.subj} 담당)이다. 오늘 첫 퀴즈로 우기가 ${src.day}에 틀린 문제를 복습시킨다. 아래 틀린 문제마다 같은 개념을 다시 묻는 문제를 1개씩 만든다(문장·예시·보기를 바꾸고 그대로 베끼지 않는다). 원래 빈칸이면 빈칸, 객관식이면 4지선다 객관식(같은 난이도)으로 낸다.
-${CODE_QUIZ(a) ? `${CODE_NO_REF}\n[빈칸] code에 준비 코드, q에 "하려는 일: 빈칸 ____ 이 든 코드 한 줄". 답은 함수·메서드·인자 이름. [객관식] code에 실행할 코드, q에서 출력 예측·오류 원인·알맞은 코드를 묻는다. 결과 예측 정답은 직접 계산해 확인한다. 모든 문제에 code를 넣는다.` : "[빈칸] 개념 이름 하나를 ____(밑줄 4개)로 비운 한두 문장. 정답은 교안 용어."} [객관식] 보기 4개, 정답 하나, "모두 정답"·"정답 없음" 금지.
-JSON만 답한다: {"questions":[{"kind":"blank",${CODE_QUIZ(a) ? '"code":"준비 코드",' : ""}"q":"____ 이 든 문장","answer":"정답","point":"인정 표현"},{"kind":"choice","level":"쉬움|보통|어려움",${CODE_QUIZ(a) ? '"code":"실행할 코드",' : ""}"q":"문제","options":["","","",""],"ans":0,"point":"정답 이유"}]} questions는 ${wr.length}개. 같은 개념(정답이 같은 문제)은 한 문제만 내고, 문제끼리 정답이 겹치지 않게 한다.
+[빈칸] 개념 이름 하나를 ____(밑줄 4개)로 비운 한두 문장. 정답은 교안 용어. [객관식] 보기 4개, 정답 하나, "모두 정답"·"정답 없음" 금지.
+JSON만 답한다: {"questions":[{"kind":"blank","q":"____ 이 든 문장","answer":"정답","point":"인정 표현"},{"kind":"choice","level":"쉬움|보통|어려움","q":"문제","options":["","","",""],"ans":0,"point":"정답 이유"}]} questions는 ${wr.length}개. 같은 개념(정답이 같은 문제)은 한 문제만 내고, 문제끼리 정답이 겹치지 않게 한다.
 
 [틀린 문제]
 ${wr.map((x, k) => `${k + 1}. (${x.q.kind === "choice" ? `객관식 ${x.q.level || "보통"}` : "빈칸"}) ${x.q.code ? `[코드] ${x.q.code.replace(/\n/g, " ⏎ ")} ` : ""}${x.q.q}${x.q.kind === "choice" ? ` [보기: ${x.q.options.join(" / ")}]` : ""} / 정답: ${rightText(x.q)} / 우기 답: ${mineText(x)}`).join("\n")}`;

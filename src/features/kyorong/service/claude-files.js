@@ -102,7 +102,7 @@ async function putMail(id) {
     last = tried >= TRIES;
   let left = true;
   try {
-    const mail = q.mailId ? await mailFiles(q) : { trusted: true, url: "", names: (await boxFiles(id)).names };
+    const mail = q.mailId ? await mailFiles(q) : { trusted: true, url: "", names: q.boxNames || (await boxFiles(id)).names };
     left = !mail.trusted;
     for (const name of mail.names.filter((x) => KYO_DOC_RE.test(x))) if (!(await putFile(q, name, mail.url, last))) left = true;
   } catch {} // 메일이나 저장소를 못 읽었으면 다음에 다시 한다
@@ -120,7 +120,7 @@ async function putMail(id) {
 export async function claudeFilesTick() {
   if (running || !store.loaded || !store.db || !gmail.gm || !CENTER.museTo || offDuty()) return;
   const waiting = [...store.ccreq.entries()]
-    .filter(([, q]) => q.filesUp === "wait" && (q.mailId || q.uploadUrl))
+    .filter(([, q]) => q.filesUp === "wait" && (q.mailId || q.uploadUrl || q.boxNames))
     .map(([id]) => id);
   if (!waiting.length) return;
   running = true;

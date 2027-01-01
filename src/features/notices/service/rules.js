@@ -47,7 +47,7 @@ export const NOTICE_RULES = [
     icon: "📝",
     name: "퀴즈 쉼",
     re: /퀴즈\s*(를|는|도)?\s*(내지\s*마|내지\s*않|출제하지|없|쉬|중단|안\s*내|금지)/,
-    desc: "그날 Orbit·Quanty·Pyro가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.",
+    desc: "그날 Orbit·Quanty가 퀴즈를 내지 않아요. 날짜가 없으면 오늘.",
   },
   {
     type: "task",

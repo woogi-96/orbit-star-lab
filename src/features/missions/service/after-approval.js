@@ -30,7 +30,7 @@ export const recentCaps = () =>
     .join("\n") || "(없음)";
 
 // 우기가 크요롱이나 클로드를 말하지 않았으면 결재 뒤에 밖으로 보내지 않는다. 클로드만 말했으면 클로드에게 보낸다.
-const toWhom = (x) => (x.to === "claude" ? "클로드 코드" : "크요롱");
+const toWhom = (x) => (x.to === "claude" ? "클로드" : "크요롱");
 export function afterList(raw, m, said) {
   const kyo = KYO_ASK.test(String(said || "")),
     claude = CC_ASK.test(String(said || ""));

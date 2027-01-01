@@ -7,6 +7,7 @@ import { Markdown } from "../../../design-system/components/Html.jsx";
 import { Stamp } from "../../../design-system/components/Labels.jsx";
 import { crewTone, tone } from "../../../design-system/components/tone.js";
 import { useStickToBottom } from "../../../design-system/components/useStickToBottom.js";
+import { PracticeCard } from "../../practice/ui/PracticeCard.jsx";
 import { openCapsule, reviewOf } from "../../capsules/service/capsules.js";
 import { liveIn, startHeldFromTalk } from "../service/composer.js";
 
@@ -41,6 +42,7 @@ export function Thread({ onStarter }) {
       {messages.map((m) => (
         <Message key={m.id} message={m} crew={crew} />
       ))}
+      {crew.id === "python" && <PracticeCard />}
       {live && (
         <CrewBubble crew={crew}>
           <div className="b">

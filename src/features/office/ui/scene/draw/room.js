@@ -5,7 +5,7 @@ import { reviewOf } from "../../../../capsules/service/capsules.js";
 import { myEvents } from "../../../../contests/service/joins.js";
 import { missionList } from "../../../../missions/service/missions.js";
 import { paperView } from "../../../../papers/service/papers.js";
-import { QZ_AGENTS, quizList, quizStarted, quizState } from "../../../../quizzes/service/quizzes.js";
+import { QZ_AGENTS, quizList, quizState } from "../../../../quizzes/service/quizzes.js";
 import { CAPART, DISPLAY, FONT, wallBtn } from "../art.js";
 import { cx } from "../canvas.js";
 import { AISLE_MID, ARCHIVE, ASTRABTN, CMDBTN, CORR, H, LECBTN, LOUNGE, PAPERBTN, REVIEWBTN, ROOMS, W } from "../map.js";
@@ -535,11 +535,7 @@ export function room(t) {
       cx.textAlign = "right";
       cx.font = `11px ${FONT}`;
       cx.fillStyle = busy ? "#6fd6e0" : open ? "#ffb547" : "#9aa6c4";
-      cx.fillText(
-        busy ? "작업 중" : open ? `풀기 ${open}` : !quizStarted(a) ? "월 시작" : `${qs.length}개`,
-        x + w - 7,
-        dy + (nq > 2 ? 10 : 12),
-      );
+      cx.fillText(busy ? "작업 중" : open ? `풀기 ${open}` : `${qs.length}개`, x + w - 7, dy + (nq > 2 ? 10 : 12));
       if (open && Math.floor(performance.now() / 600) % 2) {
         cx.fillStyle = "#ffb547";
         ell(x + w - 2, dy + 2, 4, 4);

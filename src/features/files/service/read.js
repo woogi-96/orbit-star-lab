@@ -1,5 +1,6 @@
 import { MAMMOTH, PDFJS, PDFJS_WORKER, XLSXJS, loadScript } from "../../../platform/cdn.js";
 import { MAT_LIMIT } from "../../missions/service/context.js";
+import { NOTEBOOK_RE, notebookText, parseNotebook } from "./notebook.js";
 import { unpackSource } from "./pdf-source.js";
 
 const TEXT_EXT = /\.(txt|md|markdown|csv|tsv|py|sql|r|json|js|ts|html?|xml|ya?ml|log|tex)$/i;
@@ -7,7 +8,7 @@ const TEXT_EXT = /\.(txt|md|markdown|csv|tsv|py|sql|r|json|js|ts|html?|xml|ya?ml
 export async function readAny(f, limit = MAT_LIMIT) {
   const n = f.name.toLowerCase();
   const image = /^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|heic|bmp)$/.test(n);
-  if (/\.(pdf|docx)$/.test(n) ? f.size > 20e6 : f.size > (image ? 9e6 : 2e6)) throw { msg: "파일이 너무 커요" };
+  if (/\.(pdf|docx|ipynb)$/.test(n) ? f.size > 20e6 : f.size > (image ? 9e6 : 2e6)) throw { msg: "파일이 너무 커요" };
   if (n.endsWith(".pdf")) {
     await loadScript(PDFJS);
     window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
@@ -65,10 +66,7 @@ export async function readAny(f, limit = MAT_LIMIT) {
     if (!r.value.trim()) throw { msg: "글자가 없는 문서예요" };
     return r.value.trim();
   }
-  if (n.endsWith(".ipynb")) {
-    const j = JSON.parse(await f.text());
-    return (j.cells || []).map((c) => `[${c.cell_type}]\n${[].concat(c.source || []).join("")}`).join("\n\n");
-  }
+  if (NOTEBOOK_RE.test(n)) return notebookText(parseNotebook(await f.text()));
   if (/\.(xlsx|xlsm|xls)$/.test(n)) {
     await loadScript(XLSXJS);
     const wb = window.XLSX.read(new Uint8Array(await f.arrayBuffer()), { type: "array" });

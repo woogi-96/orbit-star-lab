@@ -19,6 +19,7 @@ export const store = {
   acts: new Map(), // 이력서 대외활동
   docs: new Map(), // Finder 서류함
   quizzes: new Map(),
+  practice: new Map(), // Pyro의 하루 한 주차 연습: plan과 주차별 기록
   grades: new Map(),
   papers: new Map(),
   cc: new Map(), // 맥북의 Claude Code가 올린 공지

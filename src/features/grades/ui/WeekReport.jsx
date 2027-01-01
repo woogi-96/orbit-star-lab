@@ -71,7 +71,7 @@ function Conclusion({ block: { ga, req } }) {
         ? "요청함에 넣지 못해서 다시 넣을게요"
         : req
           ? "크요롱에게 분석을 부탁했어요"
-          : "3과목 성적표가 다 모이면 Nova가 한 번에 요청해요";
+          : "두 과목 성적표가 다 모이면 Nova가 한 번에 요청해요";
     return (
       <div>
         <div className="rp-con wait">⏳ 분석 대기 중 · {why}</div>

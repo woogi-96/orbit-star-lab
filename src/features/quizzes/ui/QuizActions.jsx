@@ -26,7 +26,7 @@ export function QuizActions({ quiz }) {
     return (
       <Hint>
         {quiz.mastered
-          ? "기출문제를 모두 맞혔어요!"
+          ? "복습 문제를 모두 맞혔어요!"
           : `${quiz.questions.length}문제 중 ${quiz.score}문제 정답. 틀린 문제의 해설을 다시 확인해 보세요.`}
       </Hint>
     );
@@ -86,7 +86,7 @@ function NoteActions({ quiz }) {
 }
 
 function howToAnswer(quiz) {
-  if (quiz.questions.some((q) => q.kind === "write")) return "코드를 입력하고 빈칸을 채워";
+  if (quiz.questions.some((q) => q.kind === "write")) return "빈칸을 채우고 코드를 써서";
   if (quiz.plan && quiz.round === 1) return "빈칸을 채워 개념 정리를 완성하고";
   if (quiz.plan && quiz.round === 2) return "답을 골라";
   if (quiz.type === "mixed") return "빈칸을 채우고 객관식 답을 골라";
@@ -128,7 +128,7 @@ function NextRound({ quiz }) {
         <Hint>
           {round}회차가 올라와 있어요. {finish}
         </Hint>
-        <Button onClick={() => showQuiz(next.id)}>{roundGo(a, round)}</Button>
+        <Button onClick={() => showQuiz(next.id)}>{roundGo(round)}</Button>
       </>
     );
   if (stopped)
@@ -141,8 +141,8 @@ function NextRound({ quiz }) {
     <>
       <Hint>
         {making
-          ? `${CREW[a].name}가 ${round}회차(${roundWord(a, round)})를 만들고 있어요…`
-          : `${round}회차(${roundWord(a, round)})를 만들 수 있어요. ${finish}`}
+          ? `${CREW[a].name}가 ${round}회차(${roundWord(round)})를 만들고 있어요…`
+          : `${round}회차(${roundWord(round)})를 만들 수 있어요. ${finish}`}
       </Hint>
       <Button disabled={making || !runtime.sample} onClick={make}>
         {round}회차 만들기

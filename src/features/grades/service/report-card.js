@@ -8,7 +8,6 @@ import { runtime } from "../../../platform/runtime.js";
 import { saveCapsule } from "../../capsules/repository.js";
 import { withNotices } from "../../notices/service/board.js";
 import {
-  CODE_QUIZ,
   NUM4,
   QZ_AGENTS,
   gradedOn,
@@ -19,7 +18,6 @@ import {
   mineText,
   nextLecture,
   quizLecs,
-  quizStarted,
   quizState,
   rightText,
   scoreText,
@@ -67,11 +65,11 @@ async function reportCard(a, day) {
       );
       return n ? `${c}/${n} (${Math.round((100 * c) / n)}%)` : "-";
     };
-    let ai = { summary: "", weak: [], lacking: [], plan: "", items: [], concepts: [], mustKnow: [], funcs: [], round3: [] };
+    let ai = { summary: "", weak: [], lacking: [], plan: "", items: [], concepts: [], mustKnow: [] };
     if (wr.length && runtime.sample) {
       const lecs = [...new Map(wr.filter((x) => !isSide(x.qz)).map((x) => [x.qz.week, lecOf(x.qz)])).values()].filter(Boolean);
       const per = Math.floor(10000 / Math.max(1, lecs.length));
-      const prompt = reportCardPrompt({ A, day, a, wr, hist, lecs, per });
+      const prompt = reportCardPrompt({ A, day, wr, hist, lecs, per });
       const res = await runtime.sample.json(withNotices(prompt), { cache: false });
       const uniq = (arr, key) => {
         const seen = new Set();
@@ -92,10 +90,6 @@ async function reportCard(a, day) {
         items: Array.isArray(res?.items) ? res.items : [],
         concepts: uniq(res?.concepts, (x) => x?.name).slice(0, 15),
         mustKnow: uniq(res?.mustKnow, (x) => x?.src)
-          .filter((x) => wr[Number(x.src) - 1])
-          .slice(0, 10),
-        funcs: uniq(res?.funcs, (x) => String(x?.code || "").replace(/\(.*$/, "")).slice(0, 15),
-        round3: uniq(res?.round3, (x) => x?.src)
           .filter((x) => wr[Number(x.src) - 1])
           .slice(0, 10),
       };
@@ -168,33 +162,6 @@ async function reportCard(a, day) {
           : ["- 없음"]),
         "",
       );
-      if (CODE_QUIZ(a)) {
-        md_.push(
-          "## Pyro · 틀린 파이썬 함수·코드 개념",
-          ...(ai.funcs.length
-            ? ai.funcs.flatMap((f) => ["```python", String(f.code || ""), "```", String(f.desc || ""), ""])
-            : ["- 없음", ""]),
-        );
-        const w3 = wr.map((x, k) => ({ x, k })).filter(({ x }) => !isSide(x.qz) && +x.qz.round === 3);
-        md_.push("## Pyro · 3회차(코드 작성)에서 틀린 코드 정리");
-        if (!w3.length) md_.push("- 3회차에서 틀린 코드가 없어요.", "");
-        w3.forEach(({ x, k }) => {
-          const f = ai.round3.find((r) => Number(r.src) === k + 1) || {};
-          md_.push(
-            `### ${k + 1}. ${x.q.q}`,
-            "**내 코드**",
-            "```python",
-            x.mine || "(입력 안 함)",
-            "```",
-            ...(f.fix ? [`**틀린 점** ${f.fix}`] : []),
-            "**바른 코드**",
-            "```python",
-            String(f.code || x.q.answer || ""),
-            "```",
-            "",
-          );
-        });
-      }
       md_.push("## 6. 문제별 자세한 해설");
       wr.forEach((x, k) => {
         md_.push(
@@ -258,7 +225,7 @@ async function reportCard(a, day) {
 function noQuizReport(a) {
   const d = new Date(),
     day = ymd(d);
-  if (d.getHours() < 18 || leaveDay(d) || !quizStarted(a) || !quizLecs(a).length || gradedOn(a, day).length) return;
+  if (d.getHours() < 18 || leaveDay(d) || !quizLecs(a).length || gradedOn(a, day).length) return;
   if ([...store.talk.values()].some((m) => m.noQuiz === a + "|" + day)) return;
   const A = CREW[a],
     nx = nextLecture(a);
@@ -307,9 +274,7 @@ function reportDay(t, a) {
 }
 
 export async function reportAsk(agent, text) {
-  const named = QZ_AGENTS.filter((a) =>
-      ({ predict: /예측|orbit/i, stats: /통계|quanty/i, python: /파이썬|python|pyro/i })[a]?.test(text),
-    ),
+  const named = QZ_AGENTS.filter((a) => ({ predict: /예측|orbit/i, stats: /통계|quanty/i })[a]?.test(text)),
     who = QZ_AGENTS.includes(agent) ? [agent] : named.length ? named : QZ_AGENTS;
   postMessage({ agent, role: "user", text });
   const todo = who.map((a) => ({ a, day: reportDay(text, a) })),

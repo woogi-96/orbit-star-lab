@@ -151,6 +151,7 @@
   border: 1px solid var(--ink-hairline);
   border-radius: var(--r-md);
   background: color-mix(in srgb, var(--cyan) 12%, transparent);
+  flex-wrap: wrap;
 }
 
 .filecard .fx {
@@ -167,6 +168,7 @@
 .filecard b {
   font-size: var(--fs-body);
   word-break: break-all;
+  flex: 1 1 60%;
 }
 
 .filecard span.sz {

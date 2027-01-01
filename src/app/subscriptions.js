@@ -29,6 +29,7 @@ const PLAIN = [
   ["contests", { limit: 300 }, "contests", () => contestsChanged("contests")],
   ["joins", { limit: 300 }, "joins", () => contestsChanged("joins")],
   ["papers", { limit: 500 }, "papers"],
+  ["practice", { limit: 60 }, "practice"],
   ["activities", { limit: 200 }, "acts", () => (activityState.loaded = true)],
   ["docs", { limit: 200 }, "docs", () => (activityState.docsLoaded = true)],
   ["kyolearn", { limit: 100 }, "klearn"],

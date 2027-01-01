@@ -4,12 +4,13 @@ import { Dialog, isDialogOpen } from "../../../design-system/components/Dialog.j
 import { Disclaimer, Empty, Pill } from "../../../design-system/components/Labels.jsx";
 import { IMAGES } from "../../../design-system/images.js";
 import { museWaiting, sendTest } from "../service/chat.js";
-import { CLAUDE_CALL, callClaude, claudeCall, claudeDoing, claudeWaiting } from "../service/claude-code.js";
+import { CLAUDE_CALL, callClaude, claudeCall, claudeDoing, claudeWaiting, duetWaiting } from "../service/claude-code.js";
 import { MeetingRoom } from "../../meeting/ui/MeetingRoom.jsx";
 import { PastMeetings } from "../../meeting/ui/PastMeetings.jsx";
 import { room, showTab } from "../../meeting/service/meetings.js";
 import { allowSender, ignoreNews, inbox, museCheck, museList, museLit } from "../service/inbox.js";
 import { ApproveMuse } from "./ApproveMuse.jsx";
+import { CallDuet } from "./CallDuet.jsx";
 import { KyorongChat } from "./KyorongChat.jsx";
 import { RequestBoard } from "./RequestBoard.jsx";
 import "./kyorong.css";
@@ -20,7 +21,7 @@ const TABS = [
   ["requests", "요청함"],
 ];
 
-/** MEETING STATION: 노바·클로드·뮤즈와 실시간으로 이야기하는 회의실, 지난 회의, 크요롱과 클로드 코드에게 부탁한 일 */
+/** MEETING STATION: 노바·클로드·뮤즈와 실시간으로 이야기하는 회의실, 지난 회의, 크요롱과 클로드에게 부탁한 일 */
 export function MeetingStation() {
   const open = isDialogOpen("musePanel");
   return (
@@ -67,7 +68,7 @@ export function MeetingStation() {
   );
 }
 
-/** 요청함: 크요롱과 클로드 코드에게 부탁한 일의 진행 상황과 Nova와의 대화 */
+/** 요청함: 크요롱과 클로드에게 부탁한 일의 진행 상황과 Nova와의 대화 */
 function Requests({ open }) {
   return (
     <div className="mt-page" role="tabpanel" hidden={room.tab !== "requests"}>
@@ -77,6 +78,7 @@ function Requests({ open }) {
         <KyorongChat open={open} />
       </div>
       <ApproveMuse />
+      <CallDuet />
       <CallClaude />
       <details className="ms-more">
         <summary>크요롱이 보낸 답과 소식 자세히 보기</summary>
@@ -87,12 +89,13 @@ function Requests({ open }) {
       <details className="ms-more">
         <summary>요청함은 언제 확인하나요?</summary>
         <Disclaimer>
-          Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요.
-          기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.
+          Nova는 부탁을 메일 대신 이 요청함에 바로 넣고, 누구에게 하는지에 따라 글을 따로 써요. 크요롱(뮤즈)의 일에는 [muse],
+          클로드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드
+          듀엣에게 가요. 우기의 맥에 있는 파일을 다루는 일이나 "클로드 코드에게"라고 쓴 일은 클로드 코드가 맡아요.
           <br />
-          크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가
-          허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를
-          눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.
+          크요롱과 클로드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 부탁을 읽어 보고 크요롱은
+          "뮤즈에게 허락하기", 클로드 듀엣은 "듀엣에게 알리기"를 누르면 바로 시작하게 할 수 있어요. 메일 보내기, 파일 삭제,
+          게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.
           <br />
           답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude
           사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별
@@ -111,7 +114,7 @@ const inboxLine = () =>
 function Seats() {
   const mails = museWaiting().length;
   const doing = claudeDoing().length;
-  const waiting = claudeWaiting().length;
+  const waiting = claudeWaiting().length + duetWaiting().length;
   return (
     <div className="ms-seats" id="msSeats">
       <Seat who="nova" face="N" name="Nova" state="회의 진행" on />
@@ -125,7 +128,7 @@ function Seats() {
       <Seat
         who="cc"
         face={<img src={IMAGES.kyorongClaude} alt="" />}
-        name="클로드 코드"
+        name="클로드"
         state={[doing && `진행 중 ${doing}`, waiting && `대기 중 ${waiting}`].filter(Boolean).join(" · ") || "맡은 일 없음"}
         on={doing + waiting > 0}
       />
@@ -147,7 +150,7 @@ const Seat = ({ who, face, name, state, on }) => (
 function CallClaude() {
   const waiting = claudeWaiting().length;
   return (
-    <div className="ms-call cc on" id="claudeCall" hidden={!waiting && !claudeCall.note}>
+    <div className="ms-call cc on" id="claudeCall" hidden={!waiting && (!claudeCall.note || duetWaiting().length > 0)}>
       <div className="ms-call-t">
         <b>{claudeCall.note || `클로드 코드가 가져갈 부탁이 ${waiting}개 있어요. 급하면 바로 불러 주세요.`}</b>
         <span>{CLAUDE_CALL}</span>

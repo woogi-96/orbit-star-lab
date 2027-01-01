@@ -89,6 +89,8 @@ export const originalsOf = (list) =>
     .filter((f) => originalFiles.has(f.name))
     .map((f) => ({ filename: f.name, blob: originalFiles.get(f.name), text: f.picture ? "" : f.text, title: f.name }));
 
+export const originalNotebook = (name) => originalFiles.get(name);
+
 // 우기가 이 일에 붙인 원본 파일(반려 뒤 다시 하는 일이면 처음 요청의 파일도)
 export function originalFilesFor(run) {
   const mats = [run.m.material, store.missions.get(run.revisionOf?.missionId)?.material].filter(Boolean).join("\n"),

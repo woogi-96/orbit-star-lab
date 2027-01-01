@@ -1,0 +1,60 @@
+.practice {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--tone);
+  border-radius: var(--r-md);
+  background: var(--hull);
+  font-size: var(--fs-sub);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.practice h4 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: var(--fs-sub);
+  color: var(--tone);
+}
+
+.practice h4 span,
+.practice p,
+.practice summary {
+  font-size: var(--fs-note);
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.practice p {
+  margin: 0;
+}
+
+.practice summary {
+  cursor: pointer;
+}
+
+.practice ol {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding-left: 1.5em;
+}
+
+.practice code {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--fs-note);
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+
+.practice-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

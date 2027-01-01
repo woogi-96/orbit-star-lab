@@ -22,7 +22,7 @@ export function boards(gapW) {
     side = wide ? 50 : 0,
     rw = bw - 16 - side,
     MF = '"Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
-  const C2 = { predict: ["#6a35e8", "#c08bff"], stats: ["#2f4fd8", "#6cc3ff"], python: ["#c4511b", "#ffb057"] };
+  const C2 = { predict: ["#6a35e8", "#c08bff"], stats: ["#2f4fd8", "#6cc3ff"] };
   const info = QZ_AGENTS.map((a) => {
     const lecs = quizLecs(a),
       qs = quizList(a);

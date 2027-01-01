@@ -26,6 +26,7 @@ import { FIX_RE, FOLLOW_RE, MAT_TOTAL, REF_RE, REF_WEAK, capsuleMaterial, capsul
 import { crewError } from "./crew-errors.js";
 import { crewGoal, wantFile } from "./formats.js";
 import { missionCapsules, revisionInfo, sync } from "./missions.js";
+import { hasNotebook, notebookFile } from "./notebook-check.js";
 import { reviewLoop } from "./nova-review.js";
 import { crewNames, crewNote, filedParts, partsOf } from "./parts.js";
 import { orderTasks, planTry, tellOrder } from "./planner.js";
@@ -74,6 +75,7 @@ export function fileCapsule(run, agent, parts, extra = {}) {
     parts: parts.map((p) => ({ agent: p.agent, title: p.title, kind: p.kind })),
     createdAt: nowIso(),
     review: "pending",
+    ...notebookFile(parts),
     ...extra,
     ...(rev && rev.agent === agent
       ? { parentId: rev.id, version: (rev.version || 1) + 1, ...(rev.kyoCheck ? { kyoCheck: rev.kyoCheck } : {}) }
@@ -128,7 +130,7 @@ export async function launch({
   const xref = !revisionOf && !FIX_RE.test(goal) ? capsuleRef(goal, agent) : null; // 다른 Crew가 만든(승인된) 캡슐 파일을 열어 쓴다
   if (xref) {
     material = [material, await capsuleMaterial(xref, goal, agent)].filter(Boolean).join("\n\n").slice(0, MAT_TOTAL);
-  } else if (!revisionOf && (REF_RE.test(refGoal) || (REF_WEAK.test(goal) && !material))) {
+  } else if (!revisionOf && !hasNotebook(material) && (REF_RE.test(refGoal) || (REF_WEAK.test(goal) && !material))) {
     const recent = capsuleList().filter(
       (x) => x.content && (agent === "manager" || x.agent === agent) && Date.parse(x.createdAt) > Date.now() - 3 * 864e5,
     );

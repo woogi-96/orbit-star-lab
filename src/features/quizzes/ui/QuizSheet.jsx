@@ -4,9 +4,9 @@ import { Button } from "../../../design-system/components/Button.jsx";
 import { DraftField } from "../../../design-system/components/fields.jsx";
 import { tone } from "../../../design-system/components/tone.js";
 import {
-  CODE_QUIZ,
   NUM4,
   draftAnswer,
+  isCodeQuiz,
   isExam,
   isGrading,
   isNote,
@@ -54,7 +54,7 @@ export function QuizSheet({ quiz }) {
 function quizTitle(quiz, crew) {
   if (isExam(quiz)) return `${crew.name} · ${quiz.title} (${quiz.questions.length}문제)`;
   if (isReview(quiz)) return `${crew.name} · ${quiz.title} (오늘 첫 퀴즈)`;
-  const kind = CODE_QUIZ(quiz.agent) || quiz.plan ? ` (${roundWord(quiz.agent, quiz.round)})` : "";
+  const kind = quiz.plan ? ` (${roundWord(quiz.round)})` : "";
   return `${crew.name} · ${quiz.week}주차 「${quiz.title}」 · ${quiz.round}회차${kind}`;
 }
 
@@ -160,7 +160,6 @@ function ChoiceQuestion({ quiz, q, i, graded, result }) {
 }
 
 function CodeQuestion({ quiz, q, i, graded, result }) {
-  const oneLine = CODE_QUIZ(quiz.agent) && !isSide(quiz) && +quiz.round === 3;
   const indentOnTab = (e) => {
     if (e.key !== "Tab") return;
     e.preventDefault();
@@ -170,7 +169,7 @@ function CodeQuestion({ quiz, q, i, graded, result }) {
   };
   return (
     <>
-      <Ask i={i} tag={oneLine ? "한 줄 직접 쓰기" : "코드 작성"} tagClass="b">
+      <Ask i={i} tag="코드 작성" tagClass="b">
         {q.q}
       </Ask>
       <SetupCode q={q} />
@@ -202,12 +201,6 @@ function CodeQuestion({ quiz, q, i, graded, result }) {
   );
 }
 
-function blankLabel(quiz) {
-  if (!CODE_QUIZ(quiz.agent)) return "빈칸 · 개념";
-  if (isSide(quiz)) return "빈칸 · 코드 완성";
-  return { 1: "빈칸 · 개념", 2: "빈칸 · 무엇을 구하나" }[quiz.round] || "빈칸 · 코드 완성";
-}
-
 function BlankQuestion({ quiz, q, i, graded, result }) {
   const [before, after = ""] = q.q.split("____");
   const nextOnEnter = (e) => {
@@ -218,7 +211,7 @@ function BlankQuestion({ quiz, q, i, graded, result }) {
   };
   return (
     <>
-      <Ask i={i} tag={blankLabel(quiz)} tagClass="b">
+      <Ask i={i} tag={isCodeQuiz(quiz) ? "빈칸 · 코드" : "빈칸 · 개념"} tagClass="b">
         {before}
         {graded ? (
           <span className="qz-fill">{quiz.answers?.[i] || "(빈칸)"}</span>

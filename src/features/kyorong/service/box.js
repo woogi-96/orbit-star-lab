@@ -56,7 +56,7 @@ export const withText = (body, files) =>
         .join("\n\n---\n\n")}`
     : body;
 
-/** 뮤즈의 요청함에 부탁 하나를 넣는다. 번호가 같으면 서버가 한 번만 받으므로 다시 해 봐도 두 번 들어가지 않는다. */
+/** 부탁 하나를 넣는다. 번호가 cc-로 시작하면 클로드 듀엣, 아니면 뮤즈가 가져간다. 번호가 같으면 서버가 한 번만 받으므로 다시 해 봐도 두 번 들어가지 않는다. */
 export async function dropTask({ id, title, body, crew }) {
   if (!mailboxReady()) throw new Error("요청함에 연결되지 않았어요");
   const task = { request_id: id, title: title.slice(0, 200), body: body.slice(0, MAX_BODY), crew };
@@ -69,6 +69,10 @@ export async function dropTask({ id, title, body, crew }) {
     }
   }
 }
+
+/** 클로드 듀엣이 아직 가져가지 않은 부탁을 뺀다. 이미 가져갔으면 false */
+export const cancelTask = async (id) =>
+  (await callMailbox("send_task", { request_id: `cancel-${id}`, title: "취소", body: "취소" })).cancelled === true;
 
 /** 답과 함께 온 파일의 이름들과, 받는 쪽이 결과 파일을 올릴 주소 */
 export async function boxFiles(id) {

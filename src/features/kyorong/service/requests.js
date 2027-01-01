@@ -16,7 +16,17 @@ import { originalFilesFor, postMessage } from "../../talk/service/talk.js";
 import { saveKyoRequest } from "../repository.js";
 import { dropFiles, dropTask, withText } from "./box.js";
 import { claudeTask } from "./brief.js";
-import { CC_ASK, MAC_WORK, askClaude, claudeDoing, claudeHas, claudeRequests, claudeWaiting, forClaude } from "./claude-code.js";
+import {
+  CC_ASK,
+  MAC_WORK,
+  askClaude,
+  claudeDoing,
+  claudeHas,
+  claudeRequests,
+  claudeWaiting,
+  duetWaiting,
+  forClaude,
+} from "./claude-code.js";
 import { claudeMailWaiting } from "./claude-mail.js";
 import { inbox, museList } from "./inbox.js";
 import { FOR_MUSE, plainSubject } from "./subjects.js";
@@ -113,7 +123,7 @@ const museBody = (id, q, crewName, urgent) =>
 export async function museAsk(reqs, m, opts = {}) {
   const base = opts,
     sent = [];
-  // 기본은 크요롱(뮤즈), 우기가 클로드를 콕 집은 일만 클로드 코드에게 부탁한다(우기 지시 2026-12-27)
+  // 기본은 크요롱(뮤즈), 우기가 클로드를 콕 집은 일만 클로드에게 부탁한다(우기 지시 2026-12-27)
   const toClaude = reqs.filter((q) => forClaude(q, m, opts));
   reqs = reqs.filter((q) => !toClaude.includes(q));
   for (const q of toClaude) {
@@ -343,7 +353,7 @@ function crewMail(run, task, reqs) {
   const who = CREW[task.agent]?.name || task.agent;
   if (task.agent !== "manager") {
     const cc = reqs.filter((q) => forClaude(q, run.m)).length;
-    const to = !cc ? "크요롱" : cc === reqs.length ? "클로드 코드" : "크요롱과 클로드 코드";
+    const to = !cc ? "크요롱" : cc === reqs.length ? "클로드" : "크요롱과 클로드";
     postMessage({
       agent: "manager",
       role: "agent",
@@ -429,7 +439,7 @@ const replyOf = (q) =>
     .at(-1) ||
   null;
 
-/** Meeting Station의 요청 목록: 크요롱에게 부탁한 일과 클로드 코드 요청함 */
+/** Meeting Station의 요청 목록: 크요롱에게 부탁한 일과 클로드에게 부탁한 일 */
 export function kyoReqs() {
   const out = claudeRequests();
   store.museReq.forEach((q, id) => {
@@ -529,7 +539,7 @@ const krSpan = (ms) => {
 };
 
 function claudeLine(x) {
-  const head = `클로드 코드 · 담당 ${CREW[x.crew]?.name || "Nova"} · ${krTime(x.at)} 부탁`;
+  const head = `${x.by} · 담당 ${CREW[x.crew]?.name || "Nova"} · ${krTime(x.at)} 부탁`;
   if (x.st === "ccwait") return `${head} · 가져가기를 기다린 지 ${krSpan(Date.now() - Date.parse(x.at))}`;
   if (x.st === "ccdoing") return `${head} · ${x.startedAt ? `${krTime(x.startedAt)} 시작` : "일하는 중"}`;
   return x.doneAt ? `${head} → ${krTime(x.doneAt)}` : head;
@@ -558,5 +568,5 @@ export const kyoWaitN = () => {
   store.grades.forEach((g) => {
     if (g.type === "req" && g.status === "sent" && !g.doneAt) k.add(`${g.subject}|${String(g.at).slice(0, 16)}`);
   });
-  return n + k.size + claudeWaiting().length + claudeDoing().length;
+  return n + k.size + claudeWaiting().length + duetWaiting().length + claudeDoing().length;
 };

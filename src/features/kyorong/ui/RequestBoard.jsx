@@ -9,7 +9,7 @@ const BAD = ["draft", "failed", "ccfail", "ccask"];
 const OVER = ["done", "again", "cancelled"];
 
 /**
- * 크요롱과 클로드 코드에게 부탁한 작업 현황판.
+ * 크요롱과 클로드에게 부탁한 작업 현황판.
  * 우기 지시(2026-12-27): 끝난 작업은 목록에서 빼고 진행 중인 것만 보인다(기록은 남는다). 보내지 못했거나 우기의 확인이 필요한 일은 놓치지 않게 맨 위에 둔다.
  */
 export function RequestBoard({ open }) {
@@ -70,7 +70,7 @@ function Request({ request: x }) {
         <Detail title="받고 싶은 형식">{x.format}</Detail>
         <Detail title="함께 보낸 파일">{x.files}</Detail>
         {x.mail && <Detail title="크요롱의 답장">{shorten(String(x.mail.body || "").trim(), 500)}</Detail>}
-        <Detail title="클로드 코드의 답">{x.reply && shorten(x.reply, 1500)}</Detail>
+        <Detail title={`${x.by}의 답`}>{x.reply && shorten(x.reply, 1500)}</Detail>
         {x.st === "ccwait" && (
           <div className="kr-acts">
             <Button className="tiny" onClick={() => cancelClaude(x.id)}>
