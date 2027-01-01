@@ -2,6 +2,7 @@
 import { MINUTE, attach, clickOffice, openTalk, say, tap, openRequests } from "../support/actions.js";
 import { answerDifferently, answerLikeClaude, claudeError } from "../support/fake-claude.js";
 import { BASE } from "../support/lab.js";
+import { fakeBox } from "../support/fake-box.js";
 import { gmailWithAnswered, gmailWithBoth, gmailWithClaude, gmailWithClaudeFiles, fakeGmail } from "../support/fake-gmail.js";
 import { usedCenter } from "../support/sample-data.js";
 
@@ -14,6 +15,9 @@ const passOn = (name, task) => ({
   reply: "크요롱에게 부탁했어요.",
   muse: [{ name, task, format: "파일" }],
 });
+
+/** 부탁을 받자마자 답하는 뮤즈 */
+const museInBox = fakeBox({ muse: () => ({ result: "봄 그림을 다 그렸어." }) });
 
 export const office = {
   "공지와 업무일지 올리기": {
@@ -104,6 +108,24 @@ export const office = {
       await openRequests(lab);
       await lab.wait(8000);
       look("답장이 온 뒤");
+    },
+  },
+
+  "뮤즈가 요청함에 답을 넣었을 때": {
+    opts: { ...claude, seed: usedCenter(), gmail: museInBox.reply },
+    run: async (lab, look) => {
+      await openTalk(lab, "Nova");
+      await lab.click("#kyoBtn");
+      await lab.click("#kyoMenu .muse");
+      await say(lab, "봄 느낌 그림 하나 부탁해");
+      await lab.wait(3 * MINUTE);
+      if (lab.trace.mails.some((x) => /^send_(message|email)$/.test(x.tool) && !/출근/.test(x.args.subject)))
+        throw new Error("부탁은 메일로 가지 않아야 한다");
+      if (!lab.trace.mails.some((x) => x.tool === "confirm_result")) throw new Error("답을 받았으면 확인했다고 알려야 한다");
+      look("Nova가 답을 읽은 뒤");
+      await openRequests(lab);
+      await lab.wait(8000);
+      look("요청함");
     },
   },
 

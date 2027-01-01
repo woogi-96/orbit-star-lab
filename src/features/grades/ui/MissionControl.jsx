@@ -62,7 +62,7 @@ function DayDashboard() {
               ? `${fmtDay(day)} 성적표 ${finished.length}건 · 분석 도착 ${finished.filter((b) => b.ga).length}건`
               : `${fmtDay(day)}에 1~3회차를 다 푼 과목이 아직 없어요`}
           </b>{" "}
-          · 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 메일 한 통에 과목별로 따로 담아 크요롱에게 분석을 부탁해요
+          · 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 부탁 하나에 과목별로 따로 담아 크요롱에게 분석을 부탁해요
         </span>
       </div>
       <div className="gd-sum">

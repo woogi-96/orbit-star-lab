@@ -14,8 +14,9 @@ export const clickOffice = async (lab, x, y) => {
   lab.fire(lab.$("office"), "click", { clientX: x * SCALE + (x > 764 ? CORRIDOR : 0), clientY: TOP + y * SCALE });
   await lab.wait(800);
 };
-/** Meeting Station의 요청함을 연다. */
+/** Meeting Station의 요청함을 연다. Nova가 걸어가는 동안 한 번 더 누르면 바로 열린다. */
 export const openRequests = async (lab) => {
+  await clickOffice(lab, 120, 120);
   await clickOffice(lab, 120, 120);
   await lab.click(button(lab, "#msTabs", "요청함"));
 };

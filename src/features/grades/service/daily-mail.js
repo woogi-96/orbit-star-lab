@@ -2,9 +2,8 @@ import { CREW, SUBJECT_OF } from "../../../core/crew.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { gmail } from "../../../platform/gmail.js";
-import { museMail } from "../../kyorong/service/requests.js";
-import { TO_MUSE } from "../../kyorong/service/subjects.js";
-import { CENTER } from "../../library/service/center.js";
+import { dropTask } from "../../kyorong/service/box.js";
+import { FOR_MUSE } from "../../kyorong/service/subjects.js";
 import { deskWork } from "../../missions/service/missions.js";
 import { QZ_AGENTS, QZ_DAY_MAX, isSide, quizList, quizState } from "../../quizzes/service/quizzes.js";
 import { postMessage } from "../../talk/service/talk.js";
@@ -66,7 +65,6 @@ const dayPeriod = (day, items) => {
   return ws.length === 1 ? `${ws[0]}주차 (${day})` : `${day} (${items.map((x) => `${CREW[x.a].name} ${x.w}주차`).join("·")})`;
 };
 export const subjCount = (items) => new Set(items.map((x) => x.a)).size;
-export const gaResSubject = (a, w, day) => `[Muse] 성적 분석 결과: ${SUBJECT_OF[a] || CREW[a].subj} ${w}주차 (${day})`;
 
 // 메일 제목에서 과목 찾기(과목명 일부나 담당 Crew 이름으로도)
 const SUBJ_RE = {
@@ -90,7 +88,7 @@ async function gradeMailDay(day, opts = {}) {
       postMessage({
         agent: "manager",
         role: "agent",
-        text: "[성적 분석 요청] Gmail에 연결되지 않아서 크요롱에게 메일을 보낼 수 없어요.",
+        text: "[성적 분석 요청] 요청함에 연결되지 않아서 크요롱에게 부탁할 수 없어요.",
       });
     return false;
   }
@@ -100,13 +98,15 @@ async function gradeMailDay(day, opts = {}) {
     const gp = dayPeriod(day, items),
       label = `${gp} ${subjCount(items)}과목`,
       urgent = !!opts.urgent,
-      subject = `${urgent ? "📞 " : ""}${TO_MUSE} 성적 분석 요청: ${label}`;
-    const body = gradeMailBody({ urgent, day, items, gp });
+      subject = `${FOR_MUSE} 성적 분석 요청: ${label}`,
+      box = `gr-${day}-${Date.now().toString(36)}`; // 답이 오면 이 번호로 찾는다
+    const body = gradeMailBody({ urgent, day, items });
     const docs = items.map((x) => {
       const rid = `req-${dayKey(x.a, day, x.w)}`,
         doc = {
           type: "req",
           kind: "daily",
+          box,
           group: label,
           gperiod: gp,
           gcount: subjCount(items),
@@ -125,11 +125,12 @@ async function gradeMailDay(day, opts = {}) {
       return [rid, doc];
     });
     notify();
-    deskWork("manager", `${items.length}과목 성적 분석 요청 메일 쓰는 중`, 7000);
+    deskWork("manager", `${items.length}과목 성적 분석 요청 쓰는 중`, 7000);
     let status = "failed",
       err = "";
     try {
-      status = await museMail({ to: CENTER.museTo, subject, body });
+      await dropTask({ id: box, title: subject, body, crew: "Nova" });
+      status = "sent";
     } catch (e) {
       err = String(e?.message || e?.code || e).slice(0, 200);
     }
@@ -144,12 +145,10 @@ async function gradeMailDay(day, opts = {}) {
       role: "agent",
       text:
         status === "sent"
-          ? `[성적 분석 요청] ${names} 성적표가 다 모여서, 메일 한 통에 과목별로 따로 담아 "${subject}"로 크요롱에게 분석을 부탁했어요. 크요롱이 과목별 결과 메일 ${items.length}통을 보내면 Mission Control에 과목별로 올리고, 다 올리면 등록 완료 메일 한 통을 보낼게요.`
-          : status === "draft"
-            ? `[성적 분석 요청] Gmail 연결이 바로 보내기를 지원하지 않아서 "${subject}" 메일을 Gmail 임시보관함에 초안으로 만들었어요. Gmail에서 보내기만 눌러 주세요.`
-            : `[성적 분석 요청] "${subject}" 메일을 보내지 못했어요 (${err}). 1시간 뒤 다시 보내고, Mission Control에서 바로 다시 요청할 수도 있어요.`,
+          ? `[성적 분석 요청] ${names} 성적표가 다 모여서, 과목별로 따로 담아 Meeting Station 요청함에 "${subject}" 부탁을 넣었어요. 크요롱이 결과를 보내면 Mission Control에 과목별로 올릴게요.`
+          : `[성적 분석 요청] "${subject}" 부탁을 요청함에 넣지 못했어요 (${err}). 1시간 뒤 다시 넣고, Mission Control에서 바로 다시 요청할 수도 있어요.`,
     });
-    return status === "sent" || status === "draft";
+    return status === "sent";
   } finally {
     DAYREQ.delete(day);
   }
@@ -202,6 +201,6 @@ export function askAnalysisAgain(day, urgent) {
   postMessage({
     agent: "manager",
     role: "agent",
-    text: `[성적 분석 요청] ${day}에는 아직 3과목 성적표가 다 모이지 않았어요. 3과목이 다 모이면 Nova가 메일 한 통으로 부탁해요.`,
+    text: `[성적 분석 요청] ${day}에는 아직 3과목 성적표가 다 모이지 않았어요. 3과목이 다 모이면 Nova가 한 번에 부탁해요.`,
   });
 }

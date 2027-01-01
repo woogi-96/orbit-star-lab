@@ -11,6 +11,7 @@ import { openReview } from "../../../quizzes/service/quizzes.js";
 import { selectAgent } from "../../../talk/service/talk.js";
 import { cv } from "./canvas.js";
 import { ARCHIVE, ASTRABTN, BOARDS, CMDBTN, LECBTN, MEETB, MGR, NOTICEB, PAPERBTN, REVIEWBTN, SIT } from "./map.js";
+import { visitRoom } from "./meeting-walk.js";
 import { shiftW } from "./movement.js";
 import { MONITORS, mgr, people, view } from "./state.js";
 
@@ -43,7 +44,7 @@ export function pick(ev) {
     y <= MB.y + MB.h &&
     (mgr.inRoom || Math.hypot(mgr.x - x, mgr.y + SIT(mgr) - 4 - y) >= 26)
   ) {
-    openMuse();
+    visitRoom(openMuse);
     return;
   }
   // 우기 지시(2026-12-27): 모니터를 누르면 그 크루의 채팅이 열린다. 자리를 비웠거나 퇴근했어도 열린다.

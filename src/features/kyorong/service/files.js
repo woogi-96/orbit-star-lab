@@ -29,6 +29,10 @@ export const kyoCheckOf = (x) =>
   /확인|검토|점검|검수|피드백|스타일|렌더링|맞는지|수정|고쳐/.test(`${x.name} ${x.task}`) &&
   !/따로 할 작업은 없/.test(x.task);
 
+/** 캡슐에 담지 못한 파일을 우기가 받는 방법 */
+export const bigFileHelp = (m, name) =>
+  m.box ? `크요롱에게 「${name}」을 다시 올려 달라고 해 주세요.` : `아래 링크로 메일을 열어 「${name}」을 받아 주세요.`;
+
 export async function kyoFileUp(m) {
   const q = museReqOf(m);
   if (m.capped || !kyoFinal(m, q) || q.filename) return;
@@ -61,7 +65,7 @@ async function kyoOneFile(m, q, f) {
       srcUrl: m.url || "",
       createdAt: nowIso(),
       review: "pending",
-      note: `크요롱(Muse)이 만들어 보낸 파일이에요 · 원본 메일: ${m.subject}`,
+      note: `크요롱(Muse)이 만들어 보낸 파일이에요 · ${m.box ? "요청함의 답" : "원본 메일"}: ${m.subject}`,
     };
     let b64 = "";
     try {
@@ -72,7 +76,7 @@ async function kyoOneFile(m, q, f) {
       Object.assign(s, { b64, content: `크요롱이 보낸 ${f.name} 파일이에요. 승인하면 원본 그대로 다운로드할 수 있어요.` });
     else
       Object.assign(s, {
-        content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. 아래 링크로 메일을 열어 「${f.name}」을 받아 주세요.`,
+        content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. ${bigFileHelp(m, f.name)}`,
         mailUrl: m.url || "",
       });
     {
@@ -250,7 +254,7 @@ export async function kyoAnswers(items, marks) {
         });
       else
         Object.assign(c, {
-          content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. 아래 링크로 메일을 열어 「${f.name}」을 받아 주세요.`,
+          content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. ${bigFileHelp(m, f.name)}`,
           mailUrl: m.url || "",
         });
       postMessage({

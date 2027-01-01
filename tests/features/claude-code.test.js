@@ -1,4 +1,4 @@
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { store } from "../../src/core/store.js";
 import {
   askClaude,
@@ -9,6 +9,8 @@ import {
   takeClaudeMail,
 } from "../../src/features/kyorong/service/claude-code.js";
 import { claudeMailName, fromNova, isClaudeMail, isMuseMail } from "../../src/features/kyorong/service/subjects.js";
+import { gmail } from "../../src/platform/gmail.js";
+import { fakeBox } from "../support/fake-box.js";
 import { afterList } from "../../src/features/missions/service/after-approval.js";
 import { kyoOnly, museReqList } from "../../src/features/kyorong/service/requests.js";
 
@@ -58,20 +60,24 @@ test("둘 다 말하면 Nova가 나눈 대로 간다", () => {
   expect(forClaude(b, both)).toBe(false);
 });
 
-test("부탁하면 [Nova_Claude] 메일을 보내고, 메일이 안 가도 요청함에 남는다", async () => {
+test("부탁은 메일 없이 [claude] 제목으로 요청함에 들어간다", async () => {
   store.ccreq = new Map();
-  const send = vi
-    .fn()
-    .mockResolvedValueOnce({ status: "sent", files: ["가.csv"] })
-    .mockRejectedValueOnce(new Error("연결 없음"));
-  askClaude({ name: "통계 찾기", crew: "manager", task: "가" }, null, send);
-  askClaude({ name: "논문 찾기", crew: "manager", task: "나" }, null, send);
-  await vi.waitFor(() => expect([...store.ccreq.values()].map((q) => q.mail)).toEqual(["sent", "failed"]));
-  expect(send.mock.calls[0][0]).toMatchObject({ subject: "[Nova_Claude] 통계 찾기" });
-  const [[id, asked]] = [...store.ccreq.entries()];
-  expect(send.mock.calls[0][0].body).toBe(`담당 Crew: Nova\n할 일: 가\n결과 형식: 마크다운 정리\n요청 번호: ${id}`);
-  expect(asked.files).toEqual(["가.csv"]);
-  expect([...store.ccreq.values()].every((q) => q.status === "waiting")).toBe(true);
+  gmail.gm = null; // 우체통 서버가 없어도 글로 된 부탁은 남는다
+  const file = { filename: "가.csv", blob: new Blob(["a,b"]), text: "a,b" };
+  await askClaude({ name: "통계 찾기", crew: "manager", task: "가" }, null, [file]);
+  await askClaude({ name: "통계 찾기", crew: "manager", task: "가" }, null, [file]); // 같은 부탁은 한 번만
+  const box = fakeBox();
+  gmail.gm = box.gm;
+  await askClaude({ name: "논문 찾기", crew: "manager", task: "나" }, null, [file]);
+  const [first, second] = [...store.ccreq.values()];
+  expect(store.ccreq.size).toBe(2);
+  expect(first).toMatchObject({ subject: "[claude] 통계 찾기", status: "waiting", ask: "가" });
+  expect([first.task.includes("a,b"), first.links]).toEqual([true, undefined]);
+  expect(second).toMatchObject({ subject: "[claude] 논문 찾기", status: "waiting", task: "나", files: ["가.csv"] });
+  expect(second.links[0].url).toContain("https://box.example.test/");
+  expect(second.uploadUrl).toContain("https://box.example.test/");
+  expect(box.calls.filter((x) => x.server === "Gmail")).toEqual([]);
+  gmail.gm = null;
   store.ccreq = new Map();
 });
 

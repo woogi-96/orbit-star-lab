@@ -3,12 +3,13 @@ import { Button, OutLink } from "../../../design-system/components/Button.jsx";
 import { Dialog, isDialogOpen } from "../../../design-system/components/Dialog.jsx";
 import { Disclaimer, Empty, Pill } from "../../../design-system/components/Labels.jsx";
 import { IMAGES } from "../../../design-system/images.js";
-import { callView, copyMuseCall, museCallMsg, museWaiting, sendTestMail } from "../service/chat.js";
+import { museWaiting, sendTest } from "../service/chat.js";
 import { CLAUDE_CALL, callClaude, claudeCall, claudeDoing, claudeWaiting } from "../service/claude-code.js";
 import { MeetingRoom } from "../../meeting/ui/MeetingRoom.jsx";
 import { PastMeetings } from "../../meeting/ui/PastMeetings.jsx";
 import { room, showTab } from "../../meeting/service/meetings.js";
 import { allowSender, ignoreNews, inbox, museCheck, museList, museLit } from "../service/inbox.js";
+import { ApproveMuse } from "./ApproveMuse.jsx";
 import { KyorongChat } from "./KyorongChat.jsx";
 import { RequestBoard } from "./RequestBoard.jsx";
 import "./kyorong.css";
@@ -34,11 +35,11 @@ export function MeetingStation() {
           <span className="muted" id="museState">
             {open && inboxLine()}
           </span>
-          <Button id="museAskTest" title="크요롱에게 [NOVA_Muse] 연결 테스트 메일을 보내요" onClick={sendTestMail}>
+          <Button id="museAskTest" title="요청함에 [muse] 연결 테스트 부탁을 넣어요" onClick={sendTest}>
             🦖 크요롱에게 테스트 요청
           </Button>
           <Button id="museCheck" onClick={() => museCheck(true)}>
-            메일 확인
+            답 확인
           </Button>
         </div>
       }
@@ -75,28 +76,28 @@ function Requests({ open }) {
         <RequestBoard open={open} />
         <KyorongChat open={open} />
       </div>
-      <CallKyorong />
+      <ApproveMuse />
       <CallClaude />
       <details className="ms-more">
-        <summary>크요롱이 보낸 메일 자세히 보기</summary>
+        <summary>크요롱이 보낸 답과 소식 자세히 보기</summary>
         <div className="pl-list" id="museList">
           {open && <NewsList />}
         </div>
       </details>
       <details className="ms-more">
-        <summary>메일과 요청함은 언제 확인하나요?</summary>
+        <summary>요청함은 언제 확인하나요?</summary>
         <Disclaimer>
-          기본 부탁은 크요롱(뮤즈)에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요. 둘의 메일이 같이
-          오면 Nova는 뮤즈, 클로드 순서로 확인해요.
+          Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요.
+          기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.
           <br />
-          클로드 코드는 맥과 Claude 앱이 켜져 있을 때 근무 시간에 1시간마다 요청함을 확인해요. 그래서 답이 오기까지 1~2시간 걸릴
-          수 있어요. 바로 부르면 그 뒤 10분 동안은 2분마다 확인해요(확인하고 일할 때 Claude 사용량이 들어요). 메일 보내기, 파일
-          삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.
+          크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가
+          허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를
+          눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.
           <br />
-          대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그
-          밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때 크요롱과 클로드에게 각각
-          메일로 알리고, 특별 휴일 전날에는 크요롱에게 알려요. 다 읽은 크요롱과 클로드의 메일은 Gmail에서 읽음 처리하고
-          받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.
+          답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude
+          사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별
+          휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로
+          와요.
         </Disclaimer>
       </details>
     </div>
@@ -118,7 +119,7 @@ function Seats() {
         who="kyo"
         face={<img src={IMAGES.kyorong} alt="" />}
         name="크요롱"
-        state={museLit() ? "새 소식 가져옴" : mails ? `메일 답장 기다리는 중 ${mails}` : "맡은 일 없음"}
+        state={museLit() ? "새 소식 가져옴" : mails ? `답 기다리는 중 ${mails}` : "맡은 일 없음"}
         on={museLit() || mails > 0}
       />
       <Seat
@@ -164,32 +165,10 @@ function CallClaude() {
   );
 }
 
-/** 답장이 늦을 때 크요롱을 직접 부르는 칸 */
-function CallKyorong() {
-  const waiting = museWaiting().length > 0;
-  return (
-    <div className={`ms-call${waiting ? " on" : ""}`} id="museCall" hidden={!waiting && !callView.note}>
-      <div className="ms-call-t">
-        <b id="museCallHead">
-          {callView.note ||
-            (waiting
-              ? "답장이 늦으면 크요롱을 직접 불러 보세요. 누르면 이 글이 복사되고 Muse가 열려요."
-              : "누르면 이 글이 복사되고 Muse가 열려요. 붙여넣고 보내면 돼요.")}
-        </b>
-        <span id="museCallText">{museCallMsg()}</span>
-      </div>
-      <OutLink className="ms-call-b" id="museCallBtn" href="https://muse.ai" onClick={copyMuseCall}>
-        🦖 크요롱 바로 부르기
-      </OutLink>
-    </div>
-  );
-}
-
-/** 크요롱이 보낸 메일 목록 */
+/** 크요롱이 보낸 답과 소식 목록 */
 function NewsList() {
   const mails = museList();
-  if (!mails.length)
-    return <Empty>아직 Muse가 보낸 소식이 없어요. Muse에게 제목을 [Muse]로 시작해서 학교 메일로 보내 달라고 해 주세요.</Empty>;
+  if (!mails.length) return <Empty>아직 크요롱이 보낸 답이나 소식이 없어요.</Empty>;
   return mails.slice(0, 40).map((m) => <NewsItem key={m.id} mail={m} />);
 }
 
@@ -198,7 +177,7 @@ function NewsItem({ mail: m }) {
   const held = m.status === "held";
   const [pill, label] = read
     ? m.failed
-      ? ["error", "처리 못 함 · 메일 확인"]
+      ? ["error", "처리 못 함 · 확인 필요"]
       : ["done", "확인 완료"]
     : held
       ? ["error", "보류"]

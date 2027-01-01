@@ -17,7 +17,7 @@ import { kyoFinal, museAsk, museReqOf } from "./requests.js";
 
 // 오류 대응(우기 지시 2026-12-20): Crew가 일하다 오류가 나면 Nova에게 즉시 보고한다.
 // Nova는 원인을 보고 한 번 다시 시켜 본다. 그래도 안 되거나 다시 해도 소용없는 오류(권한·사용량)면
-// 제목에 📞를 넣은 긴급 메일로 크요롱(Muse)을 부른다. 같은 오류로 30분 안에 여러 번 부르지 않는다.
+// 요청함에 급한 부탁을 넣어 크요롱(Muse)을 부른다. 같은 오류로 30분 안에 여러 번 부르지 않는다.
 const sosByRequest = new Map();
 
 // 부탁 기록(museReq)의 sos에 어떤 일이 막혔는지 적어 두고, 답이 오면 그 일을 크요롱이 하라는 대로 다시 한다.
@@ -101,7 +101,7 @@ export async function sosAsk(job, key, why, kind = "error") {
     q.sos.state = "fail";
     sosSave(q);
   }
-  sos.jobs.forEach((j) => sosFail(j, why, "Nova가 다시 시켜도 안 됐고, 크요롱에게 보내는 메일도 실패했어요."));
+  sos.jobs.forEach((j) => sosFail(j, why, "Nova가 다시 시켜도 안 됐고, 크요롱의 요청함에도 넣지 못했어요."));
 }
 
 // 크요롱 방법으로 다시 한 일이 끝났을 때
@@ -227,7 +227,7 @@ async function sosTickOnce() {
     } else if (!k.state && q.status === "sending" && old > 10 * 60e3) {
       k.state = "late";
       sosSave(q);
-      k.jobs.forEach((j) => sosFail(j, k.why, "크요롱에게 메일을 보내다가 페이지가 닫혀서 끊겼어요."));
+      k.jobs.forEach((j) => sosFail(j, k.why, "크요롱에게 부탁하다가 페이지가 닫혀서 끊겼어요."));
     } else if (
       !k.state &&
       ["sent", "draft"].includes(q.status) &&

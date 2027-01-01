@@ -60,7 +60,7 @@ beforeEach(() => {
     listTools: async () => ({}),
     describeTool: async () => ({ inputSchema: { properties: { attachments: {} } } }),
     callTool: async (_, tool, args) => {
-      if (tool === "send_message") sent.push(args);
+      if (tool === "send_task") sent.push(args);
       return { payload: tool === "download_gmail_attachment" ? { content: btoa(unescape(encodeURIComponent(TEXT))) } : {} };
     },
   };

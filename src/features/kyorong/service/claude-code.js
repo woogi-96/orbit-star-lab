@@ -7,12 +7,13 @@ import { runtime } from "../../../platform/runtime.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage, setHandUp } from "../../talk/service/talk.js";
 import { saveClaudeRequest } from "../repository.js";
+import { boxFiles, dropFiles, withText } from "./box.js";
 import { KYO_DOC_RE } from "./requests.js";
-import { TO_CLAUDE, claudeMailName } from "./subjects.js";
+import { FOR_CLAUDE, claudeMailName } from "./subjects.js";
 
 // 우기 지시(2026-12-27): Meeting Station 하나에 크요롱과 클로드 코드(맥에서 일하는 Claude)가 함께 온다. 둘은 서로 대신 답하지 않는다.
 // Nova가 요청함(arcana/ccreq)에 부탁을 넣으면, 맥의 Claude Code가 가져가 status와 reply를 적는다. 페이지는 결과를 읽기만 한다.
-// 부탁할 때 [Nova_Claude] 메일도 우기의 Gmail로 보낸다. 메일이 안 가도 부탁은 요청함에 남는다.
+// 우기 지시(2026-12-30): 메일은 보내지 않는다. 함께 보내는 파일은 우체통 서버에 올리고 받는 주소(links)와 결과 파일을 올릴 주소(uploadUrl)를 적어 둔다.
 // status: waiting(대기) → doing(진행) → done(완료) · failed(못 함) · ask(우기 확인 필요) · cancelled(우기가 취소)
 // 우기 지시(2026-12-27): 기본 부탁은 뮤즈(크요롱)에게 한다. 우기가 "클로드 요청", "클로드에게"처럼 클로드를 콕 집어 쓴 일만 클로드에게 간다.
 // "클로드에 대한 논문"처럼 이야깃거리로만 나온 말은 부탁이 아니다.
@@ -42,55 +43,40 @@ export function saveClaude(id, change) {
   notify();
 }
 
-// 우기 지시(2026-12-27): 클로드 메일 본문에는 담당 Crew, 할 일, 결과 형식, 요청 번호를 쓴다(크요롱 메일은 한 줄 그대로).
-const askBody = (id, q, crew) =>
-  `담당 Crew: ${crew}\n할 일: ${q.task}\n결과 형식: ${q.format || "마크다운 정리"}\n요청 번호: ${id}`;
-
 /** 같은 부탁이 아직 남아 있나. ask = 요구사항을 붙이기 전의 부탁 */
 export const claudeHas = (ask) => [...claudeWaiting(), ...claudeDoing()].some((x) => (x.ask || x.task) === ask);
 
-export function askClaude(q, m, sendMail) {
+export async function askClaude(q, m, given = []) {
   if (claudeHas(q.ask || q.task)) return "sent";
   const id = "cc-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const crew = CREW[q.crew]?.name || "Nova",
     name = q.name.replace(/^작업\s*결과\s*[:：]\s*/, ""), // 답장 제목과 헷갈리지 않게
-    subject = `${TO_CLAUDE} ${name}`;
+    subject = `${FOR_CLAUDE} ${name}`;
+  // 파일을 다 올린 다음에 넣는다. 먼저 넣으면 클로드가 파일 없이 가져갈 수 있다.
+  const { links, left } = await dropFiles(id, given);
+  const { uploadUrl } = await boxFiles(id).catch(() => ({ uploadUrl: "" }));
   saveClaude(id, {
     name,
     crew: q.crew,
-    task: q.task,
-    ...(q.ask && q.ask !== q.task ? { ask: q.ask } : {}),
+    task: withText(q.task, left),
+    ...(q.ask || left.length ? { ask: q.ask || q.task } : {}),
     format: q.format || "",
     status: "waiting",
     at: nowIso(),
     missionId: m?.id || "",
     subject,
+    ...(links.length ? { files: links.map((x) => x.name), links } : {}),
+    ...(uploadUrl ? { uploadUrl } : {}),
     ...(q.urgent ? { urgent: true } : {}),
   });
-  tellAsked(id, crew, () => sendMail({ subject, body: askBody(id, q, crew) }));
-  return "sent";
-}
-
-const MAILED = {
-  sent: (s) => `"${s}" 메일을 보내고 요청함에도 넣었어요.`,
-  draft: (s) => `요청함에 넣었어요. "${s}" 메일은 Gmail 임시보관함에 초안으로 있어요.`,
-  failed: (s) => `요청함에 넣었어요. "${s}" 메일은 보내지 못했지만, 클로드 코드는 요청함을 보고 일할 수 있어요.`,
-};
-
-// 메일을 보내 보고, 실제로 된 대로 우기에게 알린다.
-async function tellAsked(id, crew, sendMail) {
-  let mail = "failed",
-    files = [];
-  try {
-    ({ status: mail, files } = await sendMail());
-  } catch {}
-  saveClaude(id, { mail, ...(files.length ? { files } : {}) });
-  const { subject } = store.ccreq.get(id);
+  const sentFiles = links.length ? ` 함께 보낸 파일: ${links.map((x) => x.name).join(", ")}.` : "",
+    asText = left.length ? ` 파일 대신 글로 넣은 것: ${left.map((x) => x.filename).join(", ")}.` : "";
   postMessage({
     agent: "manager",
     role: "agent",
-    text: `[클로드 코드에게 요청] ${MAILED[mail](subject)} 담당: ${crew}.${files.length ? ` 함께 보낸 파일: ${files.join(", ")}.` : ""} 클로드 코드는 근무 시간에 1시간마다 확인해서, 답이 오기까지 1~2시간 걸릴 수 있어요. 급하면 Meeting Station에서 "클로드 코드 바로 부르기"를 눌러 주세요.`,
+    text: `[클로드 코드에게 요청] Meeting Station 요청함에 "${subject}" 부탁을 넣었어요. 담당: ${crew}.${sentFiles}${asText} 클로드 코드가 요청함을 확인하면 가져가서 하고, 답이 오면 알려 드릴게요. 급하면 Meeting Station에서 "클로드 코드 바로 부르기"를 눌러 주세요.`,
   });
+  return "sent";
 }
 
 export const cancelClaude = (id) => {
@@ -152,7 +138,11 @@ export function claudeTick() {
   if (!store.base || offDuty()) return;
   list().forEach((q) => {
     if (!TOLD[q.status] || q.told === q.status) return;
-    saveClaude(q.id, { told: q.status, toldAt: nowIso() });
+    saveClaude(q.id, {
+      told: q.status,
+      toldAt: nowIso(),
+      ...(q.uploadUrl && !q.filesUp ? { filesUp: "wait" } : {}), // 답과 함께 올린 파일이 있으면 StarCapsule로
+    });
     scene.say("manager", "클로드야 고마워!", "ok");
     // 탭이 둘 열려 있어도 같은 글이 되게 id를 정해 둔다
     postMessage({ id: `told-${q.id}-${q.status}`, agent: "manager", role: "agent", text: TOLD[q.status](q).slice(0, 6000) });
@@ -204,12 +194,7 @@ export function claudeTalk(add) {
     add(`${q.id}:mail`, q.mailAt, "cc", `Nova, ${name} 메일 보냈어. 확인해 줘.`);
     add(`${q.id}:mailread`, q.mailReadAt, "nova", "클로드가 보낸 메일 왔다! 다 읽었어. 클로드야 고마워!");
     if (q.fromMail) return;
-    add(
-      `${q.id}:ask`,
-      q.at,
-      "nova",
-      `클로드 코드! ${name} 부탁해. ${q.mail === "sent" ? "메일 보내고 요청함에도" : "요청함에"} 넣어 뒀어.`,
-    );
+    add(`${q.id}:ask`, q.at, "nova", `클로드 코드! ${name} 부탁해. 요청함에 넣어 뒀어.`);
     add(`${q.id}:call:${q.calledAt}`, q.calledAt, "nova", "클로드 코드, 급한 일이야! 지금 요청함 확인해 줘!");
     add(`${q.id}:start`, q.startedAt, "cc", `Nova, 확인했어. ${name} 지금 시작할게.`);
     if (q.status === "cancelled") add(`${q.id}:cancel`, q.doneAt, "sys", `${name} 부탁을 취소했어요.`);

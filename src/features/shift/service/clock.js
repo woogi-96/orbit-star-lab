@@ -71,7 +71,7 @@ export const isLeaveOrder = (text) => {
   return t.length <= 100 && LEAVE_ORDER.test(t) && !NOT_NOW.test(t) && !OTHER_WORK.test(t);
 };
 export const LEAVE_TEXT =
-  "[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드에게 퇴근 메일을 보내고 마지막에 퇴근할게요.";
+  "[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드가 볼 수 있게 요청함에 퇴근을 적고 마지막에 퇴근할게요.";
 
 /** 위쪽 시계에 쓸 글자. [평소 글, 굵은 글] */
 export function clockText(d = new Date()) {
@@ -99,7 +99,7 @@ export function toggleShift() {
     postMessage({
       agent: "manager",
       role: "agent",
-      text: "[특근 종료] 우기 지시예요. 모두 퇴근하세요! 하던 업무가 있으면 마치고 가요. 저는 크요롱에게 퇴근 메일을 보내고 마지막에 퇴근할게요.",
+      text: "[특근 종료] 우기 지시예요. 모두 퇴근하세요! 하던 업무가 있으면 마치고 가요. 저는 요청함에 퇴근을 적고 마지막에 퇴근할게요.",
     });
     return;
   }

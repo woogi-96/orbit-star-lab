@@ -54,7 +54,7 @@ export function afterList(raw, m, said) {
           .trim()
           .slice(0, 40),
         task: String(x.task || "첨부한 파일을 받아 줘. 따로 할 작업은 없어.").slice(0, 1500),
-        format: String(x.format || "메일 답장").slice(0, 200),
+        format: String(x.format || "짧은 답").slice(0, 200),
         as: DOCS.includes(x.as) ? x.as : "",
         ...(claude && (!kyo || x.to === "claude") ? { to: "claude" } : {}),
         state: "wait",
@@ -71,7 +71,7 @@ export const afterWho = (x) =>
       .map((c) => `「${fileNameOf(c)}」`),
   ].join(" · ");
 export const afterLine = (x) =>
-  `${afterWho(x)} → ${toWhom(x)}에게 "${x.name}" · ${{ wait: x.from.length ? "Nova 결재를 기다리는 중" : "보낼 준비 중", sending: "메일 보내는 중", sent: "메일 보냄 ✓", draft: "Gmail 임시보관함에 초안으로 있음", failed: "메일을 보내지 못함", skipped: "결재가 나지 않아 보내지 않음", stopped: "중단돼서 보내지 않음" }[x.state] || x.state}`;
+  `${afterWho(x)} → ${toWhom(x)}에게 "${x.name}" · ${{ wait: x.from.length ? "Nova 결재를 기다리는 중" : "보낼 준비 중", sending: "요청함에 넣는 중", sent: "요청함에 넣음 ✓", draft: "Gmail 임시보관함에 초안으로 있음", failed: "메일을 보내지 못함", skipped: "결재가 나지 않아 보내지 않음", stopped: "중단돼서 보내지 않음" }[x.state] || x.state}`;
 
 /** Command Deck에서 크요롱 버튼을 고르면 요청이 이 말로 시작한다. */
 export const DECK_SEND = "결재가 나면 결과물 파일을 바로 ";
@@ -112,7 +112,7 @@ export function tellAfter(run, say, self) {
       "Nova: 결과물 결재",
     );
   (m.after || []).forEach((x) =>
-    L.push(`${x.from.length ? "결재가 나면 바로 " : ""}${toWhom(x)}에게 메일: ${afterWho(x)} 첨부 · "${x.name}"`),
+    L.push(`${x.from.length ? "결재가 나면 바로 " : ""}${toWhom(x)}에게 부탁: ${afterWho(x)} 첨부 · "${x.name}"`),
   );
   if (self) L.push(`Nova: ${self}`);
   postMessage({
@@ -279,5 +279,5 @@ async function novaSend(run, x, ts) {
   x.at = nowIso();
   sync(run);
   if (st !== "sent" && st !== "draft")
-    wait.forEach((c) => kyoRelease(c, "크요롱에게 메일을 보내지 못해 크요롱 확인 없이 올렸어요."));
+    wait.forEach((c) => kyoRelease(c, "크요롱의 요청함에 넣지 못해 크요롱 확인 없이 올렸어요."));
 }

@@ -46,7 +46,7 @@ export function sendTask(agent, text, material, urgent, files = [], tasks = null
     postMessage({
       agent: "manager",
       role: "agent",
-      text: "[특근 종료] 알겠어요. 모두 퇴근하세요! 하던 업무가 있으면 마치고 가요. 저는 크요롱에게 퇴근 메일을 보내고 마지막에 퇴근할게요.",
+      text: "[특근 종료] 알겠어요. 모두 퇴근하세요! 하던 업무가 있으면 마치고 가요. 저는 요청함에 퇴근을 적고 마지막에 퇴근할게요.",
     });
     return null;
   }

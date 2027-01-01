@@ -1,7 +1,7 @@
 import { CREW, SUBJECT_OF } from "../../core/crew.js";
 import { CODE_QUIZ, NUM4, QZ_DAY_MAX, isExam, isSide, mineText, rightText, scoreText } from "../quizzes/service/quizzes.js";
 import { weekCardText } from "./service/cards.js";
-import { dayKey, gaResSubject, subjCount } from "./service/daily-mail.js";
+import { dayKey } from "./service/daily-mail.js";
 
 export function reportCardPrompt({ A, day, a, wr, hist, lecs, per }) {
   return `너는 Orbit Star Lab의 ${A.name}(${A.subj} 담당)이다. 우기의 오늘(${day}) Review DB 퀴즈 결과로 성적표를 쓴다. 교안 내용 안에서만 설명한다.
@@ -53,13 +53,12 @@ ${lines.join("\n\n").slice(0, 16000)}
 ${String(lec?.text || "").slice(0, 6000)}`;
 }
 
-export function gradeMailBody({ urgent, day, items, gp }) {
+export function gradeMailBody({ urgent, day, items }) {
   return `안녕, 크요롱! Orbit Star Lab의 Nova야.
-${urgent ? "📞 급한 요청이야! 이 메일을 보면 바로 분석해 줘.\n" : ""}우기가 ${day}에 푼 과목별 Crew 퀴즈(교안 한 주차 1~${QZ_DAY_MAX}회차)의 성적표 ${items.length}과목을 이 메일 한 통에 모아 보내.
+${urgent ? "📞 급한 요청이야! 이 부탁을 보면 바로 분석해 줘.\n" : ""}우기가 ${day}에 푼 과목별 Crew 퀴즈(교안 한 주차 1~${QZ_DAY_MAX}회차)의 성적표 ${items.length}과목을 이 부탁 하나에 모아 보내.
 ⚠ 과목을 하나로 합쳐 분석하지 말고, 아래 과목마다 따로따로 분석해 줘.
-결과는 과목마다 메일을 한 통씩, 모두 ${items.length}통으로 나눠서 이 주소로 보내 줘. 제목은 아래 그대로 써 줘.
-${items.map((x) => `- ${gaResSubject(x.a, x.w, day)}`).join("\n")}
-Nova가 메일마다 읽고 Mission Control 매일 대시보드에 과목별로 올리고, ${items.length}과목을 다 올리면 "[Nova] Mission Control 등록 완료: ${gp} ${subjCount(items)}과목" 메일 한 통으로 알려 줄게.
+${items.map((x) => `- ${SUBJECT_OF[x.a] || CREW[x.a].subj} ${x.w}주차 (${day})`).join("\n")}
+결과는 ${items.length}과목을 모두 과목별로 나눠 적어서 send_result 한 번으로 보내 줘. Nova가 읽고 Mission Control 매일 대시보드에 과목별로 올릴게.
 
 결과는 과목마다 아래 구조 그대로 써 줘. 자료가 없는 항목은 "자료 없음"이라고 적어 줘.
 ■ 과목명:

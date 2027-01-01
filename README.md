@@ -249,6 +249,9 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v197 | Meeting Station lists the requests that wait for Muse, with their full text: tick the ones you agree to and **Approve for Muse** copies an approval naming only those and opens Muse. You send it yourself, because Muse starts a request only after its owner says yes |
+| v196 | Nova writes clock-in, clock-out and special holidays in the request box instead of sending mail, so Muse and Claude Code see them when they open it · Pressing Meeting Station sends Nova to the meeting room: Nova tells the crew, taps the badge and goes in, and then the window opens · When the meeting is over and the window is closed, Nova returns to the desk and tells the crew, then shares the minutes |
+| v195 | Nova puts requests straight into the Meeting Station request box instead of sending mail: `[muse]` for Muse and `[claude]` for Claude Code · Files travel with the request and with the answer · While an answer is awaited Nova checks the box every minute during working hours, reads the answer and passes it to the crew member in charge |
 | v194 | The Meeting Station shows the meeting while one is on, and an empty room after it ends · Nova tells the crew about the meeting, goes in, and comes out when it ends · Nova posts a summary of the meeting on the Notice Board, and the crew go and read it · Files and web addresses can be shared in the meeting room · Writing "뮤즈야" in the meeting calls Muse |
 | v193 | The Meeting Station opens a live meeting room. Woogi writes an agenda, and Nova, Claude and Muse talk about it in one chat, through a small private server instead of mail. The room has an agenda, memos, a summary, a conclusion and past meetings. The request list and the mail chat moved to their own tab, unchanged. Code that could no longer run was removed: rule notices the crew had already received, and one-day fixes for past dates |
 

@@ -68,10 +68,10 @@ function Conclusion({ block: { ga, req } }) {
   if (!ga) {
     const why =
       req?.status === "failed"
-        ? "요청 메일이 실패해서 다시 보낼게요"
+        ? "요청함에 넣지 못해서 다시 넣을게요"
         : req
           ? "크요롱에게 분석을 부탁했어요"
-          : "3과목 성적표가 다 모이면 Nova가 한 메일로 요청해요";
+          : "3과목 성적표가 다 모이면 Nova가 한 번에 요청해요";
     return (
       <div>
         <div className="rp-con wait">⏳ 분석 대기 중 · {why}</div>
@@ -218,7 +218,7 @@ const NextMissions = ({ missions }) =>
 function AskAgain({ block }) {
   const props = {
     disabled: !gmail.gm || block.req?.status === "sending",
-    title: gmail.gm ? "" : "Gmail에 연결되어야 보낼 수 있어요",
+    title: gmail.gm ? "" : "요청함에 연결되어야 부탁할 수 있어요",
   };
   return (
     <div className="gd-rq">

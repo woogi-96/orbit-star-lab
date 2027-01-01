@@ -3102,7 +3102,7 @@ div#alertToast role="alert"
           span
             b
               “12/26(토) 성적표 2건 · 분석 도착 0건”
-            “· 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 메일 한 통에 과목별로 따로 담아 크요롱에게 분석을 부탁해요”
+            “· 3과목이 모두 1~3회차를 끝내면(늦어도 21시) Nova가 부탁 하나에 과목별로 따로 담아 크요롱에게 분석을 부탁해요”
         div.gd-sum
           div.gd-sum-c #b48cff
             span.nm
@@ -3156,7 +3156,7 @@ div#alertToast role="alert"
                       “17/20”
                 div
                   div.rp-con.wait
-                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 메일로 요청해요”
+                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
               div.gd-redo
                 h4
                   “✅ 다시 해야 할 것”
@@ -3168,9 +3168,9 @@ div#alertToast role="alert"
                 p.gd-wait
                   “⏳ 분석 대기 중”
               div.gd-rq
-                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                button.ghost title="요청함에 연결되어야 부탁할 수 있어요"
                   “크요롱에게 다시 요청”
-                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                button.ghost title="요청함에 연결되어야 부탁할 수 있어요"
                   “📞 급하게 요청”
           div.gd-card #7fb2ff
             h3
@@ -3196,7 +3196,7 @@ div#alertToast role="alert"
                       “17/20”
                 div
                   div.rp-con.wait
-                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 메일로 요청해요”
+                    “⏳ 분석 대기 중 · 3과목 성적표가 다 모이면 Nova가 한 번에 요청해요”
               div.gd-redo
                 h4
                   “✅ 다시 해야 할 것”
@@ -3208,9 +3208,9 @@ div#alertToast role="alert"
                 p.gd-wait
                   “⏳ 분석 대기 중”
               div.gd-rq
-                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                button.ghost title="요청함에 연결되어야 부탁할 수 있어요"
                   “크요롱에게 다시 요청”
-                button.ghost title="Gmail에 연결되어야 보낼 수 있어요"
+                button.ghost title="요청함에 연결되어야 부탁할 수 있어요"
                   “📞 급하게 요청”
           div.gd-card #ff8a5c
             h3
@@ -3236,10 +3236,10 @@ div#alertToast role="alert"
         div.head-right
           span#museState.muted
             “새 소식 없음”
-          button#museAskTest.ghost title="크요롱에게 [NOVA_Muse] 연결 테스트 메일을 보내요"
+          button#museAskTest.ghost title="요청함에 [muse] 연결 테스트 부탁을 넣어요"
             “🦖 크요롱에게 테스트 요청”
           button#museCheck.ghost
-            “메일 확인”
+            “답 확인”
         button.ghost
           “닫기”
     div#msTabs.mt-tabs role="tablist"
@@ -3266,7 +3266,7 @@ div#alertToast role="alert"
             b
               “크요롱”
             span
-              “메일 답장 기다리는 중 1”
+              “답 기다리는 중 1”
         div.cc.ms-seat
           span.ms-av
             img
@@ -3310,7 +3310,7 @@ div#alertToast role="alert"
               “N”
             div
               div.ms-b
-                “크요롱! 「그림 그리기」 부탁하는 메일 보냈어. 메일 확인해 줘!”
+                “크요롱! 「그림 그리기」 부탁을 요청함에 넣었어. 확인해 줘!”
               div.ms-t
                 “Nova · 10:00”
           div.kyo.ms-row
@@ -3340,24 +3340,37 @@ div#alertToast role="alert"
               “N”
             div
               div.ms-b
-                “크요롱! 「자료 조사」 부탁하는 메일 보냈어. 메일 확인해 줘!”
+                “크요롱! 「자료 조사」 부탁을 요청함에 넣었어. 확인해 줘!”
               div.ms-t
                 “Nova · 09:00”
           div.ms-row.sys
             div
               div.ms-b
                 “크요롱의 답장을 기다리는 중 · 3시간째”
-      div#museCall.ms-call.on
+      section#museCall.ms-call.on
         div.ms-call-t
           b#museCallHead
-            “답장이 늦으면 크요롱을 직접 불러 보세요. 누르면 이 글이 복사되고 Muse가 열려요.”
-          span#museCallText
-            “방금 내 Gmail로 "[Nova] 자료 조사" 메일을 보냈어. 지금 바로 확인하고, 결과를 제목이 [Muse]로 시작하는 메일로 보내 줘.”
+            “뮤즈는 우기가 허락해야 일을 시작해요. 부탁을 읽어 보고, 괜찮은 것만 골라서 허락해 주세요.”
+          ul.ms-ok
+            li
+              label
+                input [v]
+                “자료 조사”
+              details (접힘)
+                summary
+                  “부탁 내용 보기”
+                p
+                  “통계 자료”
+          details (접힘)
+            summary
+              “복사되는 글 보기”
+            span#museCallText
+              “요청함에 있는 [muse] 부탁을 내가 직접 확인했어. 아래 1개는 해도 돼. 1. 자료 조사 (요청 번호: r2) check_mailbox로 내용을 보고, 하나씩 끝낼 때마다 send_result로 결과를 보내 줘. 여기 없는 부탁은 나한테 먼저 물어봐 줘.”
         a#museCallBtn.ms-call-b
-          “🦖 크요롱 바로 부르기”
+          “🦖 뮤즈에게 허락하기”
       details.ms-more (접힘)
         summary
-          “크요롱이 보낸 메일 자세히 보기”
+          “크요롱이 보낸 답과 소식 자세히 보기”
         div#museList.pl-list
           div.pl-item
             div.pl-head
@@ -3390,13 +3403,13 @@ div#alertToast role="alert"
                 “→ Scout”
       details.ms-more (접힘)
         summary
-          “메일과 요청함은 언제 확인하나요?”
+          “요청함은 언제 확인하나요?”
         p.disclaimer
-          “기본 부탁은 크요롱(뮤즈)에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요. 둘의 메일이 같이 오면 Nova는 뮤즈, 클로드 순서로 확인해요.”
+          “Nova는 부탁을 메일 대신 이 요청함에 바로 넣어요. 크요롱(뮤즈)의 일에는 [muse], 클로드 코드의 일에는 [claude]가 붙어요. 기본 부탁은 크요롱에게 가고, "클로드 요청"이나 "클로드에게"라고 쓴 일만 클로드 코드에게 가요.”
           br
-          “클로드 코드는 맥과 Claude 앱이 켜져 있을 때 근무 시간에 1시간마다 요청함을 확인해요. 그래서 답이 오기까지 1~2시간 걸릴 수 있어요. 바로 부르면 그 뒤 10분 동안은 2분마다 확인해요(확인하고 일할 때 Claude 사용량이 들어요). 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
+          “크요롱과 클로드 코드가 요청함을 여는 때는 각각 Muse 앱과 Claude 앱에 정해 둔 확인 시간을 따라요. 크요롱은 우기가 허락해야 일을 시작하니, 아래에서 부탁을 읽고 "뮤즈에게 허락하기"를 눌러 주세요. 클로드 코드가 급하면 "바로 부르기"를 눌러 주세요. 메일 보내기, 파일 삭제, 게시처럼 되돌리기 어려운 일은 먼저 우기에게 물어봐요.”
           br
-          “대화는 실제로 주고받은 메일을 따라 자동으로 올라와요. Nova가 메일을 보내면 근무 중 30분 동안 1분마다 답장을 확인하고, 그 밖에는 10분마다 확인해요(Claude 사용량은 메일을 읽고 정리할 때만 들어요). Nova는 출근·퇴근할 때 크요롱과 클로드에게 각각 메일로 알리고, 특별 휴일 전날에는 크요롱에게 알려요. 다 읽은 크요롱과 클로드의 메일은 Gmail에서 읽음 처리하고 받은편지함에서 숨겨요. 크요롱(Muse)이 메일을 여는 때는 Muse 쪽 설정을 따라요.”
+          “답이 오기를 기다리는 동안 Nova는 근무 중에 1분마다 요청함을 확인하고, 답이 오면 읽고 담당 Crew에게 전달해요(Claude 사용량은 답을 읽고 정리할 때만 들어요). 파일은 하나에 4MB까지 보내고 1.8MB까지 받을 수 있어요. Nova는 출근·퇴근과 특별 휴일도 요청함에 적어서, 크요롱과 클로드가 요청함을 열면 알 수 있어요. 크요롱이 스스로 보내는 새 소식은 전처럼 메일로 와요.”
 
 ════ Meeting Station · 회의실 ════
   section#musePanel.dialog.panel aria-label="Meeting Station · Muse 소식함" role="dialog"

@@ -317,7 +317,7 @@ export const greet = (from) => {
       visitor.sayUntil = performance.now() + 2200;
     }
   }, 1300);
-  setTimeout(() => flashOn(mgr, `📨 ${who} 메일 읽는 중`, "ok", 4200), 2800);
+  setTimeout(() => flashOn(mgr, `📨 ${who} 답 읽는 중`, "ok", 4200), 2800);
 };
 
 // Nova walks to the Meeting Station door, taps the badge on the reader (green light, door opens), reads the news there, then walks back.

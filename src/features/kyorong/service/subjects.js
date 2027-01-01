@@ -1,3 +1,7 @@
+// 우기 지시(2026-12-30): Nova의 부탁은 메일 대신 Meeting Station 요청함에 넣고, 제목에 뮤즈는 [muse], 클로드는 [claude]를 붙인다.
+export const FOR_MUSE = "[muse]";
+export const FOR_CLAUDE = "[claude]";
+// 아래는 메일의 앞머리다. 예전 부탁 메일과 답장, 출근·퇴근 안내, 뮤즈가 메일로 보내는 새 소식을 가릴 때 쓴다.
 // 우기 지시(2026-12-27): 메일은 모두 우기의 학교 Gmail로 오가므로 제목으로 누구의 일인지 가린다.
 // - 크요롱(뮤즈): 부탁 [NOVA_Muse] 작업 이름 → 답장 [Muse] …  (출근·퇴근 같은 안내는 [Nova])
 // - 클로드 코드: 부탁 [Nova_Claude] 작업 이름 → 답장 [Nova_Claude] 작업 결과: 작업 이름  (출근·퇴근도 [Nova_Claude])
@@ -22,4 +26,7 @@ export const claudeMailName = (subject) =>
 /** Nova가 보낸 부탁·안내 메일인가 */
 export const fromNova = (subject) => HEAD.test(String(subject || "")) && !isClaudeMail(subject);
 /** 제목에서 앞머리를 뺀 작업 이름 */
-export const plainSubject = (subject) => String(subject || "").replace(HEAD, "");
+export const plainSubject = (subject) =>
+  String(subject || "")
+    .replace(/^\s*(?:📞\s*)?\[(?:muse|claude)\]\s*/, "")
+    .replace(HEAD, "");

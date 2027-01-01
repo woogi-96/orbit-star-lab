@@ -6,7 +6,7 @@ import { chatView, museTalk, museWaiting } from "../service/chat.js";
 import { claudeDoing, claudeWaiting } from "../service/claude-code.js";
 import { inbox, museLit } from "../service/inbox.js";
 
-/** Nova·크요롱·클로드 코드의 대화. 실제로 주고받은 메일과 요청함 기록에서만 만든다. */
+/** Nova·크요롱·클로드 코드의 대화. 실제로 주고받은 요청함과 메일 기록에서만 만든다. */
 export function KyorongChat({ open }) {
   const all = open ? museTalk() : [];
   const shown = all.filter((e) => chatView.shown.has(e.id));
@@ -60,8 +60,8 @@ function claudeLine() {
 }
 
 function mailLine() {
-  if (inbox.busy) return "Nova가 메일함을 확인하고 있어요…";
-  if (museLit()) return offDuty() ? "받은 메일은 Nova가 출근하면 읽어요" : "Nova가 크요롱의 메일을 읽고 있어요…";
+  if (inbox.busy) return "Nova가 요청함과 메일함을 확인하고 있어요…";
+  if (museLit()) return offDuty() ? "받은 소식은 Nova가 출근하면 읽어요" : "Nova가 크요롱의 답을 읽고 있어요…";
   const last = museWaiting().at(-1);
   if (!last) return "";
   const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(last.at)) / 60000));

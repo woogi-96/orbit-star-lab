@@ -168,7 +168,7 @@ div.wrap
             div
               div.b
                 p
-                  “[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드에게 퇴근 메일을 보내고 마지막에 퇴근할게요.”
+                  “[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드가 볼 수 있게 요청함에 퇴근을 적고 마지막에 퇴근할게요.”
               div.meta
                 “13:20”
           div.agent.msg #ffb547
@@ -199,7 +199,7 @@ div.wrap
             div
               div.b
                 p
-                  “[퇴근 전 메일 확인] 퇴근하기 전에 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!”
+                  “[퇴근 전 메일 확인] 퇴근하기 전에 요청함과 크요롱의 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!”
               div.meta
                 “13:20”
           div.agent.msg #ffb547
@@ -450,7 +450,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"오늘 다들 고생했으니까 이만 들어가라고 해 줘","material":"","createdAt":"2026-12-28T04:20Z","chat":"manager","status":"planning","summary":"","tasks":[],"log":[{"t":"2026-12-28T04:20Z","text":"부탁 접수, 임무 배정 중"}],"updatedAt":"2026-12-28T04:20Z"}
 저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"오늘 다들 고생했으니까 이만 들어가라고 해 줘","material":"","createdAt":"2026-12-28T04:20Z","chat":"manager","status":"running","summary":"","tasks":[],"log":[{"t":"2026-12-28T04:20Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T04:20Z","text":"공지 전달: 캡슐 없이 Crew에게 전달"}],"updatedAt":"2026-12-28T04:20Z","after":[],"mode":"announce","reply":"네, 알겠습니다.","notice":"오늘은 지금 퇴근합니다.","to":[],"leave":[],"unleave":[],"overtime":false,"leaveNow":true}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T04:20Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":0,"otDays":[],"earlyOffAt":1798431606200}
-저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드에게 퇴근 메일을 보내고 마지막에 퇴근할게요."}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[특별 퇴근] 알겠어요! 모두에게 전했어요. 오늘은 우기 지시로 지금 퇴근합니다. 하던 업무가 있으면 마치고 가요. 저는 크요롱과 클로드가 볼 수 있게 요청함에 퇴근을 적고 마지막에 퇴근할게요."}
 저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"네, 알겠습니다.\n\n📢 전달한 공지: 오늘은 지금 퇴근합니다.\nOrbit · Quanty · Query · Pyro · Scout · Finder: \"네, 알겠습니다!\"","missionId":"#6"}
 저장 set data/users/tester/arcana/missions/#6 {"id":"#6","goal":"오늘 다들 고생했으니까 이만 들어가라고 해 줘","material":"","createdAt":"2026-12-28T04:20Z","chat":"manager","status":"done","summary":"","tasks":[],"log":[{"t":"2026-12-28T04:20Z","text":"부탁 접수, 임무 배정 중"},{"t":"2026-12-28T04:20Z","text":"공지 전달: 캡슐 없이 Crew에게 전달"},{"t":"2026-12-28T04:20Z","text":"임무 실패"}],"updatedAt":"2026-12-28T04:20Z","after":[],"mode":"announce","reply":"네, 알겠습니다.","notice":"오늘은 지금 퇴근합니다.","to":[],"leave":[],"unleave":[],"overtime":false,"leaveNow":true}
 저장 set data/users/tester/arcana/talk/#9 {"id":"#9","createdAt":"2026-12-28T04:20Z","agent":"predict","role":"agent","text":"[Nova 공지] 오늘은 지금 퇴근합니다.\n→ Orbit: 네, 알겠습니다!"}
@@ -459,10 +459,10 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#12 {"id":"#12","createdAt":"2026-12-28T04:20Z","agent":"python","role":"agent","text":"[Nova 공지] 오늘은 지금 퇴근합니다.\n→ Pyro: 네, 알겠습니다!"}
 저장 set data/users/tester/arcana/talk/#13 {"id":"#13","createdAt":"2026-12-28T04:20Z","agent":"paper","role":"agent","text":"[Nova 공지] 오늘은 지금 퇴근합니다.\n→ Scout: 네, 알겠습니다!"}
 저장 set data/users/tester/arcana/talk/#14 {"id":"#14","createdAt":"2026-12-28T04:20Z","agent":"finder","role":"agent","text":"[Nova 공지] 오늘은 지금 퇴근합니다.\n→ Finder: 네, 알겠습니다!"}
-저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T04:20Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":0,"otDays":[],"earlyOffAt":1798431606200,"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
+저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T04:20Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}]}],"museFrom":["friend@example.test"],"extraUntil":0,"otDays":[],"earlyOffAt":1798431606200,"leaves":[],"unleaves":[],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0}
 저장 set data/users/tester/arcana/talk/#15 {"id":"#15","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/mail1 {"subject":"작업 결과: 봄 그림","from":"friend@example.test","date":"2026-12-28T10:35:00+09:00","url":"","body":"그림을 완성했어. 확인해 줘!","status":"new","receivedAt":"2026-12-28T04:20Z","attChecked":true,"files":[],"attText":""}
-저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[퇴근 전 메일 확인] 퇴근하기 전에 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!"}
+저장 set data/users/tester/arcana/talk/#16 {"id":"#16","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[퇴근 전 메일 확인] 퇴근하기 전에 요청함과 크요롱의 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!"}
 저장 set data/users/tester/arcana/talk/#17 {"id":"#17","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#18 {"id":"#18","createdAt":"2026-12-28T04:20Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 delete data/users/tester/arcana/worklog/l2 
@@ -497,7 +497,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/muse/u1 {"subject":"[Muse] 작업 결과: 그림","from":"friend@example.test","date":"2026-12-27T03:00Z","receivedAt":"2026-12-27T03:00Z","body":"그림을 보냈어","status":"read","tasks":[{"agent":"paper","task":"정리"}],"url":"https://mail.example/1","filed":true,"filedAt":"2026-12-28T04:25Z"}
 저장 set data/users/tester/arcana/talk/#42 {"id":"#42","createdAt":"2026-12-28T04:25Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/muse/u1 {"subject":"[Muse] 작업 결과: 그림","from":"friend@example.test","date":"2026-12-27T03:00Z","receivedAt":"2026-12-27T03:00Z","body":"그림을 보냈어","status":"read","tasks":[{"agent":"paper","task":"정리"}],"url":"https://mail.example/1","filed":true,"filedAt":"2026-12-28T04:25Z","trashed":true,"trashedAt":"2026-12-28T04:25Z"}
-질문 {"cache":false,"modelTier":"quick"} 7026자 #9wxo6g 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
+질문 {"cache":false,"modelTier":"quick"} 7015자 #tqhrmj 너는 Orbit Star Lab의 학습 총괄 매니저 Nova다. 회사 슬로건은 'One Crew, Infinite Knowledge'다. K-MOOC 강좌: 이 센터는 매주 K-MOOC(kmooc.kr) 통합검색에서
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
@@ -522,7 +522,7 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-메일 search_threads {"query":"in:anywhere","pageSize":1,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 get_message {"messageId":"mail1","messageFormat":"PLAIN_TEXT"}
 메일 list_labels {}

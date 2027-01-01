@@ -176,7 +176,7 @@ div.wrap
             div
               div.b
                 p
-                  “[출근 메일] 크요롱과 클로드에게 각각 출근했다고 알렸어요.”
+                  “[출근 알림] 요청함에 출근했다고 적었어요. 크요롱과 클로드가 요청함을 열면 알 수 있어요.”
               div.meta
                 “18:40”
           div.agent.msg #ffb547
@@ -697,7 +697,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[출근 메일] 크요롱과 클로드에게 각각 출근했다고 알렸어요.”
+                  “[출근 알림] 요청함에 출근했다고 적었어요. 크요롱과 클로드가 요청함을 열면 알 수 있어요.”
               div.meta
                 “18:40”
           div.agent.msg #ffb547
@@ -1095,7 +1095,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[퇴근 전 메일 확인] 퇴근 10분 전이라 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!”
+                  “[퇴근 전 메일 확인] 퇴근 10분 전이라 요청함과 크요롱의 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!”
               div.meta
                 “18:50”
           div.agent.msg #ffb547
@@ -1482,7 +1482,7 @@ div#alertToast role="alert"
             div
               div.b
                 p
-                  “[퇴근 메일] 크요롱과 클로드에게 각각 퇴근했다고 알렸어요.”
+                  “[퇴근 알림] 요청함에 퇴근했다고 적었어요. 크요롱과 클로드가 요청함을 열면 알 수 있어요.”
               div.meta
                 “19:00”
           div.agent.msg #ffb547
@@ -1988,8 +1988,8 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z"}}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T09:40Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"extraUntil":0,"earlyOffAt":0,"otDays":[],"leaves":[],"unleaves":[]}
 저장 set data/users/tester/arcana/talk/#6 {"id":"#6","createdAt":"2026-12-28T09:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/shift/state {"kind":"in","day":"2026-12-28","at":"2026-12-28T09:40Z","count":1,"countDay":"2026-12-28","pending":null,"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[Nova] 출근","body":"Nova 출근했어. 지금부터 메일 확인해줘.","claude":"sent"}]}
-저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T09:40Z","agent":"manager","role":"agent","text":"[출근 메일] 크요롱과 클로드에게 각각 출근했다고 알렸어요."}
+저장 set data/users/tester/arcana/shift/state {"kind":"in","day":"2026-12-28","at":"2026-12-28T09:40Z","count":1,"countDay":"2026-12-28","pending":null,"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","claude":"sent"}]}
+저장 set data/users/tester/arcana/talk/#7 {"id":"#7","createdAt":"2026-12-28T09:40Z","agent":"manager","role":"agent","text":"[출근 알림] 요청함에 출근했다고 적었어요. 크요롱과 클로드가 요청함을 열면 알 수 있어요."}
 저장 set data/users/tester/arcana/talk/#8 {"id":"#8","createdAt":"2026-12-28T09:40Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/ccboard/b1 {"from":"claude","title":"일정 업데이트 끝","text":"새 대회 하나","createdAt":"2026-12-27T13:00Z","pinned":false,"reads":{"sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z","paper":"2026-12-28T09:40Z"}}
 저장 set data/users/tester/profile {"board":[{"id":"n1","t":"2026-12-27T11:00Z","title":"이번 주는 복습 위주로","text":"천천히 해요","pinned":true,"reads":{"manager":"2026-12-27T11:00Z","sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z","paper":"2026-12-28T09:40Z"},"acts":[{"icon":"ℹ️","name":"안내","detail":"Nova와 Crew가 읽고 업무에 반영해요"}],"actsAt":"2026-12-28T09:40Z"},{"id":"n2","t":"2026-12-20T11:00Z","title":"지난 공지","text":"","pinned":false,"acts":[{"icon":"📌","name":"안내","detail":"확인"}],"reads":{"sqld":"2026-12-28T09:40Z","stats":"2026-12-28T09:40Z","predict":"2026-12-28T09:40Z","paper":"2026-12-28T09:40Z"}}],"museFrom":["friend@example.test"],"decisions":[{"verdict":"approved","agent":"python","title":"실습 코드","kind":"요약 노트","ext":"py","request":"표본 정리해 줘","reason":"","head":"```python print(1) ```","at":"2026-12-02T11:00Z"},{"verdict":"approved","agent":"stats","title":"가설검정 정리","kind":"요약 노트","ext":"","request":"표본 정리해 줘","reason":"","head":"### 가설검정 정리 본문 **내용**과 `코드` #### 작은 제목 - 하나 1. 첫째 | 말 | 뜻 | |---|---| | 평균 | 가운데 | --- ```sql SELECT 1; ```","at":"2026-12-26T11:00Z"}],"judgeNew":0,"extraUntil":0,"earlyOffAt":0,"otDays":[],"leaves":[],"unleaves":[]}
@@ -2059,7 +2059,7 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/docs/act-my73j1hc {"type":"activities","title":"이력서 대외활동 업데이트 (2026-12-28)","at":"2026-12-28T09:50Z","sig":"[[\"연말 경진대회\",\"어느 재단\",\"2026-12\",false,\"\",\"\"],[\"지난 가을 공모전\",\"\",\"2026-11\",false,\"작품\",\"설명\"],[\"예전 공모전\",\"학교\",\"2025-05\",true,\"앱\",\"설명\"]]","items":[{"name":"연말 경진대회","host":"어느 재단","when":"2026-12","won":false,"work":"","desc":"","src":"일정에서 참여"},{"name":"지난 가을 공모전","host":"","when":"2026-11","won":false,"work":"작품","desc":"설명","src":"일정에서 참여"},{"name":"예전 공모전","host":"학교","when":"2025-05","won":true,"work":"앱","desc":"설명","src":"이력서"}],"md":"## 대외활동 (공모전 · 대회)\n\n- **2026.12** 연말 경진대회 · 어느 재단\n- **2026.11** 지난 가을 공모전\n- 　출품작: 작품 — 설명\n- **2025.05** 예전 공모전 · 학교 · 수상\n- 　출품작: 앱 — 설명","text":"대외활동 (공모전 · 대회)\n2026.12  연말 경진대회 · 어느 재단\n2026.11  지난 가을 공모전\n         출품작: 작품 — 설명\n2025.05  예전 공모전 · 학교 · 수상\n         출품작: 앱 — 설명","changes":["추가: 연말 경진대회","추가: 지난 가을 공모전"]}
 저장 set data/users/tester/arcana/talk/#55 {"id":"#55","createdAt":"2026-12-28T09:50Z","agent":"finder","role":"agent","text":"[대외활동 업데이트] 우기가 참가한 대회 3건을 이력서 대외활동 형식으로 정리해서 서류함에 저장했어요.\n- 추가: 연말 경진대회\n- 추가: 지난 가을 공모전\nFinder 채팅 위 '🗂 서류함'에서 복사하거나 Word로 내려받을 수 있어요."}
 저장 set data/users/tester/arcana/talk/#56 {"id":"#56","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/talk/#57 {"id":"#57","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[퇴근 전 메일 확인] 퇴근 10분 전이라 크요롱의 [Muse] 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!"}
+저장 set data/users/tester/arcana/talk/#57 {"id":"#57","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[퇴근 전 메일 확인] 퇴근 10분 전이라 요청함과 크요롱의 메일을 확인했어요. 확인할 것을 다 보고 퇴근할게요!"}
 저장 set data/users/tester/arcana/talk/#58 {"id":"#58","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#59 {"id":"#59","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#60 {"id":"#60","createdAt":"2026-12-28T09:50Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -2104,9 +2104,9 @@ div#alertToast role="alert"
 저장 set data/users/tester/arcana/talk/#97 {"id":"#97","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[업무일지 정리] 퇴근하면서 다 끝낸 업무일지 1개를 목록에서 지웠어요 (12/22). 결과물은 StarCapsule에 그대로 있어요."}
 저장 set data/users/tester/arcana/talk/#98 {"id":"#98","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#99 {"id":"#99","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
-저장 set data/users/tester/arcana/shift/state {"kind":"in","day":"2026-12-28","at":"2026-12-28T09:40Z","count":1,"countDay":"2026-12-28","pending":{"kind":"out","day":"2026-12-28","at":"2026-12-28T10:00Z","tab":"이 창"},"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[Nova] 출근","body":"Nova 출근했어. 지금부터 메일 확인해줘.","claude":"sent"}]}
-저장 set data/users/tester/arcana/shift/state {"kind":"out","day":"2026-12-28","at":"2026-12-28T10:00Z","count":2,"countDay":"2026-12-28","pending":null,"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[Nova] 출근","body":"Nova 출근했어. 지금부터 메일 확인해줘.","claude":"sent"},{"kind":"out","at":"2026-12-28T10:00Z","status":"sent","subject":"[Nova] 퇴근","body":"Nova 퇴근했어. 메일 확인 멈춰도 돼.","claude":"sent"}]}
-저장 set data/users/tester/arcana/talk/#100 {"id":"#100","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[퇴근 메일] 크요롱과 클로드에게 각각 퇴근했다고 알렸어요."}
+저장 set data/users/tester/arcana/shift/state {"kind":"in","day":"2026-12-28","at":"2026-12-28T09:40Z","count":1,"countDay":"2026-12-28","pending":{"kind":"out","day":"2026-12-28","at":"2026-12-28T10:00Z","tab":"이 창"},"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","claude":"sent"}]}
+저장 set data/users/tester/arcana/shift/state {"kind":"out","day":"2026-12-28","at":"2026-12-28T10:00Z","count":2,"countDay":"2026-12-28","pending":null,"log":[{"kind":"in","at":"2026-12-28T09:40Z","status":"sent","subject":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","claude":"sent"},{"kind":"out","at":"2026-12-28T10:00Z","status":"sent","subject":"[muse] 퇴근","body":"Nova 퇴근했어. 오늘은 요청함을 그만 확인해도 돼.","claude":"sent"}]}
+저장 set data/users/tester/arcana/talk/#100 {"id":"#100","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[퇴근 알림] 요청함에 퇴근했다고 적었어요. 크요롱과 클로드가 요청함을 열면 알 수 있어요."}
 저장 set data/users/tester/arcana/talk/#101 {"id":"#101","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#102 {"id":"#102","createdAt":"2026-12-28T10:00Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
 저장 set data/users/tester/arcana/talk/#103 {"id":"#103","createdAt":"2026-12-28T10:01Z","agent":"manager","role":"agent","text":"[결재 기준 학습] 이번에는 정리하지 못했어요. 잠시 뒤 다시 해 볼게요."}
@@ -2296,11 +2296,13 @@ div#alertToast role="alert"
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
 질문 {"cache":false} 836자 #bd1xk0 너는 Orbit Star Lab의 학습 총괄 매니저 Nova이고, 우기(표본대학원 대학원생)의 개인 비서다. 앞으로 모든 Crew의 결과물은 우기에게 가기 전에 네가 먼저 결재한다. 그러려면 우기가 어떤 요청에 어떤
-메일 search_threads {"query":"in:anywhere","pageSize":1,"view":"THREAD_VIEW_MINIMAL"}
-메일 send_message {"to":["friend@example.test"],"subject":"[Nova] 출근","body":"Nova 출근했어. 지금부터 메일 확인해줘."}
-메일 send_message {"to":["friend@example.test"],"subject":"[Nova_Claude] 출근","body":"Nova 출근했어. 지금부터 1시간마다 부탁을 확인해 줘."}
+메일 check_results {}
+메일 send_task {"request_id":"shift-in-1798450830002","title":"[muse] 출근","body":"Nova 출근했어. 지금부터 요청함의 부탁을 확인해 줘.","crew":"Nova"}
+메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
 메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
 메일 get_message {"messageId":"claude1","messageFormat":"PLAIN_TEXT"}
 메일 update_message_labels {"messageId":"claude1","removeLabelIds":["INBOX","UNREAD"]}
 메일 search_threads {"query":"{subject:\"[Nova]\" subject:\"[NOVA_Muse]\" subject:\"[Nova_Claude]\" subject:\"[Claude]\"} in:inbox newer_than:14d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
@@ -2309,18 +2311,37 @@ div#alertToast role="alert"
 메일 list_labels {}
 메일 update_message_labels {"messageId":"claude1","removeLabelIds":["INBOX","UNREAD"]}
 메일 update_message_labels {"messageId":"claude2","removeLabelIds":["INBOX","UNREAD"]}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
 메일 list_labels {}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"u1","removeLabelIds":["INBOX","UNREAD"]}
 메일 trash_message {"messageId":"u1"}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
 메일 search_threads {"query":"{subject:\"[Nova]\" subject:\"[NOVA_Muse]\" subject:\"[Nova_Claude]\" subject:\"[Claude]\"} in:inbox newer_than:14d","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
-메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
 메일 list_labels {}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
 메일 create_label {"displayName":"Orbit/Muse","colorPreset":"LABEL_COLOR_PRESET_ORANGE"}
 메일 list_labels {}
 메일 update_message_labels {"messageId":"claude1","removeLabelIds":["INBOX","UNREAD"]}
-메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
 메일 update_message_labels {"messageId":"claude2","removeLabelIds":["INBOX","UNREAD"]}
-메일 send_message {"to":["friend@example.test"],"subject":"[Nova] 퇴근","body":"Nova 퇴근했어. 메일 확인 멈춰도 돼."}
-메일 send_message {"to":["friend@example.test"],"subject":"[Nova_Claude] 퇴근","body":"Nova 퇴근했어. 오늘은 그만 확인해도 돼."}
+메일 search_threads {"query":"{(subject:\"[Muse]\" newer_than:2d) (subject:\"[Nova_Claude] 작업 결과\" newer_than:7d) (subject:\"[Claude]\" newer_than:7d)}","pageSize":20,"view":"THREAD_VIEW_MINIMAL"}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 check_results {}
+메일 send_task {"request_id":"shift-out-1798452020002","title":"[muse] 퇴근","body":"Nova 퇴근했어. 오늘은 요청함을 그만 확인해도 돼.","crew":"Nova"}

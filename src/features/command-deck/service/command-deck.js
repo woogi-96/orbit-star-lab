@@ -146,7 +146,7 @@ function clearDeck() {
   notify();
 }
 
-/** Crew에게 줄 일이 없으면 Nova 채팅의 크요롱 버튼처럼 적은 말을 그대로 메일로 보낸다. */
+/** Crew에게 줄 일이 없으면 Nova 채팅의 크요롱 버튼처럼 적은 말을 그대로 요청함에 넣는다. */
 function askKyorong(text, material, outputs) {
   const who = KYORONG_NAME[commandDeck.to];
   if (!text) {
@@ -162,7 +162,7 @@ function askKyorong(text, material, outputs) {
     commandDeck.to,
     originals,
   );
-  note(`Nova가 ${who}에게 부탁 메일을 보내요. 결과는 Nova 채팅에서 알려 드려요.`);
+  note(`Nova가 ${who}에게 보낼 부탁을 요청함에 넣어요. 결과는 Nova 채팅에서 알려 드려요.`);
   clearDeck();
   return true;
 }

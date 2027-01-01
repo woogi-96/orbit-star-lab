@@ -15,7 +15,7 @@ import { paperMails } from "../../papers/service/study.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readNewsPrompt, requestStatusPrompt } from "../prompts.js";
 import { claimNews, saveKyoRequest, saveNews } from "../repository.js";
-import { kyoAnswers, kyoCaps, kyoFileUp } from "./files.js";
+import { bigFileHelp, kyoAnswers, kyoCaps, kyoFileUp } from "./files.js";
 import { claudeNovaGo, claudeTurn } from "./claude-mail.js";
 import { inbox, mailAttDownload, museFile, museFresh, museList, museLit } from "./inbox.js";
 import { kyoFinal, mailFits, museAsk, museOpenReqs, museReqOf } from "./requests.js";
@@ -116,7 +116,7 @@ async function museRead() {
         postMessage({
           agent: "manager",
           role: "agent",
-          text: `[성적 분석 등록] "[Muse] ${g.subject}" 메일을 읽지 못했어요 (${e?.message || e}). Meeting Station에서 메일을 확인해 주세요.`,
+          text: `[성적 분석 등록] "${g.subject}" 답을 읽지 못했어요 (${e?.message || e}). Meeting Station에서 확인해 주세요.`,
         });
       }
       const { id, ...d } = g;
@@ -320,7 +320,7 @@ async function museToCapsules(items, reqs) {
       postMessage({
         agent: "manager",
         role: "agent",
-        text: `[Meeting Station] 크요롱의 「${r.name}」 결과 메일에 첨부 파일이 없어서 「${want}」 캡슐을 만들지 못했어요.${again ? " 크요롱에게 파일을 첨부해 다시 보내 달라고 부탁할게요." : " 이미 한 번 다시 부탁했으니, Meeting Station에서 크요롱의 메일을 확인해 주세요."}`,
+        text: `[Meeting Station] 크요롱의 「${r.name}」 답에 파일이 없어서 「${want}」 캡슐을 만들지 못했어요.${again ? " 크요롱에게 파일을 올려 다시 보내 달라고 부탁할게요." : " 이미 한 번 다시 부탁했으니, Meeting Station에서 크요롱의 답을 확인해 주세요."}`,
       });
       if (again) {
         r.reasked = true;
@@ -331,7 +331,7 @@ async function museToCapsules(items, reqs) {
             {
               name: r.name,
               crew: r.crew,
-              task: `「${want}」 파일이 메일에 첨부되지 않았어. ${String(r.task || "").slice(0, 600)}\n이 파일을 「${want}」 이름으로 메일에 첨부해 다시 보내 줘.`,
+              task: `「${want}」 파일이 오지 않았어. ${String(r.task || "").slice(0, 600)}\n이 파일을 「${want}」 이름으로 올리고 결과를 다시 보내 줘.`,
               format: want,
               filename: want,
             },
@@ -356,7 +356,7 @@ async function museToCapsules(items, reqs) {
       fromMuse: r.id,
       createdAt: nowIso(),
       review: "pending",
-      note: `크요롱(Muse)이 만들어 보낸 파일이에요 · 원본 메일: ${hit.m.subject}`,
+      note: `크요롱(Muse)이 만들어 보낸 파일이에요 · ${hit.m.box ? "요청함의 답" : "원본 메일"}: ${hit.m.subject}`,
     };
     try {
       const p = await mailAttDownload(hit.m.id, hit.f.name);
@@ -371,7 +371,7 @@ async function museToCapsules(items, reqs) {
       else throw new Error("big");
     } catch (e) {
       Object.assign(s, {
-        content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. 아래 링크로 메일을 열어 「${hit.f.name}」을 받아 주세요.`,
+        content: `파일이 커서(또는 받지 못해서) 캡슐에 직접 담지 못했어요. ${bigFileHelp(hit.m, hit.f.name)}`,
         mailUrl: hit.m.url || "",
         ext,
       });

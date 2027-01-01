@@ -206,13 +206,13 @@ export async function gradeAnalysisRead(m) {
     agent: "manager",
     role: "agent",
     text: saved.length
-      ? `[성적 분석 등록] 크요롱이 보낸 "[Muse] ${m.subject}" 메일을 읽고 ${what} 분석을 Mission Control 주차별 대시보드에 올렸어요.\n${saved
+      ? `[성적 분석 등록] 크요롱이 보낸 "${m.subject}" 답을 읽고 ${what} 분석을 Mission Control 주차별 대시보드에 올렸어요.\n${saved
           .map((id) => {
             const g = store.grades.get(id);
             return `- ${SUBJECT_OF[g.agent] || CREW[g.agent].subj}: ${g.redo[0] ? `다시 할 것 1순위 「${g.redo[0]}」` : "다시 할 것 없음"}`;
           })
           .join("\n")}`
-      : `[성적 분석 등록] "[Muse] ${m.subject}" 메일에서 과목별 분석을 찾지 못했어요. 크요롱에게 과목별 구조로 다시 보내 달라고 해 주세요.`,
+      : `[성적 분석 등록] "${m.subject}" 답에서 과목별 분석을 찾지 못했어요. 크요롱에게 과목별 구조로 다시 보내 달라고 해 주세요.`,
   });
   // 우기 지시(v124): 묶음 요청의 과목이 다 올라가면 등록 완료 메일 한 통 + 크요롱 알림 한 번. 예전 낱개 요청은 과목마다 알린다.
   const grouped = saved.some((id) => store.grades.get(`req-${id.slice(3)}`)?.group);

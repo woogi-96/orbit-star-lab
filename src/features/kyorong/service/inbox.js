@@ -9,6 +9,8 @@ import { saveProfile } from "../../profile/repository.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
 import { readNews, saveNews } from "../repository.js";
+import { boxFile } from "./box.js";
+import { boxCheck } from "./box-results.js";
 import { claudeMailKnown } from "./claude-code.js";
 import { claudeNovaGo, lineUpClaude } from "./claude-mail.js";
 import { museNovaGo } from "./news.js";
@@ -52,6 +54,8 @@ export function mailAttNames(r) {
 }
 
 export async function mailAttDownload(messageId, filename) {
+  const box = store.muse.get(messageId)?.box;
+  if (box) return boxFile(box, filename); // 요청함으로 온 답
   try {
     return mailPayload(await gmail.gm.callTool("Gmail", "download_gmail_attachment", { messageId, filename }));
   } catch (e) {
@@ -64,16 +68,19 @@ export async function mailAttDownload(messageId, filename) {
   }
 }
 
-async function museAttach(messageId, r) {
+const museAttach = (messageId, r) => readFiles(mailAttNames(r), (name) => mailAttDownload(messageId, name));
+
+/** 답과 함께 온 파일들을 받아 글로 읽는다. */
+export async function readFiles(list, download) {
   const files = [],
     texts = [];
-  for (const a of mailAttNames(r)) {
+  for (const a of list) {
     if (a.size > 12e6) {
       files.push({ name: a.filename, ok: false, why: "12MB가 넘어 못 받음" });
       continue;
     }
     try {
-      const p = await mailAttDownload(messageId, a.filename);
+      const p = await download(a.filename);
       if (!p?.content) throw { msg: "파일 내용이 비어 있음" };
       const bin = atob(String(p.content).replace(/\s+/g, "")),
         u8 = new Uint8Array(bin.length);
@@ -168,14 +175,16 @@ export async function museCheck(manual) {
       postMessage({
         agent: "manager",
         role: "agent",
-        text: "[크요롱 메일] 페이지가 아직 준비 중이에요. 잠시 뒤 다시 눌러 주세요.",
+        text: "[크요롱 소식] 페이지가 아직 준비 중이에요. 잠시 뒤 다시 눌러 주세요.",
       });
     return;
   }
   inbox.busy = true;
   inbox.last = Date.now();
   notify();
+  let got = 0;
   try {
+    got = await boxCheck().catch(() => 0);
     const list = mailPayload(
       await gmail.gm.callTool("Gmail", "search_threads", { query: MUSE_Q, pageSize: 20, view: "THREAD_VIEW_MINIMAL" }),
     );
@@ -197,8 +206,7 @@ export async function museCheck(manual) {
       });
     });
     const claudeGot = lineUpClaude(fromClaude.slice(0, 10));
-    let got = 0,
-      held = 0;
+    let held = 0;
     for (const m of msgs.slice(0, 10)) {
       const known = await museFresh(m.id);
       if (known) {
@@ -288,7 +296,7 @@ export async function museCheck(manual) {
         postMessage({
           agent: "manager",
           role: "agent",
-          text: `[크요롱 메일] 크요롱이 보낸 새 메일 ${got}통을 받았어요.${offDuty() ? " 지금은 근무 시간이 아니라서, 출근하면 읽고 정리할게요." : " 바로 읽고 정리할게요."}`,
+          text: `[크요롱 소식] 크요롱이 보낸 새 소식 ${got}건을 받았어요.${offDuty() ? " 지금은 근무 시간이 아니라서, 출근하면 읽고 정리할게요." : " 바로 읽고 정리할게요."}`,
         }); /* 크요롱이 Nova 옆에 나타나 알린다(museNovaGo) */
     } else if (manual && !claudeGot)
       postMessage({
@@ -296,8 +304,8 @@ export async function museCheck(manual) {
         role: "agent",
         text: ((n) =>
           n
-            ? `[크요롱 메일] 새로 온 메일은 없고, 받아 둔 크요롱 메일 ${n}통이 있어요.${offDuty() ? " 출근하면 읽고 정리할게요." : " 읽고 정리하는 중이에요."}`
-            : "[크요롱 메일] 크요롱이 보낸 새 메일은 없어요.")(museList().filter((m) => m.status === "new").length),
+            ? `[크요롱 소식] 새로 온 것은 없고, 받아 둔 크요롱 소식 ${n}건이 있어요.${offDuty() ? " 출근하면 읽고 정리할게요." : " 읽고 정리하는 중이에요."}`
+            : "[크요롱 소식] 크요롱이 보낸 새 소식은 없어요.")(museList().filter((m) => m.status === "new").length),
       });
   } catch (e) {
     if (manual)

@@ -144,7 +144,7 @@ async function plan(run) {
       res.reply = `클로드 코드에게 작업을 부탁했어요: ${toClaude.map((x) => x.name).join(", ")}. 결과가 오면 여기에 알려 드릴게요.`;
     res.reply =
       res.reply ||
-      `크요롱에게 작업을 부탁했어요: ${museReqs.map((x) => x.name).join(", ")}. 결과가 [Muse] 메일로 오면 담당 Crew에게 전달할게요.`;
+      `크요롱에게 작업을 부탁했어요: ${museReqs.map((x) => x.name).join(", ")}. 답이 요청함에 오면 담당 Crew에게 전달할게요.`;
   }
   m.after = res?.mode === "announce" ? [] : afterList(res?.after, { tasks }, m.goal);
   if (m.after.length && !tasks.length) {

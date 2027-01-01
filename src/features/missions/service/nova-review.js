@@ -134,7 +134,7 @@ async function rejectToKyo(run, t, r, ps, why) {
     files: [mine, ...up.files],
     caps: [c.id],
   }).catch(() => []);
-  if (st !== "sent" && st !== "draft") late("크요롱에게 메일을 보내지 못해 고치지 못한 채 올렸어요.");
+  if (st !== "sent" && st !== "draft") late("크요롱의 요청함에 넣지 못해 고치지 못한 채 올렸어요.");
   sync(run);
 }
 
@@ -156,7 +156,7 @@ function rejectHold(run, t, r, ps, why) {
       name: `${title.slice(0, 24)} 수정`,
       format: want.ext || ps[0]?.ext || "",
       ...(want.name ? { file_name: want.name } : {}),
-      task: `우기의 부탁: ${String(run.m.goal).slice(0, 600)}\n${who}가 만든 「${title}」을 Nova가 반려했어.\n반려 이유: ${r.reason}\n수정 요청: ${r.fix || r.reason}\n${why}\n수정한 결과물을 [Muse] 메일로 보내 주면 Nova가 ${who}에게 전달하고 StarCapsule에 올릴게.${draft ? `\n\n[반려된 결과물 앞부분]\n${draft}` : ""}`,
+      task: `우기의 부탁: ${String(run.m.goal).slice(0, 600)}\n${who}가 만든 「${title}」을 Nova가 반려했어.\n반려 이유: ${r.reason}\n수정 요청: ${r.fix || r.reason}\n${why}\n수정한 결과물을 요청함으로 보내 주면 Nova가 ${who}에게 전달하고 StarCapsule에 올릴게.${draft ? `\n\n[반려된 결과물 앞부분]\n${draft}` : ""}`,
     },
   ]);
   t.held = { title, reason: r.reason, at: nowIso(), kyo: n > 0 };

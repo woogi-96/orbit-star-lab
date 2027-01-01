@@ -177,7 +177,7 @@ export function toolsFor(run, task) {
   tools.push({
     name: "ask_nova_muse",
     description:
-      "센터 안에서 절대 할 수 없는 작업(이미지·영상 만들기, 인터넷에서 실제 자료·데이터 찾기, 외부 사이트·앱 등)만 Nova에게 말해 크요롱(Muse, 우기의 비서)에게 메일로 요청하게 한다. 결과가 오면 Nova가 너에게 전달한다. 'ok'를 돌려준다.",
+      "센터 안에서 절대 할 수 없는 작업(이미지·영상 만들기, 인터넷에서 실제 자료·데이터 찾기, 외부 사이트·앱 등)만 Nova에게 말해 크요롱(Muse, 우기의 비서)에게 요청하게 한다. 결과가 오면 Nova가 너에게 전달한다. 'ok'를 돌려준다.",
     inputSchema: {
       type: "object",
       properties: {

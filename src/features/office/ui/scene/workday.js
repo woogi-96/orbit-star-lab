@@ -27,12 +27,12 @@ import { MEET, byId, delivered, flow, mgr, people, prev, rail, reduce, sceneStar
 
 export const overtimeNow = () => flow.offMode && (store.live.size > 0 || reportState.busy.size > 0);
 
-// 우기 지시(2026-12-23): Nova는 퇴근 메일을 보내고, Crew가 모두 열차에 탄 뒤 마지막에 퇴근한다.
+// 우기 지시(2026-12-23): Nova는 요청함에 퇴근을 적고(2026-12-30부터, 전에는 메일), Crew가 모두 열차에 탄 뒤 마지막에 퇴근한다.
 const novaLast = () =>
   !!flow.offMode && !mgr.gone && !mgr.leaving && !mgr.waitTrain && (shiftHold() || sprites.some((sp) => !sp.gone));
 
 /** 회의 중에는 Nova가 쉬러 가지 않는다. 퇴근 시간이 되면 회의실에서 나와 퇴근한다. */
-const inMeeting = () => !!MEET.id && !flow.offMode;
+const inMeeting = () => (!!MEET.id || !!MEET.visit || MEET.back) && !flow.offMode;
 
 export function crewBusy(sp) {
   const st = states[sp.id]?.state;
@@ -143,9 +143,9 @@ function startOff(first) {
       flashOn(
         mgr,
         leftEarly()
-          ? `우기 특별 지시예요! 오늘은 모두 일찍 퇴근하세요. ${shiftWait() ? "저는 메일 보내고 갈게요" : "저는 마지막에 갈게요"}`
+          ? `우기 특별 지시예요! 오늘은 모두 일찍 퇴근하세요. ${shiftWait() ? "저는 요청함에 적고 갈게요" : "저는 마지막에 갈게요"}`
           : shiftWait()
-            ? "오늘 업무 끝! 모두 퇴근하세요. 저는 크요롱에게 메일 보내고 갈게요"
+            ? "오늘 업무 끝! 모두 퇴근하세요. 저는 요청함에 퇴근을 적고 갈게요"
             : "오늘 업무 끝! 모두 퇴근하세요. 저는 마지막에 갈게요",
         "ok",
         4500,
