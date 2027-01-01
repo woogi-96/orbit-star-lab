@@ -25,10 +25,16 @@ it("노트북을 붙이면 셀을 읽는다", async () => {
   expect(f.text).toContain("1 + 1");
 });
 
-it.each(["연습.ipynb.txt", "연습.ipynb.json"])("Safari가 이름을 바꾼 %s도 노트북으로 읽는다", async (name) => {
+it.each(["연습.ipynb.txt", "연습.ipynb.json", "연습"])("이름이 달라진 %s도 노트북으로 읽는다", async (name) => {
   const f = await attach(name);
   expect(f.name).toBe("연습.ipynb");
   expect(f.text).toContain("[셀 1");
+});
+
+it("이름 끝이 없는 파일이 노트북이 아니면 읽을 수 없다고 알려 준다", async () => {
+  const f = await attach("2. 메모", "그냥 글");
+  expect(f.name).toBe("2. 메모");
+  expect(f.err).toContain("읽을 수 없는 형식");
 });
 
 it("zip을 붙이면 압축을 풀라고 알려 준다", async () => {

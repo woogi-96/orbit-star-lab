@@ -6,6 +6,9 @@ const line = (x, n = 300) =>
 const cell = (x) => x.replace(/\|/g, "\\|");
 
 const CODE_MARK = { did: "✅ 연습함", wrong: "✏️ 고쳤어요", missing: "➕ 빠져서 채웠어요" };
+// 계산하지 않은 값은 틀린 값이 아니다. 빠진 분석은 codes에서 따로 알려 준다.
+const NOT_DONE = /않았|않음|안 함|안 했|없어요|없음|없다|빠졌|빠져/;
+
 /** 오늘의 연습이면 할 일마다 했는지, 분석한 값이 맞는지를 답에서 골라 둔다. */
 export function practiceResult(practice, res) {
   if (!practice) return null;
@@ -16,7 +19,7 @@ export function practiceResult(practice, res) {
   });
   const facts = list(res.facts)
     .map((f) => ({ what: line(f?.what, 80), mine: line(f?.mine, 80), right: line(f?.right, 120), ok: f?.ok === true }))
-    .filter((f) => f.what && f.right)
+    .filter((f) => f.what && f.right && (f.ok || (f.mine && !NOT_DONE.test(f.mine))))
     .slice(0, 8);
   return { ...practice, codes, facts };
 }

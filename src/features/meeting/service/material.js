@@ -1,7 +1,7 @@
 import { newId } from "../../../core/ids.js";
 import { notify } from "../../../core/store.js";
 import { runtime } from "../../../platform/runtime.js";
-import { readAttached } from "../../files/service/attach.js";
+import { asNotebook, readAttached } from "../../files/service/attach.js";
 import { linkPrompt } from "../prompts.js";
 import { keep, room } from "./meetings.js";
 
@@ -17,7 +17,8 @@ export function attachFiles(list) {
     if (room.files.length >= MAX_FILES) return;
     const f = { id: newId(), name: file.name, busy: true, text: "", err: "" };
     room.files = [...room.files, f];
-    readAttached(file)
+    asNotebook(file)
+      .then(readAttached)
       .then(
         ({ text, picture }) => {
           if (picture) f.err = "그림이라 글자를 읽지 못해요";

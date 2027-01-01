@@ -164,8 +164,16 @@ describe("올린 연습 확인", () => {
     expect(practiceOf("12주차 실습.ipynb", own).week.label).toBe("연습용 1주차");
     expect(practiceOf("2주차 실습.ipynb", "x = 1")).toBeNull();
     const prompt = practiceCheckPrompt(practiceOf("내 분석.ipynb", own));
-    expect(prompt).toContain("우기가 고른 다른 열로 했으면 did다");
+    expect(prompt).toContain("열은 예시일 뿐이다");
     expect(prompt).toContain("- 무게그램: 평균 5");
+  });
+
+  it("계산하지 않은 값은 틀린 값으로 세지 않는다", async () => {
+    tick("01");
+    const skipped = { what: "이상치", mine: "계산하지 않았어요.", right: "17개", ok: false };
+    const task = await handIn(1, { codes: ALL, facts: [...facts, skipped] });
+    expect(task.reply).toContain("| 결측 | 0 | 24 | ❌ |");
+    expect(task.reply).not.toContain("17개");
   });
 
   it("절반도 안 했으면 끝난 것으로 보지 않는다", async () => {
