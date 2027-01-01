@@ -61,7 +61,7 @@ export function museNovaGo() {
 }
 export const museAttNote = (m) =>
   (m.files || []).length
-    ? `\n(첨부 파일: ${m.files.map((f) => (f.ok ? `${f.name} 읽음 ${(f.chars || 0).toLocaleString()}자` : `${f.name} 못 읽음 — ${f.why}`)).join(", ")})`
+    ? `\n(첨부 파일: ${m.files.map((f) => (f.ok ? `${f.name} 읽음 ${(f.chars || 0).toLocaleString()}자` : `${f.name} ${f.media ? "받음" : "못 읽음"} — ${f.why}`)).join(", ")})`
     : "";
 
 // 읽기 전에 "내가 읽는 중" 표시를 남긴다. 이미 처리했거나 다른 기기가 읽는 중이면 건너뛴다.

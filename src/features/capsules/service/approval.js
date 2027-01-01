@@ -12,7 +12,7 @@ import { busy } from "../../missions/service/missions.js";
 import { weekQuizTick } from "../../practice/service/code-quiz.js";
 import { postMessage, selectAgent } from "../../talk/service/talk.js";
 import { partCount } from "../repository.js";
-import { dropCapsule, isSeen, reviewOf, setReview } from "./capsules.js";
+import { approvedAt, capsuleList, dropCapsule, isSeen, monthOf, reviewOf, setReview } from "./capsules.js";
 
 // 캡슐 결재: 승인, 반려, 다시 시키기, 내려받기
 
@@ -105,6 +105,28 @@ export function clearCapsules(ids) {
   ids.forEach((id) => {
     const capsule = store.scrolls.get(id);
     if (capsule && isSeen(capsule)) dropCapsule(capsule);
+  });
+  notify();
+}
+
+// 우기 지시(2027-01-01): 저장 공간을 비우려고 매월 1일에 지난달 캡슐을 지운다. 1일에 센터를 안 열었으면 그달에 처음 열었을 때 지운다.
+// 화면의 월별 묶음과 똑같이 승인한 달로 센다. 아직 결재하지 않은 것과 고치는 중인 것은 결재가 끝날 때까지 남긴다.
+export const isLastMonthCapsule = (capsule, now = new Date()) =>
+  reviewOf(capsule) === "approved" && monthOf(approvedAt(capsule)) < monthOf(now);
+
+export function clearLastMonthCapsules() {
+  if (!store.db || !store.loaded) return;
+  const old = capsuleList().filter((capsule) => isLastMonthCapsule(capsule));
+  if (!old.length) return;
+  old.forEach(dropCapsule);
+  const more = old.length > 15 ? `\n- 그 밖에 ${old.length - 15}개` : "";
+  postMessage({
+    agent: "manager",
+    role: "agent",
+    text: `[캡슐 정리] 달이 바뀌어 지난달까지 승인한 캡슐 ${old.length}개를 지웠어요. 아직 결재하지 않은 캡슐은 그대로 있어요.\n${old
+      .slice(0, 15)
+      .map((capsule) => `- ${capsule.title}`)
+      .join("\n")}${more}`,
   });
   notify();
 }

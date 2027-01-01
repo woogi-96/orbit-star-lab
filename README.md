@@ -16,6 +16,7 @@ It runs as a Claude artifact and can be installed as a Mac app. The screens and 
 - **A crew with real jobs.** Seven AI crew members cover study notes, statistics, SQL, Python, papers and contests.
 - **Work that gets checked.** Nova reviews every result and sends weak ones back before you see them.
 - **Quizzes that adapt.** Three rounds a day, starting with yesterday's mistakes.
+- **Real Python practice.** Work through one week in your own Colab notebook, and Pyro checks every cell.
 - **A live meeting room.** Talk an agenda through with Nova, Claude and Muse in one chat.
 - **An office that feels alive.** The crew commutes, works, takes breaks and goes home on time.
 - **Private by design.** Each person's data stays in their own storage, and this repository holds none of it.
@@ -26,6 +27,7 @@ It runs as a Claude artifact and can be installed as a Mac app. The screens and 
 - [How work flows](#how-work-flows)
 - [The Meeting Station](#the-meeting-station)
 - [Quizzes and grades](#quizzes-and-grades)
+- [Python practice with Pyro](#python-practice-with-pyro)
 - [Daily routine and working hours](#daily-routine-and-working-hours)
 - [Chat, notices and work logs](#chat-notices-and-work-logs)
 - [Places in the office](#places-in-the-office)
@@ -43,11 +45,11 @@ It runs as a Claude artifact and can be installed as a Mac app. The screens and 
 | **Orbit** | Knowledge Base | Data-driven prediction: study notes, quizzes and grading |
 | **Quanty** | Knowledge Base | Statistics and data analysis: study notes, quizzes and grading |
 | **Query** | Extra Lab | SQL teacher. Explains concepts, syntax and example queries on request |
-| **Pyro** | Tech Bay | Python expert. Explains functions and errors, builds practice files and gives code quizzes |
+| **Pyro** | Tech Bay | Python expert. Explains functions and errors, gives one week of practice a day, checks your Colab notebooks and quizzes you on that code |
 | **Scout** | Discovery Hub | Finds real papers on the web, reviews your analysis and builds data files that name their sources |
 | **Finder** | Discovery Hub | Tracks AI contests and hackathons open to individuals, from opening to results |
 
-Two green and orange dinosaurs, both called **Kyorong**, visit from outside. The green one stands for Muse, a separate personal AI assistant. The orange one stands for Claude Code.
+Two green and orange dinosaurs, both called **Kyorong**, visit from outside. The green one stands for Muse, a separate personal AI assistant. The orange one stands for Claude: Claude Duet, which works in the cloud, and Claude Code, which works on the owner's Mac.
 
 The crew answers from the lecture notes, function references, uploaded files and approved results they are given. Long material is read in batches to the end, then combined into one result. They are told not to make up papers, contests or courses they could not confirm.
 
@@ -56,10 +58,12 @@ The crew answers from the lecture notes, function references, uploaded files and
 1. **Ask.** Give Nova a task from the Command Deck, or click a crew member to chat.
 2. **Assign.** Nova passes it to the right crew member. With several tasks, Nova sets the order and the others wait in a queue.
 3. **Review.** Nova checks the result against the request. If it does not match, the crew member fixes it, up to two times.
-4. **Get help.** Work the center cannot do, such as making images or video, goes to Muse, or to Claude Code when you name Claude.
+4. **Get help.** Work the center cannot do, such as making images or video, goes to Muse, or to Claude when you name Claude. Claude Duet takes most of it, and Claude Code takes work on the owner's Mac or on GitHub.
 5. **Approve.** The result waits in the StarCapsule until you approve or reject it. Nova remembers the reason for a rejection.
 
-Files from Muse and Claude Code are placed in the StarCapsule unchanged. Approved files can be opened by the whole crew and downloaded as PDF, Word, Excel, PowerPoint, ipynb and more.
+Files from Muse and Claude are placed in the StarCapsule unchanged. Approved files can be opened by the whole crew and downloaded as PDF, Word, Excel, PowerPoint, ipynb and more.
+
+On the first day of each month, or the first time you open the center after that, capsules approved in earlier months are deleted to free storage. **Download the ones you want to keep before the month ends.** Capsules still waiting for approval stay.
 
 When a crew member runs into an error, Nova has them try again. Only problems Nova cannot solve are sent outside.
 
@@ -92,7 +96,11 @@ Pictures and pages that need a login cannot be read.
 - After each message from you, Nova and Claude answer Muse at most twice, so the AIs do not talk on without you.
 - The room checks for Muse's words only while it is open. This check uses no Claude usage.
 
-**Requests** have their own tab. It lists the work sent to Muse and Claude Code by mail and shows each status.
+**Requests** have their own tab. Nova puts each request, with its files, straight into a request box on the same private server, and the answer comes back the same way, without mail. The tab lists the requests still in progress.
+
+- **Muse** starts a request only after its owner says yes. Tick the requests you agree to, press **뮤즈에게 허락하기** (Approve for Muse), and send the copied approval to Muse yourself.
+- **Claude Duet** takes its requests from the box. Requests for Claude Code wait there until it checks the box on the Mac.
+- The center takes only the answers to its own requests. Answers meant for other tools that share the box are left for them.
 
 The meeting room began as a separate app, [AI Meeting Station](https://github.com/woogi-96/AI-meeting-station).
 
@@ -101,13 +109,26 @@ The meeting room began as a separate app, [AI Meeting Station](https://github.co
 | Subject | Round 1 | Round 2 | Round 3 |
 |---|---|---|---|
 | **Orbit · Quanty** | 10 fill-in-the-blank questions | 10 multiple-choice questions, easy to hard | A written summary of the lesson, with a comment from the crew and no score |
-| **Pyro** | Fill in the blanks on concepts | Say which function is used and what it returns | Write code. Any code that gives the same result is correct |
+| **Pyro** | Fill in the blanks in that week's code | Write the code yourself | Explain the code in your own words, with a comment from Pyro and no score |
 
-- The quizzes cover one lecture week a day. The next week opens only after all three rounds are finished.
+- Orbit and Quanty cover one lecture week a day. The next week opens only after all three rounds are finished.
+- Pyro's quiz appears when you approve a checked practice notebook, and covers that week's code. It has up to ten questions in each of the first two rounds, easy to medium.
+- Each next round starts when you press its button, and the last one ends when you approve the crew's comment.
 - Questions missed the day before come back first.
-- Grading explains the right answers as well as the wrong ones.
-- Sunday is for review: variations on the week's weak concepts and a set of missed questions.
+- Grading explains the right answers as well as the wrong ones. Any code that gives the same result is correct.
+- Sunday is for review: variations on the week's weak concepts from Orbit and Quanty, and a code quiz from Pyro on the week's practice.
 - Mission Control shows accuracy, mastery of each concept and what to study next.
+
+## Python practice with Pyro
+
+Pyro gives one week of practice a day, on a made-up dataset that stays in the owner's private storage.
+
+1. **Practice.** Pyro lists what to do for that week. Download the starter notebook and work on it in Google Colab, with whichever columns you like.
+2. **Hand it in.** Attach the finished notebook (`.ipynb`) to Pyro's chat.
+3. **Get it checked.** Pyro compares it with that week's practice file, fixes mistakes and adds what is missing. Each change is marked with its reason and the original. Pyro reads the code but does not run it, and says so.
+4. **Approve it.** The corrected notebook waits in the StarCapsule. Once you approve it, that week's quiz appears in Review DB.
+
+If a week is not finished, Pyro reminds you once a day instead of giving a new one. Sunday is a day off from practice.
 
 ## Daily routine and working hours
 
@@ -145,8 +166,8 @@ Overtime, days off and quiz breaks can be cancelled with another notice.
 | Place | What it does |
 |---|---|
 | Command Deck | Give tasks, attach files, mark work as urgent and follow progress |
-| StarCapsule | Finished work waiting for approval |
-| Meeting Station | The live meeting room, and requests to Muse and Claude Code |
+| StarCapsule | Finished work waiting for approval, and approved work from this month |
+| Meeting Station | The live meeting room, and requests to Muse and Claude |
 | Orbit Mission Control | Progress and grade analysis by subject |
 | Review DB | Quizzes by subject |
 | Lunaria | Paper library. Each paper moves from reading to analysis to Scout's review |
@@ -164,8 +185,8 @@ This repository contains no lecture material, personal details, mail addresses, 
 
 - **Saved data.** Chats, grades, quizzes, files and meetings are saved separately for each signed-in user, and other users cannot read them.
 - **Lecture material.** It belongs to its authors and is not included. The page reads it from the owner's private storage, and everyone else sees a locked library.
-- **Mail.** The page reads and sends mail only through the viewer's own Gmail connection, with their permission. School mail is never deleted.
-- **Meetings with Muse.** What is said in a meeting that Muse is invited to, and the text of files attached there, passes through a small private server. The page reaches it through the user's own Claude connector, so its address and keys are not in the code.
+- **Mail.** Requests no longer go out by mail. The page still reads news that arrives by mail, and uses mail only through the viewer's own Gmail connection, with their permission. School mail is never deleted.
+- **Meetings and requests.** What is said in a meeting that Muse is invited to, the text of files attached there, and requests to Muse and Claude with their files pass through a small private server. The page reaches it through the user's own Claude connector, so its address and keys are not in the code.
 
 ## Runtime
 
@@ -177,9 +198,9 @@ The page uses these features of the Claude artifact runtime:
 | `db`, `user` | Saving each user's data |
 | `downloads` | Saving files |
 | `desktop` | The Mac app and its icon |
-| `mcp` | Gmail, and the private meeting server |
+| `mcp` | Gmail, and the private server for meetings and requests |
 
-The crew can only do real work when the page is open inside Claude. On ordinary web hosting the office is displayed, but a message to the crew returns a note asking to open it in Claude. The meeting server is not part of this repository, so without your own, meetings run with Nova and Claude only.
+The crew can only do real work when the page is open inside Claude. On ordinary web hosting the office is displayed, but a message to the crew returns a note asking to open it in Claude. The private server is not part of this repository. Without your own, meetings run with Nova and Claude only, and requests to Muse and Claude cannot be sent.
 
 ## Code
 
@@ -215,11 +236,12 @@ assets/             cover animation and video for this page
 | `capsules` | StarCapsule and approvals |
 | `notices`, `worklog` | Notice Board and work logs |
 | `quizzes`, `grades` | Review DB and Mission Control |
+| `practice` | Pyro's daily practice, notebook checks and code quizzes |
 | `exams` | Practice exam papers |
 | `contests`, `activities` | Calendar, Astra C and résumé activities |
 | `papers`, `papertext`, `library` | Lunaria, the originals Scout has read, and the Lecture Library |
 | `meeting` | The live meeting room with Nova, Claude and Muse, attached files and links, meeting summaries, and past meetings |
-| `kyorong` | Meeting Station requests and mail with Kyorong |
+| `kyorong` | The request box for Muse and Claude, their answers and files, and mail from Muse |
 | `shift` | Working hours, clocking in and out |
 | `files` | Reading uploads and making PDF, Word, Excel, PowerPoint and ipynb files |
 | `learning`, `profile`, `crew` | Woogi's style notes, settings and the crew chart |
@@ -245,10 +267,11 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 ## Changelog
 
-### December 30, 2026
+### January 1, 2027
 
 | Version | Changes |
 |---|---|
+| v209 | On the first of each month, capsules approved in earlier months are deleted to free storage, and Nova lists what was removed · The center takes only the answers to its own requests from the request box, so answers meant for other tools are no longer taken · Pictures and videos that arrive are reported as received instead of unreadable · This page describes the current features |
 | v208 | In code quizzes `df.shape()` is no longer accepted for `df.shape`, and a chart without `plt.show()` counts as correct because Colab draws it anyway |
 | v207 | Pyro's weekly code quiz now has three rounds: fill in the blanks, write the code, then explain that week's code in your own words and approve Pyro's comments. Questions are easy to medium. The Sunday quiz alternates blanks and code |
 | v206 | Fill-in-the-blank questions no longer go missing from Pyro's code quizzes |
@@ -260,6 +283,11 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 | v200 | Nova writes two kinds of requests: one for Muse, one for Claude Duet. Duet's answers and files come back through the request box |
 | v199 | The monthly set of missed questions is gone. Sunday review stays |
 | v198 | Pyro's code quizzes are gone. Attach a Colab notebook (.ipynb) you practiced on and Pyro checks every cell, fixes or adds what is needed, and puts a new notebook in Star Capsule. Your other cells stay as they were, each change is marked with its reason and the original, and Pyro says plainly that the code was not run |
+
+### December 30, 2026
+
+| Version | Changes |
+|---|---|
 | v197 | Meeting Station lists the requests that wait for Muse, with their full text: tick the ones you agree to and **Approve for Muse** copies an approval naming only those and opens Muse. You send it yourself, because Muse starts a request only after its owner says yes |
 | v196 | Nova writes clock-in, clock-out and special holidays in the request box instead of sending mail, so Muse and Claude Code see them when they open it · Pressing Meeting Station sends Nova to the meeting room: Nova tells the crew, taps the badge and goes in, and then the window opens · When the meeting is over and the window is closed, Nova returns to the desk and tells the crew, then shares the minutes |
 | v195 | Nova puts requests straight into the Meeting Station request box instead of sending mail: `[muse]` for Muse and `[claude]` for Claude Code · Files travel with the request and with the answer · While an answer is awaited Nova checks the box every minute during working hours, reads the answer and passes it to the crew member in charge |

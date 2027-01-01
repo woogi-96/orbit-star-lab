@@ -70,6 +70,9 @@ export async function mailAttDownload(messageId, filename) {
 
 const museAttach = (messageId, r) => readFiles(mailAttNames(r), (name) => mailAttDownload(messageId, name));
 
+// 그림과 영상은 잘 받았어도 글로 읽을 것이 없다. 못 읽은 파일로 보고 다시 보내 달라고 하지 않는다.
+const MEDIA = /\.(png|jpe?g|gif|webp|heic|svg|mp4|mov|webm|mp3|wav|m4a)$/i;
+
 /** 답과 함께 온 파일들을 받아 글로 읽는다. */
 export async function readFiles(list, download) {
   const files = [],
@@ -89,7 +92,11 @@ export async function readFiles(list, download) {
       files.push({ name: a.filename, ok: true, chars: text.length });
       texts.push(`[첨부 파일: ${a.filename}]\n${text}`);
     } catch (e) {
-      files.push({ name: a.filename, ok: false, why: String(e?.msg || e?.message || e?.code || "읽기 실패").slice(0, 120) });
+      files.push(
+        MEDIA.test(a.filename)
+          ? { name: a.filename, ok: false, media: true, why: "글자가 없는 그림·영상" }
+          : { name: a.filename, ok: false, why: String(e?.msg || e?.message || e?.code || "읽기 실패").slice(0, 120) },
+      );
     }
   }
   return { files, attText: texts.join("\n\n").slice(0, 40000) };

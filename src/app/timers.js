@@ -1,4 +1,5 @@
 import { actDocTick } from "../features/activities/service/activities.js";
+import { clearLastMonthCapsules } from "../features/capsules/service/approval.js";
 import { announceNewAcademic } from "../features/contests/service/academic.js";
 import { announceNewContests, checkDeadlines, purgeEnded } from "../features/contests/service/deadlines.js";
 import { checkResults } from "../features/contests/service/joins.js";
@@ -54,8 +55,9 @@ const JOBS = [
   [sqlLabNote, 20 * SECOND],
   [judgeTick, 15 * SECOND],
 
-  // 공지
+  // 공지와 캡슐의 달마다 정리
   [clearLastMonthNotices, 10 * MINUTE],
+  [clearLastMonthCapsules, 10 * MINUTE],
 
   // 대회와 학사일정
   [checkDeadlines, MINUTE],

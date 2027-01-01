@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { store } from "../../src/core/store.js";
 import { mailAttDownload } from "../../src/features/kyorong/service/inbox.js";
+import { readAny } from "../../src/features/files/service/read.js";
+import { museAttNote } from "../../src/features/kyorong/service/news.js";
 import { boxCheck } from "../../src/features/kyorong/service/box-results.js";
 import { claudeFilesTick } from "../../src/features/kyorong/service/claude-files.js";
 import { claudeTick, saveClaude } from "../../src/features/kyorong/service/claude-code.js";
@@ -10,7 +12,7 @@ import { gmail } from "../../src/platform/gmail.js";
 import { fakeBox } from "../support/fake-box.js";
 import { createFakeDb } from "../support/fake-db.js";
 
-vi.mock("../../src/features/files/service/read.js", () => ({ readAny: async (f) => `읽은 글: ${f.name}` }));
+vi.mock("../../src/features/files/service/read.js", () => ({ readAny: vi.fn(async (f) => `읽은 글: ${f.name}`) }));
 vi.mock("../../src/features/shift/service/hours.js", async (load) => ({ ...(await load()), offDuty: () => false }));
 
 const ask = { name: "표 만들기", crew: "stats", task: "연도별 표를 만들어 줘", format: "엑셀" };
@@ -141,4 +143,29 @@ it("클로드 듀엣이 보낸 파일은 확인 표시를 한 뒤에도 StarCaps
   await claudeFilesTick();
   expect(said()).toContain("[클로드 듀엣 결과]");
   expect([...store.scrolls.values()].map((c) => [c.filename, c.fromClaude])).toEqual([["인구.pdf", id]]);
+});
+
+it("센터가 부탁하지 않은 답은 꺼내지도, 확인했다고 하지도 않는다", async () => {
+  box.tasks.set("other-1", { request_id: "other-1", title: "다른 곳의 그림" });
+  box.answer("other-1", { result: "그림을 그렸어." });
+  expect([await boxCheck(), news().length]).toEqual([0, 0]);
+  expect(box.tasks.get("other-1").read).toBeFalsy();
+});
+
+it("남의 답이 자리를 다 차지하면 가장 오래된 것 하나만 치운다", async () => {
+  for (let i = 0; i < 10; i++) {
+    box.tasks.set(`other-${i}`, { request_id: `other-${i}`, title: "다른 곳의 그림" });
+    box.answer(`other-${i}`, { result: "그림을 그렸어." });
+  }
+  await boxCheck();
+  expect([...box.tasks.values()].filter((t) => t.read).map((t) => t.request_id)).toEqual(["other-0"]);
+  expect(news()).toEqual([]);
+});
+
+it("그림과 영상은 못 읽은 파일이 아니라 받은 파일이라고 적는다", async () => {
+  readAny.mockRejectedValueOnce({ msg: "사진은 아직 못 읽어요", picture: true });
+  use({ muse: () => ({ result: "그렸어.", files: { "그림.png": "iVBORw0KGgo=" } }) });
+  await museAsk([ask], null);
+  await boxCheck();
+  expect(museAttNote(news()[0])).toBe("\n(첨부 파일: 그림.png 받음 — 글자가 없는 그림·영상)");
 });

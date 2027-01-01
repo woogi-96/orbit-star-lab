@@ -3,13 +3,15 @@ import { base64ToBytes, isMarkdownExt, toPlain } from "../../../core/files.js";
 import { closeDialogs, openDrawer, requestFocus } from "../../../core/navigation.js";
 import { notify, store, ui } from "../../../core/store.js";
 import { safeName } from "../../../core/text.js";
-import { nowIso } from "../../../core/time.js";
+import { nowIso, ymd } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
 import { markCapsuleSeen, removeCapsule, saveCapsule } from "../repository.js";
 
 export const capsuleList = () =>
   [...store.scrolls.values()].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 export const reviewOf = (s) => s.review || "pending";
+export const approvedAt = (s) => String(s.reviewedAt || s.createdAt);
+export const monthOf = (at) => ymd(new Date(at)).slice(0, 7);
 
 // 우기 지시(2026-12-20): StarCapsule에서 승인된 파일은 모든 Crew가 열어 볼 수 있다(공용 자료).
 const approvedCaps = () =>

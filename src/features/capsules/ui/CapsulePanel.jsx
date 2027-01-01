@@ -1,14 +1,22 @@
 import { Fragment, useEffect, useState } from "react";
 import { CREW, CREW_LIST } from "../../../core/crew.js";
 import { notify, ui } from "../../../core/store.js";
-import { formatDay, ymd } from "../../../core/time.js";
+import { formatDay } from "../../../core/time.js";
 import { Button } from "../../../design-system/components/Button.jsx";
 import { PanelTitle } from "../../../design-system/components/Dialog.jsx";
 import { Disclaimer, Empty, Stamp } from "../../../design-system/components/Labels.jsx";
 import { monthLabel } from "../../../design-system/components/MonthCalendar.jsx";
 import { crewTone } from "../../../design-system/components/tone.js";
 import { clearCapsules, reviewLabel } from "../service/approval.js";
-import { capsuleList, clearableCapsules, openCapsule, reviewOf, setCapsulePanel } from "../service/capsules.js";
+import {
+  approvedAt,
+  capsuleList,
+  clearableCapsules,
+  monthOf,
+  openCapsule,
+  reviewOf,
+  setCapsulePanel,
+} from "../service/capsules.js";
 import "./capsules.css";
 
 /** STARCAPSULE: 업무 결과 결재함. 오른쪽에서 밀려 나온다. */
@@ -74,7 +82,6 @@ export function CapsulePanel() {
   );
 }
 
-const approvedAt = (x) => String(x.reviewedAt || x.createdAt);
 const byApproval = (a, b) => approvedAt(b).localeCompare(approvedAt(a));
 
 /** 열어 본 캡슐 지우기. 한 번 누르면 지울 것을 흐리게 보여 주고, 6초 안에 다시 누르면 지운다. */
@@ -108,16 +115,14 @@ function WaitingList({ capsules, armed, hasApproved }) {
   return capsules.map((x) => <CapsuleRow key={x.id} capsule={x} gone={armed?.includes(x.id)} />);
 }
 
-const monthOf = (x) => ymd(new Date(approvedAt(x))).slice(0, 7);
-
 /** 승인한 것은 월별로 접어 둔다. 처음에는 가장 최근 달만 열려 있다. */
 function ApprovedList({ capsules, armed }) {
   if (!capsules.length) return <Empty>아직 승인한 캡슐이 없어요.</Empty>;
-  const months = [...new Set(capsules.map(monthOf))];
+  const months = [...new Set(capsules.map((x) => monthOf(approvedAt(x))))];
   ui.capMonths ||= new Set([months[0]]);
   return months.map((month) => {
     const open = ui.capMonths.has(month);
-    const list = capsules.filter((x) => monthOf(x) === month);
+    const list = capsules.filter((x) => monthOf(approvedAt(x)) === month);
     const toggle = () => {
       if (open) ui.capMonths.delete(month);
       else ui.capMonths.add(month);
