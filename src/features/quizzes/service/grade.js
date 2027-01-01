@@ -4,6 +4,8 @@ import { scene } from "../../../core/scene.js";
 import { notify, store } from "../../../core/store.js";
 import { nowIso, ymd } from "../../../core/time.js";
 import { runtime } from "../../../platform/runtime.js";
+import { codeExplainPrompt } from "../../practice/prompts.js";
+import { makeCodeRound } from "../../practice/service/code-quiz.js";
 import { gradeDailyCheck } from "../../grades/service/daily-mail.js";
 import { roundReport } from "../../grades/service/round-report.js";
 import { withNotices } from "../../notices/service/board.js";
@@ -14,6 +16,9 @@ import { saveQuiz } from "../repository.js";
 import { makeQuiz } from "./make.js";
 import {
   QZ_DAY_MAX,
+  codeRoundGo,
+  codeRoundWord,
+  hasCodeRounds,
   isCodeQuiz,
   isExam,
   isNote,
@@ -39,7 +44,7 @@ export async function finishNote(id) {
       .trim()
       .slice(0, 3000);
   if (!mine) {
-    quizState.err = "오늘 배운 내용을 한 줄이라도 적어 주세요.";
+    quizState.err = hasCodeRounds(qz) ? "코드가 하는 일을 한 줄이라도 적어 주세요." : "오늘 배운 내용을 한 줄이라도 적어 주세요.";
     notify();
     return;
   }
@@ -49,10 +54,21 @@ export async function finishNote(id) {
   notify();
   try {
     if (!runtime.sample) throw new Error("Claude에 연결되지 않았어요");
-    scene.novaTo(qz.agent, `${A.name}, 우기 정리글이야. 확인해 줘!`, "네, 꼼꼼히 읽어 볼게요");
+    scene.novaTo(
+      qz.agent,
+      `${A.name}, 우기 ${hasCodeRounds(qz) ? "코드 설명이야" : "정리글이야"}. 확인해 줘!`,
+      "네, 꼼꼼히 읽어 볼게요",
+    );
     const n = qz.note || {},
       lec = lecOf(qz);
-    const res = await runtime.sample.json(withNotices(noteFeedbackPrompt({ A, qz, mine, n, lec })), { cache: false });
+    const res = await runtime.sample.json(
+      withNotices(
+        hasCodeRounds(qz)
+          ? codeExplainPrompt({ A, qz, mine, lab: store.lib.get(qz.lib) })
+          : noteFeedbackPrompt({ A, qz, mine, n, lec }),
+      ),
+      { cache: false },
+    );
     const T = (x, k = 500) =>
         String(x || "")
           .trim()
@@ -101,6 +117,17 @@ export function approveNote(id) {
   Object.assign(qz, { results: [], score: 0, analysis: "", status: "graded", gradedAt: nowIso(), mastered: true });
   const { id: _id, ...doc } = qz;
   saveQuiz(id, toPlain(doc));
+  if (hasCodeRounds(qz)) {
+    postMessage({
+      agent: "manager",
+      role: "agent",
+      text: `[Review DB] ${A.name}: 우기가 3회차 코멘트를 확인하고 승인해서 「${qz.title}」이 끝났어요.`,
+    });
+    scene.say(qz.agent, `승인 확인! ${qz.title} 완료!`, "ok");
+    quizState.err = "";
+    notify();
+    return;
+  }
   postMessage({
     agent: "manager",
     role: "agent",
@@ -213,7 +240,17 @@ export async function gradeQuiz(id) {
       gradeDailyCheck(qz);
     } catch {}
     if (!isSide(qz) && qz.round >= QZ_DAY_MAX) roundReport(qz);
-    if (isExam(qz)) {
+    if (hasCodeRounds(qz)) {
+      const next = qz.round + 1;
+      postMessage({
+        agent: "manager",
+        role: "agent",
+        text: `[Review DB] ${A.name} 채점 결과: ${qLabel(qz)} ${score}/${rs.length}. 이어서 ${next}회차(${codeRoundWord(next)})를 준비해요. 결과 화면의 "${codeRoundGo(next)}"를 눌러 주세요.`,
+      });
+      quizState.busy.delete(key);
+      notify();
+      await makeCodeRound(qz);
+    } else if (isExam(qz)) {
       postMessage({
         agent: "manager",
         role: "agent",

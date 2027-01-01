@@ -14,6 +14,7 @@ import {
   practiceTick,
 } from "../../src/features/practice/service/practice.js";
 import { starterNotebook } from "../../src/features/practice/service/starter.js";
+import { approveNote, gradeQuiz } from "../../src/features/quizzes/service/grade.js";
 import { quizList, quizState } from "../../src/features/quizzes/service/quizzes.js";
 import { keepOriginal } from "../../src/features/talk/service/talk.js";
 import { runtime } from "../../src/platform/runtime.js";
@@ -230,7 +231,7 @@ describe("일요일 코드 퀴즈", () => {
     expect(ask.mock.calls[0][0]).not.toContain("실습글 2");
     expect(ask.mock.calls[0][0]).toContain("func13() / func14()");
     expect(quizList("python")).toMatchObject([{ kind: "exam", title: "3/7 일요일 코드 퀴즈", status: "open" }]);
-    expect(quizList("python")[0].questions.map((q) => q.kind)).toEqual([...Array(5).fill("blank"), ...Array(5).fill("write")]);
+    expect(quizList("python")[0].questions.map((q) => q.kind)).toEqual(Array(5).fill(["blank", "write"]).flat());
     expect(await sunday("07", "15:00")).not.toHaveBeenCalled();
     expect(await sunday("09")).not.toHaveBeenCalled();
   });
@@ -256,7 +257,17 @@ describe("일요일 코드 퀴즈", () => {
       store.scrolls.set(c.id, c);
       return c;
     };
-    const ready = (json = vi.fn().mockResolvedValue({ questions })) => (runtime.sample = { json }).json;
+    const roundQs = (kind) =>
+      Array.from({ length: 10 }, (_, i) => ({
+        kind,
+        level: i % 2 ? "쉬움" : "중간",
+        fn: `f${i}`,
+        code: "",
+        q: kind === "blank" ? `${i}번: df.____()` : `${i}번 코드 쓰기`,
+        answer: kind === "blank" ? `f${i}` : `df.f${i}()`,
+        point: "",
+      }));
+    const ready = (json = vi.fn().mockResolvedValue({ questions: roundQs("blank") })) => (runtime.sample = { json }).json;
     const made = () => vi.waitFor(() => expect(quizState.busy.size).toBe(0));
 
     it("승인해야 그 주차 코드 10문제를 한 번만 낸다", async () => {
@@ -274,15 +285,71 @@ describe("일요일 코드 퀴즈", () => {
       expect(ask.mock.calls[0][0]).toContain("실습글 1");
       expect(ask.mock.calls[0][0]).toContain("func13() / func14()");
       expect(ask.mock.calls[0][0]).not.toContain("오늘은 일요일이다");
-      expect(quizList("python")).toMatchObject([{ kind: "exam", lib: "lab-1", title: "연습용 1주차 코드 복습", status: "open" }]);
+      expect(quizList("python")).toMatchObject([
+        { kind: "exam", lib: "lab-1", title: "연습용 1주차 코드 복습", round: 1, status: "open" },
+      ]);
       expect(quizList("python")[0].questions).toHaveLength(10);
-      expect(talks("연습용 1주차 복습 퀴즈 10문제")).toHaveLength(1);
+      expect(talks("연습용 1주차 복습 퀴즈 1회차 10문제")).toHaveLength(1);
+    });
+
+    it("1회차 빈칸, 2회차 직접 쓰기, 3회차 설명을 차례로 하고 승인하면 끝난다", async () => {
+      tick("01");
+      const ask = ready(
+        vi.fn(async (p) => {
+          if (p.includes("채점한다")) return { results: Array.from({ length: 10 }, (_, i) => ({ ok: i > 0, feedback: "설명" })) };
+          if (p.includes("[우기의 설명]"))
+            return { right: ["평균 설명이 맞아요"], fix: [], missing: [], comment: "잘 이해했어요" };
+          return { questions: [...roundQs("blank"), ...roundQs("write")] };
+        }),
+      );
+      const round = (n) => quizList("python").find((q) => q.round === n);
+      approveCapsule(capsule(1, { practice: "lab-1" }));
+      await made();
+      expect(round(1).questions.map((q) => q.kind)).toEqual(Array(10).fill("blank"));
+      expect(round(1).questions.map((q) => q.level)).toEqual([...Array(5).fill("쉬움"), ...Array(5).fill("중간")]);
+      expect(round(2)).toBeUndefined();
+
+      quizState.draft[round(1).id] = { 0: "틀린답", 1: round(1).questions[1].answer };
+      await gradeQuiz(round(1).id);
+      expect(round(1)).toMatchObject({ status: "graded", score: 1 });
+      expect(round(2).questions.map((q) => q.kind)).toEqual(Array(10).fill("write"));
+      const second = ask.mock.calls.map(([p]) => p).find((p) => p.includes("이번은 2회차다"));
+      expect(second).toContain("어려운 문제는 내지 않는다");
+      expect(second).toContain(round(1).questions[0].answer); // 1회차에서 틀린 코드
+
+      quizState.draft[round(2).id] = { 1: "df.f3()" };
+      const before = ask.mock.calls.length;
+      await gradeQuiz(round(2).id);
+      expect(ask.mock.calls.length).toBe(before + 1); // 채점만 부르고, 3회차는 Claude 없이 만든다
+      expect(round(3)).toMatchObject({ type: "note", status: "open" });
+      expect(round(3).note.codes).toHaveLength(10);
+
+      approveNote(round(3).id); // 코멘트를 받기 전에는 승인되지 않는다
+      expect(round(3).status).toBe("open");
+      quizState.draft[round(3).id] = { 0: "평균을 구해요" };
+      await gradeQuiz(round(3).id);
+      expect(round(3)).toMatchObject({ status: "open", check: { comment: "잘 이해했어요" } });
+      approveNote(round(3).id);
+      expect(round(3).status).toBe("graded");
+      weekQuizTick();
+      await made();
+      expect(quizList("python")).toHaveLength(3);
+      expect(talks("「연습용 1주차 코드 복습」이 끝났어요")).toHaveLength(1);
+    });
+
+    it("회차 표시가 없는 예전 퀴즈는 다음 회차를 만들지 않는다", async () => {
+      const id = "qz-python-exp-lab-1";
+      const old = { id, agent: "python", kind: "exam", examType: "code", lib: "lab-1", title: "예전", round: 1, type: "mixed" };
+      store.quizzes.set(id, { ...old, questions: questions.slice(0, 2), answers: ["f0", ""], results: [], status: "open" });
+      ready(vi.fn().mockResolvedValue({ results: [{ ok: true }, { ok: false }] }));
+      await gradeQuiz(id);
+      expect(quizList("python")).toMatchObject([{ status: "graded", score: 1 }]);
     });
 
     it("답이 겹치는 문제는 빼고 남은 문제만 낸다", async () => {
       tick("01");
       const ask = ready(
-        vi.fn().mockResolvedValue({ questions: questions.map((q, i) => (i > 7 ? { ...q, answer: "df.f7()" } : q)) }),
+        vi.fn().mockResolvedValue({ questions: roundQs("blank").map((q, i) => (i > 7 ? { ...q, answer: "f7" } : q)) }),
       );
       approveCapsule(capsule(1, { practice: "lab-1" }));
       await made();

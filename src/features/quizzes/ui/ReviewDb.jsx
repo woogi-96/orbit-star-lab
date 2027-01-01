@@ -11,6 +11,7 @@ import { doneCount, openWeek, practiceWeeks, quizCrew } from "../../practice/ser
 import { makeQuiz } from "../service/make.js";
 import {
   QZ_DAY_MAX,
+  codeRounds,
   isCodeQuiz,
   isExam,
   isNote,
@@ -73,8 +74,8 @@ export function ReviewDb() {
         쌓이지 않고 지워져서 오늘 퀴즈만 보여요. 퀴즈를 하나도 풀지 않은 날은 18:00에 각 Crew가 Nova에게 "보고드릴 게 없다"고
         보고해요. Nova에게 제출하면 Nova가 담당 Crew에게 전달하고, Crew가 채점과 오답 분석을 한 뒤 다음 회차를 준비해요. 3회차는
         문제 없이 정리하는 시간이에요. 정리글을 내면 Crew가 코멘트를 달고, 승인을 누르면 그날 퀴즈가 끝나요. 그래서 점수는
-        1·2회차(20문제)로 매겨요. Pyro는 캡슐에서 노트북 확인 결과를 승인하면 그 주차 코드 복습 퀴즈를, 일요일에는 그 주에 연습한
-        실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.
+        1·2회차(20문제)로 매겨요. Pyro는 캡슐에서 노트북 확인 결과를 승인하면 그 주차 코드 복습 퀴즈(1회차 빈칸 → 2회차 직접 쓰기
+        → 3회차 코드 설명)를, 일요일에는 그 주에 연습한 실습파일로 코드 퀴즈를 내요. 출제·채점마다 Claude 사용량이 들어요.
       </Disclaimer>
     </Dialog>
   );
@@ -135,9 +136,13 @@ const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
 function QuizShelf({ agent }) {
   const quizzes = quizList(agent);
   const reviews = quizzes.filter(isReview).sort(byDate);
-  const practiced = quizzes.filter((q) => q.lib).sort((a, b) => weekNo(a) - weekNo(b) || byDate(b, a));
+  const practiced = quizzes.filter((q) => q.lib && q.round === 1).sort((a, b) => weekNo(a) - weekNo(b) || byDate(b, a));
   const exams = quizzes.filter((q) => isExam(q) && !q.lib).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
   const weeks = groupByWeek(quizzes.filter((q) => !isSide(q)));
+  const roundState = (q) => {
+    if (q.status === "graded") return isNote(q) ? `${scoreText(q)} ✓` : score(q);
+    return isNote(q) ? (q.check ? "코멘트 확인 · 승인" : "설명하기") : `${q.questions.length}문제 풀기`;
+  };
   const score = (q) => `${q.score}/${q.questions.length}${q.mastered ? " ✓" : ""}`;
   return (
     <>
@@ -150,11 +155,25 @@ function QuizShelf({ agent }) {
           ))}
         </ShelfCard>
       )}
-      {practiced.map((q) => (
-        <ShelfCard key={q.id} color={CREW.python.tone} badge={q.title} title={q.period} done={q.status === "graded"}>
-          <QuizChip quiz={q}>{q.status === "graded" ? score(q) : `${q.questions.length}문제 풀기`}</QuizChip>
-        </ShelfCard>
-      ))}
+      {practiced.map((first) => {
+        const rounds = codeRounds(first.lib);
+        return (
+          <ShelfCard
+            key={first.id}
+            color={CREW.python.tone}
+            badge={first.title}
+            title={first.period}
+            done={first.rounds ? rounds.some((q) => q.round === 3 && q.status === "graded") : first.status === "graded"}
+          >
+            {rounds.map((q) => (
+              <QuizChip key={q.id} quiz={q}>
+                {first.rounds ? `${q.round}회차 · ` : ""}
+                {roundState(q)}
+              </QuizChip>
+            ))}
+          </ShelfCard>
+        );
+      })}
       {exams.length > 0 && (
         <ShelfCard
           color="#c39bff"

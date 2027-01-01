@@ -32,7 +32,8 @@ export const parseQuizQs = (res) =>
           fn = String(q.fn || "")
             .replace(/\s+/g, "")
             .slice(0, 60),
-          withCode = (o) => (o ? { ...o, ...(code ? { code } : {}), ...(fn ? { fn } : {}) } : o);
+          level = ["쉬움", "중간"].includes(q.level) && q.kind !== "choice" ? q.level : "",
+          withCode = (o) => (o ? { ...o, ...(level ? { level } : {}), ...(code ? { code } : {}), ...(fn ? { fn } : {}) } : o);
         if (q.kind === "choice" || Array.isArray(q.options)) {
           const options = (q.options || [])
               .map((o) =>

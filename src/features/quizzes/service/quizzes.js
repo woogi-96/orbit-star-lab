@@ -12,7 +12,7 @@ export const QZ_AGENTS = ["predict", "stats"];
 export const quizLecs = (a) => libList(a);
 export const quizState = { subj: "predict", open: null, busy: new Set(), failAt: {}, loaded: false, draft: {}, err: "" };
 // 우기 지시(2027-01-01): 월별 오답기출은 없앴다. 예전에 낸 것은 저장소에 두고 화면과 집계에서만 뺀다.
-// Pyro는 일요일 코드 퀴즈만 보인다(practice/service/code-quiz.js). 성적표와 분석에는 들어가지 않는다.
+// Pyro는 코드 퀴즈만 보인다(practice/service/code-quiz.js). 성적표와 분석에는 들어가지 않는다.
 export const CODE_QUIZ = "code";
 export const isCodeQuiz = (q) => q.examType === CODE_QUIZ;
 export const quizList = (agent) =>
@@ -79,7 +79,16 @@ const PLAN_ROUND = { 1: "개념 정리 빈칸", 2: "객관식 쉬움→어려움
 export const isNote = (q) => q?.type === "note";
 export const roundWord = (n) => PLAN_ROUND[n] || "";
 export const roundGo = (n) => (n === 3 ? "3회차 정리하기" : `${n}회차 풀기`);
-export const scoreText = (q) => (isNote(q) ? "정리 완료" : `${q.score}/${q.questions.length}`);
+// 우기 지시(2027-01-01): Pyro의 주차 복습도 1회차 빈칸 → 2회차 코드 직접 쓰기 → 3회차 코드 설명(Pyro 코멘트를 보고 승인하면 끝).
+// 난이도는 회차마다 쉬움과 중간이다. rounds 표시가 없는 퀴즈는 예전처럼 한 장으로 끝난다.
+const CODE_ROUND = { 1: "빈칸 채우기", 2: "코드 직접 쓰기", 3: "코드 설명하기" };
+export const hasCodeRounds = (q) => isCodeQuiz(q) && !!q.rounds;
+export const codeRoundWord = (n) => CODE_ROUND[n] || "";
+export const codeRoundGo = (n) => (n === 3 ? "3회차 설명하기" : `${n}회차 풀기`);
+export const codeRoundId = (lib, n) => examId("python", "p", lib) + (n > 1 ? `-r${n}` : "");
+export const codeRounds = (lib) => [1, 2, 3].map((n) => store.quizzes.get(codeRoundId(lib, n))).filter(Boolean);
+export const nextCodeRound = (q) => store.quizzes.get(codeRoundId(q.lib, q.round + 1));
+export const scoreText = (q) => (isNote(q) ? (hasCodeRounds(q) ? "설명 완료" : "정리 완료") : `${q.score}/${q.questions.length}`);
 export const levelName = (q, qz) => (qz?.plan && q.level === "보통" ? "중간" : q.level || "보통");
 
 const chainOf = (qz) =>
@@ -88,14 +97,15 @@ const chainOf = (qz) =>
     .sort((x, y) => x.round - y.round);
 export const noteWrong = (prev) =>
   prev
-    ? chainOf(prev).flatMap((z) =>
-        z.questions
-          .map((q, i) =>
-            z.results?.[i]?.ok
-              ? null
-              : { round: z.round, q: q.q, answer: rightText(q), mine: mineText({ q, mine: String(z.answers?.[i] ?? "") }) },
-          )
-          .filter(Boolean),
+    ? (hasCodeRounds(prev) ? codeRounds(prev.lib).filter((q) => !isNote(q) && q.status === "graded") : chainOf(prev)).flatMap(
+        (z) =>
+          z.questions
+            .map((q, i) =>
+              z.results?.[i]?.ok
+                ? null
+                : { round: z.round, q: q.q, answer: rightText(q), mine: mineText({ q, mine: String(z.answers?.[i] ?? "") }) },
+            )
+            .filter(Boolean),
       )
     : [];
 export const NUM4 = "①②③④";
@@ -121,7 +131,14 @@ export function wrongOn(a, day) {
 export const mineText = (x) =>
   x.q.kind === "choice" ? (x.mine === "" ? "(안 고름)" : `${NUM4[+x.mine]} ${x.q.options?.[+x.mine] ?? ""}`) : x.mine || "(빈칸)";
 export const rightText = (q) => (q.kind === "choice" ? `${NUM4[q.ans]} ${q.answer}` : q.answer);
-export const qLabel = (qz) => (isExam(qz) ? qz.title : isReview(qz) ? `전날 오답 복습` : `${qz.week}주차 ${qz.round}회차`);
+export const qLabel = (qz) =>
+  hasCodeRounds(qz)
+    ? `${qz.title} ${qz.round}회차`
+    : isExam(qz)
+      ? qz.title
+      : isReview(qz)
+        ? `전날 오답 복습`
+        : `${qz.week}주차 ${qz.round}회차`;
 
 export const examId = (a, t, key) => `qz-${a}-ex${t}-${key}`;
 export const reviewId = (a, day) => `qz-${a}-rv-${day}`;

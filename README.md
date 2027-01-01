@@ -249,6 +249,7 @@ Edit only `src/`. `dist/` is made from it by the build and is not committed. To 
 
 | Version | Changes |
 |---|---|
+| v207 | Pyro's weekly code quiz now has three rounds: fill in the blanks, write the code, then explain that week's code in your own words and approve Pyro's comments. Questions are easy to medium. The Sunday quiz alternates blanks and code |
 | v206 | Fill-in-the-blank questions no longer go missing from Pyro's code quizzes |
 | v205 | The office shows Pyro in Review DB and Mission Control, and the crew leave on New Year's Day with a New Year greeting, waving to you. A fortune-pouch planet floats outside the window that day |
 | v204 | Approve a checked practice notebook in Star Capsule and Pyro adds up to ten code questions on that week to Review DB |

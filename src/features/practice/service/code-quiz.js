@@ -6,7 +6,16 @@ import { runtime } from "../../../platform/runtime.js";
 import { reviewOf } from "../../capsules/service/capsules.js";
 import { withNotices } from "../../notices/service/board.js";
 import { parseQuizQs } from "../../quizzes/service/parse.js";
-import { CODE_QUIZ, examId, quizState } from "../../quizzes/service/quizzes.js";
+import {
+  CODE_QUIZ,
+  codeRoundGo,
+  codeRoundId,
+  codeRoundWord,
+  examId,
+  nextCodeRound,
+  noteWrong,
+  quizState,
+} from "../../quizzes/service/quizzes.js";
 import { saveQuiz } from "../../quizzes/repository.js";
 import { offDuty } from "../../shift/service/hours.js";
 import { postMessage } from "../../talk/service/talk.js";
@@ -41,8 +50,8 @@ const resting = () =>
   quizState.busy.has(BUSY) ||
   Date.now() - (quizState.failAt[BUSY] || 0) < RETRY;
 
-// 우기 지시(2027-01-01): 노트북 확인 결과를 캡슐에서 승인하면, 그 주차 실습파일의 코드로 복습 퀴즈(10문제까지)를 Review DB에 올린다.
-const weekQuizId = (week) => examId("python", "p", week.lib);
+// 우기 지시(2027-01-01): 노트북 확인 결과를 캡슐에서 승인하면, 그 주차 실습파일의 코드로 복습 퀴즈 1회차를 Review DB에 올린다.
+const weekQuizId = (week) => codeRoundId(week.lib, 1);
 /** 승인한 주차마다 한 번만 낸다. 승인하자마자 부르고, 못 만들었으면 나중에 다시 한다. */
 export function weekQuizTick() {
   if (!store.loaded || !quizState.loaded || !practicePlan()) return;
@@ -54,14 +63,69 @@ export function weekQuizTick() {
   if (resting()) return;
   const week = practiceWeeks().find((w) => (logOf(w)?.quizReadyAt || approved.includes(w)) && !store.quizzes.has(weekQuizId(w)));
   if (!week) return;
+  makeWeekRound(week, 1, [], `승인한 ${week.label} 노트북의 실습파일 코드를 복습하는 문제예요. 1회차는 빈칸 채우기예요.`);
+}
+
+const makeWeekRound = (week, round, wrong, why) =>
   makeCodeQuiz([week], {
-    id: weekQuizId(week),
+    id: codeRoundId(week.lib, round),
     title: `${week.label} 코드 복습`,
     period: week.title,
     lib: week.lib,
-    what: `${week.label} 복습 퀴즈`,
-    why: `승인한 ${week.label} 노트북의 실습파일 코드를 복습하는 문제예요. 빈칸 채우기를 먼저 하고, 코드를 직접 써 봐요.`,
+    round,
+    wrong,
+    what: `${week.label} 복습 퀴즈 ${round}회차`,
+    why,
   });
+
+/** 채점을 마친 회차의 다음 회차를 준비한다. 3회차는 2회차의 코드를 우기가 설명하는 회차라 Claude를 부르지 않는다. */
+export async function makeCodeRound(prev) {
+  const week = practiceWeeks().find((w) => w.lib === prev.lib),
+    round = prev.round + 1,
+    wrong = noteWrong(prev);
+  if (round > 3 || nextCodeRound(prev) || quizState.busy.has(BUSY)) return;
+  if (round === 3) return putExplainRound(prev, wrong);
+  if (!week) {
+    quizState.err = "연습 계획에서 이 주차를 찾지 못해 다음 회차를 만들지 못했어요.";
+    return notify();
+  }
+  if (runtime.sample) await makeWeekRound(week, round, wrong, `다 풀면 "${codeRoundGo(3)}"만 남아요.`);
+}
+
+function putExplainRound(prev, wrong) {
+  const doc = {
+    agent: "python",
+    kind: "exam",
+    examType: CODE_QUIZ,
+    week: "코드",
+    title: prev.title,
+    period: prev.period,
+    lib: prev.lib,
+    rounds: true,
+    round: 3,
+    date: ymd(new Date()),
+    createdAt: nowIso(),
+    type: "note",
+    note: {
+      codes: prev.questions.map((q) => ({ q: q.q, code: q.answer })),
+      wrong,
+      asks: ["코드마다 무슨 일을 하나요?", "결과로 무엇이 나오나요?", "언제 쓰면 좋은가요?"],
+    },
+    questions: [],
+    answers: [],
+    results: [],
+    status: "open",
+  };
+  const id = codeRoundId(prev.lib, 3);
+  store.quizzes.set(id, { ...doc, id });
+  saveQuiz(id, doc);
+  postMessage({
+    agent: "python",
+    role: "agent",
+    text: `[Review DB] ${prev.title} 3회차(${codeRoundWord(3)})를 올렸어요. 코드가 하는 일을 설명해 주면 제가 읽고 코멘트를 남길게요. 승인하면 끝나요.`,
+  });
+  scene.say("python", "3회차는 코드 설명이에요!", "ok");
+  notify();
 }
 
 /** 일요일에 낸다. 일요일에 페이지를 열지 않았으면 그 주에 처음 연 날 낸다. */
@@ -102,7 +166,23 @@ function oneBlank(q) {
   return { ...q, q: text, code };
 }
 
-async function makeCodeQuiz(weeks, { id, title, period, lib, what, why }) {
+// 우기 지시(2027-01-01): 빈칸 문제와 직접 쓰는 문제를 번갈아 섞는다. 한쪽이 먼저 끝나면 남은 문제를 이어서 낸다.
+function mixed(questions) {
+  const blanks = questions.filter((q) => q.kind === "blank"),
+    writes = questions.filter((q) => q.kind === "write");
+  return Array.from({ length: Math.max(blanks.length, writes.length) }, (_, i) => [blanks[i], writes[i]])
+    .flat()
+    .filter(Boolean);
+}
+
+/** 그 회차의 문제만, 쉬움부터 */
+const ofRound = (questions, round) =>
+  questions
+    .filter((q) => q.kind === (round === 1 ? "blank" : "write"))
+    .sort((a, b) => (a.level === "중간") - (b.level === "중간"));
+
+/** round가 있으면 주차 복습의 그 회차(1 빈칸, 2 직접 쓰기), 없으면 둘을 섞은 일요일 퀴즈다. */
+async function makeCodeQuiz(weeks, { id, title, period, lib, round, wrong = [], what, why }) {
   const A = CREW.python;
   quizState.busy.add(BUSY);
   notify();
@@ -110,16 +190,15 @@ async function makeCodeQuiz(weeks, { id, title, period, lib, what, why }) {
   try {
     const prompt = codeQuizPrompt({
       A,
-      review: !!lib,
+      round,
       plan: practicePlan(),
       weeks: weeks.map((week) => ({ week, lab: store.lib.get(week.lib) })),
-      weak: weeks.flatMap((w) => logOf(w)?.weak || []),
+      weak: [...wrong.map((x) => x.answer), ...weeks.flatMap((w) => logOf(w)?.weak || [])],
     });
     const res = await runtime.sample.json(withNotices(prompt), { cache: false });
     // 우기 지시(2027-01-01): 겹치는 문제는 빼고, 꼭 10문제가 아니어도 된다.
-    const questions = parseQuizQs({ questions: (res?.questions || []).map(oneBlank) })
-      .filter((q) => q.kind !== "choice")
-      .slice(0, 10);
+    const all = parseQuizQs({ questions: (res?.questions || []).map(oneBlank) });
+    const questions = (round ? ofRound(all, round) : mixed(all)).slice(0, 10);
     if (questions.length < 5) throw new Error("문제를 만들지 못했어요");
     const doc = {
       agent: "python",
@@ -128,8 +207,8 @@ async function makeCodeQuiz(weeks, { id, title, period, lib, what, why }) {
       week: "코드",
       title,
       period,
-      ...(lib ? { lib } : {}),
-      round: 1,
+      ...(lib ? { lib, rounds: true } : {}),
+      round: round || 1,
       date: ymd(new Date()),
       createdAt: nowIso(),
       type: "mixed",

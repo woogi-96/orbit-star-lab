@@ -5,7 +5,9 @@ import { DraftField } from "../../../design-system/components/fields.jsx";
 import { tone } from "../../../design-system/components/tone.js";
 import {
   NUM4,
+  codeRoundWord,
   draftAnswer,
+  hasCodeRounds,
   isCodeQuiz,
   isExam,
   isGrading,
@@ -52,6 +54,7 @@ export function QuizSheet({ quiz }) {
 }
 
 function quizTitle(quiz, crew) {
+  if (hasCodeRounds(quiz)) return `${crew.name} · ${quiz.title} · ${quiz.round}회차 (${codeRoundWord(quiz.round)})`;
   if (isExam(quiz)) return `${crew.name} · ${quiz.title} (${quiz.questions.length}문제)`;
   if (isReview(quiz)) return `${crew.name} · ${quiz.title} (오늘 첫 퀴즈)`;
   const kind = quiz.plan ? ` (${roundWord(quiz.round)})` : "";
@@ -169,7 +172,7 @@ function CodeQuestion({ quiz, q, i, graded, result }) {
   };
   return (
     <>
-      <Ask i={i} tag="코드 작성" tagClass="b">
+      <Ask i={i} tag={q.level ? `코드 작성 · ${q.level}` : "코드 작성"} tagClass="b">
         {q.q}
       </Ask>
       <SetupCode q={q} />
@@ -211,7 +214,7 @@ function BlankQuestion({ quiz, q, i, graded, result }) {
   };
   return (
     <>
-      <Ask i={i} tag={isCodeQuiz(quiz) ? "빈칸 · 코드" : "빈칸 · 개념"} tagClass="b">
+      <Ask i={i} tag={q.level ? `빈칸 · ${q.level}` : isCodeQuiz(quiz) ? "빈칸 · 코드" : "빈칸 · 개념"} tagClass="b">
         {before}
         {graded ? (
           <span className="qz-fill">{quiz.answers?.[i] || "(빈칸)"}</span>
